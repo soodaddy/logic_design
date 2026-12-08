@@ -38,6 +38,9 @@ const app = {
 };
 
 async function loadAllSpecs() {
+  if (typeof window !== 'undefined' && window.__EMBEDDED_SPECS__) {
+    return window.__EMBEDDED_SPECS__;
+  }
   const entries = await Promise.all(
     Object.entries(DATA_URLS).map(async ([key, url]) => {
       const resp = await fetch(url);

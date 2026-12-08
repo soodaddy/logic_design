@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -268,4 +269,69 @@ test('6. HTTP server serves all HTML, CSS, JS, and JSON endpoints with HTTP 200 
       await new Promise((resolve) => server.close(resolve));
     }
   }
+});
+
+test('7. Standalone single-file HTML is self-contained, syntax-valid, and computes verified metrics offline', async () => {
+  const html = await fs.readFile(path.join(ROOT, 'gaa-logic-dashboard-standalone.html'), 'utf8');
+  assert.ok(html.includes('<!DOCTYPE html>'), 'Missing DOCTYPE');
+  assert.ok(!/<link\s+[^>]*rel="stylesheet"/i.test(html), 'Standalone HTML must inline CSS');
+  assert.ok(!/<script\s+[^>]*src=/i.test(html), 'Standalone HTML must not load external scripts');
+
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(scriptMatch, 'Missing inline script bundle');
+  const bundleCode = scriptMatch[1];
+
+  // Validate syntax cleanly via Node vm.Script
+  const script = new vm.Script(bundleCode, { filename: 'gaa-logic-dashboard-standalone.html' });
+
+  // Execute embedded specs + physics engine inside lightweight sandboxed context
+  const noopEl = () => ({
+    textContent: '',
+    innerHTML: '',
+    value: '',
+    max: '',
+    style: {},
+    dataset: {},
+    classList: { toggle() {}, add() {}, remove() {} },
+    addEventListener() {},
+    querySelector() { return noopEl(); },
+    querySelectorAll() { return []; },
+    getContext() { return null; }
+  });
+  const ctx = vm.createContext({
+    window: { addEventListener() {} },
+    document: {
+      getElementById: noopEl,
+      querySelector: noopEl,
+      querySelectorAll: () => []
+    },
+    requestAnimationFrame: () => 0,
+    cancelAnimationFrame: () => {},
+    console,
+    Math,
+    Number,
+    Object,
+    Array,
+    Map,
+    Set,
+    Promise,
+    JSON
+  });
+  ctx.window.window = ctx.window;
+  script.runInContext(ctx);
+
+  const embedded = ctx.window.__EMBEDDED_SPECS__;
+  assert.ok(embedded, 'window.__EMBEDDED_SPECS__ missing');
+  for (const k of ['baseline', 'process', 'device', 'tcad', 'spice', 'design', 'verification', 'manifest', 'log']) {
+    assert.ok(embedded[k], `Embedded spec missing key: ${k}`);
+  }
+
+  const phys = ctx.window.__GAA_MODULES__['src/physics_engine.js'];
+  assert.ok(phys, 'Bundled physics_engine missing');
+  const dev = phys.computeDeviceMetrics(phys.DEFAULT_STATE, embedded);
+  const sp = phys.computeSpiceMetrics(phys.DEFAULT_STATE, embedded);
+  assert.ok(Math.abs(dev.W_eff_rect_nm - 180.0) < 0.01);
+  assert.ok(Math.abs(dev.Ion_n_stack_uA - 140.4) < 0.5);
+  assert.ok(Math.abs(sp.inv.t_pd_avg_ps - 13.291) < 0.1);
+  assert.ok(Math.abs(sp.ro15.f_GHz - 5.211) < 0.05);
 });
