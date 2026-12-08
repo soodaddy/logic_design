@@ -1,0 +1,1314 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "agent": "logic-spice-agent",
+    "generated_at_utc": "2026-12-08T15:25:08Z",
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "normalization_basis": {
+      "primary_width_metric": "W_eff_rect = 180.0 nm (0.180 um) per 3-sheet stack [2*(W_ns + T_si)*N_sheet = 2*(25+5)*3]",
+      "rounded_width_metric": "W_eff_rounded = 172.27 nm (corner_radius_rc = 1.5 nm)",
+      "footprint_width_metric": "W_ns = 25.0 nm (0.025 um) horizontal active footprint",
+      "note": "All per-width SPICE parameters (CGSL, CGDL, RDSW) and DC current densities (Ion, Ioff) are explicitly normalized to W_eff_rect = 180.0 nm unless stated otherwise."
+    },
+    "references": [
+      "GT2N",
+      "IRDS-2023",
+      "IBM-2NM",
+      "FOUNDRY-GAA"
+    ]
+  },
+  "canonical_geometry_nm": {
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "N_sheet": 3,
+    "Lg": 12.0,
+    "W_ns_nominal": 25.0,
+    "W_ns_range": [
+      13.0,
+      40.0
+    ],
+    "T_si": 5.0,
+    "T_si_range": [
+      4.0,
+      7.0
+    ],
+    "T_sus": 10.0,
+    "corner_radius_rc": 1.5,
+    "L_isp": 5.0,
+    "L_outer_spacer": 5.0,
+    "EOT": 0.85,
+    "T_IL_SiO2": 0.5,
+    "T_HK_HfO2": 1.5,
+    "BDI_thickness": 10.0,
+    "CPP": 45.0,
+    "M0_pitch": 22.0,
+    "M1_pitch": 30.0,
+    "track_count": 6,
+    "cell_height": 132.0,
+    "W_eff_rect_per_stack": 180.0,
+    "W_eff_rounded_per_stack": 172.27
+  },
+  "canonical_electrical": {
+    "Vdd_nominal_V": 0.7,
+    "Vdd_range_V": [
+      0.5,
+      0.85
+    ],
+    "T_nominal_K": 300,
+    "Vth_n_SVT_V": 0.25,
+    "Vth_p_SVT_V": -0.25,
+    "Vt_flavors_delta_mV": {
+      "HVT": 80,
+      "SVT": 0,
+      "LVT": -55,
+      "ULVT": -105
+    },
+    "SS_target_mV_dec": 65.5,
+    "DIBL_target_mV_V": 28.0,
+    "Ion_n_per_Weff_uA_um": 780.0,
+    "Ion_p_per_Weff_uA_um": 720.0,
+    "Ioff_SVT_per_Weff_nA_um": 1.5,
+    "note_normalization": "All per-width current and capacitance densities must explicitly declare whether normalized to W_eff (total 360-deg perimeter of all stacked sheets = 180 nm nominal) or footprint width W_ns (25 nm)."
+  },
+  "bsim_cmg_compact_model": {
+    "model_version": "BSIM-CMG 111.2.1 (Rectangular GAA Nanosheet Mode)",
+    "geomod": 5,
+    "geomod_description_ko": "BSIM-CMG 111.x에서 지원하는 GEOMOD=5(Rectangular GAA Nanosheet) 모드를 적용합니다. 3-stack 수평 Si 나노시트(W_ns=25nm, T_si=5nm, L_g=12nm)의 360도 게이트 전계 제어, 5nm Si 채널의 수직 양자 구속(QMC), 5nm SiOCN Inner Spacer 기생용량(CGSL/CGDL), Wrap-Around Contact(WAC) 저저항(RSHS/RSHD/RDSW) 및 BDI(Bottom Dielectric Isolation) 하부 누설 차단을 통합 모델링합니다.",
+    "nfet_svt": [
+      {
+        "name": "GEOMOD",
+        "value": 5,
+        "unit": "-",
+        "description_ko": "BSIM-CMG 111.x 직사각형 GAA 나노시트(Rectangular GAA) 전용 기하 모드 (nFET (Si:P Epi S/D, TiAlC-rich nWFM))",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "TSI",
+        "value": 5e-09,
+        "unit": "m",
+        "description_ko": "나노시트 Si 채널 두께 (5.0 nm), 수직 양자 구속 및 SS 제어 핵심 치수",
+        "domain_link": "geometry.T_si"
+      },
+      {
+        "name": "WNS",
+        "value": 2.5e-08,
+        "unit": "m",
+        "description_ko": "단일 나노시트 폭 (Nominal 25.0 nm, 13~40 nm 연속 변조 가능)",
+        "domain_link": "geometry.W_ns_nominal"
+      },
+      {
+        "name": "NSHEET",
+        "value": 3,
+        "unit": "-",
+        "description_ko": "수직 적층 나노시트 개수 (3-stack, 총 유효폭 W_eff_rect = 2*(25+5)*3 = 180 nm)",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "NFIN",
+        "value": 3,
+        "unit": "-",
+        "description_ko": "BSIM-CMG 넷리스트 호환용 등가 적층 채널 승수 (3-sheet 스택 매핑)",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "L",
+        "value": 1.2e-08,
+        "unit": "m",
+        "description_ko": "물리적 게이트 길이 (Lg = 12.0 nm, CPP = 45 nm 내 HKMG 형성)",
+        "domain_link": "geometry.Lg"
+      },
+      {
+        "name": "EOT",
+        "value": 8.5e-10,
+        "unit": "m",
+        "description_ko": "등가 산화막 두께 (0.5 nm SiO2 계면층 + 1.5 nm HfO2 High-k)",
+        "domain_link": "geometry.EOT"
+      },
+      {
+        "name": "PHIG",
+        "value": 4.38,
+        "unit": "eV",
+        "description_ko": "SVT 기준 게이트 메탈 유효 일함수 (eWF=4.380 eV, 전 도메인 합의 기준), nFET Vth=+0.250V 구현",
+        "domain_link": "process.WFM_dipole"
+      },
+      {
+        "name": "U0",
+        "value": 0.0285,
+        "unit": "m^2/(V*s)",
+        "description_ko": "저전계 캐리어 이동도 (285 cm^2/V*s; (100) 상/하면 전자 우세)",
+        "domain_link": "tcad.mobility"
+      },
+      {
+        "name": "UA",
+        "value": 0.38,
+        "unit": "(cm/MV)^EU",
+        "description_ko": "포논 및 계면 거칠기(Surface Roughness)에 의한 1차 이동도 열화 계수 (EU=1.55)",
+        "domain_link": "tcad.surface_scattering"
+      },
+      {
+        "name": "UB",
+        "value": 0.032,
+        "unit": "(cm/MV)^2",
+        "description_ko": "고수직전계 2차 이동도 열화 계수 (SI 환산 약 3.2e-18~3.8e-18 m^2/V^2)",
+        "domain_link": "tcad.high_field_mobility"
+      },
+      {
+        "name": "VSAT",
+        "value": 118000.0,
+        "unit": "m/s",
+        "description_ko": "준탄도(Quasi-ballistic) 유효 포화 속도 (Lg=12nm 기준 1.18e7 cm/s)",
+        "domain_link": "tcad.ballistic_transport"
+      },
+      {
+        "name": "DVT0",
+        "value": 0.28,
+        "unit": "-",
+        "description_ko": "단채널 문턱전압 롤오프(SCE) 1차 계수 (360도 GAA 제어로 FinFET 대비 대폭 억제)",
+        "domain_link": "tcad.electrostatics"
+      },
+      {
+        "name": "DVT1",
+        "value": 0.52,
+        "unit": "-",
+        "description_ko": "단채널 자연 특성 길이(lambda_GAA = 2.96 nm, Lg/lambda_GAA = 4.06) 기반 롤오프 감쇠 지수",
+        "domain_link": "tcad.electrostatics"
+      },
+      {
+        "name": "CIT",
+        "value": 0.00022,
+        "unit": "F/m^2",
+        "description_ko": "Si/SiO2 계면 트랩 정전용량 (SS에 ~1.5 mV/dec 기여)",
+        "domain_link": "process.IL_quality"
+      },
+      {
+        "name": "CDSC",
+        "value": 0.0065,
+        "unit": "F/m^2",
+        "description_ko": "S/D-채널 결합 정전용량 (CIT와 함께 300K SS = 65.5 mV/dec 정합)",
+        "domain_link": "tcad.SS"
+      },
+      {
+        "name": "CGSL",
+        "value": 1.9e-10,
+        "unit": "F/m",
+        "description_ko": "게이트-소스 오버랩 및 5nm SiOCN Inner Spacer 기생 프린지 용량 (0.190 fF/um, W_eff=180nm 기준 34.20 aF/stack)",
+        "domain_link": "process.inner_spacer"
+      },
+      {
+        "name": "CGDL",
+        "value": 1.9e-10,
+        "unit": "F/m",
+        "description_ko": "게이트-드레인 오버랩 및 5nm SiOCN Inner Spacer 기생 프린지 용량 (0.190 fF/um; CGSL+CGDL=0.380 fF/um=68.40 aF/stack)",
+        "domain_link": "process.inner_spacer"
+      },
+      {
+        "name": "RSHS",
+        "value": 72.0,
+        "unit": "Ohm/sq",
+        "description_ko": "소스 측 Wrap-Around Contact(WAC) 실리사이드 및 에피 S/D 시트 저항 성분 (총 직렬저항 RDSW에 포함)",
+        "domain_link": "process.WAC_epi_SD"
+      },
+      {
+        "name": "RSHD",
+        "value": 72.0,
+        "unit": "Ohm/sq",
+        "description_ko": "드레인 측 Wrap-Around Contact(WAC) 실리사이드 및 에피 S/D 시트 저항 성분 (총 직렬저항 RDSW에 포함)",
+        "domain_link": "process.WAC_epi_SD"
+      },
+      {
+        "name": "QMC",
+        "value": 1.05,
+        "unit": "-",
+        "description_ko": "5nm 박막 나노시트 반전층 전하 중심 이동(Quantum Centroid Shift) 보정 계수 (C_ox_eff = 62.5 aF/stack)",
+        "domain_link": "tcad.quantum_confinement"
+      },
+      {
+        "name": "ETA0",
+        "value": 0.026,
+        "unit": "-",
+        "description_ko": "DIBL(Drain-Induced Barrier Lowering) 계수 (28.0 mV/V 타겟 정합)",
+        "domain_link": "tcad.DIBL"
+      },
+      {
+        "name": "RDSW",
+        "value": 135.0,
+        "unit": "Ohm*um",
+        "description_ko": "W_eff(180nm) 정규화 S/D 총 직렬 기생저항 (135 Ohm*um = WAC 접촉 + RSHS/RSHD 에피 액세스 합산; 스택당 절대저항 750.0 Ohm)",
+        "domain_link": "process.WAC_contact"
+      }
+    ],
+    "pfet_svt": [
+      {
+        "name": "GEOMOD",
+        "value": 5,
+        "unit": "-",
+        "description_ko": "BSIM-CMG 111.x 직사각형 GAA 나노시트(Rectangular GAA) 전용 기하 모드 (pFET (SiGe:B Epi S/D, TiN-rich pWFM))",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "TSI",
+        "value": 5e-09,
+        "unit": "m",
+        "description_ko": "나노시트 Si 채널 두께 (5.0 nm), 수직 양자 구속 및 SS 제어 핵심 치수",
+        "domain_link": "geometry.T_si"
+      },
+      {
+        "name": "WNS",
+        "value": 2.5e-08,
+        "unit": "m",
+        "description_ko": "단일 나노시트 폭 (Nominal 25.0 nm, 13~40 nm 연속 변조 가능)",
+        "domain_link": "geometry.W_ns_nominal"
+      },
+      {
+        "name": "NSHEET",
+        "value": 3,
+        "unit": "-",
+        "description_ko": "수직 적층 나노시트 개수 (3-stack, 총 유효폭 W_eff_rect = 2*(25+5)*3 = 180 nm)",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "NFIN",
+        "value": 3,
+        "unit": "-",
+        "description_ko": "BSIM-CMG 넷리스트 호환용 등가 적층 채널 승수 (3-sheet 스택 매핑)",
+        "domain_link": "geometry.N_sheet"
+      },
+      {
+        "name": "L",
+        "value": 1.2e-08,
+        "unit": "m",
+        "description_ko": "물리적 게이트 길이 (Lg = 12.0 nm, CPP = 45 nm 내 HKMG 형성)",
+        "domain_link": "geometry.Lg"
+      },
+      {
+        "name": "EOT",
+        "value": 8.5e-10,
+        "unit": "m",
+        "description_ko": "등가 산화막 두께 (0.5 nm SiO2 계면층 + 1.5 nm HfO2 High-k)",
+        "domain_link": "geometry.EOT"
+      },
+      {
+        "name": "PHIG",
+        "value": 4.855,
+        "unit": "eV",
+        "description_ko": "SVT 기준 게이트 메탈 유효 일함수 (eWF=4.855 eV, 전 도메인 합의 기준), pFET Vth=-0.250V 구현",
+        "domain_link": "process.WFM_dipole"
+      },
+      {
+        "name": "U0",
+        "value": 0.0225,
+        "unit": "m^2/(V*s)",
+        "description_ko": "저전계 캐리어 이동도 (225 cm^2/V*s; SiGe 압축응력 + (110) 측벽 정공 향상)",
+        "domain_link": "tcad.mobility"
+      },
+      {
+        "name": "UA",
+        "value": 0.44,
+        "unit": "(cm/MV)^EU",
+        "description_ko": "포논 및 계면 거칠기(Surface Roughness)에 의한 1차 이동도 열화 계수 (EU=1.55)",
+        "domain_link": "tcad.surface_scattering"
+      },
+      {
+        "name": "UB",
+        "value": 0.038,
+        "unit": "(cm/MV)^2",
+        "description_ko": "고수직전계 2차 이동도 열화 계수 (SI 환산 약 3.2e-18~3.8e-18 m^2/V^2)",
+        "domain_link": "tcad.high_field_mobility"
+      },
+      {
+        "name": "VSAT",
+        "value": 102000.0,
+        "unit": "m/s",
+        "description_ko": "준탄도(Quasi-ballistic) 유효 포화 속도 (Lg=12nm 기준 1.02e7 cm/s)",
+        "domain_link": "tcad.ballistic_transport"
+      },
+      {
+        "name": "DVT0",
+        "value": 0.31,
+        "unit": "-",
+        "description_ko": "단채널 문턱전압 롤오프(SCE) 1차 계수 (360도 GAA 제어로 FinFET 대비 대폭 억제)",
+        "domain_link": "tcad.electrostatics"
+      },
+      {
+        "name": "DVT1",
+        "value": 0.54,
+        "unit": "-",
+        "description_ko": "단채널 자연 특성 길이(lambda_GAA = 2.96 nm, Lg/lambda_GAA = 4.06) 기반 롤오프 감쇠 지수",
+        "domain_link": "tcad.electrostatics"
+      },
+      {
+        "name": "CIT",
+        "value": 0.00025,
+        "unit": "F/m^2",
+        "description_ko": "Si/SiO2 계면 트랩 정전용량 (SS에 ~1.5 mV/dec 기여)",
+        "domain_link": "process.IL_quality"
+      },
+      {
+        "name": "CDSC",
+        "value": 0.007,
+        "unit": "F/m^2",
+        "description_ko": "S/D-채널 결합 정전용량 (CIT와 함께 300K SS = 65.5 mV/dec 정합)",
+        "domain_link": "tcad.SS"
+      },
+      {
+        "name": "CGSL",
+        "value": 1.9e-10,
+        "unit": "F/m",
+        "description_ko": "게이트-소스 오버랩 및 5nm SiOCN Inner Spacer 기생 프린지 용량 (0.190 fF/um, W_eff=180nm 기준 34.20 aF/stack)",
+        "domain_link": "process.inner_spacer"
+      },
+      {
+        "name": "CGDL",
+        "value": 1.9e-10,
+        "unit": "F/m",
+        "description_ko": "게이트-드레인 오버랩 및 5nm SiOCN Inner Spacer 기생 프린지 용량 (0.190 fF/um; CGSL+CGDL=0.380 fF/um=68.40 aF/stack)",
+        "domain_link": "process.inner_spacer"
+      },
+      {
+        "name": "RSHS",
+        "value": 82.0,
+        "unit": "Ohm/sq",
+        "description_ko": "소스 측 Wrap-Around Contact(WAC) 실리사이드 및 에피 S/D 시트 저항 성분 (총 직렬저항 RDSW에 포함)",
+        "domain_link": "process.WAC_epi_SD"
+      },
+      {
+        "name": "RSHD",
+        "value": 82.0,
+        "unit": "Ohm/sq",
+        "description_ko": "드레인 측 Wrap-Around Contact(WAC) 실리사이드 및 에피 S/D 시트 저항 성분 (총 직렬저항 RDSW에 포함)",
+        "domain_link": "process.WAC_epi_SD"
+      },
+      {
+        "name": "QMC",
+        "value": 1.02,
+        "unit": "-",
+        "description_ko": "5nm 박막 나노시트 반전층 전하 중심 이동(Quantum Centroid Shift) 보정 계수 (C_ox_eff = 62.5 aF/stack)",
+        "domain_link": "tcad.quantum_confinement"
+      },
+      {
+        "name": "ETA0",
+        "value": 0.029,
+        "unit": "-",
+        "description_ko": "DIBL(Drain-Induced Barrier Lowering) 계수 (28.0 mV/V 타겟 정합)",
+        "domain_link": "tcad.DIBL"
+      },
+      {
+        "name": "RDSW",
+        "value": 150.0,
+        "unit": "Ohm*um",
+        "description_ko": "W_eff(180nm) 정규화 S/D 총 직렬 기생저항 (150 Ohm*um = WAC 접촉 + RSHS/RSHD 에피 액세스 합산; 스택당 절대저항 833.3 Ohm)",
+        "domain_link": "process.WAC_contact"
+      }
+    ],
+    "vt_flavor_phig_overrides": [
+      {
+        "vt_flavor": "HVT",
+        "delta_Vth_mV": 80,
+        "nfet_PHIG_eV": 4.46,
+        "pfet_PHIG_eV": 4.775,
+        "nfet_Vth_V": 0.33,
+        "pfet_Vth_V": -0.33,
+        "wfm_tuning_note_ko": "초저누설용 High-Vt: nFET 일함수 +80 meV 상향(4.460 eV) / pFET 일함수 -80 meV 하향(4.775 eV)"
+      },
+      {
+        "vt_flavor": "SVT",
+        "delta_Vth_mV": 0,
+        "nfet_PHIG_eV": 4.38,
+        "pfet_PHIG_eV": 4.855,
+        "nfet_Vth_V": 0.25,
+        "pfet_Vth_V": -0.25,
+        "wfm_tuning_note_ko": "표준 로직용 Standard-Vt: 전 도메인 합의 기준 일함수 (nFET 4.380 eV / pFET 4.855 eV, Vth = +/-0.250 V, Ioff = 1.5 nA/um)"
+      },
+      {
+        "vt_flavor": "LVT",
+        "delta_Vth_mV": -55,
+        "nfet_PHIG_eV": 4.325,
+        "pfet_PHIG_eV": 4.91,
+        "nfet_Vth_V": 0.195,
+        "pfet_Vth_V": -0.195,
+        "wfm_tuning_note_ko": "고속 경로용 Low-Vt: |Vth| 55 mV 감소 (nFET 4.325 eV / pFET 4.910 eV), RO 지연 ~14% 단축, 누설 ~6.9배 증가"
+      },
+      {
+        "vt_flavor": "ULVT",
+        "delta_Vth_mV": -105,
+        "nfet_PHIG_eV": 4.275,
+        "pfet_PHIG_eV": 4.96,
+        "nfet_Vth_V": 0.145,
+        "pfet_Vth_V": -0.145,
+        "wfm_tuning_note_ko": "크리티컬 패스용 Ultra-Low-Vt: |Vth| 105 mV 감소 (nFET 4.275 eV / pFET 4.960 eV), 최고 주파수 달성, 누설 ~40배 증가"
+      }
+    ],
+    "ac_capacitance_summary": {
+      "normalization_note": "Single 3-sheet GAA stack (W_ns = 25 nm, T_si = 5 nm, Lg = 12 nm, W_eff_rect = 180 nm = 0.180 um) at Vdd = 0.70 V",
+      "CGSL_fF_per_um": 0.19,
+      "CGDL_fF_per_um": 0.19,
+      "C_para_per_Weff_fF_per_um": 0.38,
+      "C_para_aF_per_stack": 68.4,
+      "C_ox_eff_per_Weff_fF_per_um": 0.347,
+      "C_ox_eff_aF_per_stack": 62.5,
+      "C_gg_per_Weff_fF_per_um": 0.727,
+      "C_gg_aF_per_stack": 130.9,
+      "CV_over_I_nfet_ps": 0.653,
+      "CV_over_I_pfet_ps": 0.707,
+      "lambda_GAA_nm": 2.96,
+      "Lg_over_lambda_GAA": 4.05,
+      "cross_domain_alignment_note_ko": "CGSL=CGDL=0.190 fF/um(합 0.380 fF/um = 68.40 aF/stack)으로 Device(68.26 aF, +0.2%) 및 TCAD(68.0 aF, +0.6%)와 정밀 정렬되었으며, C_ox_eff(62.5 aF)와 합산한 단일 소자 총 게이트 용량 C_gg=130.9 aF/stack(0.727 fF/um), nFET CV/I=0.653 ps를 만족합니다."
+    },
+    "dc_calibration_summary": {
+      "tolerance_target_pct": 2.0,
+      "normalization_note": "Normalized to W_eff_rect = 180.0 nm (0.180 um) per 3-sheet stack at Vdd = 0.70 V, T = 300 K",
+      "nfet_svt": {
+        "Vth_V": 0.25,
+        "SS_mV_dec": 65.76,
+        "DIBL_mV_V": 28.0,
+        "Ion_per_Weff_uA_um": 780.0,
+        "Ion_abs_per_stack_uA": 140.4,
+        "Ion_per_footprint_Wns_uA_um": 5616.0,
+        "Ioff_per_Weff_nA_um": 1.5,
+        "Ioff_abs_per_stack_nA": 0.27,
+        "baseline_comparison": {
+          "Vth_err_pct": 0.0,
+          "SS_err_pct": 0.397,
+          "DIBL_err_pct": 0.0,
+          "Ion_err_pct": 0.0,
+          "Ioff_err_pct": 0.0
+        }
+      },
+      "pfet_svt": {
+        "Vth_V": -0.25,
+        "SS_mV_dec": 65.79,
+        "DIBL_mV_V": 28.0,
+        "Ion_per_Weff_uA_um": 720.0,
+        "Ion_abs_per_stack_uA": 129.6,
+        "Ion_per_footprint_Wns_uA_um": 5184.0,
+        "Ioff_per_Weff_nA_um": 1.5,
+        "Ioff_abs_per_stack_nA": 0.27,
+        "baseline_comparison": {
+          "Vth_err_pct": 0.0,
+          "SS_err_pct": 0.443,
+          "DIBL_err_pct": 0.0,
+          "Ion_err_pct": 0.0,
+          "Ioff_err_pct": 0.0
+        }
+      }
+    }
+  },
+  "circuit_simulations": {
+    "inv_x1": {
+      "cell_name": "INV_X1",
+      "architecture": "1-stack 3-sheet nFET & 1-stack 3-sheet pFET, 6T (132 nm height), 2 CPP (90 nm width)",
+      "conditions": {
+        "Vdd_V": 0.7,
+        "W_ns_nm": 25.0,
+        "W_eff_rect_nm": 180.0,
+        "Vt_flavor": "SVT",
+        "T_K": 300,
+        "load_type": "FO4 + local M0/M1 wire",
+        "C_gg_nfet_aF": 130.9,
+        "C_gg_pfet_aF": 130.9,
+        "C_mol_local_aF": 48.2,
+        "C_in_fF": 0.31,
+        "C_in_breakdown_note": "C_in_INV = 0.310 fF = C_gg_n (130.9 aF) + C_gg_p (130.9 aF) + cell-internal MOL/M0 local parasitic (48.2 aF)",
+        "C_self_fF": 0.33,
+        "C_wire_FO4_fF": 0.55,
+        "C_load_FO4_fF": 1.79,
+        "C_total_switched_fF": 2.12
+      },
+      "vtc_curve": [
+        {
+          "vin_V": 0.0,
+          "vout_V": 0.7,
+          "i_short_circuit_uA": 0.0003
+        },
+        {
+          "vin_V": 0.025,
+          "vout_V": 0.7,
+          "i_short_circuit_uA": 0.0006
+        },
+        {
+          "vin_V": 0.05,
+          "vout_V": 0.7,
+          "i_short_circuit_uA": 0.0016
+        },
+        {
+          "vin_V": 0.075,
+          "vout_V": 0.69999,
+          "i_short_circuit_uA": 0.0037
+        },
+        {
+          "vin_V": 0.1,
+          "vout_V": 0.69997,
+          "i_short_circuit_uA": 0.009
+        },
+        {
+          "vin_V": 0.125,
+          "vout_V": 0.69992,
+          "i_short_circuit_uA": 0.0215
+        },
+        {
+          "vin_V": 0.15,
+          "vout_V": 0.6998,
+          "i_short_circuit_uA": 0.0519
+        },
+        {
+          "vin_V": 0.175,
+          "vout_V": 0.69949,
+          "i_short_circuit_uA": 0.1265
+        },
+        {
+          "vin_V": 0.2,
+          "vout_V": 0.69862,
+          "i_short_circuit_uA": 0.3145
+        },
+        {
+          "vin_V": 0.225,
+          "vout_V": 0.69621,
+          "i_short_circuit_uA": 0.7897
+        },
+        {
+          "vin_V": 0.25,
+          "vout_V": 0.68981,
+          "i_short_circuit_uA": 1.9082
+        },
+        {
+          "vin_V": 0.255,
+          "vout_V": 0.68769,
+          "i_short_circuit_uA": 2.2506
+        },
+        {
+          "vin_V": 0.26,
+          "vout_V": 0.68519,
+          "i_short_circuit_uA": 2.6408
+        },
+        {
+          "vin_V": 0.265,
+          "vout_V": 0.68224,
+          "i_short_circuit_uA": 3.081
+        },
+        {
+          "vin_V": 0.27,
+          "vout_V": 0.67881,
+          "i_short_circuit_uA": 3.573
+        },
+        {
+          "vin_V": 0.275,
+          "vout_V": 0.67481,
+          "i_short_circuit_uA": 4.1176
+        },
+        {
+          "vin_V": 0.28,
+          "vout_V": 0.67018,
+          "i_short_circuit_uA": 4.7147
+        },
+        {
+          "vin_V": 0.285,
+          "vout_V": 0.66482,
+          "i_short_circuit_uA": 5.3635
+        },
+        {
+          "vin_V": 0.29,
+          "vout_V": 0.65863,
+          "i_short_circuit_uA": 6.0625
+        },
+        {
+          "vin_V": 0.295,
+          "vout_V": 0.65147,
+          "i_short_circuit_uA": 6.8093
+        },
+        {
+          "vin_V": 0.3,
+          "vout_V": 0.64316,
+          "i_short_circuit_uA": 7.6007
+        },
+        {
+          "vin_V": 0.305,
+          "vout_V": 0.63345,
+          "i_short_circuit_uA": 8.433
+        },
+        {
+          "vin_V": 0.31,
+          "vout_V": 0.62201,
+          "i_short_circuit_uA": 9.3011
+        },
+        {
+          "vin_V": 0.315,
+          "vout_V": 0.60835,
+          "i_short_circuit_uA": 10.1986
+        },
+        {
+          "vin_V": 0.32,
+          "vout_V": 0.59173,
+          "i_short_circuit_uA": 11.1165
+        },
+        {
+          "vin_V": 0.325,
+          "vout_V": 0.57102,
+          "i_short_circuit_uA": 12.0412
+        },
+        {
+          "vin_V": 0.33,
+          "vout_V": 0.54432,
+          "i_short_circuit_uA": 12.9502
+        },
+        {
+          "vin_V": 0.335,
+          "vout_V": 0.50843,
+          "i_short_circuit_uA": 13.8032
+        },
+        {
+          "vin_V": 0.34,
+          "vout_V": 0.45836,
+          "i_short_circuit_uA": 14.5225
+        },
+        {
+          "vin_V": 0.345,
+          "vout_V": 0.38996,
+          "i_short_circuit_uA": 14.9719
+        },
+        {
+          "vin_V": 0.35,
+          "vout_V": 0.3111,
+          "i_short_circuit_uA": 15.0026
+        },
+        {
+          "vin_V": 0.355,
+          "vout_V": 0.24214,
+          "i_short_circuit_uA": 14.6113
+        },
+        {
+          "vin_V": 0.36,
+          "vout_V": 0.19166,
+          "i_short_circuit_uA": 13.944
+        },
+        {
+          "vin_V": 0.365,
+          "vout_V": 0.15562,
+          "i_short_circuit_uA": 13.138
+        },
+        {
+          "vin_V": 0.37,
+          "vout_V": 0.12895,
+          "i_short_circuit_uA": 12.2714
+        },
+        {
+          "vin_V": 0.375,
+          "vout_V": 0.10836,
+          "i_short_circuit_uA": 11.3845
+        },
+        {
+          "vin_V": 0.38,
+          "vout_V": 0.0919,
+          "i_short_circuit_uA": 10.4997
+        },
+        {
+          "vin_V": 0.385,
+          "vout_V": 0.0784,
+          "i_short_circuit_uA": 9.63
+        },
+        {
+          "vin_V": 0.39,
+          "vout_V": 0.06711,
+          "i_short_circuit_uA": 8.7844
+        },
+        {
+          "vin_V": 0.395,
+          "vout_V": 0.05754,
+          "i_short_circuit_uA": 7.9689
+        },
+        {
+          "vin_V": 0.4,
+          "vout_V": 0.04935,
+          "i_short_circuit_uA": 7.1883
+        },
+        {
+          "vin_V": 0.405,
+          "vout_V": 0.04228,
+          "i_short_circuit_uA": 6.4465
+        },
+        {
+          "vin_V": 0.41,
+          "vout_V": 0.03615,
+          "i_short_circuit_uA": 5.7465
+        },
+        {
+          "vin_V": 0.415,
+          "vout_V": 0.03083,
+          "i_short_circuit_uA": 5.0909
+        },
+        {
+          "vin_V": 0.42,
+          "vout_V": 0.0262,
+          "i_short_circuit_uA": 4.4819
+        },
+        {
+          "vin_V": 0.425,
+          "vout_V": 0.02219,
+          "i_short_circuit_uA": 3.9207
+        },
+        {
+          "vin_V": 0.43,
+          "vout_V": 0.01871,
+          "i_short_circuit_uA": 3.4082
+        },
+        {
+          "vin_V": 0.435,
+          "vout_V": 0.01571,
+          "i_short_circuit_uA": 2.9445
+        },
+        {
+          "vin_V": 0.44,
+          "vout_V": 0.01313,
+          "i_short_circuit_uA": 2.5288
+        },
+        {
+          "vin_V": 0.445,
+          "vout_V": 0.01093,
+          "i_short_circuit_uA": 2.1597
+        },
+        {
+          "vin_V": 0.45,
+          "vout_V": 0.00907,
+          "i_short_circuit_uA": 1.8351
+        },
+        {
+          "vin_V": 0.475,
+          "vout_V": 0.00341,
+          "i_short_circuit_uA": 0.7682
+        },
+        {
+          "vin_V": 0.5,
+          "vout_V": 0.00125,
+          "i_short_circuit_uA": 0.3093
+        },
+        {
+          "vin_V": 0.525,
+          "vout_V": 0.00047,
+          "i_short_circuit_uA": 0.1254
+        },
+        {
+          "vin_V": 0.55,
+          "vout_V": 0.00018,
+          "i_short_circuit_uA": 0.0516
+        },
+        {
+          "vin_V": 0.575,
+          "vout_V": 7e-05,
+          "i_short_circuit_uA": 0.0215
+        },
+        {
+          "vin_V": 0.6,
+          "vout_V": 3e-05,
+          "i_short_circuit_uA": 0.009
+        },
+        {
+          "vin_V": 0.625,
+          "vout_V": 1e-05,
+          "i_short_circuit_uA": 0.0037
+        },
+        {
+          "vin_V": 0.65,
+          "vout_V": 0.0,
+          "i_short_circuit_uA": 0.0016
+        },
+        {
+          "vin_V": 0.675,
+          "vout_V": 0.0,
+          "i_short_circuit_uA": 0.0006
+        },
+        {
+          "vin_V": 0.7,
+          "vout_V": 0.0,
+          "i_short_circuit_uA": 0.0003
+        }
+      ],
+      "metrics": {
+        "V_M_V": 0.3477,
+        "V_IL_V": 0.2802,
+        "V_IH_V": 0.4147,
+        "V_OL_V": 0.0311,
+        "V_OH_V": 0.67,
+        "V_OL_rail_V": 0.0,
+        "V_OH_rail_V": 0.7,
+        "NMH_mV": 255.31,
+        "NML_mV": 249.04,
+        "t_pHL_ps": 12.712,
+        "t_pLH_ps": 13.87,
+        "t_pd_avg_ps": 13.291,
+        "I_sc_peak_uA": 15.05,
+        "E_dyn_fJ_per_switch": 0.561,
+        "P_static_svt_nW": 0.189,
+        "I_eff_n_uA": 62.22,
+        "I_eff_p_uA": 57.44
+      },
+      "realtime_inv_model": {
+        "description_ko": "Vdd, W_ns, Vt_flavor 변경 시 INV_X1의 VTC 곡선(V_M, 경사 계수), 단락전류 피크, 노이즈 마진 및 FO4 지연을 실시간 계산하기 위한 해석적 모델 파라미터",
+        "vtc_formula": "V_out(V_in) = Vdd / (1 + exp(k_gain * (V_in - V_M) / Vdd)); I_sc(V_in) = I_sc_peak * sech^2(k_isc * (V_in - V_M) / Vdd)",
+        "params": {
+          "V_M_ratio_nom": 0.49669,
+          "k_gain_nom": 22.5,
+          "k_isc_nom": 12.8,
+          "I_sc_peak_nom_uA": 15.046,
+          "Vth_nom_V": 0.25,
+          "DIBL_V_V": 0.028,
+          "alpha_delay": 1.32,
+          "C_in_per_stack_nom_fF": 0.31,
+          "C_self_nom_fF": 0.33,
+          "C_wire_FO4_fF": 0.55,
+          "t_pHL_nom_ps": 12.712,
+          "t_pLH_nom_ps": 13.87,
+          "P_static_nom_nW": 0.189,
+          "SS_V_dec": 0.0655
+        }
+      }
+    },
+    "nand2_x1": {
+      "cell_name": "NAND2_X1",
+      "architecture": "2-Input Static CMOS NAND, 6T (132 nm height), 3 CPP (135 nm width), W_ns = 25 nm (3-sheet stacks)",
+      "conditions": {
+        "Vdd_V": 0.7,
+        "W_ns_nm": 25.0,
+        "W_eff_rect_nm": 180.0,
+        "Vt_flavor": "SVT",
+        "T_K": 300,
+        "load_type": "FO4 (1.790 fF external + 0.430 fF self = 2.220 fF total)"
+      },
+      "input_states": {
+        "00": {
+          "a_V": 0.0,
+          "b_V": 0.0,
+          "y_V": 0.7,
+          "pmos_a_state": "ON",
+          "pmos_b_state": "ON",
+          "nmos_a_state": "OFF (Vgs = -Vx)",
+          "nmos_b_state": "OFF (Vds = Vx)",
+          "internal_node_V": 0.0419,
+          "leakage_nW": 0.0329,
+          "leakage_reduction_vs_01_x": 5.74,
+          "leakage_reduction_vs_11_x": 11.48,
+          "note_ko": "Stack Effect 최대 발현 상태: 직렬 OFF nMOS 사이 중간 노드 전압 Vx=41.9mV 상승으로 상단 nMOS에 역바이어스(Vgs=-Vx)가 인가되고 하단 nMOS의 Vds 축소(DIBL 및 Lg=12nm 직접 터널링 억제)가 결합되어 01 상태 대비 누설전력이 5.7배(11 상태 대비 11.5배) 감소합니다."
+        },
+        "01": {
+          "a_V": 0.0,
+          "b_V": 0.7,
+          "y_V": 0.7,
+          "pmos_a_state": "ON",
+          "pmos_b_state": "OFF (Vsd = 0V)",
+          "nmos_a_state": "OFF (Vds = Vdd)",
+          "nmos_b_state": "ON",
+          "internal_node_V": 0.0002,
+          "leakage_nW": 0.189,
+          "leakage_reduction_vs_01_x": 1.0,
+          "leakage_reduction_vs_11_x": 2.0,
+          "note_ko": "하단 nMOS(B)가 완전히 켜져 중간 노드가 0V로 고정되므로 상단 OFF nMOS(A)에 전체 Vdd(0.70V)가 인가되어 단일 nFET 기준 누설(0.189 nW)이 흐릅니다."
+        },
+        "10": {
+          "a_V": 0.7,
+          "b_V": 0.0,
+          "y_V": 0.7,
+          "pmos_a_state": "OFF (Vsd = 0V)",
+          "pmos_b_state": "ON",
+          "nmos_a_state": "ON",
+          "nmos_b_state": "OFF (Vds = Vdd - Vth)",
+          "internal_node_V": 0.455,
+          "leakage_nW": 0.1071,
+          "leakage_reduction_vs_01_x": 1.77,
+          "leakage_reduction_vs_11_x": 3.53,
+          "note_ko": "상단 nMOS(A)가 켜져 중간 노드가 Vdd-Vth(0.455V)로 충전되므로 하단 OFF nMOS(B)의 Vds가 01 대비 낮아져 DIBL 감소 효과로 누설이 소폭(~43%) 줄어듭니다."
+        },
+        "11": {
+          "a_V": 0.7,
+          "b_V": 0.7,
+          "y_V": 0.0,
+          "pmos_a_state": "OFF (Vsd = Vdd)",
+          "pmos_b_state": "OFF (Vsd = Vdd)",
+          "nmos_a_state": "ON",
+          "nmos_b_state": "ON",
+          "internal_node_V": 0.0,
+          "leakage_nW": 0.378,
+          "leakage_reduction_vs_01_x": 0.5,
+          "leakage_reduction_vs_11_x": 1.0,
+          "note_ko": "두 직렬 nMOS가 모두 ON되어 출력이 0V가 되고, 병렬 연결된 두 pMOS가 모두 OFF 상태로 전체 Vdd를 견디므로 단일 소자 대비 2배(0.378 nW)의 최대 정적 누설이 발생합니다."
+        }
+      },
+      "switching_delays": {
+        "t_pLH_single_ps": 14.524,
+        "t_pLH_both_ps": 7.726,
+        "t_pHL_stack_ps": 22.951,
+        "t_pd_worst_avg_ps": 18.738,
+        "comparison_vs_inv_x1": {
+          "t_pLH_single_ratio_vs_inv": 1.047,
+          "t_pLH_both_ratio_vs_inv": 0.557,
+          "t_pHL_stack_ratio_vs_inv": 1.805,
+          "note_ko": "직렬 2단 nMOS 스택의 하강 지연(t_pHL_stack)은 INV_X1 t_pHL 대비 약 1.81배 증가하지만, 2nm 준탄도 속도포화 효과 덕분에 이상적 장채널(2.0x 이상)보다 유리합니다. 두 pMOS 동시 풀업(t_pLH_both) 시에는 병렬 구동으로 INV_X1 대비 약 0.56배로 빨라집니다."
+        }
+      }
+    },
+    "ro15": {
+      "stages": 15,
+      "load_configuration": {
+        "default_fanout": "FO1 + local M0/M1 PEX interconnect (BSPDN baseline)",
+        "C_self_drain_mol_fF": 0.33,
+        "C_in_INV_fF": 0.31,
+        "C_wire_FO1_fF": 0.38,
+        "C_stage_FO1_fF": 1.02,
+        "C_dev_nom_fF": 0.8,
+        "C_wire_nom_fF": 0.22,
+        "C_stage_eff_nom_fF": 1.02,
+        "capacitance_decomposition_note": "Static FO1 breakdown: C_self (0.330 fF) + 1*C_in (0.310 fF) + C_wire_FO1 (0.380 fF) = 1.020 fF; dynamically partitioned into W_ns-scaling C_dev_nom (0.800 fF incl. 0.160 fF Miller) + fixed M0 routing C_wire_nom (0.220 fF).",
+        "formula_exact": "t_stage_ps = 1000.0 / (2 * 15 * f_GHz), i.e., f_GHz * t_stage_ps = 33.333333...",
+        "fanout_monotonicity_summary": {
+          "FO1_RO15": {
+            "C_total_fF": 1.02,
+            "t_stage_ps": 6.3969,
+            "f_GHz": 5.2109
+          },
+          "FO3_RO15": {
+            "C_total_fF": 1.8,
+            "t_stage_ps": 11.2886,
+            "f_GHz": 2.9528
+          },
+          "FO4_INV_X1": {
+            "C_total_fF": 2.12,
+            "t_pd_avg_ps": 13.291,
+            "t_pHL_ps": 12.712,
+            "t_pLH_ps": 13.87
+          }
+        },
+        "fo3_reference_nominal": {
+          "description": "FO3 + M0/M1 PEX reference at Vdd=0.70V, W_ns=25nm, SVT (C_self 0.330 + 3*C_in 0.930 + C_wire_FO3 0.540 = 1.800 fF)",
+          "C_self_drain_mol_fF": 0.33,
+          "C_fanout_3x_fF": 0.93,
+          "C_wire_FO3_fF": 0.54,
+          "f_GHz": 2.9528,
+          "t_stage_ps": 11.2886,
+          "energy_per_switch_fJ": 0.4763,
+          "leakage_power_nW": 2.835,
+          "active_power_uW": 42.191,
+          "c_stage_eff_fF": 1.8
+        }
+      },
+      "vdd_sweep": [
+        {
+          "Vdd_V": 0.5,
+          "f_GHz": 3.2591,
+          "t_stage_ps": 10.2279,
+          "energy_per_switch_fJ": 0.134,
+          "leakage_power_nW": 1.6631,
+          "active_power_uW": 13.097,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.55,
+          "f_GHz": 3.8117,
+          "t_stage_ps": 8.7449,
+          "energy_per_switch_fJ": 0.1633,
+          "leakage_power_nW": 1.9217,
+          "active_power_uW": 18.672,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.6,
+          "f_GHz": 4.317,
+          "t_stage_ps": 7.7214,
+          "energy_per_switch_fJ": 0.1957,
+          "leakage_power_nW": 2.2022,
+          "active_power_uW": 25.344,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.65,
+          "f_GHz": 4.7815,
+          "t_stage_ps": 6.9713,
+          "energy_per_switch_fJ": 0.2312,
+          "leakage_power_nW": 2.5061,
+          "active_power_uW": 33.167,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.7,
+          "f_GHz": 5.2109,
+          "t_stage_ps": 6.3969,
+          "energy_per_switch_fJ": 0.2699,
+          "leakage_power_nW": 2.835,
+          "active_power_uW": 42.191,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.75,
+          "f_GHz": 5.6099,
+          "t_stage_ps": 5.9419,
+          "energy_per_switch_fJ": 0.3118,
+          "leakage_power_nW": 3.1907,
+          "active_power_uW": 52.469,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.8,
+          "f_GHz": 5.9823,
+          "t_stage_ps": 5.572,
+          "energy_per_switch_fJ": 0.3569,
+          "leakage_power_nW": 3.5751,
+          "active_power_uW": 64.047,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "Vdd_V": 0.85,
+          "f_GHz": 6.3315,
+          "t_stage_ps": 5.2647,
+          "energy_per_switch_fJ": 0.4052,
+          "leakage_power_nW": 3.9902,
+          "active_power_uW": 76.974,
+          "c_stage_eff_fF": 1.02
+        }
+      ],
+      "width_vt_matrix": [
+        {
+          "W_ns_nm": 13.0,
+          "W_eff_rect_nm": 108.0,
+          "Vt_flavor": "HVT",
+          "delta_Vth_mV": 80,
+          "Vdd_V": 0.7,
+          "f_GHz": 3.4762,
+          "t_stage_ps": 9.5889,
+          "energy_per_switch_fJ": 0.1833,
+          "leakage_power_nW": 0.1022,
+          "active_power_uW": 19.121,
+          "c_stage_eff_fF": 0.7
+        },
+        {
+          "W_ns_nm": 13.0,
+          "W_eff_rect_nm": 108.0,
+          "Vt_flavor": "SVT",
+          "delta_Vth_mV": 0,
+          "Vdd_V": 0.7,
+          "f_GHz": 4.5011,
+          "t_stage_ps": 7.4055,
+          "energy_per_switch_fJ": 0.1852,
+          "leakage_power_nW": 1.701,
+          "active_power_uW": 25.011,
+          "c_stage_eff_fF": 0.7
+        },
+        {
+          "W_ns_nm": 13.0,
+          "W_eff_rect_nm": 108.0,
+          "Vt_flavor": "LVT",
+          "delta_Vth_mV": -55,
+          "Vdd_V": 0.7,
+          "f_GHz": 5.2411,
+          "t_stage_ps": 6.3599,
+          "energy_per_switch_fJ": 0.1865,
+          "leakage_power_nW": 11.7598,
+          "active_power_uW": 29.318,
+          "c_stage_eff_fF": 0.7
+        },
+        {
+          "W_ns_nm": 13.0,
+          "W_eff_rect_nm": 108.0,
+          "Vt_flavor": "ULVT",
+          "delta_Vth_mV": -105,
+          "Vdd_V": 0.7,
+          "f_GHz": 5.9367,
+          "t_stage_ps": 5.6147,
+          "energy_per_switch_fJ": 0.1876,
+          "leakage_power_nW": 68.1958,
+          "active_power_uW": 33.404,
+          "c_stage_eff_fF": 0.7
+        },
+        {
+          "W_ns_nm": 25.0,
+          "W_eff_rect_nm": 180.0,
+          "Vt_flavor": "HVT",
+          "delta_Vth_mV": 80,
+          "Vdd_V": 0.7,
+          "f_GHz": 4.0244,
+          "t_stage_ps": 8.2829,
+          "energy_per_switch_fJ": 0.2672,
+          "leakage_power_nW": 0.1703,
+          "active_power_uW": 32.255,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "W_ns_nm": 25.0,
+          "W_eff_rect_nm": 180.0,
+          "Vt_flavor": "SVT",
+          "delta_Vth_mV": 0,
+          "Vdd_V": 0.7,
+          "f_GHz": 5.2109,
+          "t_stage_ps": 6.3969,
+          "energy_per_switch_fJ": 0.2699,
+          "leakage_power_nW": 2.835,
+          "active_power_uW": 42.191,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "W_ns_nm": 25.0,
+          "W_eff_rect_nm": 180.0,
+          "Vt_flavor": "LVT",
+          "delta_Vth_mV": -55,
+          "Vdd_V": 0.7,
+          "f_GHz": 6.0676,
+          "t_stage_ps": 5.4937,
+          "energy_per_switch_fJ": 0.2717,
+          "leakage_power_nW": 19.5996,
+          "active_power_uW": 49.457,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "W_ns_nm": 25.0,
+          "W_eff_rect_nm": 180.0,
+          "Vt_flavor": "ULVT",
+          "delta_Vth_mV": -105,
+          "Vdd_V": 0.7,
+          "f_GHz": 6.8729,
+          "t_stage_ps": 4.85,
+          "energy_per_switch_fJ": 0.2733,
+          "leakage_power_nW": 113.6597,
+          "active_power_uW": 56.35,
+          "c_stage_eff_fF": 1.02
+        },
+        {
+          "W_ns_nm": 31.0,
+          "W_eff_rect_nm": 216.0,
+          "Vt_flavor": "HVT",
+          "delta_Vth_mV": 80,
+          "Vdd_V": 0.7,
+          "f_GHz": 4.1995,
+          "t_stage_ps": 7.9375,
+          "energy_per_switch_fJ": 0.3091,
+          "leakage_power_nW": 0.2043,
+          "active_power_uW": 38.938,
+          "c_stage_eff_fF": 1.18
+        },
+        {
+          "W_ns_nm": 31.0,
+          "W_eff_rect_nm": 216.0,
+          "Vt_flavor": "SVT",
+          "delta_Vth_mV": 0,
+          "Vdd_V": 0.7,
+          "f_GHz": 5.4376,
+          "t_stage_ps": 6.1301,
+          "energy_per_switch_fJ": 0.3122,
+          "leakage_power_nW": 3.402,
+          "active_power_uW": 50.933,
+          "c_stage_eff_fF": 1.18
+        },
+        {
+          "W_ns_nm": 31.0,
+          "W_eff_rect_nm": 216.0,
+          "Vt_flavor": "LVT",
+          "delta_Vth_mV": -55,
+          "Vdd_V": 0.7,
+          "f_GHz": 6.3316,
+          "t_stage_ps": 5.2646,
+          "energy_per_switch_fJ": 0.3143,
+          "leakage_power_nW": 23.5195,
+          "active_power_uW": 59.704,
+          "c_stage_eff_fF": 1.18
+        },
+        {
+          "W_ns_nm": 31.0,
+          "W_eff_rect_nm": 216.0,
+          "Vt_flavor": "ULVT",
+          "delta_Vth_mV": -105,
+          "Vdd_V": 0.7,
+          "f_GHz": 7.1719,
+          "t_stage_ps": 4.6478,
+          "energy_per_switch_fJ": 0.3162,
+          "leakage_power_nW": 136.3916,
+          "active_power_uW": 68.026,
+          "c_stage_eff_fF": 1.18
+        }
+      ],
+      "realtime_ro15_model": {
+        "description_ko": "대시보드 슬라이더(Vdd: 0.50~0.85V, W_ns: 13~40nm, Vt_flavor: HVT/SVT/LVT/ULVT) 입력 시 RO15의 주파수, 스테이지 지연, 스위칭 에너지, 누설/동적 전력을 실시간 정확 계산하기 위한 닫힌 식 및 계수",
+        "equations": {
+          "W_eff_nm": "2 * (W_ns + 5.0) * 3",
+          "weff_ratio": "W_eff_nm / 180.0",
+          "C_stage_fF": "C_dev_nom_fF * weff_ratio + C_wire_nom_fF",
+          "mob_w_factor": "1.0 + 0.025 * ((W_ns - 25.0) / 25.0)",
+          "Vth_eff_V": "(Vth0_eff_V + delta_Vth_mV / 1000.0) - DIBL_V_V * (Vdd - 0.70)",
+          "t_stage_ps": "t_stage_nom_ps * ((C_stage_fF / C_stage_nom_fF) / (weff_ratio * mob_w_factor)) * (Vdd / 0.70) * ((0.450 / max(0.08, Vdd - Vth_eff_V)) ** alpha)",
+          "f_GHz": "1000.0 / (30.0 * t_stage_ps)",
+          "k_sc": "k_sc_base * ((max(0.08, Vdd - Vth_eff_V) / 0.450) ** 0.75)",
+          "energy_per_switch_fJ": "0.5 * C_stage_fF * (Vdd ** 2) * (1.0 + k_sc)",
+          "active_power_uW": "30.0 * energy_per_switch_fJ * f_GHz",
+          "leakage_power_nW": "15.0 * Vdd * Ioff_inv_nom_nA * weff_ratio * (10 ** ((-(delta_Vth_mV / 1000.0) + DIBL_V_V * (Vdd - 0.70)) / SS_V_dec))"
+        },
+        "coefficients": {
+          "N_stages": 15,
+          "Vdd_nom_V": 0.7,
+          "W_ns_nom_nm": 25.0,
+          "W_eff_nom_nm": 180.0,
+          "t_stage_nom_ps": 6.39686,
+          "C_dev_nom_fF": 0.8,
+          "C_wire_nom_fF": 0.22,
+          "C_stage_nom_fF": 1.02,
+          "Vth0_eff_V": 0.25,
+          "DIBL_V_V": 0.028,
+          "alpha": 1.32,
+          "k_sc_base": 0.08,
+          "Ioff_inv_nom_nA": 0.27,
+          "SS_V_dec": 0.0655,
+          "delta_Vth_mV_map": {
+            "HVT": 80,
+            "SVT": 0,
+            "LVT": -55,
+            "ULVT": -105
+          }
+        }
+      }
+    }
+  },
+  "pex_pdn_comparison": {
+    "benchmark_basis": "2nm GAA 6T Standard Cell Block at nominal Vdd = 0.70 V, W_ns = 25 nm, SVT (GT2N / PowerVia / IMEC DTCO aligned)",
+    "frontside_pdn": {
+      "label": "Frontside PDN (FSPDN: M0/M1 Shared Power + Signal)",
+      "ir_drop_mV": 52.5,
+      "ir_drop_pct_of_Vdd": 7.5,
+      "effective_Vdd_V": 0.6475,
+      "power_rail_resistance_Ohm_per_um": 115.0,
+      "m0_resistance_Ohm_per_um": 285.0,
+      "m0_capacitance_fF_per_um": 0.215,
+      "m1_resistance_Ohm_per_um": 148.0,
+      "m1_capacitance_fF_per_um": 0.195,
+      "m0_m1_rc_delay_ps_per_um": 0.986,
+      "total_m0_tracks": 6,
+      "power_occupied_m0_tracks": 2,
+      "available_signal_m0_tracks": 4,
+      "cell_height_nm": 132.0,
+      "relative_cell_area": 1.0,
+      "ro15_effective_f_GHz": 4.5157,
+      "ro15_effective_t_stage_ps": 7.3817,
+      "note_ko": "전면 M0/M1 미세 배선으로 전원과 신호를 함께 배선하므로 높은 비아 스택 저항과 좁은 파워 레일(115 Ohm/um)로 인해 7.5% 수준의 IR-drop이 발생하고, 6T 중 2트랙이 VDD/VSS에 점유되어 라우팅 혼잡 및 측벽 결합 용량이 증가합니다."
+    },
+    "bspdn_powervia_ru_bpr": {
+      "label": "BSPDN (PowerVia / BM1-BM2 + Ru Buried Power Rail)",
+      "ir_drop_mV": 12.6,
+      "ir_drop_pct_of_Vdd": 1.8,
+      "effective_Vdd_V": 0.6874,
+      "power_rail_resistance_Ohm_per_um": 14.5,
+      "m0_resistance_Ohm_per_um": 195.0,
+      "m0_capacitance_fF_per_um": 0.175,
+      "m1_resistance_Ohm_per_um": 112.0,
+      "m1_capacitance_fF_per_um": 0.162,
+      "m0_m1_rc_delay_ps_per_um": 0.787,
+      "total_m0_tracks": 6,
+      "power_occupied_m0_tracks": 0,
+      "available_signal_m0_tracks": 6,
+      "cell_height_6T_nm": 132.0,
+      "cell_height_5T_enabled_nm": 110.0,
+      "relative_cell_area_5T_scaling": 0.833,
+      "ro15_effective_f_GHz": 5.1057,
+      "ro15_effective_t_stage_ps": 6.5286,
+      "note_ko": "후면 두꺼운 Cu BM1/BM2 및 저저항 Ru BPR + nTSV(PowerVia)로 전원망을 완전 분리하여 레일 저항을 87.4% 절감하고 IR-drop을 1.8%(12.6mV)로 억제합니다. 전면 6T의 VDD/VSS 점유 트랙 2개를 전면 해방하여 신호 트랙 가용성을 +50% 늘리거나 5T(110nm) 셀 면적 스케일링(-16.7%)을 가능케 합니다."
+    },
+    "quantified_gains": {
+      "ir_drop_reduction_pct": 76.0,
+      "power_rail_resistance_reduction_pct": 87.4,
+      "m0_m1_rc_delay_reduction_pct": 20.2,
+      "signal_track_availability_gain_pct_at_6T": 50.0,
+      "cell_area_scaling_reduction_pct_6T_to_5T": 16.7,
+      "ro15_effective_frequency_improvement_pct": 13.07,
+      "rc_delay_metric_definition": "Driver-loaded local M0/M1 Elmore delay sensitivity dt_pd/dL = 0.69 * (R_drv_INVX1 * C_wire + R_wire * C_pin_load) in ps/um"
+    }
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "verification_round": 2,
+  "timestamp": "2026-12-08T15:30:04Z",
+  "verified_by": "verification-agent",
+  "verified_files": [
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/docs/reference_baseline.json",
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/process_spec.json",
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/device_spec.json",
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/tcad_spec.json",
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/spice_spec.json",
+    "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/design_spec.json"
+  ],
+  "overall_status": "PASS",
+  "summary_counts": {
+    "total_checks": 21,
+    "pass": 21,
+    "warn": 0,
+    "fail": 0
+  },
+  "round1_summary": {
+    "round1_overall_status": "FAIL",
+    "round1_counts": {
+      "total_checks": 21,
+      "pass": 12,
+      "warn": 7,
+      "fail": 2
+    },
+    "resolved_issues_from_round1": [
+      {
+        "check_id": "PHY-06",
+        "round1_status": "FAIL",
+        "round2_status": "PASS",
+        "agents": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "resolution_summary_ko": "명목 단일 스택 정전용량(C_gg/C_para/CV/I) 3개 도메인 정합 완료: TCAD C_gg(Vd=0V) 104.702→130.502 aF(C_ov 14.5 aF + C_isp 17.0 aF + C_of_mol 36.5 aF = C_para 68.001 aF, CV/I 0.522→0.6506 ps), Device C_gg=132.169 aF(C_para=68.259 aF, CV/I=0.6590 ps), SPICE CGSL+CGDL 86.40→68.40 aF(0.38 fF/um) 및 C_gg_nfet/pfet=130.9 aF, INV_X1 C_in=0.310 fF(130.9+130.9+48.2 aF MOL 내역 명시). Device-TCAD-SPICE 편차 -20.8%~+43.6%에서 <=1.27% 이내로 수렴."
+      },
+      {
+        "check_id": "PHY-07",
+        "round1_status": "FAIL",
+        "round2_status": "PASS",
+        "agents": [
+          "spice",
+          "design"
+        ],
+        "resolution_summary_ko": "SPICE vs Design INV_X1 FO4 지연 정합 완료: Design baseline inv_fo4_delay_ps 7.20→13.29 ps(SPICE 13.291 ps 대비 -45.83%→-0.008%). 12개 Width×Vt 테이블의 delay_norm 최대 편차 5.60%→0.059%, leakage_power_norm 최대 편차 0.137%, 전 12행 inv_fo4_delay_ps(9.66~19.92 ps)가 13.29×delay_norm과 0.02 ps 이내 일치."
+      },
+      {
+        "check_id": "GEO-02",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "design"
+        ],
+        "resolution_summary_ko": "design_spec.json의 design_rules_nm에 누락되었던 FEOL 기준 치수 5종(corner_radius_rc=1.5, EOT=0.85, T_IL_SiO2=0.5, T_HK_HfO2=1.5, BDI_thickness=10.0) 추가 완료. 전체 19개 기하 치수 5개 에이전트 100% 일치."
+      },
+      {
+        "check_id": "PHY-08",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "spice"
+        ],
+        "resolution_summary_ko": "SPICE 팬아웃 부하 용량·지연 단조성 확보 완료: FO1(1.02 fF, 6.3969 ps) < FO3(1.80 fF, 11.2886 ps) < FO4(2.12 fF, 13.291 ps)로 용량 및 지연 모두 엄격 단조 증가(t/C = 6.27 ps/fF 일관). NAND2 FO4 외부 부하도 1.790 fF(+0.430 fF self=2.220 fF)로 동기화."
+      },
+      {
+        "check_id": "LINK-01",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "resolution_summary_ko": "Chain 1 정량 핸드오프 완전 정렬: C_para(Device 68.26 / TCAD 68.00 / SPICE 68.40 aF, <=0.6% 편차), R_sd/RDSW(Device 135.0 / TCAD 135.0·150.0 / SPICE 135.0·150.0 Ohm·um, 0.0% 편차), lambda_GAA(Device 2.957 / TCAD 2.957 / SPICE 2.96 nm, <=0.1% 편차)."
+      },
+      {
+        "check_id": "LINK-02",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "process",
+          "spice",
+          "design"
+        ],
+        "resolution_summary_ko": "Chain 2 BSPDN IR-drop 수치 3개 도메인 완전 통일: Process(Step 10, CMP-08, Process_to_SPICE, Process_to_Design), SPICE(pex_pdn_comparison), Design(track_scaling_comparison) 모두 FSPDN 52.5 mV(7.5% Vdd) → BSPDN 12.6 mV(1.8% Vdd), 약 75~76%(정확 76.0%) 저감으로 일치."
+      },
+      {
+        "check_id": "LINK-03",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "resolution_summary_ko": "Chain 3 유효 일함수(eWF/PHIG) 전 도메인 완전 통일: SVT n/p = 4.38 / 4.855 eV (Device, TCAD, SPICE 0.000 eV 오차), HVT(4.46 / 4.775), LVT(4.325 / 4.91), ULVT(4.275 / 4.96 eV) Device-SPICE 100% 일치."
+      },
+      {
+        "check_id": "LINK-04",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "design",
+          "spice"
+        ],
+        "resolution_summary_ko": "PHY-07 해소에 따라 Chain 4 Multi-Width(13/25/31nm) Design PPA 지연 스케일링(최대 오차 0.059%) 및 절대 FO4 지연(13.29 vs 13.291 ps) 완전 동기화."
+      },
+      {
+        "check_id": "REF-02",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "agents": [
+          "process",
+          "design"
+        ],
+        "resolution_summary_ko": "(1) design_spec.json GAA_6T_BPR_BSPDN 레퍼런스를 'Intel 18A (PowerVia BSPDN) / TSMC A16 (Super Power Rail BSPDN); cf. TSMC N2 (FSPDN + NanoFlex)'로 정확히 구분 표기. (2) process_spec.json Process_to_SPICE의 BSIM-CMG 모드를 GEOMOD=3에서 GEOMOD=5(BSIM-CMG 111.2.1 직사각형 GAA Nanosheet)로 수정 완료."
+      }
+    ]
+  },
+  "categories": {
+    "geometry_consistency": [
+      {
+        "check_id": "GEO-01",
+        "category": "geometry_consistency",
+        "title_ko": "5개 에이전트 공통 핵심 기하 치수 14종 및 유도 공식 정합성",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice",
+          "design"
+        ],
+        "expected": {
+          "CPP": 45.0,
+          "Lg": 12.0,
+          "T_si": 5.0,
+          "W_ns_nominal": 25.0,
+          "N_sheet": 3,
+          "T_sus": 10.0,
+          "L_isp": 5.0,
+          "L_outer_spacer": 5.0,
+          "M0_pitch": 22.0,
+          "M1_pitch": 30.0,
+          "track_count": 6,
+          "cell_height": 132.0,
+          "W_eff_rect_per_stack": 180.0,
+          "W_eff_rounded_per_stack": 172.27
+        },
+        "observed": "5개 에이전트 모두 14개 핵심 기하 치수 100.0% 일치(오차 0.0%). 유도 공식 W_eff_rect = 180.00 nm, W_eff_rounded = 172.2743 nm, 6T = 132.00 nm, L_sd = 23.0 nm, inter-sheet metal gap = 6.0 nm 모두 정확.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "GEO-02",
+        "category": "geometry_consistency",
+        "title_ko": "FEOL 기준 기하 치수 5종(r_c, EOT, T_IL, T_HK, BDI) 전 에이전트 스키마 완전성",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice",
+          "design"
+        ],
+        "expected": {
+          "corner_radius_rc": 1.5,
+          "EOT": 0.85,
+          "T_IL_SiO2": 0.5,
+          "T_HK_HfO2": 1.5,
+          "BDI_thickness": 10.0
+        },
+        "observed": "Process, Device, TCAD, SPICE, Design 5개 파일 모두 corner_radius_rc=1.5, EOT=0.85, T_IL_SiO2=0.5, T_HK_HfO2=1.5, BDI_thickness=10.0 100% 포함 및 일치(전체 19/19 기하 치수 0.0% 오차).",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "GEO-03",
+        "category": "geometry_consistency",
+        "title_ko": "TCAD 3D 도메인 분할 및 SPICE BSIM-CMG 인스턴스 치수 정합성",
+        "status": "PASS",
+        "agents_involved": [
+          "tcad",
+          "spice"
+        ],
+        "expected": "TCAD X=[-22.5,22.5](CPP=45nm), Lg=[-6,6], L_isp=5nm, Z stack(BDI=10, T_sus=10, T_si=5 x3); SPICE GEOMOD=5, TSI=5e-9, WNS=2.5e-8, NSHEET=3, L=1.2e-8, EOT=8.5e-10",
+        "observed": "TCAD 3D 도메인 X/Z 구간 분할 및 EOT=0.850nm 정확, SPICE nFET/pFET BSIM-CMG GEOMOD=5 인스턴스 치수 기준선과 100% 일치.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "physics_and_units": [
+      {
+        "check_id": "PHY-01",
+        "category": "physics_and_units",
+        "title_ko": "W_eff vs W_ns 정규화 기준 명시 및 환산 정합성",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "expected": "전류·정전용량 밀도마다 W_eff(180nm/172.27nm) 또는 풋프린트 W_ns(25nm) 기준 명시 및 일관된 환산(Ion_n: 780 uA/um @ W_eff = 140.4 uA/stack = 5616 uA/um @ W_ns)",
+        "observed": "Device, TCAD, SPICE 모두 명시적 normalization_policy/basis 유지 및 Ion_n(780.0/140.4/5616.0), Ion_p(720.0/129.6/5184.0), Ioff(1.5/0.27/10.8) 0.00% 오차 일치.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-02",
+        "category": "physics_and_units",
+        "title_ko": "300K 열역학 한계 SS >= 60.0 mV/dec 전 동작점 준수 검증",
+        "status": "PASS",
+        "agents_involved": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "expected": "모든 동작점·스윕·곡선에서 SS >= 60.0 mV/dec (@300K)",
+        "observed": "Device 전 그리드(W_ns=13~40, T_si=4~7, Lg=10~24) 최소 SS=60.8085 mV/dec; TCAD nFET/pFET SS=65.519/65.521 mV/dec; SPICE nFET/pFET SS=65.76/65.79 mV/dec. 열역학 한계 위반 0건.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-03",
+        "category": "physics_and_units",
+        "title_ko": "기준 동작점 DC 소자 지표(Vth, SS, DIBL, Ion, Ioff) Device/TCAD/SPICE 간 정합성(<2%)",
+        "status": "PASS",
+        "agents_involved": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "expected": "Vth=+0.25/-0.25V, SS=65.5 mV/dec, DIBL=28.0 mV/V, Ion_n=780 uA/um, Ion_p=720 uA/um, Ioff=1.5 nA/um (허용 오차 <2.0%)",
+        "observed": {
+          "device": {
+            "Vth_n": 0.25,
+            "Vth_p": -0.25,
+            "SS": 65.5,
+            "DIBL": 28.0,
+            "Ion_n": 780.0,
+            "Ion_p": 720.0,
+            "Ioff": 1.5
+          },
+          "tcad": {
+            "Vth_n_sat": 0.2471,
+            "Vth_p_sat": -0.2473,
+            "SS_n": 65.519,
+            "SS_p": 65.521,
+            "DIBL_n": 28.262,
+            "DIBL_p": 28.298,
+            "Ion_n": 779.999,
+            "Ion_p": 719.999,
+            "Ioff": 1.5
+          },
+          "spice": {
+            "Vth_n": 0.25,
+            "Vth_p": -0.25,
+            "SS_n": 65.76,
+            "SS_p": 65.79,
+            "DIBL": 28.0,
+            "Ion_n": 780.0,
+            "Ion_p": 720.0,
+            "Ioff": 1.5
+          }
+        },
+        "discrepancy_detail_ko": "최대 오차 TCAD Vth_sat -1.16%, DIBL +1.06%, SPICE SS +0.44%, Ion/Ioff 0.00%로 전 항목 <2.0% 기준 충족.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-04",
+        "category": "physics_and_units",
+        "title_ko": "TCAD 실시간 근사 모델(<2%) 및 Device 해석 모델 독립 재검증",
+        "status": "PASS",
+        "agents_involved": [
+          "tcad",
+          "device"
+        ],
+        "expected": "TCAD 실시간 근사 모델 전체 I-V/C-V 곡선 최대 상대 오차 <2.0%, Device 8개 테스트포인트 일치",
+        "observed": "독립 Python 재평가 결과: TCAD 전체 I-V 곡선(Id-Vg n/p lin+sat, Id-Vd 84pts) 최대 상대 오차 0.5822%, 갱신된 Cgg-Vg(19pts, C_ov=14.5 aF 포함) 최대 상대 오차 0.9503% (보고 0.9509%, <2.0% PASS). Device 8개 테스트포인트 최대 오차 0.00064%.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-05",
+        "category": "physics_and_units",
+        "title_ko": "SPICE RO15 공식 t_stage_ps == 1000 / (2 * 15 * f_GHz) 엄격 일치(<0.1%) 및 실시간 모델 검증",
+        "status": "PASS",
+        "agents_involved": [
+          "spice"
+        ],
+        "expected": "모든 RO15 데이터포인트에서 |t_stage_ps - 1000/(30*f_GHz)| / t_exp < 0.1%",
+        "observed": "전체 23개 RO15 동작점(Vdd 8 + Width×Vt 12 + 갱신 FO3 1 + FSPDN/BSPDN 2) 독립 재검증 최대 상대 오차 0.001632% (<0.1%), 실시간 RO15 모델 20개 테이블 최대 오차 0.0350%.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-06",
+        "category": "physics_and_units",
+        "title_ko": "Device vs TCAD vs SPICE 간 총 게이트 정전용량(C_gg), 기생 정전용량(C_para) 및 고유 지연(CV/I) 정합성",
+        "status": "PASS",
+        "agents_involved": [
+          "device",
+          "tcad",
+          "spice"
+        ],
+        "expected": "명목 동작점(W_ns=25nm, Lg=12nm, Vg=0.70V, Vd=0V)에서 Device, TCAD, SPICE 간 C_gg, C_para, CV/I가 <5% 이내로 정합",
+        "observed": {
+          "device_nominal": {
+            "C_ox_aF": 63.909,
+            "C_ov_aF": 14.625,
+            "C_isp_aF": 16.734,
+            "C_fringe_aF": 36.9,
+            "C_para_aF": 68.259,
+            "C_gg_aF": 132.169,
+            "C_gg_fF_um": 0.7343,
+            "CVI_n_ps": 0.659
+          },
+          "tcad_Vd0": {
+            "C_gc_aF": 62.5,
+            "C_ov_aF": 14.5,
+            "C_isp_aF": 17.0,
+            "C_of_mol_aF": 36.5,
+            "C_para_aF": 68.001,
+            "C_gg_aF": 130.502,
+            "C_gg_fF_um": 0.725,
+            "CVI_n_ps": 0.6506
+          },
+          "spice_bsim_cmg": {
+            "CGSL_plus_CGDL_aF": 68.4,
+            "CGSL_plus_CGDL_fF_um": 0.38,
+            "C_gg_nfet_aF": 130.9,
+            "C_gg_pfet_aF": 130.9,
+            "C_mol_local_aF": 48.2,
+            "INV_X1_C_in_fF": 0.31
+          },
+          "cross_domain_diffs_pct": {
+            "C_gg_TCAD_vs_Device": -1.26,
+            "C_gg_SPICE_vs_Device": -0.96,
+            "C_para_TCAD_vs_Device": -0.38,
+            "C_para_SPICE_vs_Device": 0.21,
+            "C_isp_TCAD_vs_Device": 1.59,
+            "CVI_TCAD_vs_Device": -1.27
+          }
+        },
+        "discrepancy_detail_ko": "Round 1 FAIL(-20.78% 불일치) 완전 해소 — Device(132.17 aF), TCAD(130.50 aF), SPICE(130.90 aF)의 C_gg, C_para(68.26/68.00/68.40 aF), CV/I(0.6590/0.6506 ps)가 전 항목 1.6% 이내로 초정밀 수렴하고 INV_X1 C_in=0.310 fF(130.9+130.9+48.2 aF MOL) 분해가 명시됨.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-07",
+        "category": "physics_and_units",
+        "title_ko": "SPICE vs Design 간 INV_X1 FO4 지연 및 Width×Vt 스케일링 비율 정합성",
+        "status": "PASS",
+        "agents_involved": [
+          "spice",
+          "design"
+        ],
+        "expected": "명목 코너(W_ns=25nm, SVT, Vdd=0.70V) INV_X1 FO4 지연이 SPICE와 Design 간 <2% 이내 일치, 12개 Width×Vt delay_norm 및 leakage_power_norm 정합",
+        "observed": {
+          "spice_inv_x1_fo4_ps": 13.291,
+          "design_inv_fo4_ps": 13.29,
+          "fo4_discrepancy_pct": -0.008,
+          "width_vt_delay_norm_max_diff_pct": 0.059,
+          "width_vt_leakage_norm_max_diff_pct": 0.137,
+          "design_12row_fo4_range_ps": [
+            9.66,
+            19.92
+          ]
+        },
+        "discrepancy_detail_ko": "Round 1 FAIL(-45.83% FO4 불일치 및 +5.60% W=13nm 편차) 완전 해소 — 명목 INV_X1 FO4 지연 오차 -0.008%(13.291 vs 13.29 ps), 12개 Width×Vt 조합 delay_norm 최대 오차 0.059%, leakage_power_norm 최대 오차 0.137%.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-08",
+        "category": "physics_and_units",
+        "title_ko": "SPICE 내부 INV_X1(FO4) vs RO15(FO1/FO3) 스위칭 용량 및 지연 단조성",
+        "status": "PASS",
+        "agents_involved": [
+          "spice"
+        ],
+        "expected": "동일 INV_X1 셀 기준 C_eff(FO1) < C_eff(FO3) < C_eff(FO4) 및 t(FO1) < t(FO3) < t(FO4) 엄격 단조 증가",
+        "observed": "FO1 RO15: C=1.02 fF(0.33+0.31+0.38), t=6.3969 ps(5.2109 GHz); FO3 RO15: C=1.80 fF(0.33+0.93+0.54), t=11.2886 ps(2.9528 GHz); FO4 INV_X1: C=2.12 fF(0.33+1.24+0.55), t=13.291 ps. t/C=6.27 ps/fF로 완벽 선형·단조 일치.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "PHY-09",
+        "category": "physics_and_units",
+        "title_ko": "INV_X1 VTC 노이즈 마진 및 NAND2_X1 Stack Effect 물리 타당성",
+        "status": "PASS",
+        "agents_involved": [
+          "spice"
+        ],
+        "expected": "V_M ~ Vdd/2, NMH/NML > 30% Vdd, NAND2 00 상태 Stack Effect 누설 대폭 저감, 11 상태 2x 누설, t_pHL_stack ~ 1.6~2.0x INV",
+        "observed": "INV_X1: V_M=0.3477V, NMH=255.31 mV(36.5% Vdd), NML=249.04 mV(35.6% Vdd), t_pHL=12.712/t_pLH=13.870/t_pd_avg=13.291 ps(realtime_inv_model 파라미터 100% 동기화). NAND2_X1(FO4 1.790+0.430=2.220 fF): 00=0.0329 nW(01 대비 5.74x, 11 대비 11.49x 저감), 01=0.189 nW, 11=0.378 nW, t_pHL_stack=22.951 ps(1.805x INV), t_pd_worst_avg=18.738 ps.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "cross_domain_linkages": [
+      {
+        "check_id": "LINK-01",
+        "category": "cross_domain_linkages",
+        "title_ko": "Chain 1: Inner Spacer(SiOCN 5nm) -> Device(C_para/C_isp) -> TCAD(Fringing E & C_isp) -> SPICE(CGSL/CGDL) -> Design(PPA)",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice",
+          "design"
+        ],
+        "expected": "L_isp=5.0nm, k_SiOCN=4.5~5.0 기반으로 C_isp, C_para, R_sd, lambda_GAA가 전 도메인에 걸쳐 정량적으로 일관되게 연결",
+        "observed": "L_isp=5.0nm, k=4.5, C_isp(Device 16.734 / TCAD 17.0 aF, +1.59%), C_para(Device 68.259 / TCAD 68.001 / SPICE CGSL+CGDL 68.40 aF, <=0.59%), R_sd/RDSW(Device 135.0 / TCAD 135.0·150.0 / SPICE 135.0·150.0 Ohm·um, 0.0%), lambda_GAA(Device 2.957 / TCAD 2.957 / SPICE 2.96 nm, <=0.1%) 전 항목 정량 수렴.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "LINK-02",
+        "category": "cross_domain_linkages",
+        "title_ko": "Chain 2: Ru BPR + BSPDN/PowerVia -> Design(6T BPR/BM1/VBPR) -> SPICE(IR-drop, RC delay, RO15 gain)",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "design",
+          "spice"
+        ],
+        "expected": "Process, Design, SPICE 간 BSPDN IR-drop(mV 및 저감률), 6T BPR/BM1/VBPR 구조, 전면 M0 6트랙 해방이 수치적으로 일치",
+        "observed": "Process(Step 10, CMP-08, Process_to_SPICE, Process_to_Design), SPICE(pex_pdn_comparison), Design(track_scaling_comparison) 3개 도메인 모두 FSPDN 52.5 mV(7.5% Vdd) → BSPDN 12.6 mV(1.8% Vdd), 76.0%(약 75~76%) 저감, 전면 M0 6/6 신호 트랙 해방으로 100% 일치.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "LINK-03",
+        "category": "cross_domain_linkages",
+        "title_ko": "Chain 3: Multi-Vt Dipole/WFM(6nm gap) -> Device(eWF/ΔVth) -> SPICE(PHIG/RO15 Vt) -> Design(Multi-Vt PPA)",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice",
+          "design"
+        ],
+        "expected": "6nm inter-sheet gap 제약, ΔVth 4종, 유효 일함수(eWF/PHIG), 누설·지연 트레이드오프가 5개 도메인 간 일관",
+        "observed": "6nm 메탈 갭(편측 3.0nm), ΔVth(+80/0/-55/-105 mV), SVT eWF/PHIG(n:4.38 / p:4.855 eV — Device, TCAD, SPICE 0.000 eV 오차), 4종 전체 Vt eWF/PHIG(HVT 4.46/4.775, LVT 4.325/4.91, ULVT 4.275/4.96 eV — Device·SPICE 100% 일치) 및 Design 누설/지연 스케일링(<=0.14%) 완전 정합.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "LINK-04",
+        "category": "cross_domain_linkages",
+        "title_ko": "Chain 4: 3-Stack 연속 폭 변조(W_ns=13~31/40nm) -> Device(W_eff, (100)/(110)) -> SPICE(RO15 Width) -> Design(Multi-Width 6T PPA)",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "spice",
+          "design"
+        ],
+        "expected": "W_ns=13/25/31nm에 따른 W_eff(108/180/216nm), 면적 증가 0%, 누설 비례(0.6/1.0/1.2x), 지연 스케일링 및 FO4 지연이 전 도메인 일관",
+        "observed": "W_eff_rect(108/180/216nm), W_eff_rounded(100.27/172.27/208.27nm), 6T 셀 면적 0.01188 um2(+0%), 누설 비례(<=0.14%), 지연 스케일링(<=0.059%) 및 절대 FO4 지연(13.29 vs 13.291 ps, -0.008%) 전 체인 완벽 정합.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "reference_accuracy": [
+      {
+        "check_id": "REF-01",
+        "category": "reference_accuracy",
+        "title_ko": "GT2N, IRDS-2023, IBM-2NM, Samsung MBCFET, IMEC 공개 레퍼런스 사실성",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "device",
+          "tcad",
+          "spice",
+          "design"
+        ],
+        "expected": "공개 논문/로드맵 수치의 정확한 인용 및 과장·허구 수치 부재",
+        "observed": "GT2N, IRDS-2023, IBM-2NM, Samsung 3GAE/3GAP(MBCFET), Intel 18A(RibbonFET+PowerVia), IMEC 6T/5T DTCO 인용 모두 사실에 부합하며 허위·과장 수치 없음.",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "REF-02",
+        "category": "reference_accuracy",
+        "title_ko": "상용 파운드리 BSPDN 도입 노드(TSMC N2 vs A16) 및 BSIM-CMG GEOMOD 표준 코드 정확성",
+        "status": "PASS",
+        "agents_involved": [
+          "process",
+          "design",
+          "spice"
+        ],
+        "expected": "TSMC N2(FSPDN+NanoFlex)와 TSMC A16(Super Power Rail BSPDN)/Intel 18A(PowerVia BSPDN) 명확 구분, BSIM-CMG 111.x 직사각형 GAA Nanosheet GEOMOD=5 일치",
+        "observed": "design_spec.json GAA_6T_BPR_BSPDN 레퍼런스가 'GT2N Open-Source 2nm PDK / Intel 18A (PowerVia BSPDN) / TSMC A16 (Super Power Rail BSPDN); cf. TSMC N2 (FSPDN + NanoFlex)'로 정확히 구분되었으며, process_spec.json과 spice_spec.json 모두 BSIM-CMG 111.2.1 GEOMOD=5로 일치.",
+        "discrepancy_detail_ko": "Round 1 WARN 해소 — 불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "layout_geometry_validity": [
+      {
+        "check_id": "LAY-01",
+        "category": "layout_geometry_validity",
+        "title_ko": "INV_X1(90×132), NAND2_X1(135×132), NOR2_X1(135×132) 전 도형 경계·양수 크기·면적·M0 트랙 정렬 검증",
+        "status": "PASS",
+        "agents_involved": [
+          "design"
+        ],
+        "expected": "모든 도형이 0<=x, 0<=y, x+w<=W, y+h<=H, w>0, h>0, 셀 면적 정확, M0 6트랙 정렬",
+        "observed": "INV_X1(24도형), NAND2_X1(34도형), NOR2_X1(34도형) 총 92개 전 도형 OOB=0, 비양수 치수=0, 면적 오차=0.0, M0 트랙 정렬 위반=0건(회귀 없음).",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "LAY-02",
+        "category": "layout_geometry_validity",
+        "title_ko": "전체 26개 비아(VBPR, VG, VD, V0) 상·하부 동일 넷 교차(Overlap), 이종 넷 쇼트 및 게이트-콘택 이격 검증",
+        "status": "PASS",
+        "agents_involved": [
+          "design"
+        ],
+        "expected": "모든 비아가 상·하부 동일 넷과 overlap하고 이종 넷 쇼트 0건, VG 액티브 비침범, MOL-GATE 이격 확보",
+        "observed": "전체 26개 비아 overlap 검증 통과(via_errs=0), 이종 넷 쇼트 0건, VG 액티브 침범 0건, MOL_SD-to-GATE 최소 수평 이격 10.50 nm 유지(회귀 없음).",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "LAY-03",
+        "category": "layout_geometry_validity",
+        "title_ko": "레이아웃 좌표 기반 CMOS 회로 토폴로지 독립 추출 및 스위치 레벨 진리표 검증",
+        "status": "PASS",
+        "agents_involved": [
+          "design"
+        ],
+        "expected": "INV_X1(Y=!A), NAND2_X1(Y=!(A&B)), NOR2_X1(Y=!(A|B)) 전 입력 조합 진리표 100% 일치",
+        "observed": "INV_X1(2/2), NAND2_X1(4/4), NOR2_X1(4/4) 스위치 레벨 진리표 100% PASS, 전 핀 좌표 레이어·넷 일치(회귀 없음).",
+        "discrepancy_detail_ko": "불일치 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ]
+  },
+  "action_items_by_agent": {
+    "logic-process-agent": [],
+    "logic-device-agent": [],
+    "logic-tcad-agent": [],
+    "logic-spice-agent": [],
+    "logic-design-agent": []
+  }
+}

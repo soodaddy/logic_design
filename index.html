@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAA Nanosheet 2nm Logic Interactive Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect x="2" y="2" width="32" height="32" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="1.6"/>
+            <rect x="7" y="8" width="22" height="4" rx="2" fill="#38bdf8"/>
+            <rect x="7" y="16" width="22" height="4" rx="2" fill="#22d3ee"/>
+            <rect x="7" y="24" width="22" height="4" rx="2" fill="#38bdf8"/>
+            <rect x="13" y="5" width="10" height="26" rx="2" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>2nm GAA Nanosheet 로직 제품 인터랙티브 대시보드</h1>
+          <p class="subtitle">GT2N Open-Source 2nm PDK · IEEE IRDS · IBM 2nm · Intel 18A · Samsung 3GAE · TSMC N2/A16 기준 멀티에이전트 검증 통합 워크벤치</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-reset-nominal" class="btn-outline" title="모든 슬라이더를 2nm 공칭 기준점으로 초기화">공칭 기준 초기화 (Nominal)</button>
+        <button id="badge-verify-status" class="verify-badge" title="검증 관제센터(Tab 7)로 이동">
+          <span class="dot-pass"></span>
+          <span id="verify-badge-text">검증 로딩중...</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Global Real-Time Parameter Control Bar -->
+    <section class="control-bar" aria-label="글로벌 실시간 파라미터 제어">
+      <div class="ctrl-group ctrl-wide">
+        <div class="ctrl-label">
+          <span>나노시트 폭 <b>W<sub>ns</sub></b></span>
+          <span class="ctrl-val" id="val-W_ns">25.0 nm</span>
+        </div>
+        <input id="ctrl-W_ns" type="range" min="13" max="40" step="1" value="25" />
+        <div class="preset-pills">
+          <button class="pill" data-wns="13">Narrow LP 13nm</button>
+          <button class="pill active" data-wns="25">Nominal 25nm</button>
+          <button class="pill" data-wns="31">Wide HPC 31nm</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>시트 두께 <b>T<sub>si</sub></b></span>
+          <span class="ctrl-val" id="val-T_si">5.0 nm</span>
+        </div>
+        <input id="ctrl-T_si" type="range" min="4.0" max="7.0" step="0.5" value="5.0" />
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>게이트 길이 <b>L<sub>g</sub></b></span>
+          <span class="ctrl-val" id="val-Lg">12.0 nm</span>
+        </div>
+        <input id="ctrl-Lg" type="range" min="10" max="20" step="1" value="12" />
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>적층 수 <b>N<sub>sheet</sub></b></span>
+          <span class="ctrl-val" id="val-N_sheet">3단</span>
+        </div>
+        <div class="seg-buttons" id="ctrl-N_sheet">
+          <button class="seg-btn" data-val="2">2단</button>
+          <button class="seg-btn active" data-val="3">3단</button>
+          <button class="seg-btn" data-val="4">4단</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>문턱전압 <b>V<sub>t</sub> Flavor</b></span>
+          <span class="ctrl-val" id="val-Vt_flavor">SVT</span>
+        </div>
+        <div class="seg-buttons" id="ctrl-Vt_flavor">
+          <button class="seg-btn" data-val="HVT">HVT</button>
+          <button class="seg-btn active" data-val="SVT">SVT</button>
+          <button class="seg-btn" data-val="LVT">LVT</button>
+          <button class="seg-btn" data-val="ULVT">ULVT</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>공급전압 <b>V<sub>DD</sub></b></span>
+          <span class="ctrl-val" id="val-Vdd">0.70 V</span>
+        </div>
+        <input id="ctrl-Vdd" type="range" min="0.50" max="0.85" step="0.05" value="0.70" />
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>바이어스 <b>V<sub>G</sub> / V<sub>D</sub></b></span>
+          <span class="ctrl-val" id="val-VgVd">0.70 / 0.70 V</span>
+        </div>
+        <div class="dual-slider">
+          <label>V<sub>G</sub><input id="ctrl-Vg" type="range" min="0" max="0.70" step="0.05" value="0.70" /></label>
+          <label>V<sub>D</sub><input id="ctrl-Vd" type="range" min="0" max="0.70" step="0.05" value="0.70" /></label>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>전원망 <b>PDN Mode</b></span>
+          <span class="ctrl-val" id="val-pdnMode">BSPDN</span>
+        </div>
+        <div class="seg-buttons" id="ctrl-pdnMode">
+          <button class="seg-btn active" data-val="BSPDN">BSPDN+BPR</button>
+          <button class="seg-btn" data-val="FSPDN">Frontside</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Synchronized KPI Strip -->
+    <section class="kpi-strip" id="kpi-strip" aria-label="실시간 동기화 핵심 지표">
+      <div class="kpi-card">
+        <div class="kpi-name">W<sub>eff</sub> (둥근/직사각)</div>
+        <div class="kpi-value" id="kpi-weff">172.3 / 180.0 nm</div>
+        <div class="kpi-sub" id="kpi-weff-sub">360° 3-Stack 둘레</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">V<sub>th,n</sub> (SVT/선택)</div>
+        <div class="kpi-value" id="kpi-vth">0.250 V</div>
+        <div class="kpi-sub" id="kpi-vth-sub">eWF 4.380 eV</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-name">SS / DIBL</div>
+        <div class="kpi-value" id="kpi-ssdibl">65.5 / 28.0</div>
+        <div class="kpi-sub">mV/dec · mV/V (≥60)</div>
+      </div>
+      <div class="kpi-card accent-cyan">
+        <div class="kpi-name">I<sub>on,n</sub> (Stack / W<sub>eff</sub>)</div>
+        <div class="kpi-value" id="kpi-ion">140.4 μA</div>
+        <div class="kpi-sub" id="kpi-ion-sub">780.0 μA/μm</div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div class="kpi-name">I<sub>off,n</sub> (W<sub>eff</sub> 정규화)</div>
+        <div class="kpi-value" id="kpi-ioff">1.50 nA/μm</div>
+        <div class="kpi-sub" id="kpi-ioff-sub">0.270 nA/stack</div>
+      </div>
+      <div class="kpi-card accent-violet">
+        <div class="kpi-name">C<sub>gg</sub> (C<sub>ox</sub> + C<sub>para</sub>)</div>
+        <div class="kpi-value" id="kpi-cgg">132.2 aF</div>
+        <div class="kpi-sub" id="kpi-cgg-sub">0.734 fF/μm · CVI 0.66ps</div>
+      </div>
+      <div class="kpi-card accent-emerald">
+        <div class="kpi-name">INV_X1 FO4 지연</div>
+        <div class="kpi-value" id="kpi-fo4">13.29 ps</div>
+        <div class="kpi-sub" id="kpi-fo4-sub">C<sub>tot</sub> 2.12 fF</div>
+      </div>
+      <div class="kpi-card accent-pink">
+        <div class="kpi-name">RO15 발진 주파수</div>
+        <div class="kpi-value" id="kpi-ro15">5.21 GHz</div>
+        <div class="kpi-sub" id="kpi-ro15-sub">t<sub>stage</sub> 6.40 ps · IR 12.6mV</div>
+      </div>
+    </section>
+
+    <!-- 7-Tab Navigation -->
+    <nav class="tab-nav" role="tablist" aria-label="도메인 뷰 전환">
+      <button class="tab-btn active" data-tab="overview" role="tab">
+        <span class="tab-num">01</span>
+        <span class="tab-label">3D GAA 작동원리 &amp; 개요</span>
+      </button>
+      <button class="tab-btn" data-tab="process" role="tab">
+        <span class="tab-num">02</span>
+        <span class="tab-label">로직 공정 (10-Step)</span>
+      </button>
+      <button class="tab-btn" data-tab="device" role="tab">
+        <span class="tab-num">03</span>
+        <span class="tab-label">소자 물리 &amp; 양자구속</span>
+      </button>
+      <button class="tab-btn" data-tab="tcad" role="tab">
+        <span class="tab-num">04</span>
+        <span class="tab-label">TCAD 2D 필드 &amp; SHE</span>
+      </button>
+      <button class="tab-btn" data-tab="spice" role="tab">
+        <span class="tab-num">05</span>
+        <span class="tab-label">SPICE · BSIM-CMG 회로</span>
+      </button>
+      <button class="tab-btn" data-tab="design" role="tab">
+        <span class="tab-num">06</span>
+        <span class="tab-label">6T 스탠다드 셀 &amp; DTCO</span>
+      </button>
+      <button class="tab-btn" data-tab="agents" role="tab">
+        <span class="tab-num">07</span>
+        <span class="tab-label">멀티 에이전트 검증 관제</span>
+      </button>
+    </nav>
+
+    <!-- Active View Container -->
+    <main id="view-container" class="view-container">
+      <div class="loading-box">검증된 2nm GAA Nanosheet 멀티에이전트 데이터 로딩 중...</div>
+    </main>
+
+    <footer class="app-footer">
+      <span>Single Source of Truth: <code>reference_baseline.json</code> + 5개 도메인 검증 스펙 + <code>verification_report.json</code> (21/21 PASS)</span>
+      <span>Node 2nm-Class · CPP 45nm · 6T 132nm · 3-Stack Si Nanosheet · Ru BPR + BSPDN</span>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

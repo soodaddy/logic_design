@@ -1,0 +1,181 @@
+{
+  "project": "GAA Nanosheet 2nm Logic Interactive Dashboard",
+  "phase": "Phase 1 — Multi-Agent Technical Specification & Cross-Domain Verification",
+  "version": "1.0.0",
+  "baseline_reference": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/docs/reference_baseline.json",
+  "orchestrator": {
+    "agent_id": "orchestrator-pm-agent",
+    "conversation_id": "2090ca7b-0fb2-4274-bfc3-00eaab155d79",
+    "name_ko": "전체 관리 운영 에이전트",
+    "name_en": "Orchestrator / Program Manager Agent",
+    "responsibilities_ko": [
+      "5개 도메인 전문 에이전트 및 1개 독립 검증 에이전트 정의·실행·조율",
+      "공통 기준선(reference_baseline.json) 준수 관리",
+      "도메인 간 파라미터 불일치 중재 및 합의 기준(C_gg, C_para, eWF/PHIG, R_sd, lambda_GAA, FO4, BSPDN IR-drop) 수립",
+      "검증 실패·경고 항목 수정 지시 및 재검증 완료 승인",
+      "협업·중재·검증 이력(agent_manifest.json, orchestration_log.json) 기록"
+    ],
+    "outputs": [
+      "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/agent_manifest.json",
+      "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/orchestration_log.json"
+    ]
+  },
+  "subagents": [
+    {
+      "agent_id": "logic-process-agent",
+      "conversation_id": "bb547bd4-b9eb-4755-a66d-4dc939aca0af",
+      "role": "Logic Process Engineer",
+      "name_ko": "로직 전문 공정 에이전트",
+      "name_en": "Logic Process Specialist Agent",
+      "domain": "FEOL / MOL / BEOL / BSPDN Process Integration",
+      "color_accent": "#f59e0b",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/process_spec.json",
+      "key_deliverables_ko": [
+        "10단계 2nm GAA Nanosheet 핵심 공정 플로우 (Superlattice Epi -> BDI -> Inner Spacer -> Channel Release -> RMG Multi-Vt Dipole/WFM -> WAC/Ru BPR/BSPDN)",
+        "30개 핵심 공정 리스크(Stiction, Inner Spacer Pinch-Off, Ge Residue, WFM Confinement 등) 및 완화책",
+        "16개 단면 시각화 레이어 상태 머신 및 FinFET 대비 9개 공정 차별점 비교"
+      ],
+      "interfaces_downstream": [
+        "logic-device-agent",
+        "logic-tcad-agent",
+        "logic-spice-agent",
+        "logic-design-agent"
+      ],
+      "verification_status": "PASS (Round 2)"
+    },
+    {
+      "agent_id": "logic-device-agent",
+      "conversation_id": "654b055c-f813-499c-886c-8fdd7903b8f9",
+      "role": "Logic Device Physicist",
+      "name_ko": "로직 소자 전문 에이전트",
+      "name_en": "Logic Device Physics Specialist Agent",
+      "domain": "360-deg Electrostatics / Quantum Confinement / Multi-Vt Physics",
+      "color_accent": "#06b6d4",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/device_spec.json",
+      "key_deliverables_ko": [
+        "360도 게이트 정전기학 및 Natural Length(lambda_GAA=2.957nm) 분석",
+        "FinFET vs GAA Nanosheet 정량 비교 (연속 폭 변조, 풋프린트 대비 Ion, C_para)",
+        "T_si(4~7nm) 양자 구속(ΔE_0, ΔV_th_QM) 및 (100)/(110) 결정면·응력 분석",
+        "Multi-Vt(HVT/SVT/LVT/ULVT) eWF/Dipole 엔지니어링 및 실시간 인터랙티브 물리 모델 계수"
+      ],
+      "interfaces_upstream": ["logic-process-agent"],
+      "interfaces_downstream": ["logic-tcad-agent", "logic-spice-agent"],
+      "verification_status": "PASS (Round 2)"
+    },
+    {
+      "agent_id": "logic-tcad-agent",
+      "conversation_id": "38fb064b-443f-4a19-9dbc-44f09ec4c5c5",
+      "role": "TCAD Simulation Specialist",
+      "name_ko": "로직 전문 TCAD 에이전트",
+      "name_en": "Logic TCAD Simulation Specialist Agent",
+      "domain": "3D Drift-Diffusion + Density-Gradient Quantum TCAD & Thermal Analysis",
+      "color_accent": "#8b5cf6",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/tcad_spec.json",
+      "key_deliverables_ko": [
+        "Sentaurus 스타일 3D GAA TCAD 물리 모델 스택(Density-Gradient, PhuMob/Lombardi, Quasi-Ballistic, Self-Heating)",
+        "Y-Z 게이트 단면(정전위, 코너 전계 집중 K=1.355, 양자구속 볼륨 반전) 및 X-Z 채널 단면(E_c 장벽 DIBL=18.2mV, Inner Spacer 프린징 전계) 실시간 2D 필드 모델",
+        "기준 Id-Vg, Id-Vd, Cgg-Vg 곡선 및 실시간 근사 모델(전 곡선 최대 오차 0.95%)",
+        "GAA 나노시트 Self-Heating Effect(R_th=245 K/mW, 시트별 ΔT 및 BPR 열 방출 경로)"
+      ],
+      "interfaces_upstream": ["logic-process-agent", "logic-device-agent"],
+      "interfaces_downstream": ["logic-spice-agent"],
+      "verification_status": "PASS (Round 2)"
+    },
+    {
+      "agent_id": "logic-spice-agent",
+      "conversation_id": "a4564663-8b22-4261-9491-64b52a6ea640",
+      "role": "SPICE Modeling & Circuit Specialist",
+      "name_ko": "로직 전문 SPICE 에이전트",
+      "name_en": "Logic SPICE Compact Model & Circuit Specialist Agent",
+      "domain": "BSIM-CMG 111.2.1 (GEOMOD=5) Compact Modeling & Circuit PEX",
+      "color_accent": "#10b981",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/spice_spec.json",
+      "key_deliverables_ko": [
+        "BSIM-CMG 111.2.1(GEOMOD=5) nFET/pFET 23개 핵심 파라미터 카드 및 Multi-Vt PHIG 테이블",
+        "INV_X1 (FO4 13.291 ps, 61포인트 VTC, NMH/NML), NAND2_X1 (4상태 Stack Effect 5.74x 누설 저감), RO15 (FO1/FO3, Vdd 스윕, 12조합 Width×Vt 매트릭스 및 실시간 계산 모델)",
+        "Frontside PDN vs BSPDN(PowerVia + Ru BPR) IR-drop(-76.0%) 및 M0/M1 RC 지연(-20.2%) PEX 분석"
+      ],
+      "interfaces_upstream": ["logic-process-agent", "logic-device-agent", "logic-tcad-agent"],
+      "interfaces_downstream": ["logic-design-agent"],
+      "verification_status": "PASS (Round 2)"
+    },
+    {
+      "agent_id": "logic-design-agent",
+      "conversation_id": "a6d68974-f1e9-4645-96bb-0d6d39df3730",
+      "role": "Standard Cell & DTCO Designer",
+      "name_ko": "로직 설계 전문 에이전트",
+      "name_en": "Logic Standard Cell & DTCO Specialist Agent",
+      "domain": "6T + Ru BPR/BSPDN Standard Cell Layout & Multi-Width/Vt DTCO",
+      "color_accent": "#ec4899",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/design_spec.json",
+      "key_deliverables_ko": [
+        "GT2N 6T(132nm, CPP=45nm) + Ru BPR/BSPDN 기반 13개 레이어 스택 및 디자인 룰",
+        "INV_X1(90×132nm), NAND2_X1(135×132nm), NOR2_X1(135×132nm) SVG/Canvas 정밀 좌표(총 92도형, 26비아, 100% DRC/LVS 검증)",
+        "Multi-Width(13/25/31nm) × Multi-Vt(HVT/SVT/LVT/ULVT) 12조합 DTCO PPA 테이블 및 7.5T/6T/5T 트랙 스케일링 비교"
+      ],
+      "interfaces_upstream": ["logic-process-agent", "logic-spice-agent"],
+      "interfaces_downstream": [],
+      "verification_status": "PASS (Round 2)"
+    },
+    {
+      "agent_id": "verification-agent",
+      "conversation_id": "16769a7b-8cff-4427-b7a7-a43cee47a429",
+      "role": "Cross-Domain Verification Lead",
+      "name_ko": "독립 교차 검증 에이전트",
+      "name_en": "Independent Cross-Domain Verification Agent",
+      "domain": "Geometry / Physics / Units / Cross-Domain Linkages / References / Layout DRC-LVS QA",
+      "color_accent": "#3b82f6",
+      "output_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/agents/outputs/verification_report.json",
+      "key_deliverables_ko": [
+        "5대 영역 21개 정량 검증 항목 Python 자동 교차 검증",
+        "Round 1 불일치 9건(FAIL 2, WARN 7) 적발 및 도메인별 수정 처방 발행",
+        "Round 2 재검증 21/21 PASS(WARN 0, FAIL 0, 회귀 0) 최종 승인"
+      ],
+      "verification_status": "COMPLETED (21/21 PASS)"
+    }
+  ],
+  "canonical_consensus_parameters": {
+    "geometry": {
+      "N_sheet": 3,
+      "Lg_nm": 12.0,
+      "W_ns_nominal_nm": 25.0,
+      "T_si_nm": 5.0,
+      "T_sus_nm": 10.0,
+      "corner_radius_rc_nm": 1.5,
+      "L_isp_nm": 5.0,
+      "EOT_nm": 0.85,
+      "CPP_nm": 45.0,
+      "cell_height_6T_nm": 132.0,
+      "W_eff_rect_nm": 180.0,
+      "W_eff_rounded_nm": 172.27
+    },
+    "electrical_cross_domain_aligned": {
+      "Vdd_nominal_V": 0.70,
+      "Vth_SVT_n_p_V": [0.25, -0.25],
+      "eWF_PHIG_SVT_n_p_eV": [4.38, 4.855],
+      "SS_mV_dec": 65.5,
+      "DIBL_mV_V": 28.0,
+      "Ion_n_p_uA_per_Weff_um": [780.0, 720.0],
+      "Ioff_SVT_nA_per_Weff_um": 1.5,
+      "C_gg_nominal_aF_per_stack": {
+        "device": 132.17,
+        "tcad": 130.50,
+        "spice": 130.90,
+        "max_spread_pct": 1.26
+      },
+      "C_para_nominal_aF_per_stack": {
+        "device": 68.26,
+        "tcad": 68.00,
+        "spice": 68.40,
+        "max_spread_pct": 0.59
+      },
+      "R_sd_n_p_Ohm_um": [135.0, 150.0],
+      "lambda_GAA_nm": 2.957,
+      "INV_X1_FO4_delay_ps": 13.291,
+      "RO15_FO1_freq_GHz": 5.2109,
+      "RO15_FO1_t_stage_ps": 6.3969,
+      "BSPDN_IR_drop_FSPDN_to_BSPDN_mV": [52.5, 12.6],
+      "BSPDN_IR_drop_reduction_pct": 76.0
+    }
+  }
+}

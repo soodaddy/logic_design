@@ -1,0 +1,92 @@
+{
+  "project": "GAA Nanosheet 2nm Logic Interactive Dashboard",
+  "version": "1.0.0",
+  "public_references": [
+    {
+      "id": "GT2N",
+      "name": "GT2N Open-Source 2nm Nanosheet PDK",
+      "institution": "Georgia Institute of Technology (Naeemi Research Group) / SiliconCompiler lambdapdk",
+      "publication": "D. Jang et al., 'GT2N: An Open-Source 2nm Nanosheet PDK Enabling Multi-Width/VT Benchmarking', IEEE ISCAS",
+      "highlights": [
+        "3-stack horizontal Si nanosheet GAAFET",
+        "Multi-width nanosheet library (13nm to 31nm, 10 width flavors)",
+        "Multi-Vt flavors (HVT, SVT, LVT, ULVT, ELVT)",
+        "6-Track (6T) standard cell architecture with INV, NAND2, NOR2, AOI21, DFF (72 cells)",
+        "Wrap-Around Contacts (WAC), Ruthenium Buried Power Rails (BPR), Backside Power Delivery Network (BSPDN: BM1/BM2)",
+        "BSIM-CMG compact device models"
+      ]
+    },
+    {
+      "id": "IRDS-2023",
+      "name": "IEEE IRDS More Moore 2nm Node",
+      "institution": "IEEE International Roadmap for Devices and Systems",
+      "highlights": [
+        "Lg = 12nm, CPP = 45nm, Tsi = 5nm, EOT = 0.85nm, Vdd = 0.70V",
+        "SS ~ 65 mV/dec, DIBL ~ 25-35 mV/V"
+      ]
+    },
+    {
+      "id": "IBM-2NM",
+      "name": "IBM 2nm Nanosheet Technology",
+      "institution": "IBM Research (VLSI / IEDM)",
+      "highlights": [
+        "3-stack Si nanosheets, Tsi = 5nm, Lg = 12nm, CPP = 44nm",
+        "Bottom Dielectric Isolation (BDI) to eliminate sub-fin punchthrough leakage",
+        "SiOCN inner spacer module and multi-Vt WFM dipole tuning"
+      ]
+    },
+    {
+      "id": "FOUNDRY-GAA",
+      "name": "Commercial GAA Industry Benchmarks",
+      "institution": "Samsung 3GAE/3GAP (MBCFET), Intel 18A (RibbonFET + PowerVia), TSMC N2 (NanoFlex), IMEC 2nm DTCO",
+      "highlights": [
+        "MBCFET continuous sheet width modulation vs FinFET discrete fin quantization",
+        "PowerVia / BSPDN frees frontside M0/M1 tracks from VDD/VSS routing",
+        "Single Diffusion Break (SDB) and Super-Via / nTSV for 6T/5T scaling"
+      ]
+    }
+  ],
+  "canonical_geometry_nm": {
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "N_sheet": 3,
+    "Lg": 12.0,
+    "W_ns_nominal": 25.0,
+    "W_ns_range": [13.0, 40.0],
+    "T_si": 5.0,
+    "T_si_range": [4.0, 7.0],
+    "T_sus": 10.0,
+    "corner_radius_rc": 1.5,
+    "L_isp": 5.0,
+    "L_outer_spacer": 5.0,
+    "EOT": 0.85,
+    "T_IL_SiO2": 0.5,
+    "T_HK_HfO2": 1.5,
+    "BDI_thickness": 10.0,
+    "CPP": 45.0,
+    "M0_pitch": 22.0,
+    "M1_pitch": 30.0,
+    "track_count": 6,
+    "cell_height": 132.0,
+    "W_eff_rect_per_stack": 180.0,
+    "W_eff_rounded_per_stack": 172.27
+  },
+  "canonical_electrical": {
+    "Vdd_nominal_V": 0.70,
+    "Vdd_range_V": [0.50, 0.85],
+    "T_nominal_K": 300,
+    "Vth_n_SVT_V": 0.25,
+    "Vth_p_SVT_V": -0.25,
+    "Vt_flavors_delta_mV": {
+      "HVT": 80,
+      "SVT": 0,
+      "LVT": -55,
+      "ULVT": -105
+    },
+    "SS_target_mV_dec": 65.5,
+    "DIBL_target_mV_V": 28.0,
+    "Ion_n_per_Weff_uA_um": 780.0,
+    "Ion_p_per_Weff_uA_um": 720.0,
+    "Ioff_SVT_per_Weff_nA_um": 1.5,
+    "note_normalization": "All per-width current and capacitance densities must explicitly declare whether normalized to W_eff (total 360-deg perimeter of all stacked sheets = 180 nm nominal) or footprint width W_ns (25 nm)."
+  }
+}

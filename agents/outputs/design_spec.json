@@ -1,0 +1,1584 @@
+{
+  "metadata": {
+    "spec_version": "1.0.0",
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "library_name": "GT2N_6T_BPR_BSPDN_2NM",
+    "coordinate_unit": "nm",
+    "coordinate_origin": "top-left (0, 0); x increases right [0..width_nm], y increases down [0..132.0] (top: VDD BPR + pFET, bottom: nFET + VSS BPR)",
+    "references": [
+      "GT2N",
+      "IRDS-2023",
+      "IBM-2NM",
+      "FOUNDRY-GAA"
+    ],
+    "description_ko": "2nm-class 3-stack GAA Nanosheet 6T 스탠다드 셀(INV_X1, NAND2_X1, NOR2_X1) 레이아웃 정밀 좌표 및 Multi-Width × Multi-Vt DTCO PPA 명세서",
+    "description_en": "2nm-class 3-stack GAA Nanosheet 6T standard cell (INV_X1, NAND2_X1, NOR2_X1) layout coordinates and Multi-Width x Multi-Vt DTCO PPA specification"
+  },
+  "design_rules_nm": {
+    "CPP": 45.0,
+    "Lg": 12.0,
+    "M0_pitch": 22.0,
+    "M1_pitch": 30.0,
+    "track_count": 6,
+    "cell_height": 132.0,
+    "W_ns_nominal": 25.0,
+    "W_ns_flavors": [
+      13.0,
+      25.0,
+      31.0
+    ],
+    "T_si": 5.0,
+    "N_sheet": 3,
+    "T_sus": 10.0,
+    "L_isp": 5.0,
+    "L_outer_spacer": 5.0,
+    "SDB_width": 12.0,
+    "SDB_half_in_cell": 6.0,
+    "BPR_width": 16.0,
+    "BPR_half_in_cell": 8.0,
+    "M0_width": 11.0,
+    "M0_space": 11.0,
+    "M0_track_centers_y": [
+      11.0,
+      33.0,
+      55.0,
+      77.0,
+      99.0,
+      121.0
+    ],
+    "MOL_CA_width": 12.0,
+    "via_size": 10.0,
+    "act_p_y_range": [
+      16.0,
+      41.0
+    ],
+    "act_n_y_range": [
+      91.0,
+      116.0
+    ],
+    "p_to_n_active_space": 50.0,
+    "bpr_to_active_space": 8.0,
+    "gate_endcap_extension": 4.0,
+    "W_eff_rect_nominal": 180.0,
+    "W_eff_rounded_nominal": 172.27,
+    "corner_radius_rc": 1.5,
+    "EOT": 0.85,
+    "T_IL_SiO2": 0.5,
+    "T_HK_HfO2": 1.5,
+    "BDI_thickness": 10.0
+  },
+  "layer_stack": [
+    {
+      "id": "BM1",
+      "name_ko": "후면 메탈 1 (BSPDN 파워 트렁크)",
+      "name_en": "Backside Metal 1 (BSPDN Power Trunk)",
+      "z_order": 1,
+      "color": "#475569",
+      "opacity": 0.3,
+      "category": "BSPDN",
+      "description_ko": "웨이퍼 후면에 배치되는 저저항 전원 배선(BM1)으로, 나노-TSV/후면 비아를 통해 Ru BPR에 VDD/VSS를 직접 공급합니다.",
+      "description_en": "Low-resistance backside power delivery metal (BM1) feeding VDD/VSS directly to buried power rails through backside vias."
+    },
+    {
+      "id": "BPR",
+      "name_ko": "루테늄 매립 전원 레일 (Ru BPR)",
+      "name_en": "Ruthenium Buried Power Rail (Ru BPR)",
+      "z_order": 2,
+      "color": "#f59e0b",
+      "opacity": 0.85,
+      "category": "BSPDN",
+      "description_ko": "셀 상단(VDD, y=0) 및 하단(VSS, y=132) 경계 하부 STI에 매립된 폭 16nm Ru 전원 레일(셀 내부 8nm 공유). 전면 M0 트랙을 100% 신호용으로 해방합니다.",
+      "description_en": "16nm-wide Ruthenium power rails buried in STI along cell top (VDD, y=0) and bottom (VSS, y=132) boundaries (8nm half-rail inside cell), freeing all frontside M0 tracks for signals."
+    },
+    {
+      "id": "ACT_P",
+      "name_ko": "pFET 액티브 나노시트 (3-Stack Si)",
+      "name_en": "pFET Active Nanosheet (3-Stack Si)",
+      "z_order": 3,
+      "color": "#10b981",
+      "opacity": 0.65,
+      "category": "FEOL",
+      "description_ko": "3층 수직 적층 pFET 실리콘 나노시트 채널 및 에피 S/D 영역(W_ns=25nm, T_si=5nm, W_eff=180nm). 하부 유전체 격리(BDI) 위에 형성됩니다.",
+      "description_en": "3-stack horizontal Si nanosheet channel and epitaxial S/D region for pFET (W_ns=25nm, T_si=5nm, W_eff=180nm) above Bottom Dielectric Isolation (BDI)."
+    },
+    {
+      "id": "ACT_N",
+      "name_ko": "nFET 액티브 나노시트 (3-Stack Si)",
+      "name_en": "nFET Active Nanosheet (3-Stack Si)",
+      "z_order": 4,
+      "color": "#06b6d4",
+      "opacity": 0.65,
+      "category": "FEOL",
+      "description_ko": "3층 수직 적층 nFET 실리콘 나노시트 채널 및 에피 S/D 영역(W_ns=25nm, T_si=5nm, W_eff=180nm). Multi-Width 변조로 셀 면적 증가 없이 구동력을 조절합니다.",
+      "description_en": "3-stack horizontal Si nanosheet channel and epitaxial S/D region for nFET (W_ns=25nm, T_si=5nm, W_eff=180nm) enabling area-neutral multi-width drive tuning."
+    },
+    {
+      "id": "SDB",
+      "name_ko": "더미 게이트 / 단일 확산 분리 (SDB)",
+      "name_en": "Dummy Gate / Single Diffusion Break (SDB)",
+      "z_order": 5,
+      "color": "#64748b",
+      "opacity": 0.85,
+      "category": "FEOL",
+      "description_ko": "셀 좌우 경계(x=0, x=width)에 배치된 폭 12nm 단일 확산 분리(SDB) 더미 게이트(셀 내부 6nm 공유). DDB 대비 셀 폭을 1 CPP 절감합니다.",
+      "description_en": "12nm Single Diffusion Break (SDB) dummy gate shared on cell left/right borders (6nm inside cell), saving 1 CPP compared to Double Diffusion Break."
+    },
+    {
+      "id": "GATE",
+      "name_ko": "액티브 메탈 게이트 (RMG / HKMG)",
+      "name_en": "Active Replacement Metal Gate (RMG / HKMG)",
+      "z_order": 6,
+      "color": "#ef4444",
+      "opacity": 0.82,
+      "category": "FEOL",
+      "description_ko": "Lg=12nm, CPP=45nm 격자에 정렬된 High-k/Metal Gate. 나노시트 4면을 360도 감싸며(GAA) 일함수 금속(WFM)으로 HVT/SVT/LVT/ULVT를 구현합니다.",
+      "description_en": "High-k/Metal Gate (Lg=12nm, CPP=45nm) wrapping 360 degrees around all 3 nanosheets, with Work-Function Metal (WFM) dipole tuning for HVT/SVT/LVT/ULVT."
+    },
+    {
+      "id": "MOL_SD",
+      "name_ko": "MOL S/D 콘택트 (CA / Wrap-Around Contact)",
+      "name_en": "MOL S/D Wrap-Around Contact (CA / WAC)",
+      "z_order": 7,
+      "color": "#a855f7",
+      "opacity": 0.78,
+      "category": "MOL",
+      "description_ko": "폭 12nm의 저저항 Wrap-Around S/D 메탈 콘택트(CA/WAC). 에피 S/D 전면을 감싸 기생 콘택트 저항을 줄이고 내부 노드 및 전원 탭을 연결합니다.",
+      "description_en": "12nm-wide Wrap-Around Contact (CA/WAC) enveloping epitaxial S/D regions to minimize contact resistance and connect local straps and BPR power taps."
+    },
+    {
+      "id": "VBPR",
+      "name_ko": "BPR 전원 비아 (Super-Via / VBPR)",
+      "name_en": "Via to BPR (Power Tap / VBPR)",
+      "z_order": 8,
+      "color": "#facc15",
+      "opacity": 0.95,
+      "category": "MOL",
+      "description_ko": "10×10nm 크기의 MOL_SD-to-BPR 수직 전원 연결 비아. 전면 M0 배선을 거치지 않고 소스 콘택트를 하부 Ru BPR(VDD/VSS)에 직접 접속합니다.",
+      "description_en": "10x10nm vertical power tap via connecting source MOL_SD directly downward to the buried Ru BPR (VDD/VSS) without consuming frontside M0 tracks."
+    },
+    {
+      "id": "VD",
+      "name_ko": "드레인 비아 (MOL_SD to M0)",
+      "name_en": "Drain Contact Via (MOL_SD to M0)",
+      "z_order": 9,
+      "color": "#ec4899",
+      "opacity": 0.95,
+      "category": "MOL",
+      "description_ko": "10×10nm 크기의 S/D 콘택트(MOL_SD)와 M0 신호 트랙 간 수직 연결 비아(VD). 출력 노드(Y)의 pFET/nFET 드레인을 M0로 인출합니다.",
+      "description_en": "10x10nm vertical via connecting MOL_SD contacts up to frontside M0 signal tracks (e.g., output node Y)."
+    },
+    {
+      "id": "VG",
+      "name_ko": "게이트 비아 (GATE to M0)",
+      "name_en": "Gate Contact Via (GATE to M0)",
+      "z_order": 10,
+      "color": "#f97316",
+      "opacity": 0.95,
+      "category": "MOL",
+      "description_ko": "10×10nm 크기의 액티브 게이트(GATE)와 M0 입력 트랙 간 비아(VG). P-N 액티브 갭 중앙에 배치되어 액티브 채널 신뢰성을 보호합니다.",
+      "description_en": "10x10nm vertical via landing on RMG gate inside the P-N active gap to connect logic inputs (A, B) to M0 without landing over active channels."
+    },
+    {
+      "id": "M0",
+      "name_ko": "메탈 0 신호 트랙 (Unidirectional M0)",
+      "name_en": "Metal 0 Signal Tracks (Unidirectional Horizontal)",
+      "z_order": 11,
+      "color": "#3b82f6",
+      "opacity": 0.82,
+      "category": "BEOL",
+      "description_ko": "피치 22nm, 폭 11nm의 단방향 수평 EUV M0 배선(6개 트랙: y=11, 33, 55, 77, 99, 121nm). 셀 내부 신호 연결 및 핀 액세스를 담당합니다.",
+      "description_en": "Unidirectional horizontal EUV Metal 0 tracks (pitch=22nm, width=11nm, 6 tracks at y=11, 33, 55, 77, 99, 121nm) for intra-cell routing and pin access."
+    },
+    {
+      "id": "V0",
+      "name_ko": "비아 0 (M0 to M1 핀 액세스)",
+      "name_en": "Via 0 (M0 to M1 Pin Access)",
+      "z_order": 12,
+      "color": "#e2e8f0",
+      "opacity": 0.95,
+      "category": "BEOL",
+      "description_ko": "10×10nm 크기의 M0-to-M1 비아. M1 피치(30nm) 수직 격자에 정렬되어 상위 P&R 라우터의 논리 핀 접근성을 극대화합니다.",
+      "description_en": "10x10nm Via 0 aligned to the vertical M1 pitch (30nm) grid to maximize upper-level P&R router pin accessibility."
+    },
+    {
+      "id": "PIN",
+      "name_ko": "논리/전원 핀 마커 (Pin Markers)",
+      "name_en": "Logic & Power Pin Markers",
+      "z_order": 13,
+      "color": "#22c55e",
+      "opacity": 0.95,
+      "category": "BEOL",
+      "description_ko": "스탠다드 셀의 논리 입력(A, B), 출력(Y) 및 전원(VDD, VSS) 접속 지점을 나타내는 EDA 핀 레이어입니다.",
+      "description_en": "EDA pin layer indicating standard cell logic inputs (A, B), output (Y), and buried power rails (VDD, VSS)."
+    }
+  ],
+  "standard_cells": {
+    "INV_X1": {
+      "name": "INV_X1",
+      "function_expr": "Y = !A",
+      "cpp_count": 2,
+      "width_nm": 90.0,
+      "height_nm": 132.0,
+      "area_um2": 0.01188,
+      "transistor_count": 2,
+      "pins": [
+        {
+          "name": "A",
+          "direction": "INPUT",
+          "x": 20.0,
+          "y": 55.0,
+          "layer": "M0",
+          "track_index": 2
+        },
+        {
+          "name": "Y",
+          "direction": "OUTPUT",
+          "x": 50.0,
+          "y": 77.0,
+          "layer": "M0",
+          "track_index": 3
+        },
+        {
+          "name": "VDD",
+          "direction": "POWER",
+          "x": 45.0,
+          "y": 4.0,
+          "layer": "BPR",
+          "track_index": null
+        },
+        {
+          "name": "VSS",
+          "direction": "POWER",
+          "x": 45.0,
+          "y": 128.0,
+          "layer": "BPR",
+          "track_index": null
+        }
+      ],
+      "shapes": [
+        {
+          "id": "INV_BM1_VDD",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 90.0,
+          "h": 14.0,
+          "net": "VDD",
+          "label": "BM1 VDD"
+        },
+        {
+          "id": "INV_BM1_VSS",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 118.0,
+          "w": 90.0,
+          "h": 14.0,
+          "net": "VSS",
+          "label": "BM1 VSS"
+        },
+        {
+          "id": "INV_BPR_VDD",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 90.0,
+          "h": 8.0,
+          "net": "VDD",
+          "label": "BPR VDD"
+        },
+        {
+          "id": "INV_BPR_VSS",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 124.0,
+          "w": 90.0,
+          "h": 8.0,
+          "net": "VSS",
+          "label": "BPR VSS"
+        },
+        {
+          "id": "INV_ACT_P",
+          "layer": "ACT_P",
+          "x": 6.0,
+          "y": 16.0,
+          "w": 78.0,
+          "h": 25.0,
+          "net": "ACT_P",
+          "label": "pFET NS (W=25nm)"
+        },
+        {
+          "id": "INV_ACT_N",
+          "layer": "ACT_N",
+          "x": 6.0,
+          "y": 91.0,
+          "w": 78.0,
+          "h": 25.0,
+          "net": "ACT_N",
+          "label": "nFET NS (W=25nm)"
+        },
+        {
+          "id": "INV_SDB_L",
+          "layer": "SDB",
+          "x": 0.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (L)"
+        },
+        {
+          "id": "INV_SDB_R",
+          "layer": "SDB",
+          "x": 84.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (R)"
+        },
+        {
+          "id": "INV_GATE_A",
+          "layer": "GATE",
+          "x": 39.0,
+          "y": 12.0,
+          "w": 12.0,
+          "h": 108.0,
+          "net": "A",
+          "label": "GATE A"
+        },
+        {
+          "id": "INV_MOL_SD0_P",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 4.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VDD",
+          "label": "pFET Src (VDD)"
+        },
+        {
+          "id": "INV_MOL_SD0_N",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 90.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VSS",
+          "label": "nFET Src (VSS)"
+        },
+        {
+          "id": "INV_MOL_SD1_Y",
+          "layer": "MOL_SD",
+          "x": 61.5,
+          "y": 15.0,
+          "w": 12.0,
+          "h": 102.0,
+          "net": "Y",
+          "label": "Shared Drain (Y)"
+        },
+        {
+          "id": "INV_VBPR_VDD",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 1.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VDD",
+          "label": "VBPR VDD"
+        },
+        {
+          "id": "INV_VBPR_VSS",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 121.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VSS",
+          "label": "VBPR VSS"
+        },
+        {
+          "id": "INV_VG_A",
+          "layer": "VG",
+          "x": 40.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "VG A"
+        },
+        {
+          "id": "INV_VD_Y",
+          "layer": "VD",
+          "x": 62.5,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "VD Y"
+        },
+        {
+          "id": "INV_M0_A",
+          "layer": "M0",
+          "x": 12.0,
+          "y": 49.5,
+          "w": 42.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "M0 A (T2)"
+        },
+        {
+          "id": "INV_M0_Y",
+          "layer": "M0",
+          "x": 40.0,
+          "y": 71.5,
+          "w": 38.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "M0 Y (T3)"
+        },
+        {
+          "id": "INV_V0_A",
+          "layer": "V0",
+          "x": 15.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "V0 A"
+        },
+        {
+          "id": "INV_V0_Y",
+          "layer": "V0",
+          "x": 45.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "V0 Y"
+        },
+        {
+          "id": "INV_PIN_A",
+          "layer": "PIN",
+          "x": 14.0,
+          "y": 49.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "PIN A"
+        },
+        {
+          "id": "INV_PIN_Y",
+          "layer": "PIN",
+          "x": 44.0,
+          "y": 71.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "PIN Y"
+        },
+        {
+          "id": "INV_PIN_VDD",
+          "layer": "PIN",
+          "x": 39.0,
+          "y": 1.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VDD",
+          "label": "PIN VDD"
+        },
+        {
+          "id": "INV_PIN_VSS",
+          "layer": "PIN",
+          "x": 39.0,
+          "y": 125.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VSS",
+          "label": "PIN VSS"
+        }
+      ],
+      "net_connectivity_summary": {
+        "VDD": "Top BM1 -> Top Ru BPR -> VBPR(SD0) -> pFET Source MOL_SD(SD0)",
+        "VSS": "Bottom BM1 -> Bottom Ru BPR -> VBPR(SD0) -> nFET Source MOL_SD(SD0)",
+        "A": "M0(T2) + V0 -> VG(x=45, P-N gap) -> Active Gate A (shared pFET & nFET)",
+        "Y": "Continuous vertical MOL_SD(SD1) tying pFET Drain & nFET Drain -> VD(T3) -> M0(T3) + V0"
+      }
+    },
+    "NAND2_X1": {
+      "name": "NAND2_X1",
+      "function_expr": "Y = !(A & B)",
+      "cpp_count": 3,
+      "width_nm": 135.0,
+      "height_nm": 132.0,
+      "area_um2": 0.01782,
+      "transistor_count": 4,
+      "pins": [
+        {
+          "name": "A",
+          "direction": "INPUT",
+          "x": 30.0,
+          "y": 55.0,
+          "layer": "M0",
+          "track_index": 2
+        },
+        {
+          "name": "B",
+          "direction": "INPUT",
+          "x": 120.0,
+          "y": 55.0,
+          "layer": "M0",
+          "track_index": 2
+        },
+        {
+          "name": "Y",
+          "direction": "OUTPUT",
+          "x": 90.0,
+          "y": 77.0,
+          "layer": "M0",
+          "track_index": 3
+        },
+        {
+          "name": "VDD",
+          "direction": "POWER",
+          "x": 67.5,
+          "y": 4.0,
+          "layer": "BPR",
+          "track_index": null
+        },
+        {
+          "name": "VSS",
+          "direction": "POWER",
+          "x": 67.5,
+          "y": 128.0,
+          "layer": "BPR",
+          "track_index": null
+        }
+      ],
+      "shapes": [
+        {
+          "id": "NAND2_BM1_VDD",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 135.0,
+          "h": 14.0,
+          "net": "VDD",
+          "label": "BM1 VDD"
+        },
+        {
+          "id": "NAND2_BM1_VSS",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 118.0,
+          "w": 135.0,
+          "h": 14.0,
+          "net": "VSS",
+          "label": "BM1 VSS"
+        },
+        {
+          "id": "NAND2_BPR_VDD",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 135.0,
+          "h": 8.0,
+          "net": "VDD",
+          "label": "BPR VDD"
+        },
+        {
+          "id": "NAND2_BPR_VSS",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 124.0,
+          "w": 135.0,
+          "h": 8.0,
+          "net": "VSS",
+          "label": "BPR VSS"
+        },
+        {
+          "id": "NAND2_ACT_P",
+          "layer": "ACT_P",
+          "x": 6.0,
+          "y": 16.0,
+          "w": 123.0,
+          "h": 25.0,
+          "net": "ACT_P",
+          "label": "pFET NS (W=25nm)"
+        },
+        {
+          "id": "NAND2_ACT_N",
+          "layer": "ACT_N",
+          "x": 6.0,
+          "y": 91.0,
+          "w": 123.0,
+          "h": 25.0,
+          "net": "ACT_N",
+          "label": "nFET NS (W=25nm)"
+        },
+        {
+          "id": "NAND2_SDB_L",
+          "layer": "SDB",
+          "x": 0.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (L)"
+        },
+        {
+          "id": "NAND2_SDB_R",
+          "layer": "SDB",
+          "x": 129.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (R)"
+        },
+        {
+          "id": "NAND2_GATE_A",
+          "layer": "GATE",
+          "x": 39.0,
+          "y": 12.0,
+          "w": 12.0,
+          "h": 108.0,
+          "net": "A",
+          "label": "GATE A"
+        },
+        {
+          "id": "NAND2_GATE_B",
+          "layer": "GATE",
+          "x": 84.0,
+          "y": 12.0,
+          "w": 12.0,
+          "h": 108.0,
+          "net": "B",
+          "label": "GATE B"
+        },
+        {
+          "id": "NAND2_MOL_SD0_P",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 4.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VDD",
+          "label": "pFET_A Src (VDD)"
+        },
+        {
+          "id": "NAND2_MOL_SD1_P",
+          "layer": "MOL_SD",
+          "x": 61.5,
+          "y": 15.0,
+          "w": 12.0,
+          "h": 68.0,
+          "net": "Y",
+          "label": "pFET Shared Drn (Y)"
+        },
+        {
+          "id": "NAND2_MOL_SD2_P",
+          "layer": "MOL_SD",
+          "x": 106.5,
+          "y": 4.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VDD",
+          "label": "pFET_B Src (VDD)"
+        },
+        {
+          "id": "NAND2_MOL_SD0_N",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 90.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VSS",
+          "label": "nFET_A Src (VSS)"
+        },
+        {
+          "id": "NAND2_MOL_SD1_N",
+          "layer": "MOL_SD",
+          "x": 61.5,
+          "y": 93.0,
+          "w": 12.0,
+          "h": 22.0,
+          "net": "INT",
+          "label": "nFET Series (INT)"
+        },
+        {
+          "id": "NAND2_MOL_SD2_N",
+          "layer": "MOL_SD",
+          "x": 106.5,
+          "y": 71.0,
+          "w": 12.0,
+          "h": 46.0,
+          "net": "Y",
+          "label": "nFET_B Drn (Y)"
+        },
+        {
+          "id": "NAND2_VBPR_VDD0",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 1.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VDD",
+          "label": "VBPR VDD (SD0)"
+        },
+        {
+          "id": "NAND2_VBPR_VDD2",
+          "layer": "VBPR",
+          "x": 107.5,
+          "y": 1.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VDD",
+          "label": "VBPR VDD (SD2)"
+        },
+        {
+          "id": "NAND2_VBPR_VSS0",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 121.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VSS",
+          "label": "VBPR VSS (SD0)"
+        },
+        {
+          "id": "NAND2_VG_A",
+          "layer": "VG",
+          "x": 40.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "VG A"
+        },
+        {
+          "id": "NAND2_VG_B",
+          "layer": "VG",
+          "x": 85.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "B",
+          "label": "VG B"
+        },
+        {
+          "id": "NAND2_VD_Y_P",
+          "layer": "VD",
+          "x": 62.5,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "VD Y (pFET SD1)"
+        },
+        {
+          "id": "NAND2_VD_Y_N",
+          "layer": "VD",
+          "x": 107.5,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "VD Y (nFET SD2)"
+        },
+        {
+          "id": "NAND2_M0_A",
+          "layer": "M0",
+          "x": 20.0,
+          "y": 49.5,
+          "w": 34.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "M0 A (T2)"
+        },
+        {
+          "id": "NAND2_M0_B",
+          "layer": "M0",
+          "x": 80.0,
+          "y": 49.5,
+          "w": 47.0,
+          "h": 11.0,
+          "net": "B",
+          "label": "M0 B (T2)"
+        },
+        {
+          "id": "NAND2_M0_Y",
+          "layer": "M0",
+          "x": 58.0,
+          "y": 71.5,
+          "w": 64.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "M0 Y (T3)"
+        },
+        {
+          "id": "NAND2_V0_A",
+          "layer": "V0",
+          "x": 25.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "V0 A"
+        },
+        {
+          "id": "NAND2_V0_B",
+          "layer": "V0",
+          "x": 115.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "B",
+          "label": "V0 B"
+        },
+        {
+          "id": "NAND2_V0_Y",
+          "layer": "V0",
+          "x": 85.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "V0 Y"
+        },
+        {
+          "id": "NAND2_PIN_A",
+          "layer": "PIN",
+          "x": 24.0,
+          "y": 49.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "PIN A"
+        },
+        {
+          "id": "NAND2_PIN_B",
+          "layer": "PIN",
+          "x": 114.0,
+          "y": 49.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "B",
+          "label": "PIN B"
+        },
+        {
+          "id": "NAND2_PIN_Y",
+          "layer": "PIN",
+          "x": 84.0,
+          "y": 71.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "PIN Y"
+        },
+        {
+          "id": "NAND2_PIN_VDD",
+          "layer": "PIN",
+          "x": 61.5,
+          "y": 1.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VDD",
+          "label": "PIN VDD"
+        },
+        {
+          "id": "NAND2_PIN_VSS",
+          "layer": "PIN",
+          "x": 61.5,
+          "y": 125.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VSS",
+          "label": "PIN VSS"
+        }
+      ],
+      "net_connectivity_summary": {
+        "VDD": "Top Ru BPR -> VBPR(SD0) & VBPR(SD2) -> Parallel pFET_A(SD0-SD1) & pFET_B(SD2-SD1) sources",
+        "VSS": "Bottom Ru BPR -> VBPR(SD0) -> Series nFET_A source MOL_SD(SD0)",
+        "INT": "Local nFET epitaxial/MOL_SD node at SD1 connecting nFET_A drain to nFET_B source (no M0 needed)",
+        "A": "M0(T2, x=20..54) + V0(x=30) -> VG_A(x=45) -> Gate_A",
+        "B": "M0(T2, x=80..127) + V0(x=120) -> VG_B(x=90) -> Gate_B",
+        "Y": "pFET shared drain MOL_SD(SD1) -> VD_Y_P(T3) & nFET_B drain MOL_SD(SD2) -> VD_Y_N(T3), bridged by horizontal M0(T3, x=58..122) + V0(x=90)"
+      }
+    },
+    "NOR2_X1": {
+      "name": "NOR2_X1",
+      "function_expr": "Y = !(A | B)",
+      "cpp_count": 3,
+      "width_nm": 135.0,
+      "height_nm": 132.0,
+      "area_um2": 0.01782,
+      "transistor_count": 4,
+      "pins": [
+        {
+          "name": "A",
+          "direction": "INPUT",
+          "x": 30.0,
+          "y": 77.0,
+          "layer": "M0",
+          "track_index": 3
+        },
+        {
+          "name": "B",
+          "direction": "INPUT",
+          "x": 120.0,
+          "y": 77.0,
+          "layer": "M0",
+          "track_index": 3
+        },
+        {
+          "name": "Y",
+          "direction": "OUTPUT",
+          "x": 90.0,
+          "y": 55.0,
+          "layer": "M0",
+          "track_index": 2
+        },
+        {
+          "name": "VDD",
+          "direction": "POWER",
+          "x": 67.5,
+          "y": 4.0,
+          "layer": "BPR",
+          "track_index": null
+        },
+        {
+          "name": "VSS",
+          "direction": "POWER",
+          "x": 67.5,
+          "y": 128.0,
+          "layer": "BPR",
+          "track_index": null
+        }
+      ],
+      "shapes": [
+        {
+          "id": "NOR2_BM1_VDD",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 135.0,
+          "h": 14.0,
+          "net": "VDD",
+          "label": "BM1 VDD"
+        },
+        {
+          "id": "NOR2_BM1_VSS",
+          "layer": "BM1",
+          "x": 0.0,
+          "y": 118.0,
+          "w": 135.0,
+          "h": 14.0,
+          "net": "VSS",
+          "label": "BM1 VSS"
+        },
+        {
+          "id": "NOR2_BPR_VDD",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 0.0,
+          "w": 135.0,
+          "h": 8.0,
+          "net": "VDD",
+          "label": "BPR VDD"
+        },
+        {
+          "id": "NOR2_BPR_VSS",
+          "layer": "BPR",
+          "x": 0.0,
+          "y": 124.0,
+          "w": 135.0,
+          "h": 8.0,
+          "net": "VSS",
+          "label": "BPR VSS"
+        },
+        {
+          "id": "NOR2_ACT_P",
+          "layer": "ACT_P",
+          "x": 6.0,
+          "y": 16.0,
+          "w": 123.0,
+          "h": 25.0,
+          "net": "ACT_P",
+          "label": "pFET NS (W=25nm)"
+        },
+        {
+          "id": "NOR2_ACT_N",
+          "layer": "ACT_N",
+          "x": 6.0,
+          "y": 91.0,
+          "w": 123.0,
+          "h": 25.0,
+          "net": "ACT_N",
+          "label": "nFET NS (W=25nm)"
+        },
+        {
+          "id": "NOR2_SDB_L",
+          "layer": "SDB",
+          "x": 0.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (L)"
+        },
+        {
+          "id": "NOR2_SDB_R",
+          "layer": "SDB",
+          "x": 129.0,
+          "y": 12.0,
+          "w": 6.0,
+          "h": 108.0,
+          "net": "DUMMY",
+          "label": "SDB (R)"
+        },
+        {
+          "id": "NOR2_GATE_A",
+          "layer": "GATE",
+          "x": 39.0,
+          "y": 12.0,
+          "w": 12.0,
+          "h": 108.0,
+          "net": "A",
+          "label": "GATE A"
+        },
+        {
+          "id": "NOR2_GATE_B",
+          "layer": "GATE",
+          "x": 84.0,
+          "y": 12.0,
+          "w": 12.0,
+          "h": 108.0,
+          "net": "B",
+          "label": "GATE B"
+        },
+        {
+          "id": "NOR2_MOL_SD0_P",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 4.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VDD",
+          "label": "pFET_A Src (VDD)"
+        },
+        {
+          "id": "NOR2_MOL_SD1_P",
+          "layer": "MOL_SD",
+          "x": 61.5,
+          "y": 17.0,
+          "w": 12.0,
+          "h": 22.0,
+          "net": "INT",
+          "label": "pFET Series (INT)"
+        },
+        {
+          "id": "NOR2_MOL_SD2_P",
+          "layer": "MOL_SD",
+          "x": 106.5,
+          "y": 15.0,
+          "w": 12.0,
+          "h": 46.0,
+          "net": "Y",
+          "label": "pFET_B Drn (Y)"
+        },
+        {
+          "id": "NOR2_MOL_SD0_N",
+          "layer": "MOL_SD",
+          "x": 16.5,
+          "y": 90.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VSS",
+          "label": "nFET_A Src (VSS)"
+        },
+        {
+          "id": "NOR2_MOL_SD1_N",
+          "layer": "MOL_SD",
+          "x": 61.5,
+          "y": 49.0,
+          "w": 12.0,
+          "h": 68.0,
+          "net": "Y",
+          "label": "nFET Shared Drn (Y)"
+        },
+        {
+          "id": "NOR2_MOL_SD2_N",
+          "layer": "MOL_SD",
+          "x": 106.5,
+          "y": 90.0,
+          "w": 12.0,
+          "h": 38.0,
+          "net": "VSS",
+          "label": "nFET_B Src (VSS)"
+        },
+        {
+          "id": "NOR2_VBPR_VDD0",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 1.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VDD",
+          "label": "VBPR VDD (SD0)"
+        },
+        {
+          "id": "NOR2_VBPR_VSS0",
+          "layer": "VBPR",
+          "x": 17.5,
+          "y": 121.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VSS",
+          "label": "VBPR VSS (SD0)"
+        },
+        {
+          "id": "NOR2_VBPR_VSS2",
+          "layer": "VBPR",
+          "x": 107.5,
+          "y": 121.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "VSS",
+          "label": "VBPR VSS (SD2)"
+        },
+        {
+          "id": "NOR2_VG_A",
+          "layer": "VG",
+          "x": 40.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "VG A"
+        },
+        {
+          "id": "NOR2_VG_B",
+          "layer": "VG",
+          "x": 85.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "B",
+          "label": "VG B"
+        },
+        {
+          "id": "NOR2_VD_Y_N",
+          "layer": "VD",
+          "x": 62.5,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "VD Y (nFET SD1)"
+        },
+        {
+          "id": "NOR2_VD_Y_P",
+          "layer": "VD",
+          "x": 107.5,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "VD Y (pFET SD2)"
+        },
+        {
+          "id": "NOR2_M0_Y",
+          "layer": "M0",
+          "x": 58.0,
+          "y": 49.5,
+          "w": 64.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "M0 Y (T2)"
+        },
+        {
+          "id": "NOR2_M0_A",
+          "layer": "M0",
+          "x": 20.0,
+          "y": 71.5,
+          "w": 34.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "M0 A (T3)"
+        },
+        {
+          "id": "NOR2_M0_B",
+          "layer": "M0",
+          "x": 80.0,
+          "y": 71.5,
+          "w": 47.0,
+          "h": 11.0,
+          "net": "B",
+          "label": "M0 B (T3)"
+        },
+        {
+          "id": "NOR2_V0_Y",
+          "layer": "V0",
+          "x": 85.0,
+          "y": 50.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "Y",
+          "label": "V0 Y"
+        },
+        {
+          "id": "NOR2_V0_A",
+          "layer": "V0",
+          "x": 25.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "A",
+          "label": "V0 A"
+        },
+        {
+          "id": "NOR2_V0_B",
+          "layer": "V0",
+          "x": 115.0,
+          "y": 72.0,
+          "w": 10.0,
+          "h": 10.0,
+          "net": "B",
+          "label": "V0 B"
+        },
+        {
+          "id": "NOR2_PIN_Y",
+          "layer": "PIN",
+          "x": 84.0,
+          "y": 49.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "Y",
+          "label": "PIN Y"
+        },
+        {
+          "id": "NOR2_PIN_A",
+          "layer": "PIN",
+          "x": 24.0,
+          "y": 71.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "A",
+          "label": "PIN A"
+        },
+        {
+          "id": "NOR2_PIN_B",
+          "layer": "PIN",
+          "x": 114.0,
+          "y": 71.5,
+          "w": 12.0,
+          "h": 11.0,
+          "net": "B",
+          "label": "PIN B"
+        },
+        {
+          "id": "NOR2_PIN_VDD",
+          "layer": "PIN",
+          "x": 61.5,
+          "y": 1.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VDD",
+          "label": "PIN VDD"
+        },
+        {
+          "id": "NOR2_PIN_VSS",
+          "layer": "PIN",
+          "x": 61.5,
+          "y": 125.0,
+          "w": 12.0,
+          "h": 6.0,
+          "net": "VSS",
+          "label": "PIN VSS"
+        }
+      ],
+      "net_connectivity_summary": {
+        "VDD": "Top Ru BPR -> VBPR(SD0) -> Series pFET_A source MOL_SD(SD0)",
+        "VSS": "Bottom Ru BPR -> VBPR(SD0) & VBPR(SD2) -> Parallel nFET_A(SD0-SD1) & nFET_B(SD2-SD1) sources",
+        "INT": "Local pFET epitaxial/MOL_SD node at SD1 connecting pFET_A drain to pFET_B source (no M0 needed)",
+        "A": "M0(T3, x=20..54) + V0(x=30) -> VG_A(x=45) -> Gate_A",
+        "B": "M0(T3, x=80..127) + V0(x=120) -> VG_B(x=90) -> Gate_B",
+        "Y": "nFET shared drain MOL_SD(SD1) -> VD_Y_N(T2) & pFET_B drain MOL_SD(SD2) -> VD_Y_P(T2), bridged by horizontal M0(T2, x=58..122) + V0(x=90)"
+      }
+    }
+  },
+  "dtco_ppa_tradeoff": {
+    "baseline_corner": {
+      "width_flavor": "Nominal",
+      "w_ns_nm": 25.0,
+      "vt_flavor": "SVT",
+      "Vdd_V": 0.7,
+      "inv_fo4_delay_ps": 13.29,
+      "cell_area_um2_inv_x1": 0.01188,
+      "cell_area_um2_nand2_x1": 0.01782,
+      "note_ko": "모든 12개 Width×Vt 조합은 동일한 6T(132nm) 셀 높이와 CPP(45nm) 내에서 나노시트 폭만 연속 변조하므로 셀 면적 증가가 0%입니다.",
+      "inv_fo4_delay_exact_ps": 13.291,
+      "c_load_fo4_fF": 1.79,
+      "c_total_switched_fF": 2.12,
+      "spice_sync_basis": "Synchronized with spice_spec.json INV_X1 FO4 (t_pd_avg=13.291 ps, C_load_FO4=1.79 fF [4*0.310 + C_wire 0.550], C_total_switched=2.12 fF [C_self 0.330 + 1.79]) and RO15 width_vt_matrix at Vdd=0.70V, W_ns=25nm, SVT"
+    },
+    "multi_width_multi_vt_table": [
+      {
+        "width_flavor": "Narrow",
+        "w_ns_nm": 13.0,
+        "vt_flavor": "HVT",
+        "vth_n_V": 0.33,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 108.0,
+        "weff_rounded_nm": 100.27,
+        "delay_norm": 1.499,
+        "inv_fo4_delay_ps": 19.92,
+        "dynamic_power_norm": 0.679,
+        "leakage_power_norm": 0.036,
+        "edp_norm": 1.018,
+        "recommended_use_case_ko": "초저누설 비임계 경로, Always-On 도메인 및 대기전력 최소화 블록"
+      },
+      {
+        "width_flavor": "Narrow",
+        "w_ns_nm": 13.0,
+        "vt_flavor": "SVT",
+        "vth_n_V": 0.25,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 108.0,
+        "weff_rounded_nm": 100.27,
+        "delay_norm": 1.158,
+        "inv_fo4_delay_ps": 15.39,
+        "dynamic_power_norm": 0.686,
+        "leakage_power_norm": 0.6,
+        "edp_norm": 0.794,
+        "recommended_use_case_ko": "저전력 일반 논리 경로 (동적에너지 ~31% 절감, 최적 EDP 구간)"
+      },
+      {
+        "width_flavor": "Narrow",
+        "w_ns_nm": 13.0,
+        "vt_flavor": "LVT",
+        "vth_n_V": 0.195,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 108.0,
+        "weff_rounded_nm": 100.27,
+        "delay_norm": 0.994,
+        "inv_fo4_delay_ps": 13.21,
+        "dynamic_power_norm": 0.691,
+        "leakage_power_norm": 4.148,
+        "edp_norm": 0.687,
+        "recommended_use_case_ko": "면적·동적전력 제약이 큰 중속 데이터패스 (우수한 EDP, 고부하 회피)"
+      },
+      {
+        "width_flavor": "Narrow",
+        "w_ns_nm": 13.0,
+        "vt_flavor": "ULVT",
+        "vth_n_V": 0.145,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 108.0,
+        "weff_rounded_nm": 100.27,
+        "delay_norm": 0.878,
+        "inv_fo4_delay_ps": 11.67,
+        "dynamic_power_norm": 0.695,
+        "leakage_power_norm": 24.055,
+        "edp_norm": 0.61,
+        "recommended_use_case_ko": "비권장 조합 (Wide SVT 대비 속도는 유사하나 누설전력 20배 과다)"
+      },
+      {
+        "width_flavor": "Nominal",
+        "w_ns_nm": 25.0,
+        "vt_flavor": "HVT",
+        "vth_n_V": 0.33,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 180.0,
+        "weff_rounded_nm": 172.27,
+        "delay_norm": 1.295,
+        "inv_fo4_delay_ps": 17.21,
+        "dynamic_power_norm": 0.99,
+        "leakage_power_norm": 0.06,
+        "edp_norm": 1.282,
+        "recommended_use_case_ko": "균형형 저누설 표준 경로, 대면적 제어 로직 및 SRAM 주변회로"
+      },
+      {
+        "width_flavor": "Nominal",
+        "w_ns_nm": 25.0,
+        "vt_flavor": "SVT",
+        "vth_n_V": 0.25,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 180.0,
+        "weff_rounded_nm": 172.27,
+        "delay_norm": 1.0,
+        "inv_fo4_delay_ps": 13.29,
+        "dynamic_power_norm": 1.0,
+        "leakage_power_norm": 1.0,
+        "edp_norm": 1.0,
+        "recommended_use_case_ko": "표준 기준 셀(Baseline, FO4=13.29 ps) — 범용 합성 및 PPA 균형 최적화"
+      },
+      {
+        "width_flavor": "Nominal",
+        "w_ns_nm": 25.0,
+        "vt_flavor": "LVT",
+        "vth_n_V": 0.195,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 180.0,
+        "weff_rounded_nm": 172.27,
+        "delay_norm": 0.859,
+        "inv_fo4_delay_ps": 11.42,
+        "dynamic_power_norm": 1.007,
+        "leakage_power_norm": 6.913,
+        "edp_norm": 0.865,
+        "recommended_use_case_ko": "고성능 핵심 로직 및 타이밍 클로저 주력 셀 (우수한 EDP)"
+      },
+      {
+        "width_flavor": "Nominal",
+        "w_ns_nm": 25.0,
+        "vt_flavor": "ULVT",
+        "vth_n_V": 0.145,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 180.0,
+        "weff_rounded_nm": 172.27,
+        "delay_norm": 0.758,
+        "inv_fo4_delay_ps": 10.07,
+        "dynamic_power_norm": 1.013,
+        "leakage_power_norm": 40.092,
+        "edp_norm": 0.768,
+        "recommended_use_case_ko": "고주파 파이프라인 임계 경로 (누설전력 관리 필수)"
+      },
+      {
+        "width_flavor": "Wide",
+        "w_ns_nm": 31.0,
+        "vt_flavor": "HVT",
+        "vth_n_V": 0.33,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 216.0,
+        "weff_rounded_nm": 208.27,
+        "delay_norm": 1.241,
+        "inv_fo4_delay_ps": 16.49,
+        "dynamic_power_norm": 1.145,
+        "leakage_power_norm": 0.072,
+        "edp_norm": 1.421,
+        "recommended_use_case_ko": "저누설 고구동 버퍼·클럭 트리 (누설 억제 + 부하 구동력 확보)"
+      },
+      {
+        "width_flavor": "Wide",
+        "w_ns_nm": 31.0,
+        "vt_flavor": "SVT",
+        "vth_n_V": 0.25,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 216.0,
+        "weff_rounded_nm": 208.27,
+        "delay_norm": 0.958,
+        "inv_fo4_delay_ps": 12.73,
+        "dynamic_power_norm": 1.157,
+        "leakage_power_norm": 1.2,
+        "edp_norm": 1.108,
+        "recommended_use_case_ko": "고부하 배선 구동 및 저누설 고속 경로 (Narrow LVT 대비 ~3.5배 낮은 누설)"
+      },
+      {
+        "width_flavor": "Wide",
+        "w_ns_nm": 31.0,
+        "vt_flavor": "LVT",
+        "vth_n_V": 0.195,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 216.0,
+        "weff_rounded_nm": 208.27,
+        "delay_norm": 0.823,
+        "inv_fo4_delay_ps": 10.94,
+        "dynamic_power_norm": 1.165,
+        "leakage_power_norm": 8.296,
+        "edp_norm": 0.959,
+        "recommended_use_case_ko": "고속 임계 경로·클럭 드라이버·고팬아웃 셀 (면적 증가 0%)"
+      },
+      {
+        "width_flavor": "Wide",
+        "w_ns_nm": 31.0,
+        "vt_flavor": "ULVT",
+        "vth_n_V": 0.145,
+        "cell_area_um2": 0.01188,
+        "area_overhead_pct": 0.0,
+        "weff_rect_nm": 216.0,
+        "weff_rounded_nm": 208.27,
+        "delay_norm": 0.727,
+        "inv_fo4_delay_ps": 9.66,
+        "dynamic_power_norm": 1.172,
+        "leakage_power_norm": 48.11,
+        "edp_norm": 0.852,
+        "recommended_use_case_ko": "최고 주파수 극임계 경로(Top 1-3% 타이밍 경로) 전용"
+      }
+    ],
+    "track_scaling_comparison": [
+      {
+        "architecture_id": "FINFET_7P5T_FSPDN",
+        "label_ko": "7.5T FinFET (전면 PDN 기준)",
+        "label_en": "7.5T FinFET (Frontside PDN Baseline)",
+        "reference": "3nm/5nm-class FinFET Standard Cell (2-Fin)",
+        "track_count": 7.5,
+        "m0_pitch_nm": 24.0,
+        "cpp_nm": 48.0,
+        "cell_height_nm": 180.0,
+        "total_m0_tracks": 7.5,
+        "usable_signal_m0_tracks": 5,
+        "pdn_architecture": "Frontside PDN (FSPDN on M0/M1)",
+        "w_eff_max_nm": 184.0,
+        "width_modulation_mode": "Discrete Fin Quantization (1-Fin / 2-Fin)",
+        "inv_x1_area_um2": 0.01728,
+        "block_area_norm": 1.0,
+        "ir_drop_mv": 52.5,
+        "ir_drop_pct_vdd": 7.5,
+        "routing_congestion_ko": "높음 (전면 VDD/VSS 레일이 M0/M1 트랙의 ~33% 점유)"
+      },
+      {
+        "architecture_id": "GAA_6T_BPR_BSPDN",
+        "label_ko": "6T GAA + Ru BPR/BSPDN (GT2N 2nm 기준)",
+        "label_en": "6T GAA + Ru BPR/BSPDN (GT2N 2nm Baseline)",
+        "reference": "GT2N Open-Source 2nm PDK / Intel 18A (PowerVia BSPDN) / TSMC A16 (Super Power Rail BSPDN); cf. TSMC N2 (FSPDN + NanoFlex)",
+        "track_count": 6.0,
+        "m0_pitch_nm": 22.0,
+        "cpp_nm": 45.0,
+        "cell_height_nm": 132.0,
+        "total_m0_tracks": 6,
+        "usable_signal_m0_tracks": 6,
+        "pdn_architecture": "Ru Buried Power Rail (BPR) + Backside PDN (BM1/BM2)",
+        "w_eff_max_nm": 216.0,
+        "width_modulation_mode": "Continuous Nanosheet Width (13nm-31nm, Area-Neutral)",
+        "inv_x1_area_um2": 0.01188,
+        "block_area_norm": 0.69,
+        "ir_drop_mv": 12.6,
+        "ir_drop_pct_vdd": 1.8,
+        "routing_congestion_ko": "낮음 (BPR/BSPDN으로 전면 M0 6트랙 전체를 신호 라우팅에 활용)",
+        "ir_drop_reduction_pct_vs_fspdn": 76.0
+      },
+      {
+        "architecture_id": "GAA_5T_BSPDN_IMEC",
+        "label_ko": "5T GAA + 직접 후면 콘택트 BSPDN (IMEC DTCO)",
+        "label_en": "5T GAA + Direct Backside Contact BSPDN (IMEC DTCO)",
+        "reference": "IMEC 5T 2nm/A14 Aggressive DTCO Roadmap",
+        "track_count": 5.0,
+        "m0_pitch_nm": 22.0,
+        "cpp_nm": 42.0,
+        "cell_height_nm": 110.0,
+        "total_m0_tracks": 5,
+        "usable_signal_m0_tracks": 5,
+        "pdn_architecture": "Direct Backside S/D Contact (BSC) + BSPDN",
+        "w_eff_max_nm": 144.0,
+        "width_modulation_mode": "Constrained Nanosheet Width (12nm-19nm max)",
+        "inv_x1_area_um2": 0.00924,
+        "block_area_norm": 0.56,
+        "ir_drop_mv": 9.8,
+        "ir_drop_pct_vdd": 1.4,
+        "routing_congestion_ko": "중간~높음 (셀 면적 44% 축소 달성, 단 5T 핀 액세스 및 P-N 갭 제약 심화)",
+        "ir_drop_reduction_pct_vs_fspdn": 81.3
+      }
+    ]
+  }
+}

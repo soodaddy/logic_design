@@ -1,0 +1,1336 @@
+{
+  "metadata": {
+    "document_id": "GAA-2NM-PROCESS-SPEC-001",
+    "title_ko": "2nm급 GAA Nanosheet 로직 공정 명세서 (Process Specification)",
+    "title_en": "2nm-Class GAA Nanosheet Logic Process Specification",
+    "version": "1.0.0",
+    "author_agent": "logic-process-agent",
+    "node_class": "2nm-class GAA Nanosheet (3-Stack Horizontal MBCFET/RibbonFET Architecture)",
+    "aligned_baseline_file": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/docs/reference_baseline.json",
+    "public_references": [
+      {
+        "id": "GT2N",
+        "name": "GT2N Open-Source 2nm Nanosheet PDK",
+        "institution": "Georgia Institute of Technology (Naeemi Research Group) / SiliconCompiler lambdapdk",
+        "publication": "D. Jang et al., 'GT2N: An Open-Source 2nm Nanosheet PDK Enabling Multi-Width/VT Benchmarking', IEEE ISCAS",
+        "process_relevance_ko": "3단 수평 Si 나노시트 GAAFET, 다중 폭(13~31nm, 10종) 및 다중 Vt(HVT/SVT/LVT/ULVT/ELVT), 6T 표준셀(높이 132nm), Wrap-Around Contact(WAC), Ru BPR 및 BSPDN(BM1/BM2) 기준 정합"
+      },
+      {
+        "id": "IRDS-2023",
+        "name": "IEEE IRDS More Moore 2nm Node",
+        "institution": "IEEE International Roadmap for Devices and Systems",
+        "process_relevance_ko": "Lg=12nm, CPP=45nm, T_si=5nm, EOT=0.85nm, Vdd=0.70V, SS~65 mV/dec, DIBL~25-35 mV/V 목표 기준"
+      },
+      {
+        "id": "IBM-2NM",
+        "name": "IBM 2nm Nanosheet Technology",
+        "institution": "IBM Research (VLSI / IEDM)",
+        "process_relevance_ko": "3단 Si 나노시트(T_si=5nm, Lg=12nm, CPP~44-45nm), 하부 유전체 절연(BDI)을 통한 서브-핀 펀치스루 누설 차단, SiOCN 내부 스페이서 및 다이폴 기반 다중 Vt WFM 공정"
+      },
+      {
+        "id": "FOUNDRY-GAA",
+        "name": "Commercial GAA Industry Benchmarks (Samsung 3GAE/3GAP, Intel 18A, TSMC N2, IMEC 2nm DTCO)",
+        "institution": "Samsung Foundry / Intel Foundry / TSMC / imec",
+        "process_relevance_ko": "Samsung MBCFET 연속 나노시트 폭 변조, Intel 18A RibbonFET + PowerVia(BSPDN), TSMC N2(FSPDN + NanoFlex 다중 폭 셀 최적화, 후면 전원 Super Power Rail은 TSMC A16 적용), imec 2nm BPR/nTSV 6T DTCO 벤치마크 반영"
+      }
+    ],
+    "cross_section_layer_schema": {
+      "description_ko": "1단계부터 10단계까지 GAA Nanosheet 단면(Gate-Cut X-Z 채널 방향 및 Fin-Cut Y-Z 단면)이 점진적으로 구축되도록 정의한 16개 표준 레이어 상태 키",
+      "layer_keys": {
+        "si_substrate": ["intact", "thinned_bspdn"],
+        "superlattice_sige": ["blanket", "patterned", "recessed", "indented", "released_removed"],
+        "si_nanosheets": ["blanket", "patterned", "recessed_edges", "suspended_rounded"],
+        "sti_oxide": ["none", "filled_recessed"],
+        "bdi_layer": ["sacrificial_high_ge", "formed_dielectric"],
+        "dummy_gate": ["none", "patterned", "removed_trench", "replaced_rmg"],
+        "outer_spacer": ["none", "formed"],
+        "sd_recess": ["none", "etched", "filled_epi"],
+        "inner_spacer_siocn": ["none", "formed"],
+        "sd_epi": ["none", "grown_doped", "contacted_silicided"],
+        "channel_released": [false, true],
+        "highk_il": ["none", "conformal_all_around"],
+        "wfm_rmg_metal": ["none", "filled_multi_vt"],
+        "mol_wac": ["none", "formed_wrap_around"],
+        "ru_bpr": ["none", "buried_active"],
+        "bspdn_bm1": ["none", "connected_ntsv_bm1"]
+      }
+    }
+  },
+  "baseline_geometry_nm": {
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "N_sheet": 3,
+    "Lg": 12.0,
+    "W_ns_nominal": 25.0,
+    "W_ns_range": [13.0, 40.0],
+    "T_si": 5.0,
+    "T_si_range": [4.0, 7.0],
+    "T_sus": 10.0,
+    "corner_radius_rc": 1.5,
+    "L_isp": 5.0,
+    "L_outer_spacer": 5.0,
+    "EOT": 0.85,
+    "T_IL_SiO2": 0.5,
+    "T_HK_HfO2": 1.5,
+    "BDI_thickness": 10.0,
+    "CPP": 45.0,
+    "M0_pitch": 22.0,
+    "M1_pitch": 30.0,
+    "track_count": 6,
+    "cell_height": 132.0,
+    "W_eff_rect_per_stack": 180.0,
+    "W_eff_rounded_per_stack": 172.27,
+    "derived_process_dimensions": {
+      "L_sd_window_nm": 23.0,
+      "L_sd_window_formula": "CPP (45.0) - Lg (12.0) - 2 * L_outer_spacer (10.0) = 23.0 nm",
+      "inter_sheet_metal_gap_nm": 6.0,
+      "inter_sheet_metal_gap_formula": "T_sus (10.0) - 2 * (T_IL_SiO2 (0.5) + T_HK_HfO2 (1.5)) = 6.0 nm",
+      "total_active_stack_height_nm": 55.0,
+      "total_active_stack_height_formula": "BDI (10.0) + 3 * T_sus (30.0) + 3 * T_si (15.0) = 55.0 nm",
+      "W_eff_rect_formula": "N_sheet * 2 * (W_ns + T_si) = 3 * 2 * (25.0 + 5.0) = 180.0 nm",
+      "W_eff_rounded_formula": "N_sheet * (2 * (W_ns + T_si) - (8 - 2*pi) * r_c) = 3 * (60.0 - 2.5752) = 172.27 nm",
+      "cell_height_formula": "track_count (6) * M0_pitch (22.0) = 132.0 nm"
+    },
+    "canonical_electrical_targets": {
+      "Vdd_nominal_V": 0.70,
+      "Vdd_range_V": [0.50, 0.85],
+      "Vth_n_SVT_V": 0.25,
+      "Vth_p_SVT_V": -0.25,
+      "Vt_flavors_delta_mV": {
+        "HVT": 80,
+        "SVT": 0,
+        "LVT": -55,
+        "ULVT": -105
+      },
+      "SS_target_mV_dec": 65.5,
+      "DIBL_target_mV_V": 28.0,
+      "Ion_n_per_Weff_uA_um": 780.0,
+      "Ion_p_per_Weff_uA_um": 720.0,
+      "Ioff_SVT_per_Weff_nA_um": 1.5
+    }
+  },
+  "process_flow": [
+    {
+      "step_id": 1,
+      "code": "FEOL-01",
+      "title_ko": "Si/SiGe 초격자 에피택시 (Superlattice Epitaxy)",
+      "title_en": "Si/SiGe Superlattice Epitaxy",
+      "module": "FEOL",
+      "summary_ko": "(100) 단결정 실리콘 기판 위에 하부 BDI 형성용 고농도 Ge 희생층(Si0.45Ge0.55, 10nm)을 먼저 성장시킨 뒤, 3단 수평 나노시트 채널을 구성할 3쌍의 Si0.7Ge0.3 희생층(T_sus=10nm)과 무도핑 Si 채널층(T_si=5nm)을 원자층 수준의 평탄도로 교번 에피택시(Alternating Epitaxy) 성장시키는 공정입니다. 전체 2nm GAA 소자의 채널 두께(T_si)와 시트 간 수직 간격(T_sus)이 이 단계에서 물리적으로 결정됩니다.",
+      "key_materials": [
+        {
+          "name_ko": "단결정 실리콘 기판",
+          "formula": "Si (100) Substrate",
+          "role_ko": "초격자 에피택시 결정 시드 및 기계적 지지 기판",
+          "spec": "p-type 저도핑 300mm 웨이퍼, 표면 거칠기 Ra < 0.1 nm"
+        },
+        {
+          "name_ko": "하부 BDI용 고농도 SiGe 희생층",
+          "formula": "Si0.45Ge0.55",
+          "role_ko": "Step 3에서 최하단 선택 식각 후 BDI 유전체로 치환되는 하부 희생층",
+          "spec": "두께 10.0 nm, Ge 분율 55% (Si0.7Ge0.3 대비 높은 식각 선택비 확보)"
+        },
+        {
+          "name_ko": "시트 간 SiGe 희생층",
+          "formula": "Si0.7Ge0.3",
+          "role_ko": "Si 나노시트 간 수직 이격 및 추후 RMG 게이트 충전 공간 정의",
+          "spec": "3층, 각 두께 T_sus = 10.0 nm (±0.4 nm), Ge 분율 30% (±1%)"
+        },
+        {
+          "name_ko": "무도핑 Si 나노시트 채널층",
+          "formula": "Undoped Si",
+          "role_ko": "3단 수평 GAA 전류 채널(상하좌우 360도 게이트 제어)",
+          "spec": "3층, 각 두께 T_si = 5.0 nm (±0.25 nm, 허용 설계 범위 4.0~7.0 nm)"
+        }
+      ],
+      "target_dimensions_nm": {
+        "N_sheet": 3,
+        "T_si": 5.0,
+        "T_si_tolerance_3sigma": 0.25,
+        "T_sus": 10.0,
+        "T_sus_tolerance_3sigma": 0.4,
+        "BDI_sacrificial_thickness": 10.0,
+        "total_superlattice_height": 55.0,
+        "interface_abruptness_nm": 0.4
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "저압 화학기상증착 에피택시 장비 (RP-CVD Epitaxy Reactor, 예: Applied Materials Centura RP Epi / ASM Intrepid)",
+        "method_ko": "In-situ H2 프리베이크 세정 후 550~620°C 저온 RP-CVD 연속 교번 에피택시 성장 (전구체: SiH4/Si2H6 + GeH4 + H2 캐리어)",
+        "temperature_C": "550 ~ 620 (Ge 상호확산 억제를 위한 저온 공정)",
+        "metrology_ko": "고분해능 X선 회절(HR-XRD), 분광 엘립소메트리(SE), 투과전자현미경(TEM) 기반 두께/Ge 조성/격자 변형률 모니터링"
+      },
+      "process_risks": [
+        {
+          "name_ko": "Si/SiGe 계면 Ge 상호확산 (Ge Interdiffusion)",
+          "name_en": "Si/SiGe Interface Ge Interdiffusion",
+          "severity": "High",
+          "mechanism_ko": "에피 성장 및 후속 열공정(Thermal Budget) 중 Si0.7Ge0.3 층의 Ge 원자가 인접 5nm Si 채널로 확산되어 계면이 완만해지고, 채널 릴리즈 시 의도치 않은 Si 시트 박막화 및 표면 거칠기를 유발합니다.",
+          "mitigation_ko": "580°C 이하 저온 RP-CVD 성장 조건 최적화, 전구체 전환 시 퍼지(Purge) 단계 정밀 제어, 후속 FEOL 공정 전반의 누적 열예산(Thermal Budget) 최소화."
+        },
+        {
+          "name_ko": "임계 두께 초과에 따른 변형 이완 및 전위 결함",
+          "name_en": "Strain Relaxation & Misfit Dislocation",
+          "severity": "High",
+          "mechanism_ko": "SiGe(30% 및 하부 55% Ge)의 격자 부정합(Lattice Mismatch)으로 인해 누적 변형 에너지가 임계 두께(Matthews-Blakeslee Critical Thickness)를 초과하면 부정합 전위(Misfit Dislocation) 및 관통 전위(Threading Dislocation)가 발생합니다.",
+          "mitigation_ko": "하부 고농도 Si0.45Ge0.55 층 두께를 10nm 이내로 제한하고, Ge 농도 경사(Grading) 없는 저온 준안정(Metastable) 에피 성장으로 탄성 변형 상태를 유지."
+        },
+        {
+          "name_ko": "웨이퍼 내 나노시트 두께(T_si) 불균일도",
+          "name_en": "Within-Wafer T_si Non-Uniformity",
+          "severity": "Medium",
+          "mechanism_ko": "T_si=5.0nm 영역에서는 양자 구속 효과(Quantum Confinement)로 인해 불과 ±0.3nm의 두께 편차만으로도 밴드갭과 문턱전압(Vth)이 크게 변동합니다.",
+          "mitigation_ko": "멀티존 히터 및 가스 분배 제어 기반 RP-CVD 균일도 1% 미만 관리, 인라인 HR-XRD/OCD 피드백 루프 적용."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "T_si=5.0nm 정밀 제어는 양자 구속 에너지 준위와 전계 제어 능력(SS~65.5 mV/dec, DIBL~28 mV/V)을 결정하며, 계면 평탄도는 표면 거칠기 산란(Surface Roughness Scattering)을 줄여 전자/정공 유효 이동도를 보존합니다.",
+        "spice_parasitics": "T_si 및 T_sus 산포는 유효 채널폭(W_eff=180nm 사각 / 172.27nm 라운딩)과 게이트 정전용량(Cgg), 문턱전압 산포(σ_Vth)에 직접 반영됩니다.",
+        "ppa_effect": "균일한 3단 초격자 구현 시 FinFET 대비 동일 풋프린트(W_ns=25nm)에서 유효 구동폭이 극대화되어 고성능(Iso-power +10~15%) 및 저전압(Vdd=0.70V) 동작 기반을 확보합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "blanket",
+        "si_nanosheets": "blanket",
+        "sti_oxide": "none",
+        "bdi_layer": "sacrificial_high_ge",
+        "dummy_gate": "none",
+        "outer_spacer": "none",
+        "sd_recess": "none",
+        "inner_spacer_siocn": "none",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["si_substrate", "superlattice_sige", "si_nanosheets", "bdi_layer"]
+    },
+    {
+      "step_id": 2,
+      "code": "FEOL-02",
+      "title_ko": "활성 스택 패터닝 및 소자 분리 (Active Stack Patterning & STI)",
+      "title_en": "Active Stack Patterning & Shallow Trench Isolation (STI)",
+      "module": "FEOL",
+      "summary_ko": "EUV 리소그래피와 자기정렬 다중 패터닝(SADP/SAQP) 또는 EUV 단일 노광을 활용해 Si/SiGe 초격자를 수직 핀/나노시트 스택 형태(명목 나노시트 폭 W_ns=25nm, 다중 폭 범위 13~40nm)로 이방성 식각하고, 인접 소자 간 전기적 격리를 위한 STI(Shallow Trench Isolation) 산화막을 매립·평탄화(CMP) 후 활성 영역 높이까지 리세스하는 공정입니다.",
+      "key_materials": [
+        {
+          "name_ko": "하드마스크 스택",
+          "formula": "SiN / SiO2 / SOC (Spin-On Carbon)",
+          "role_ko": "EUV 레지스트 패턴을 고종횡비 초격자 스택으로 전사하는 식각 마스크",
+          "spec": "SiN 패드 15~25 nm, LWR < 1.5 nm"
+        },
+        {
+          "name_ko": "STI 절연 산화막",
+          "formula": "FCVD SiO2 (Flowable CVD Oxide)",
+          "role_ko": "인접 nFET/pFET 활성 스택 간 전기적 분리 및 6T 셀(높이 132nm) 활성 영역 정의",
+          "spec": "보이드 없는 갭필(Gap-fill), 유전율 k ~ 3.9, 스팀 어닐 치밀화"
+        },
+        {
+          "name_ko": "STI 라이너",
+          "formula": "Thermal/ALD SiO2 + SiN Liner",
+          "role_ko": "초격자 측벽 산화 방지 및 STI 응력 완충",
+          "spec": "두께 2~3 nm"
+        }
+      ],
+      "target_dimensions_nm": {
+        "W_ns_nominal": 25.0,
+        "W_ns_range_min": 13.0,
+        "W_ns_range_max": 40.0,
+        "active_stack_height": 55.0,
+        "cell_height": 132.0,
+        "track_count": 6,
+        "sidewall_angle_deg": 89.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "EUV 리소그래피 스캐너(ASML NXE:3600D/3800E, NA 0.33), ICP 유도결합 플라즈마 건식 식각기, FCVD 증착기, CMP 평탄화 장비",
+        "method_ko": "EUV 다중 폭 활성 마스크 패터닝 -> Cl2/HBr/O2 기반 Si/SiGe 동일 식각률(1:1) 이방성 건식 식각 -> FCVD SiO2 갭필 및 CMP -> 희석 HF(dHF) 기반 STI 산화막 리세스",
+        "temperature_C": "식각 40~80 / FCVD 치밀화 어닐 450~550 (저온 Ge 확산 억제)",
+        "metrology_ko": "CD-SEM, 광학 임계치수 측정(OCD), 단면 TEM을 통한 W_ns 프로파일, 테이퍼 각도 및 STI 리세스 깊이 검사"
+      },
+      "process_risks": [
+        {
+          "name_ko": "Si/SiGe 식각률 차이로 인한 측벽 노칭 및 테이퍼 불균일",
+          "name_en": "Sidewall Notching & Profile Taper Non-Uniformity",
+          "severity": "High",
+          "mechanism_ko": "건식 식각 시 Si0.7Ge0.3의 식각 속도가 Si보다 빠르면 초격자 측벽에 물결 모양의 노칭(Notching)이 형성되고, 상단 시트와 하단 시트의 폭(W_ns) 편차가 커져 3단 시트 간 전류 불균형을 초래합니다.",
+          "mitigation_ko": "HBr/Cl2/O2 패시베이션 가스 비율과 바이어스 전력을 정밀 제어해 Si:SiGe 식각 선택비를 1:1에 수렴시키고, 89° 이상의 수직 측벽 확보."
+        },
+        {
+          "name_ko": "좁은 W_ns(13nm급) 스택 쓰러짐 및 LER/CDU 열화",
+          "name_en": "Narrow Stack Bending & LER/CDU Degradation",
+          "severity": "High",
+          "mechanism_ko": "GT2N 저전력 셀용 W_ns=13nm 스택은 높이가 55nm 이상으로 종횡비(AR > 4)가 높아 습식 세정 시 모세관력에 의한 패턴 쓰러짐(Collapse)과 EUV 포톤 샷 노이즈에 의한 선폭 거칠기(LWR) 위험이 존재합니다.",
+          "mitigation_ko": "초임계 CO2(Supercritical CO2) 건조 적용, 다중 폭(13~40nm) 패턴 밀도 보정(OPC/SMO) 및 저응력 FCVD 라이너 도입."
+        },
+        {
+          "name_ko": "STI 치밀화 어닐 중 Ge 확산 및 산화 유발 결함",
+          "name_en": "STI Anneal-Induced Ge Out-Diffusion",
+          "severity": "Medium",
+          "mechanism_ko": "기존 FinFET의 고온(800°C+) STI 스팀 어닐을 그대로 적용할 경우 SiGe 희생층의 Ge이 Si 채널로 급격히 확산되거나 측벽에서 Ge 응축(Condensation)이 발생합니다.",
+          "mitigation_ko": "저온 라디칼 산화 및 550°C 이하 저온 어닐 기반 FCVD 공정으로 열예산 대폭 절감."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "연속적인 나노시트 폭(W_ns: 13~40nm) 변조가 가능해져 FinFET의 이산적 핀 수(1-fin/2-fin) 양자화 한계를 돌파하며, 셀 내부 nFET/pFET 구동 전류 비율을 세밀하게 최적화할 수 있습니다.",
+        "spice_parasitics": "W_ns 편차(±1nm)는 유효폭 W_eff를 3단 기준 ±6nm 변화시켜 구동전류(Ion) 및 게이트 용량(Cgg)의 다이 내 산포(Variation)를 좌우합니다.",
+        "ppa_effect": "6T 셀 높이(132nm) 내에서 고구동(W_ns=31~40nm)과 저전력(W_ns=13~18nm) 셀을 유연하게 혼용(TSMC NanoFlex / Samsung MBCFET / GT2N Multi-Width)하여 블록 레벨 전력-성능 효율을 극대화합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE", "Design"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "patterned",
+        "si_nanosheets": "patterned",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "sacrificial_high_ge",
+        "dummy_gate": "none",
+        "outer_spacer": "none",
+        "sd_recess": "none",
+        "inner_spacer_siocn": "none",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["superlattice_sige", "si_nanosheets", "sti_oxide"]
+    },
+    {
+      "step_id": 3,
+      "code": "FEOL-03",
+      "title_ko": "하부 유전체 절연 / 펀치스루 방지 (BDI / Punchthrough Stop)",
+      "title_en": "Bottom Dielectric Isolation (BDI) / Punchthrough Stop",
+      "module": "FEOL",
+      "summary_ko": "활성 스택 최하단에 배치한 고농도 Ge 희생층(Si0.45Ge0.55, 두께 10nm)을 상부 Si0.7Ge0.3 층 대비 높은 선택비로 먼저 선택 식각하여 틈새를 형성한 뒤, SiN/SiO2 절연막을 원자층 증착(ALD)으로 완전 매립하여 두께 10.0nm의 하부 유전체 절연층(BDI)을 구축하는 공정입니다. IBM 2nm 기술의 핵심 모듈로, 최하단 기생 서브-핀(Sub-fin) 채널을 통한 펀치스루 누설 전류를 원천 차단합니다.",
+      "key_materials": [
+        {
+          "name_ko": "BDI 절연 유전체",
+          "formula": "ALD SiN / SiOCN / SiO2",
+          "role_ko": "3단 나노시트 및 S/D 에피 하부와 실리콘 기판 간 전기적·물리적 완전 절연",
+          "spec": "두께 BDI_thickness = 10.0 nm (±0.5 nm), 핀홀 프리(Pinhole-free) 컨포멀 ALD"
+        },
+        {
+          "name_ko": "기판 웰/PTS 도핑층 (보조)",
+          "formula": "B / P Well + Halo/PTS",
+          "role_ko": "기판 바이어스 안정화 및 BDI 하부 잔류 누설 경로 이중 억제",
+          "spec": "고농도 PTS 임플란트 대비 도핑 농도 대폭 완화 가능(기생 접합용량 감소)"
+        }
+      ],
+      "target_dimensions_nm": {
+        "BDI_thickness": 10.0,
+        "BDI_thickness_tolerance_3sigma": 0.5,
+        "W_ns_nominal": 25.0,
+        "etch_selectivity_Si45Ge55_to_Si70Ge30": 15.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "고선택비 등방성 건식/증기 식각 챔버(HCl 기상 또는 불소계 리모트 플라즈마), 열 ALD(Thermal ALD) 절연막 증착기",
+        "method_ko": "STI 리세스 후 최하단 Si0.45Ge0.55 층 노출 -> Si0.7Ge0.3 대비 15:1 이상 선택비로 하부 희생층만 완전 제거 -> ALD SiN/SiO2 절연막 핀치오프 매립 -> 측벽 잉여 절연막 등방성 에치백",
+        "temperature_C": "식각 300~450 (기상 HCl) 또는 <100 (리모트 플라즈마) / ALD SiN 450~550",
+        "metrology_ko": "단면 TEM/EDS(Ge 잔류 및 BDI 보이드 확인), 정전용량-전압(C-V) 측정"
+      },
+      "process_risks": [
+        {
+          "name_ko": "BDI 매립 보이드 및 하부 지지 붕괴",
+          "name_en": "BDI Void Formation & Stack Collapse",
+          "severity": "Critical",
+          "mechanism_ko": "하부 Si0.45Ge0.55 층을 제거한 순간 상부 3단 초격자 스택이 국부적으로 떠 있게 되며(특히 넓은 W_ns=40nm 구간), ALD 매립 시 중앙부에 심(Seam)이나 보이드가 형성되면 후속 식각액이 침투해 스택이 붕괴할 수 있습니다.",
+          "mitigation_ko": "더미 게이트/앵커 지지 구조 연계(IBM BDI 통합 방식: 더미 게이트 또는 STI 일부 지지 활용), 초저점착·고단차피복성 ALD SiN 레시피 적용."
+        },
+        {
+          "name_ko": "상부 Si0.7Ge0.3 희생층의 의도치 않은 부분 식각",
+          "name_en": "Unintended Etching of Upper Si0.7Ge0.3 Layers",
+          "severity": "High",
+          "mechanism_ko": "Si0.45Ge0.55와 Si0.7Ge0.3 간 식각 선택비가 불충분하면 상부 시트 간 SiGe 층의 측벽도 함께 침식되어 유효 나노시트 폭(W_ns) 및 후속 내부 스페이서 치수가 틀어집니다.",
+          "mitigation_ko": "Ge 조성 차이를 25%p 이상(55% vs 30%) 확보하고, Ge 농도에 지수적으로 민감한 기상 HCl 또는 NF3/NH3 저온 건식 식각 레시피 정밀 제어."
+        },
+        {
+          "name_ko": "하부 BDI에 의한 자가 발열(Self-Heating) 악화",
+          "name_en": "Increased Thermal Resistance & Self-Heating",
+          "severity": "Medium",
+          "mechanism_ko": "실리콘 기판과 S/D·채널 사이에 열전도도가 낮은 10nm 유전체(BDI)가 삽입되면 채널에서 발생한 줄 열(Joule Heat)이 기판으로 빠져나가는 경로가 차단됩니다.",
+          "mitigation_ko": "열전도도가 SiO2보다 우수한 SiN 기반 BDI 채택, Step 10의 Ru BPR 및 후면 금속(BSPDN)을 통한 추가 열방출 경로 설계(Thermal DTCO)."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "서브-핀 기생 트랜지스터와 S/D 하부 펀치스루 누설 전류를 2~3자릿수 이상 원천 차단하여 고농도 PTS(Punchthrough Stopper) 임플란트를 생략할 수 있으며, 이상적인 SS(~65.5 mV/dec) 및 저누설(Ioff~1.5 nA/μm)을 달성합니다.",
+        "spice_parasitics": "S/D 에피와 실리콘 기판 간 접합 정전용량(Cjsw/Cjb)이 대폭 감소하여 스위칭 부하 용량과 동적 소비전력을 절감합니다.",
+        "ppa_effect": "누설 전류 저감 및 기생 접합 용량 감소로 동일 성능 기준 전력 소모를 ~5~8% 절감하며, 후속 S/D 에피 성장 시 기판으로부터의 불필요한 도펀트 확산(Dopant Out-diffusion)을 차단해 단채널 효과(SCE) 마진을 확대합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "patterned",
+        "si_nanosheets": "patterned",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "none",
+        "outer_spacer": "none",
+        "sd_recess": "none",
+        "inner_spacer_siocn": "none",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["bdi_layer"]
+    },
+    {
+      "step_id": 4,
+      "code": "FEOL-04",
+      "title_ko": "더미 폴리 게이트 및 외부 스페이서 (Dummy Poly Gate & Outer Spacer)",
+      "title_en": "Dummy Poly Gate & Outer Spacer Formation",
+      "module": "FEOL",
+      "summary_ko": "CPP=45.0nm 피치로 비정질 실리콘(a-Si) 더미 게이트(Lg=12.0nm)를 패터닝하고, 그 양측벽에 저유전율 SiOCN/SiBCN 외부 스페이서(L_outer_spacer=5.0nm)를 증착 및 이방성 에치백하여 형성하는 공정입니다. 이 구조는 후속 S/D 리세스 식각과 내부 스페이서 정렬의 기준 골격 역할을 수행하며, 23.0nm의 S/D 에피 윈도우를 정의합니다.",
+      "key_materials": [
+        {
+          "name_ko": "더미 게이트 산화막",
+          "formula": "ALD SiO2",
+          "role_ko": "더미 폴리 식각 시 최상단 Si 나노시트 표면 보호용 식각 정지막",
+          "spec": "두께 1.5 ~ 2.0 nm"
+        },
+        {
+          "name_ko": "더미 폴리 게이트",
+          "formula": "a-Si / Poly-Si",
+          "role_ko": "RMG 치환 전 게이트 길이(Lg=12.0nm) 및 채널 영역 정의",
+          "spec": "Lg = 12.0 nm (±0.6 nm), 게이트 높이 ~70~85 nm, CPP = 45.0 nm"
+        },
+        {
+          "name_ko": "게이트 하드마스크 캡",
+          "formula": "SiN Hardmask",
+          "role_ko": "자기정렬 콘택(SAC) 및 더미 게이트 패턴 보호",
+          "spec": "두께 25 ~ 35 nm"
+        },
+        {
+          "name_ko": "저유전율 외부 스페이서",
+          "formula": "ALD SiOCN / SiBCN",
+          "role_ko": "게이트-S/D 콘택 간 절연 및 프린지 기생 정전용량(Cfringe) 억제",
+          "spec": "L_outer_spacer = 5.0 nm (±0.3 nm), 유전율 k ~ 4.5~5.0"
+        }
+      ],
+      "target_dimensions_nm": {
+        "Lg": 12.0,
+        "Lg_tolerance_3sigma": 0.6,
+        "L_outer_spacer": 5.0,
+        "L_outer_spacer_tolerance_3sigma": 0.3,
+        "CPP": 45.0,
+        "L_sd_window": 23.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "EUV 스캐너(0.33 NA, 45nm 피치 단일 노광 또는 SADP), 원자층 식각(ALE) 지원 ICP 에처, 저온 PE-ALD 스페이서 증착기",
+        "method_ko": "더미 SiO2 + a-Si 증착 및 CMP -> EUV 패터닝 및 고선택비 a-Si 이방성 건식 식각(더미 SiO2에서 정지) -> 저유전율 SiOCN ALD 컨포멀 증착 -> 플라즈마 이방성 에치백으로 양측벽 5.0nm 스페이서 형성",
+        "temperature_C": "a-Si 증착 520~560 / ALD SiOCN 350~450",
+        "metrology_ko": "CD-SEM, OCD, X-ray 광전자분광(XPS, SiOCN 조성 및 k-value 제어)"
+      },
+      "process_risks": [
+        {
+          "name_ko": "더미 게이트 LER/CDU에 따른 Lg 산포",
+          "name_en": "Gate Line-Edge Roughness & Lg CD Variation",
+          "severity": "High",
+          "mechanism_ko": "Lg=12.0nm 극미세 스케일에서는 EUV 레지스트 샷 노이즈로 인한 ±0.8nm 수준의 선폭 거칠기가 단채널 효과(DIBL) 및 누설전류(Ioff)의 지수적 증가로 직결됩니다.",
+          "mitigation_ko": "고선량 EUV 노광 + 금속 산화물 레지스트(MOR) 도입, ALE 기반 측벽 스무딩(Smoothing) 공정 적용."
+        },
+        {
+          "name_ko": "외부 스페이서 에치백 시 최상단 Si 시트 손상",
+          "name_en": "Top Si Sheet Erosion During Spacer Etchback",
+          "severity": "High",
+          "mechanism_ko": "SiOCN 외부 스페이서를 이방성 에치백하는 동안 S/D 영역의 최상단 Si 나노시트가 플라즈마에 노출되어 손상되거나 스페이서 하단 풋팅(Footing)이 발생하면 S/D 윈도우(23nm)가 축소됩니다.",
+          "mitigation_ko": "더미 산화막을 식각 정지층으로 활용하는 저에너지 ALE 기반 스페이서 에치백 적용."
+        },
+        {
+          "name_ko": "저유전율 스페이서의 습식 세정 내식성 저하",
+          "name_en": "Low-k Spacer Wet Etch Resistance Degradation",
+          "severity": "Medium",
+          "mechanism_ko": "유전율(k)을 낮추기 위해 SiOCN 내 탄소(C) 및 산소(O) 비율을 과도하게 높이면 후속 HF 세정 및 SiGe 릴리즈 공정에서 외부 스페이서가 박막화되어 게이트-콘택 단락(Short) 위험이 커집니다.",
+          "mitigation_ko": "Si-C-N 결합 밀도가 높은 SiBCN/SiOCN 조성 최적화(k~4.7, dHF 식각률 < 0.2 nm/min) 및 UV 경화."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "실효 게이트 길이(Lg=12nm)와 스페이서 폭(5nm)이 결정되어 후속 S/D 도펀트 확산 후 실효 채널 길이(L_eff) 및 오버랩/언더랩 특성을 좌우합니다.",
+        "spice_parasitics": "외부 스페이서의 유전율(k~4.5~5.0)과 두께(5.0nm)는 게이트 메탈과 S/D 콘택(WAC) 사이의 외측 프린지 정전용량(C_of)을 결정하며, k를 SiN(7.0) 대비 4.7로 낮추면 총 기생용량 C_para가 ~12% 감소합니다.",
+        "ppa_effect": "CPP=45nm 고밀도 스케일링을 유지하면서도 프린지 용량을 절감해 인버터/링오실레이터(RO) 스위칭 속도와 동적 소비전력(CV^2f)을 동시에 개선합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE", "Design"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "patterned",
+        "si_nanosheets": "patterned",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "patterned",
+        "outer_spacer": "formed",
+        "sd_recess": "none",
+        "inner_spacer_siocn": "none",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["dummy_gate", "outer_spacer"]
+    },
+    {
+      "step_id": 5,
+      "code": "FEOL-05",
+      "title_ko": "소스/드레인 리세스 식각 (S/D Recess Etch)",
+      "title_en": "Source/Drain Recess Etch",
+      "module": "FEOL",
+      "summary_ko": "더미 게이트와 5.0nm 외부 스페이서를 자기정렬 마스크로 사용하여 S/D 윈도우(L_sd=23.0nm) 영역의 Si/SiGe 초격자를 BDI 절연층 상단(깊이 ~45nm)까지 수직으로 식각 제거하는 공정입니다. 이 식각을 통해 3단 Si 나노시트와 3단 Si0.7Ge0.3 희생층의 단면이 S/D 트렌치 측벽에 수직으로 깨끗하게 노출됩니다.",
+      "key_materials": [
+        {
+          "name_ko": "식각 가스 조합",
+          "formula": "HBr / Cl2 / SF6 / O2 / Ar",
+          "role_ko": "Si와 Si0.7Ge0.3의 비선택적(1:1) 수직 이방성 식각 및 측벽 보호",
+          "spec": "Si:SiGe 식각비 1:1.0 (±0.05), BDI(SiN/SiO2) 대비 고선택비 (>15:1)"
+        },
+        {
+          "name_ko": "식각 정지층 (BDI)",
+          "formula": "ALD SiN / SiO2 (10 nm)",
+          "role_ko": "S/D 리세스 식각의 수직 종료점(Endpoint) 제공 및 기판 과식각 방지",
+          "spec": "과식각 손실 < 1.5 nm"
+        }
+      ],
+      "target_dimensions_nm": {
+        "L_sd_window": 23.0,
+        "recess_depth_to_BDI": 45.0,
+        "recess_depth_tolerance_3sigma": 1.5,
+        "sidewall_verticality_deg": 89.5,
+        "BDI_remaining_thickness_min": 8.5
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "펄스 플라즈마 ICP 건식 식각 장비(예: Lam Research Kiyo / Applied Materials Sym3) 및 OES(광학 발광 분광) 종료점 검출기",
+        "method_ko": "더미 게이트 캡 + 외부 스페이서 자기정렬 -> 멀티스텝 펄스 플라즈마 이방성 건식 식각(Si/SiGe 1:1 에칭) -> BDI 상단에서 OES 종료점 정지 -> 저손상 습식 세정으로 측벽 폴리머 제거",
+        "temperature_C": "30 ~ 60 (정밀 척 온도 제어)",
+        "metrology_ko": "인라인 OCD, 단면 TEM, 원자힘현미경(AFM)으로 리세스 깊이·바닥 잔류물·측벽 손상 검증"
+      },
+      "process_risks": [
+        {
+          "name_ko": "S/D 리세스 언더컷 및 측벽 테이퍼(V-shape) 프로파일",
+          "name_en": "S/D Recess Undercut & Tapered Profile",
+          "severity": "High",
+          "mechanism_ko": "23nm 좁은 트렌치에서 이온 셰도잉(Ion Shadowing)으로 인해 바닥으로 갈수록 좁아지는 테이퍼가 생기면 최하단 나노시트(Sheet #1)의 실효 채널 길이가 상단(Sheet #3)보다 길어져 3단 시트 간 Vth 및 Ion 불균형이 발생합니다.",
+          "mitigation_ko": "동기화 펄스 RF 바이어스와 가스 사이클링(Deposition-Etch Cycling)을 적용해 바닥까지 89.5° 수직 프로파일 확보."
+        },
+        {
+          "name_ko": "BDI 관통 과식각 (BDI Punchthrough Over-Etch)",
+          "name_en": "BDI Over-Etch & Substrate Exposure",
+          "severity": "High",
+          "mechanism_ko": "리세스 깊이 편차로 10nm BDI가 뚫려 하부 Si 기판이 노출되면, 후속 S/D 에피 성장 시 기판으로부터 원치 않는 결정 성장 및 하부 누설 경로가 다시 형성됩니다.",
+          "mitigation_ko": "SiGe 최하단 층 종료 신호를 감지하는 고감도 OES 종료점 검출과 소프트 랜딩(Soft-landing) 고선택비 식각 단계 분리 적용."
+        },
+        {
+          "name_ko": "노출된 Si 나노시트 단면 결정 손상",
+          "name_en": "Plasma Damage on Exposed Si Sheet Facets",
+          "severity": "Medium",
+          "mechanism_ko": "고에너지 이온 충격이 노출된 Si 나노시트 단면을 비정질화시키면 Step 7의 S/D 에피택시 성장 시 계면 결함 및 적층 결함(Stacking Fault)을 유발합니다.",
+          "mitigation_ko": "최종 리세스 단계에서 저바이어스 화학적 건식 식각 및 저손상 습식 클린(SC1/dHF)으로 손상층 1nm 미만 제거."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "3단 나노시트 각각의 채널 길이 균일성(Sheet-to-Sheet Lg Uniformity)과 BDI 절연 무결성을 결정하여 3단 채널이 동일한 문턱전압으로 동시 턴온되도록 보장합니다.",
+        "spice_parasitics": "리세스 폭(23nm)과 깊이는 후속 S/D 에피 체적과 콘택 접촉 면적을 결정하여 직렬 저항(Rsd)에 직접 영향을 미칩니다.",
+        "ppa_effect": "수직 프로파일 확보를 통해 3단 시트 간 전류 편차를 억제하고 유효 구동전류(Ieff)를 극대화합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "recessed",
+        "si_nanosheets": "recessed_edges",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "patterned",
+        "outer_spacer": "formed",
+        "sd_recess": "etched",
+        "inner_spacer_siocn": "none",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["sd_recess", "superlattice_sige", "si_nanosheets"]
+    },
+    {
+      "step_id": 6,
+      "code": "FEOL-06",
+      "title_ko": "SiGe 인덴트 식각 및 내부 스페이서 (SiGe Cavity Etch & SiOCN Inner Spacer)",
+      "title_en": "SiGe Cavity Etch & SiOCN Inner Spacer Formation",
+      "module": "FEOL",
+      "summary_ko": "GAA Nanosheet 공정에서 가장 독창적이고 난이도가 높은 핵심 모듈입니다. S/D 리세스 측벽에 노출된 Si0.7Ge0.3 희생층만 Si 나노시트 대비 높은 선택비로 측면으로 정확히 5.0nm(L_isp=5.0nm) 등방성 인덴트(Indent/Cavity) 식각하고, 형성된 5nm×10nm 미세 캐비티에 저유전율 SiOCN(k~4.5~5.0)을 ALD로 매립한 뒤 노출된 Si 나노시트 단면이 깨끗이 드러나도록 정밀 에치백하는 공정입니다.",
+      "key_materials": [
+        {
+          "name_ko": "SiGe 선택적 등방성 식각 화학",
+          "formula": "NF3 / NH3 / HCl / CF4 Remote Plasma 또는 ALE",
+          "role_ko": "Si 나노시트를 손상시키지 않고 Si0.7Ge0.3 희생층만 측면 5.0nm 정밀 식각",
+          "spec": "Si0.7Ge0.3 : Si 선택비 > 30:1, 측면 인덴트 정밀도 5.0 ± 0.4 nm"
+        },
+        {
+          "name_ko": "저유전율 내부 스페이서 유전체",
+          "formula": "ALD SiOCN (Low-k Inner Spacer)",
+          "role_ko": "추후 채워질 RMG 금속 게이트와 S/D 에피 사이의 전기적 단락 방지 및 기생 정전용량(Cgd/Cgs) 절감",
+          "spec": "L_isp = 5.0 nm, 높이 T_sus = 10.0 nm, 유전율 k ~ 4.5~5.0"
+        }
+      ],
+      "target_dimensions_nm": {
+        "L_isp": 5.0,
+        "L_isp_tolerance_3sigma": 0.4,
+        "cavity_height_T_sus": 10.0,
+        "inner_spacer_k_min": 4.5,
+        "inner_spacer_k_max": 5.0,
+        "effective_gate_length_Lg": 12.0,
+        "si_sheet_thinning_max": 0.2
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "등방성 원자층 식각(Isotropic ALE) 챔버(예: Lam Selis / TEL Certas), 고단차피복성 열 ALD SiOCN 증착기, 등방성 습식/건식 에치백 장비",
+        "method_ko": "자연산화막 제거(SiConi/dHF) -> Si0.7Ge0.3 5.0nm 측면 인덴트 식각(외부 스페이서 하단에 정렬) -> ALD SiOCN 컨포멀 증착으로 5nm×10nm 캐비티 핀치오프 충전 -> Si 나노시트 단면의 SiOCN을 완전 제거하는 정밀 에치백",
+        "temperature_C": "인덴트 식각 < 100 / ALD SiOCN 400~500",
+        "metrology_ko": "고분해능 STEM/EDS(인덴트 깊이 L_isp, 초승달 형상 곡률, 내부 보이드 유무), 산란계측(Scatterometry)"
+      },
+      "process_risks": [
+        {
+          "name_ko": "내부 스페이서 핀치오프 보이드 및 불완전 매립 (Inner Spacer Pinch-Off)",
+          "name_en": "Inner Spacer Pinch-Off & Void Formation",
+          "severity": "Critical",
+          "mechanism_ko": "높이 10nm·깊이 5nm의 캐비티 입구가 ALD 증착 중 먼저 닫혀버리는 핀치오프(Pinch-Off) 현상이 발생하면 내부 스페이서 중심부에 보이드(Seam/Void)가 남습니다. 후속 채널 릴리즈(Step 8) 시 식각 가스가 보이드를 관통하거나, RMG 금속(Step 9)이 침투해 게이트-S/D 단락(Short)을 유발합니다.",
+          "mitigation_ko": "표면 반응 포화도가 100%에 가까운 순수 열 ALD SiOCN 전구체 조합 채택, 캐비티 입구 형상을 미세하게 라운딩하는 사전 처리 및 ALD 증착-에치백(Dep-Etch) 멀티사이클 공정 적용."
+        },
+        {
+          "name_ko": "SiGe 인덴트 깊이(L_isp) 과다/부족 및 3단 간 편차",
+          "name_en": "SiGe Cavity Depth (L_isp) Non-Uniformity & Crescent Shape",
+          "severity": "Critical",
+          "mechanism_ko": "인덴트가 5.0nm보다 깊어지면(Over-indent) 실효 게이트 길이(Lg<12nm)가 축소되어 DIBL/누설이 급증하고, 5.0nm보다 얕으면(Under-indent) 게이트-S/D 중첩 정전용량(Cgd/Cgs)과 단락 위험이 급증합니다. 또한 등방성 식각 특성상 반달(Crescent) 모양으로 파여 채널 끝단 전계가 집중될 수 있습니다.",
+          "mitigation_ko": "자기제한적(Self-limiting) 등방성 ALE 사이클 수로 0.2nm 단위의 측면 깊이 정밀 제어, 상·중·하 3단 시트 간 로딩 효과(Loading Effect) 보정."
+        },
+        {
+          "name_ko": "Si 나노시트 단면 SiOCN 잔류물 (Epi Blockage)",
+          "name_en": "Residual SiOCN on Si Sheet Facets",
+          "severity": "High",
+          "mechanism_ko": "내부 스페이서 에치백이 불충분하여 5nm Si 나노시트 측벽 단면에 SiOCN 잔류물이 남으면, Step 7에서 S/D 에피택시 결정 시드가 차단되어 S/D-채널 간 개방(Open) 또는 고저항 불량이 발생합니다.",
+          "mitigation_ko": "SiOCN 에치백 완료 후 습식 dHF/열처리 프리클린을 통합하여 Si (110)/(100) 단면의 산화물/질화물 잔류물을 원자 수준으로 제거."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "내부 스페이서 길이(L_isp=5.0nm)는 RMG 메탈과 S/D 에피 사이의 물리적 이격 거리 및 최종 게이트 길이(Lg=12.0nm)를 정의하며, 외부 스페이서(5.0nm)와 수직 정렬되어 균일한 전계 분포를 형성합니다.",
+        "spice_parasitics": "내부 스페이서는 RMG 금속이 S/D 에피와 마주보는 면적(3단 × 10nm 높이 × 25nm 폭)에 직접 개재되므로, SiOCN 저유전율(k~4.5~5.0) 적용 시 SiN(k~7.0) 대비 내부 기생 용량(C_inner_fringe / Cgd)을 ~25~30% 절감할 수 있습니다.",
+        "ppa_effect": "기생 정전용량 절감으로 AC 스위칭 성능(+8~12%)과 동적 소비전력(-10%)을 획기적으로 개선하는 2nm GAA의 핵심 PPA 레버입니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "indented",
+        "si_nanosheets": "recessed_edges",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "patterned",
+        "outer_spacer": "formed",
+        "sd_recess": "etched",
+        "inner_spacer_siocn": "formed",
+        "sd_epi": "none",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["inner_spacer_siocn", "superlattice_sige"]
+    },
+    {
+      "step_id": 7,
+      "code": "FEOL-07",
+      "title_ko": "인시추 도핑 S/D 에피택시 및 채널 응력 엔지니어링 (In-situ Doped S/D Epi & Stress)",
+      "title_en": "In-situ Doped S/D Epitaxy (Si:P nFET / SiGe:B pFET) & Channel Stress",
+      "module": "FEOL",
+      "summary_ko": "BDI 상단의 S/D 트렌치 내에서 노출된 3단 Si 나노시트 단면을 결정 시드로 삼아, nFET에는 고농도 인(P)이 인시추 도핑된 Si:P 에피를, pFET에는 고농도 붕소(B)가 도핑된 Si0.5Ge0.5:B 에피를 선택적 에피택시(SEG)로 성장시키는 공정입니다. BDI가 하부 기판 성장을 차단하므로 오직 3단 Si 시트 측벽에서 수평으로 성장·병합되며, 채널에 단축 인장(nFET)/압축(pFET) 응력을 인가합니다.",
+      "key_materials": [
+        {
+          "name_ko": "nFET S/D 에피층",
+          "formula": "In-situ Doped Si:P (또는 SiC:P)",
+          "role_ko": "nFET 저저항 S/D 전극 형성 및 (100) 채널 단축 인장 응력(Tensile Stress) 유도",
+          "spec": "활성 P 농도 2×10^20 ~ 4×10^20 cm^-3, 접촉저항 ρ_c < 1×10^-9 Ω·cm^2 목표"
+        },
+        {
+          "name_ko": "pFET S/D 에피층",
+          "formula": "In-situ Doped Si0.5Ge0.5:B",
+          "role_ko": "pFET 저저항 S/D 전극 형성 및 채널 단축 압축 응력(Compressive Stress) 인가",
+          "spec": "Ge 45~55%, 활성 B 농도 3×10^20 ~ 6×10^20 cm^-3, 정공 이동도 향상"
+        },
+        {
+          "name_ko": "nFET/pFET 영역 보호 하드마스크",
+          "formula": "ALD SiN / SiO2 Mask",
+          "role_ko": "nFET 및 pFET 선택적 에피 성장 시 상대 영역 마스킹",
+          "spec": "두께 5~8 nm"
+        }
+      ],
+      "target_dimensions_nm": {
+        "L_sd_window": 23.0,
+        "sd_epi_height_above_BDI": 48.0,
+        "sd_epi_lateral_width": 29.0,
+        "dopant_abruptness_nm_dec": 2.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "선택적 에피택시 RP-CVD 장비(Cyclic Deposition-Etch, CDE 기능 탑재), 밀리초 레이저 스파이크 어닐(MSA/LSA) 장비",
+        "method_ko": "pFET 마스킹 후 nFET Si:P 선택 에피 성장(SiH4/DCS + PH3 + HCl CDE) -> 마스크 전환 후 pFET SiGe:B 선택 에피 성장(DCS + GeH4 + B2H6 + HCl CDE) -> 저열예산 밀리초 레이저 어닐(MSA)로 도펀트 초고활성화",
+        "temperature_C": "nFET Si:P 580~650 / pFET SiGe:B 520~600 / 레이저 어닐 ~1050 (수 ms)",
+        "metrology_ko": "TEM/EDX(병합 보이드 및 패싯 형상), 나노프로브/4-point 면저항, SIMS(도펀트 급준도)"
+      },
+      "process_risks": [
+        {
+          "name_ko": "3단 나노시트 병합 구간 에피 보이드 (S/D Epi Merge Void)",
+          "name_en": "S/D Epitaxy Merge Void & Facet Non-Uniformity",
+          "severity": "High",
+          "mechanism_ko": "BDI 위에는 실리콘 시드가 없어 3단 Si 시트 단면에서만 에피가 수평 성장·병합됩니다. SiOCN 내부 스페이서 부근에서 성장 전면(Facet)이 불균일하게 만나면 S/D 내부에 보이드가 생겨 기생 직렬저항(Rsd)이 급증합니다.",
+          "mitigation_ko": "저온 고과포화 조건과 HCl 선택 식각을 반복하는 CDE(Cyclic Deposition-Etch) 공정으로 패싯 성장 속도를 제어해 무결함 병합 유도."
+        },
+        {
+          "name_ko": "도펀트 과확산에 따른 실효 채널 길이 축소 및 단채널 효과 악화",
+          "name_en": "Dopant Out-Diffusion & Short-Channel Effect Degradation",
+          "severity": "High",
+          "mechanism_ko": "고농도 P/B 도펀트가 5nm 내부 스페이서 아래 Si 채널 내부로 과도하게 확산되면 L_eff가 12nm 미만으로 짧아져 DIBL과 오프 누설(Ioff)이 급증합니다.",
+          "mitigation_ko": "초저온 에피 성장 및 밀리초 레이저 스파이크 어닐(MSA)로 확산 거리를 2nm 이하로 억제하고, 경사 도핑 프로파일(저농도 시드층 + 고농도 메인 에피) 적용."
+        },
+        {
+          "name_ko": "인접 셀 간 S/D 에피 브리지 (Epi Bridging Short)",
+          "name_en": "Adjacent Cell S/D Epitaxy Bridging",
+          "severity": "Medium",
+          "mechanism_ko": "6T 셀(높이 132nm)에서 nFET과 pFET 활성 스택 간격이 매우 좁아, 측면 과성장이 일어나면 인접 S/D 간 전기적 단락(Bridge)이 발생합니다.",
+          "mitigation_ko": "절연 벽(Fin-cut/Active Wall) 또는 유전체 격벽을 이용한 측면 성장 구속(Confined Epi) 적용."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "SiGe:B pFET 에피는 (100) 표면이 지배적인 수평 나노시트 채널에 강한 단축 압축 응력을 인가하여 정공 이동도(FinFET (110) 측벽 대비 본래 불리한 (100) 표면의 정공 이동도 약점)를 보완하며, Ion_p=720 μA/μm 달성의 핵심 동력이 됩니다.",
+        "spice_parasitics": "활성 도펀트 농도와 급준 접합은 S/D 확장 저항(R_ext) 및 전체 외부 저항(Rsd)을 낮추어 포화 구동전류(Ion_n=780 μA/μm, Ion_p=720 μA/μm)를 직접 향상시킵니다.",
+        "ppa_effect": "nFET/pFET 구동전류 균형(n/p ratio ~ 1.08)을 맞추어 CMOS 로직 게이트의 상승/하강 지연 대칭성과 최고 동작 주파수를 개선합니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "indented",
+        "si_nanosheets": "recessed_edges",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "patterned",
+        "outer_spacer": "formed",
+        "sd_recess": "filled_epi",
+        "inner_spacer_siocn": "formed",
+        "sd_epi": "grown_doped",
+        "channel_released": false,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["sd_epi", "sd_recess"]
+    },
+    {
+      "step_id": 8,
+      "code": "FEOL-08",
+      "title_ko": "더미 게이트 제거 및 선택적 SiGe 채널 릴리즈 (Dummy Gate Removal & Channel Release)",
+      "title_en": "Dummy Gate Removal & Selective SiGe Channel Release",
+      "module": "FEOL",
+      "summary_ko": "층간절연막(ILD0) 증착 및 CMP 평탄화로 더미 폴리 게이트 상단을 노출시킨 뒤, 더미 a-Si 게이트와 더미 산화막을 제거하여 게이트 트렌치를 엽니다. 이어서 3단 Si 나노시트 사이에 남아 있는 Si0.7Ge0.3 희생층을 Si 대비 100:1 이상의 초고선택비 등방성 식각으로 완전 제거하여, 양단 S/D 에피에 지지된 3단 현수(Suspended) 실리콘 나노시트 채널을 최종 형성하는 공정입니다.",
+      "key_materials": [
+        {
+          "name_ko": "층간절연막 (ILD0)",
+          "formula": "FCVD SiO2 / SiN CESL",
+          "role_ko": "S/D 에피 보호 및 더미 게이트 제거 후 RMG 게이트 트렌치 지지",
+          "spec": "CMP 평탄화 후 더미 게이트 상단 균일 노출"
+        },
+        {
+          "name_ko": "더미 게이트 제거 화학",
+          "formula": "TMAH / NH4OH 습식 또는 HBr/Cl2 건식 식각",
+          "role_ko": "더미 a-Si 게이트 완전 제거(SiOCN 외부 스페이서 손상 최소화)",
+          "spec": "a-Si : SiO2/SiOCN 선택비 > 50:1"
+        },
+        {
+          "name_ko": "초고선택비 SiGe 채널 릴리즈 화학",
+          "formula": "NF3/NH3/H2 리모트 플라즈마 건식 식각 또는 과아세트산(PAA)/APM 습식 + 초임계 CO2 건조",
+          "role_ko": "Si0.7Ge0.3 희생층만 완전 제거하여 3단 Si 나노시트 사면(360도) 노출",
+          "spec": "Si0.7Ge0.3 : Si 선택비 > 100:1, Si 시트 손실 < 0.2 nm, 모서리 라운딩 r_c ~ 1.5 nm"
+        }
+      ],
+      "target_dimensions_nm": {
+        "N_sheet": 3,
+        "T_si": 5.0,
+        "W_ns_nominal": 25.0,
+        "T_sus_released_gap": 10.0,
+        "Lg_trench": 12.0,
+        "corner_radius_rc": 1.5,
+        "W_eff_rect_per_stack": 180.0,
+        "W_eff_rounded_per_stack": 172.27
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "등방성 건식 채널 릴리즈 챔버(Applied Materials Selectra / Lam Selis / TEL Certas), 초임계 CO2(Supercritical CO2) 건조 장비",
+        "method_ko": "ILD0 증착/CMP -> 더미 a-Si 및 더미 산화막 제거 -> 초고선택비 등방성 건식 식각으로 Si0.7Ge0.3 완전 제거(3단 나노시트 현수) -> H2 어닐 또는 저손상 산화/세정으로 나노시트 표면 원자 평탄화 및 모서리 라운딩(r_c=1.5nm) 제어 -> 건식/초임계 건조",
+        "temperature_C": "건식 SiGe 릴리즈 30~120 / 표면 스무딩 어닐 400~500",
+        "metrology_ko": "고분해능 STEM(Y-Z 단면 라운딩 r_c=1.5nm 및 잔류 Ge 확인), EELS/EDS Ge 잔류 정량(<0.5 at%)"
+      },
+      "process_risks": [
+        {
+          "name_ko": "나노시트 스틱션 및 붕괴 (Nanosheet Stiction & Collapse)",
+          "name_en": "Nanosheet Stiction & Mechanical Collapse",
+          "severity": "Critical",
+          "mechanism_ko": "두께 5.0nm, 폭 25~40nm의 얇은 3단 실리콘 나노시트가 10.0nm 간격으로 공중에 매달린 상태에서 습식 린스·건조를 거치면 액체의 모세관 표면장력(Capillary Force)에 의해 인접 나노시트끼리 들러붙어 영구 변형되는 스틱션(Stiction) 불량이 발생합니다.",
+          "mitigation_ko": "습식 릴리즈 대신 완전 건식(All-Dry) 등방성 라디칼 식각을 주력 채택하고, 필수 습식 세정 직후에는 표면장력이 0에 가까운 초임계 CO2(Supercritical CO2) 건조 공정을 적용."
+        },
+        {
+          "name_ko": "Ge 잔류물 및 계면 트랩 열화 (Ge Residue)",
+          "name_en": "Ge Residue on Released Si Channel Surface",
+          "severity": "Critical",
+          "mechanism_ko": "SiGe 식각 후 Si 나노시트 표면이나 내부 스페이서 모서리에 미세 Ge 산화물/원자 잔류물(Ge Residue)이 남으면 Step 9의 계면산화막(IL) 품질을 저하시켜 계면 트랩 밀도(Dit) 급증, BTI(NBTI/PBTI) 신뢰성 열화 및 이동도 저하를 유발합니다.",
+          "mitigation_ko": "과식각(Over-etch) 마진을 확보한 초고선택비(>100:1) 라디칼 식각 후 선택적 GeO2 제거 세정(O3/dHF 또는 저온 H2 라디칼 클린) 다단계 수행."
+        },
+        {
+          "name_ko": "나노시트 과도 박막화 및 비대칭 모서리 라운딩",
+          "name_en": "Excessive Sheet Thinning & Corner Rounding Distortion",
+          "severity": "High",
+          "mechanism_ko": "릴리즈 선택비가 부족하거나 표면 세정이 과도하면 T_si가 5.0nm 미만으로 얇아지고 모서리 곡률 반경(r_c)이 1.5nm를 초과해 실효 채널폭(W_eff_rounded=172.27nm)과 구동전류가 감소합니다.",
+          "mitigation_ko": "원자층 수준의 자기제한적 표면 개질-제거(ALE) 공정 적용으로 T_si 손실을 ±0.2nm, r_c를 1.5±0.2nm로 정밀 제어."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "3단 나노시트가 360도 완전 개방됨으로써 이상적인 GAA 정전 제어 기반이 완성됩니다. 모서리 라운딩(r_c=1.5nm)은 사각 단면(W_eff=180.0nm) 대비 실효 둘레를 172.27nm(-4.3%)로 소폭 줄이지만, 코너 전계 집중(Corner Effect)과 조기 턴온(Double-hump) 및 절연 파괴(TDDB) 리스크를 효과적으로 완화합니다.",
+        "spice_parasitics": "계면 트랩(Dit)과 표면 거칠기는 저주파 1/f 노이즈, 이동도 저하 파라미터(UA/UB), 그리고 문턱전압 신뢰성 드리프트(ΔVth)에 직접 반영됩니다.",
+        "ppa_effect": "무결함·저거칠기 3단 현수 채널 구현은 2nm 로직의 SS=65.5 mV/dec, 고이동도, 장수명 BTI 신뢰성을 동시에 보장하는 핵심 분기점입니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "released_removed",
+        "si_nanosheets": "suspended_rounded",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "removed_trench",
+        "outer_spacer": "formed",
+        "sd_recess": "filled_epi",
+        "inner_spacer_siocn": "formed",
+        "sd_epi": "grown_doped",
+        "channel_released": true,
+        "highk_il": "none",
+        "wfm_rmg_metal": "none",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["channel_released", "si_nanosheets", "superlattice_sige", "dummy_gate"]
+    },
+    {
+      "step_id": 9,
+      "code": "FEOL-09",
+      "title_ko": "대체 금속 게이트: High-k(HfO2) + 다중 Vt WFM/다이폴 + 메탈 필 (RMG)",
+      "title_en": "RMG High-k (HfO2) + Multi-Vt WFM/Dipole + Metal Fill",
+      "module": "FEOL",
+      "summary_ko": "현수된 3단 Si 나노시트 사면 전체에 계면산화막(T_IL_SiO2=0.5nm)과 고유전율 HfO2(T_HK_HfO2=1.5nm, 총 EOT=0.85nm)를 컨포멀 ALD로 증착한 뒤, 단 6.0nm만 남는 시트 간 수직 공간(T_sus 10nm - 2×2.0nm) 내에서 4~5종 다중 문턱전압(HVT/SVT/LVT/ULVT/ELVT)을 구현하기 위해 체적 비점유형 다이폴(La2O3/Al2O3) 엔지니어링과 초박막 WFM(TiN/TiAlC), 저저항 텅스텐(W)/몰리브덴(Mo) 게이트 메탈을 채우는 공정입니다.",
+      "key_materials": [
+        {
+          "name_ko": "계면산화막 (IL)",
+          "formula": "Chemical/Thermal SiO2",
+          "role_ko": "Si 채널과 HfO2 간 계면 결함(Dit) 최소화 및 이동도 보존",
+          "spec": "T_IL_SiO2 = 0.5 nm (k ~ 3.9)"
+        },
+        {
+          "name_ko": "고유전율 게이트 절연막 (High-k)",
+          "formula": "ALD HfO2 (Zr/Si 도핑 최적화 가능)",
+          "role_ko": "게이트 누설 전류 억제와 초박형 EOT 달성",
+          "spec": "T_HK_HfO2 = 1.5 nm (k ~ 16~18), 총 EOT = 0.85 nm"
+        },
+        {
+          "name_ko": "체적 비점유형 다이폴 층 (Volume-less Dipole)",
+          "formula": "ALD La2O3 (n-dipole) / Al2O3 (p-dipole) + Drive-in Anneal",
+          "role_ko": "좁은 6.0nm 시트 간 공간에서 금속 두께 증가 없이 유효 일함수(eWF)를 ±50~150 mV 정밀 변조",
+          "spec": "증착 0.3~0.8 nm -> 어닐 확산 후 희생층 제거(물리 두께 증가 0 nm)"
+        },
+        {
+          "name_ko": "일함수 금속 (WFM)",
+          "formula": "ALD TiN (pWFM) / TiAlC (nWFM)",
+          "role_ko": "nFET(Vth=+0.25V SVT) 및 pFET(Vth=-0.25V SVT) 기준 일함수 설정",
+          "spec": "단면 두께 ≤ 2.5~3.0 nm (양면 합산 ≤ 6.0 nm 시트 간 공간 준수)"
+        },
+        {
+          "name_ko": "저저항 게이트 충전 금속",
+          "formula": "Fluorine-Free ALD W (또는 Ru/Mo)",
+          "role_ko": "상부 게이트 트렌치 저저항 매립 및 게이트 저항(Rg) 최소화",
+          "spec": "무불소(F-free) 전구체 기반 보이드 프리 갭필"
+        }
+      ],
+      "target_dimensions_nm": {
+        "EOT": 0.85,
+        "T_IL_SiO2": 0.5,
+        "T_HK_HfO2": 1.5,
+        "T_sus_total_gap": 10.0,
+        "remaining_metal_gap_between_sheets": 6.0,
+        "max_single_side_WFM_thickness": 3.0,
+        "Lg": 12.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "클러스터형 열 ALD High-k/다이폴/WFM 장비(예: ASM Pulsar/EmerALD, Applied Materials Endura), 급속 열처리(RTA/PDA), 메탈 CMP",
+        "method_ko": "오존수/라디칼 산화 IL(0.5nm) + ALD HfO2(1.5nm) + 질화 후처리(PDA) -> Vt 플레이버별 마스킹 및 La2O3/Al2O3 초박막 증착·드라이브인 어닐·제거(Volume-less Dipole) -> 초박막 ALD TiN/TiAlC WFM 증착 -> 무불소 ALD W 게이트 메탈 필 -> RMG CMP 및 자기정렬 게이트 캡(SAC SiN) 형성",
+        "temperature_C": "ALD HfO2 250~300 / 다이폴 드라이브인 어닐 650~800 (초단시간) / ALD WFM 300~420",
+        "metrology_ko": "TEM/EELS(시트 간 6nm 갭 내 WFM 보이드 및 계면 두께 검증), C-V 기반 EOT/Vfb 추출"
+      },
+      "process_risks": [
+        {
+          "name_ko": "시트 간 WFM 공간 제약 및 핀치오프 (WFM Confinement)",
+          "name_en": "Inter-Sheet WFM Confinement & Pinch-Off",
+          "severity": "Critical",
+          "mechanism_ko": "T_sus=10.0nm 간격에서 상하 시트에 IL(0.5nm)+HfO2(1.5nm)가 각각 2.0nm씩 총 4.0nm를 점유하면, 일함수 금속이 들어갈 수 있는 수직 여유 공간은 단 6.0nm(편측 3.0nm)에 불과합니다. FinFET처럼 두꺼운 다층 TiN/TiAlC WFM 스택(5~8nm)을 쌓으면 시트 사이가 막혀(Pinch-off) 멀티-Vt 패터닝 및 에치백이 불가능해집니다.",
+          "mitigation_ko": "물리적 두께를 차지하지 않는 La2O3/Al2O3 다이폴 어닐링(Volume-less Multi-Vt Dipole Engineering)을 주력 도입하여 HVT(+80mV)/SVT(0mV)/LVT(-55mV)/ULVT(-105mV)를 단일 초박막 WFM(≤2.5nm) 위에서 구현."
+        },
+        {
+          "name_ko": "다이폴 드라이브인 어닐에 따른 EOT 증가 및 신뢰성 열화",
+          "name_en": "EOT Regrowth & BTI Degradation from Dipole Anneal",
+          "severity": "High",
+          "mechanism_ko": "다이폴 이온(La, Al)을 IL/HfO2 계면으로 확산시키는 열처리 온도가 과도하면 계면산화막(T_IL)이 0.5nm 이상으로 재성장해 EOT가 0.85nm를 초과하거나, 다이폴 잔류 결함이 BTI 수명을 단축시킵니다.",
+          "mitigation_ko": "밀리초 스파이크 어닐과 HfO2 질화(N2 플라즈마 처리)를 결합해 산소 확산을 억제하면서 다이폴 시프트 효율(mV/cycle)을 극대화."
+        },
+        {
+          "name_ko": "WFM 결정립 방위에 따른 문턱전압 산포 (MGG Variation)",
+          "name_en": "Metal Gate Granularity (MGG) Vth Variation",
+          "severity": "Medium",
+          "mechanism_ko": "Lg=12nm 극미세 게이트 영역 내 다결정 TiN의 결정립 크기와 방위 분포에 따라 국부 일함수가 달라져 소자 간 무작위 Vth 미스매치(Random Mismatch)를 유발합니다.",
+          "mitigation_ko": "비정질(Amorphous) 특성이 우수한 초박막 ALD WFM(예: TaSiN/비정질 TiN) 채택 및 3단 나노시트 총 면적(W_eff=172.27nm) 평균화 효과 활용."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "EOT=0.85nm 초박형 고유전율 게이트가 3단 나노시트를 360도 감싸면서 SS=65.5 mV/dec, DIBL=28 mV/V의 탁월한 정전 제어력을 달성합니다. 다이폴 기반 Multi-Vt는 GT2N의 5종 Vt(HVT~ELVT) 구현을 공간 제약 없이 가능하게 합니다.",
+        "spice_parasitics": "상하 시트 사이에 WFM이 완전 충전되고 상부 게이트 트렌치에 무불소 W/Mo가 채워져 게이트 저항(Rg)과 게이트 누설 전류(Ig)가 균형 있게 제어됩니다.",
+        "ppa_effect": "동일 풋프린트 내에서 HVT(저누설)부터 ULVT(초고속)까지 자유로운 Vt 혼합 배치가 가능하여, 크리티컬 패스 속도는 유지하면서 칩 전체 대기 누설 전력을 30~50% 절감할 수 있습니다.",
+        "linked_domains": ["Device", "TCAD", "SPICE", "Design"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "intact",
+        "superlattice_sige": "released_removed",
+        "si_nanosheets": "suspended_rounded",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "replaced_rmg",
+        "outer_spacer": "formed",
+        "sd_recess": "filled_epi",
+        "inner_spacer_siocn": "formed",
+        "sd_epi": "grown_doped",
+        "channel_released": true,
+        "highk_il": "conformal_all_around",
+        "wfm_rmg_metal": "filled_multi_vt",
+        "mol_wac": "none",
+        "ru_bpr": "none",
+        "bspdn_bm1": "none"
+      },
+      "highlight_layers": ["highk_il", "wfm_rmg_metal", "dummy_gate"]
+    },
+    {
+      "step_id": 10,
+      "code": "MOL-BSPDN-10",
+      "title_ko": "MOL 전면 감쌈 콘택(WAC) + 루테늄 매립 전원 레일(Ru BPR) + 후면 전원 공급망(BSPDN/PowerVia)",
+      "title_en": "MOL Wrap-Around Contact (WAC) + Ru BPR + BSPDN / PowerVia",
+      "module": "BSPDN",
+      "sub_modules": ["MOL", "BEOL", "BSPDN"],
+      "summary_ko": "S/D 에피 상단 및 측면을 감싸는 저저항 MOL Wrap-Around Contact(WAC)와 전면 신호 배선(M0 피치 22nm, M1 피치 30nm)을 구축한 뒤, STI 하단에 매립된 루테늄 전원 레일(Ru BPR)과 웨이퍼 후면 박막화·본딩 기반의 후면 전원 공급망(BSPDN/PowerVia: nTSV 및 BM1/BM2)을 연결하는 2nm급 최종 통합 공정입니다. 전면 배선에서 VDD/VSS 전원 트랙을 해방시켜 6T 셀(높이 132nm)의 라우팅 혼잡과 IR-Drop을 동시에 해결합니다.",
+      "key_materials": [
+        {
+          "name_ko": "저저항 실리사이드 (WAC 계면)",
+          "formula": "TiSi2 / NiPtSi",
+          "role_ko": "S/D 에피 3면(상면+양측면)을 감싸는 초저접촉저항(ρ_c < 1×10^-9 Ω·cm^2) 오믹 콘택",
+          "spec": "두께 2~4 nm 컨포멀 실리사이드, 접촉 면적 ~2배 확대"
+        },
+        {
+          "name_ko": "MOL 콘택 및 M0 신호 금속",
+          "formula": "Ru / Mo / Co (무배리어 또는 초박막 TiN 배리어)",
+          "role_ko": "22nm 피치 M0(폭 ~11nm) 및 S/D 로컬 콘택(M0A/MD)에서의 전자 산란 저항 억제",
+          "spec": "M0_pitch = 22.0 nm, M1_pitch = 30.0 nm, Cu 대비 미세선폭 비저항 및 EM 내성 우수"
+        },
+        {
+          "name_ko": "매립 전원 레일 (BPR)",
+          "formula": "Ru (Ruthenium) Buried Power Rail",
+          "role_ko": "STI 영역 하부에 매립되어 전면 셀 면적을 점유하지 않는 초저저항 VDD/VSS 로컬 레일",
+          "spec": "STI 내 매립, VBPR(Via-to-BPR)로 S/D WAC와 직접 연결"
+        },
+        {
+          "name_ko": "후면 전원 공급망 (BSPDN / PowerVia)",
+          "formula": "nTSV (Nano-TSV, W/Ru) + Backside Cu/Ru BM1/BM2",
+          "role_ko": "웨이퍼 후면(박막화된 Si 기판 관통)에서 Ru BPR 또는 S/D 하부로 직접 전력 공급",
+          "spec": "후면 웨이퍼 박막화 < 500 nm, nTSV 직경 ~20~40 nm, 초저저항 두꺼운 후면 메탈(BM1/BM2)"
+        }
+      ],
+      "target_dimensions_nm": {
+        "CPP": 45.0,
+        "M0_pitch": 22.0,
+        "M1_pitch": 30.0,
+        "track_count": 6,
+        "cell_height": 132.0,
+        "WAC_silicide_thickness": 3.0,
+        "nTSV_diameter_nm": 30.0,
+        "backside_overlay_3sigma_nm": 5.0
+      },
+      "process_equipment_and_method": {
+        "equipment_ko": "EUV 스캐너(M0 22nm 피치), CVD/ALD Ru·Mo 증착기, 웨이퍼 하이브리드 본딩(Carrier Wafer Bonding), 초정밀 후면 그라인딩/CMP 및 적외선(IR) 정렬 후면 EUV/ArFi 스캐너",
+        "method_ko": "1) 자기정렬 S/D 콘택(SAC) 오픈 및 TiSi2 WAC + Ru/Mo M0(22nm)/M1(30nm) 전면 BEOL 구축 -> 2) STI 내 Ru BPR 매립 및 VBPR 연결 -> 3) 전면 BEOL 완료 후 캐리어 웨이퍼 본딩 및 플립 -> 4) Si 기판 초정밀 박막화(<500nm) -> 5) 후면 nTSV 식각·충전으로 Ru BPR(또는 PowerVia 직접 S/D) 접속 -> 6) 두꺼운 저저항 후면 전원 배선(BM1/BM2) 형성",
+        "temperature_C": "MOL/BEOL/BSPDN 전 구간 ≤ 400 (RMG WFM 및 Low-k 유전체 보호)",
+        "metrology_ko": "적외선(IR) 양면 오버레이 계측, 단면 STEM(WAC/BPR/nTSV 정렬), 전기적 Kelvin 접촉저항 및 IR-Drop 테스트"
+      },
+      "process_risks": [
+        {
+          "name_ko": "후면 웨이퍼 박막화 후 양면 오버레이 정렬 오차 (Backside Overlay)",
+          "name_en": "Backside-to-Frontside Overlay Misalignment",
+          "severity": "Critical",
+          "mechanism_ko": "캐리어 웨이퍼 본딩 및 Si 기판 박막화 과정에서 발생하는 비선형 웨이퍼 뒤틀림(Warpage)으로 인해 후면 nTSV가 전면 Ru BPR 또는 S/D 콘택에서 벗어나면 전원 개방(Open)이나 인접 게이트 단락이 발생합니다.",
+          "mitigation_ko": "고차 비선형 왜곡 보정(High-Order Process Correction) 기능을 갖춘 적외선(IR) 투과 정렬 리소그래피와 자기정렬 BPR 랜딩 패드 설계 적용."
+        },
+        {
+          "name_ko": "좁은 23nm S/D 윈도우 내 WAC-게이트 간 단락 (SAC Breakdown)",
+          "name_en": "WAC-to-Gate Short & SAC Corner Erosion",
+          "severity": "High",
+          "mechanism_ko": "CPP=45nm, 외부 스페이서 5nm의 초근접 구조에서 Wrap-Around Contact 트렌치를 식각할 때 게이트 상단 SiN 캡 코너가 침식되면 MOL 콘택과 RMG 게이트 간 TDDB 열화 및 단락이 발생합니다.",
+          "mitigation_ko": "초고선택비 자기정렬 콘택(SAC) 식각, 저유전율 에어갭/SiOCN 라이너 보강 및 콘택 리세스 깊이 정밀 제어."
+        },
+        {
+          "name_ko": "웨이퍼 박막화 및 BSPDN 응력에 따른 소자 특성 드리프트 및 발열",
+          "name_en": "Thinning-Induced Mechanical Stress Shift & Self-Heating",
+          "severity": "Medium",
+          "mechanism_ko": "실리콘 기판이 수백 nm 이하로 얇아지면 채널 응력 상태가 변해 nFET/pFET 이동도가 변동할 수 있으며, 양면 금속화 과정에서 방열 경로 재설계가 필요합니다.",
+          "mitigation_ko": "캐리어 웨이퍼 본딩 응력 매칭, 후면 BM1/BM2 금속 밀도 최적화(Thermal Via 역할 겸용) 및 TCAD-기계응력 연계 검증."
+        }
+      ],
+      "impact_on_device_and_ppa": {
+        "device_physics": "Wrap-Around Contact(WAC)는 S/D 에피 상면뿐 아니라 측벽까지 실리사이드 접촉 면적을 약 1.8~2.2배 확대하여 기생 접촉 저항(R_contact)을 획기적으로 낮추고, 유효 구동전류(Ieff)를 보존합니다.",
+        "spice_parasitics": "BSPDN/PowerVia 및 Ru BPR 적용으로 전원망 저항이 대폭 감소하여 동적 IR-Drop이 기존 전면 배선(FSPDN: 52.5 mV, 7.5% Vdd) 대비 BSPDN(12.6 mV, 1.8% Vdd) 기준 약 75~76% 절감되며, 전면 M0(22nm) 신호선과 전원선 간 크로스토크(Coupling Capacitance)도 제거됩니다.",
+        "ppa_effect": "전면 M0/M1에서 VDD/VSS 트랙을 완전히 제거함으로써 6T 표준셀(132nm)의 실제 블록 면적을 10~18% 추가 축소하고, IR-Drop 개선만으로 동일 전력 대비 주파수를 +5~7% 끌어올리는 2nm 핵심 DTCO 혁신입니다.",
+        "linked_domains": ["Device", "SPICE", "Design"]
+      },
+      "cross_section_layers": {
+        "si_substrate": "thinned_bspdn",
+        "superlattice_sige": "released_removed",
+        "si_nanosheets": "suspended_rounded",
+        "sti_oxide": "filled_recessed",
+        "bdi_layer": "formed_dielectric",
+        "dummy_gate": "replaced_rmg",
+        "outer_spacer": "formed",
+        "sd_recess": "filled_epi",
+        "inner_spacer_siocn": "formed",
+        "sd_epi": "contacted_silicided",
+        "channel_released": true,
+        "highk_il": "conformal_all_around",
+        "wfm_rmg_metal": "filled_multi_vt",
+        "mol_wac": "formed_wrap_around",
+        "ru_bpr": "buried_active",
+        "bspdn_bm1": "connected_ntsv_bm1"
+      },
+      "highlight_layers": ["mol_wac", "ru_bpr", "bspdn_bm1", "si_substrate", "sd_epi"]
+    }
+  ],
+  "finfet_vs_gaa_process_comparison": {
+    "reference_nodes": {
+      "baseline_finfet": "5nm / 3nm-class FinFET (Tri-Gate, 2-fin/1-fin, FSPDN)",
+      "target_gaa": "2nm-class GAA Nanosheet (3-stack Si, Lg=12nm, CPP=45nm, 6T=132nm, BDI + BSPDN)"
+    },
+    "summary_metrics": {
+      "avg_difficulty_finfet_1_to_10": 6.4,
+      "avg_difficulty_gaa_1_to_10": 9.1,
+      "total_mask_count_delta_ko": "총 마스크 수 약 +10~15% 증가 (EUV 레이어 ~20~25+ 수준, 다중 폭/BDI/Multi-Vt 다이폴/BSPDN nTSV 추가)",
+      "feol_mol_step_increase_ko": "핵심 공정 스텝 약 +20~30% 증가 (초격자 에피, BDI, SiGe 인덴트+내부 스페이서, 채널 릴리즈, 후면 본딩/BSPDN 신규 추가)",
+      "wafer_cost_delta_estimate": "+18% ~ +25% vs 3nm FinFET",
+      "headline_ppa_gain_vs_3nm_finfet": {
+        "performance_at_iso_power": "+10% ~ +15%",
+        "power_at_iso_performance": "-25% ~ -30%",
+        "logic_area_shrink_with_6T_BSPDN": "-15% ~ -20%"
+      }
+    },
+    "comparison_items": [
+      {
+        "id": "CMP-01",
+        "category_ko": "채널 형성 (Channel Formation)",
+        "category_en": "Channel Formation",
+        "finfet_5nm_3nm": {
+          "method_ko": "벌크 Si 기판에 SAQP(Self-Aligned Quadruple Patterning)로 고종횡비(AR > 8) 수직 핀(폭 5~6nm, 높이 45~55nm)을 식각 형성",
+          "difficulty_score_1_to_10": 7,
+          "key_limitation_ko": "핀 폭 축소 시 하단 테이퍼 및 핀 쓰러짐(Bending) 심화, (110) 측벽 거칠기 제어 한계"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "원자층 정밀도의 RP-CVD 교번 에피택시로 3단 Si(5nm)/Si0.7Ge0.3(10nm) 초격자 성장 후 활성 스택 패터닝",
+          "difficulty_score_1_to_10": 8,
+          "key_innovation_ko": "채널 두께(T_si=5.0nm)를 식각이 아닌 에피택시 성장으로 결정하여 3σ ±0.25nm의 극한 균일도 확보"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "동등 또는 -1 (SAQP 핀 분할 완화, 다중 폭 EUV 노광)",
+          "process_step_delta_ko": "고정밀 초격자 에피택시 모듈(+1 핵심 단계) 및 HR-XRD 인라인 계측 추가",
+          "cost_impact_ko": "RP-CVD 에피 설비 투자 및 저온 공정 처리량 저하로 공정 원가 상승"
+        },
+        "yield_risk_ko": "Si/SiGe 계면 Ge 상호확산, 임계 두께 초과에 따른 변형 이완(전위 결함), 13nm 협폭 스택 패터닝 붕괴",
+        "device_and_ppa_advantage_ko": "동일 풋프린트 대비 유효 채널폭(W_eff=180nm/172.27nm) 극대화 및 전자 이동도가 유리한 (100) 주채널 표면 확보"
+      },
+      {
+        "id": "CMP-02",
+        "category_ko": "내부 스페이서 (Inner Spacer)",
+        "category_en": "Inner Spacer Module",
+        "finfet_5nm_3nm": {
+          "method_ko": "해당 없음 (수직 핀 외측벽에 외부 스페이서만 존재)",
+          "difficulty_score_1_to_10": 2,
+          "key_limitation_ko": "게이트-S/D 간 기생 용량 절감이 외부 스페이서 두께/유전율에 한정됨"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "S/D 리세스 후 Si0.7Ge0.3만 측면 5.0nm 등방성 인덴트 식각 -> ALD SiOCN(k~4.5~5.0) 매립 -> 정밀 에치백",
+          "difficulty_score_1_to_10": 10,
+          "key_innovation_ko": "수직 적층된 3단 RMG 게이트와 S/D 에피 사이를 5.0nm 저유전율 SiOCN으로 완벽히 절연·자기정렬"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "0 (자기정렬 무마스크 공정)",
+          "process_step_delta_ko": "신규 3단계 모듈(등방성 ALE 인덴트 + ALD SiOCN 갭필 + 정밀 에치백) 전면 추가",
+          "cost_impact_ko": "초정밀 ALE 및 컨포멀 ALD 사이클 증가로 FEOL 핵심 비용 상승 요인"
+        },
+        "yield_risk_ko": "핀치오프 보이드(Pinch-off Void)로 인한 RMG-S/D 단락, L_isp 5.0nm 깊이 편차(Lg 변동), Si 단면 잔류물에 의한 에피 차단",
+        "device_and_ppa_advantage_ko": "GAA 구조의 근본 약점인 게이트-S/D 내부 기생용량(Cgd/Cgs)을 ~25~30% 억제하여 초고속 스위칭 달성"
+      },
+      {
+        "id": "CMP-03",
+        "category_ko": "채널 릴리즈 (Channel Release)",
+        "category_en": "Selective SiGe Channel Release",
+        "finfet_5nm_3nm": {
+          "method_ko": "해당 없음 (더미 게이트 제거 후 노출된 3면 핀에 즉시 High-k 증착)",
+          "difficulty_score_1_to_10": 2,
+          "key_limitation_ko": "핀 하부가 기판과 연결된 3면(Tri-Gate) 제어로 Lg=12nm 이하에서 SS/DIBL 제어 한계 봉착"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "더미 게이트 제거 후 초고선택비(>100:1) 등방성 건식 식각으로 Si0.7Ge0.3 완전 제거, 3단 Si 나노시트 현수 및 r_c=1.5nm 라운딩",
+          "difficulty_score_1_to_10": 10,
+          "key_innovation_ko": "3단 나노시트 전체 사면(360도)을 완전히 개방하여 궁극의 정전 제어 구조 구현"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "0 (게이트 트렌치 자기정렬)",
+          "process_step_delta_ko": "초고선택비 건식 채널 릴리즈 + Ge 잔류물 제거 클린 + 초임계 CO2 건조 신규 추가",
+          "cost_impact_ko": "전용 라디칼 건식 릴리즈 및 초임계 건조 장비 투자 비용 증가"
+        },
+        "yield_risk_ko": "모세관력에 의한 나노시트 스틱션(Stiction) 붕괴, 표면 Ge 잔류물(Dit/BTI 열화), 시트 과도 박막화",
+        "device_and_ppa_advantage_ko": "Lg=12nm에서 SS~65.5 mV/dec, DIBL~28 mV/V 달성으로 Vdd=0.70V(최소 0.50V) 저전압 스케일링 가능"
+      },
+      {
+        "id": "CMP-04",
+        "category_ko": "하부 누설 차단 (Bottom Isolation / BDI)",
+        "category_en": "Bottom Dielectric Isolation vs PTS Implant",
+        "finfet_5nm_3nm": {
+          "method_ko": "핀 하부에 고농도 불순물을 이온주입하는 펀치스루 스토퍼(PTS Implant) 방식",
+          "difficulty_score_1_to_10": 5,
+          "key_limitation_ko": "고농도 PTS 도핑으로 인한 S/D 접합 용량 증가, 랜덤 도펀트 산포(RDF), 고전압/단채널 서브-핀 누설 잔존"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "최하단 고농도 Si0.45Ge0.55(10nm) 선택 식각 후 ALD 절연막 매립을 통한 하부 유전체 절연(BDI=10.0nm)",
+          "difficulty_score_1_to_10": 9,
+          "key_innovation_ko": "물리적 유전체 장벽으로 서브-핀 기생 트랜지스터 및 펀치스루 누설 경로를 완벽히 차단"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "0 (초격자 하단 조성차 기반 자기정렬)",
+          "process_step_delta_ko": "하부 고농도 SiGe 에피층 + 고선택비 선택 식각 + ALD BDI 매립/에치백 신규 추가",
+          "cost_impact_ko": "PTS 고에너지 이온주입 일부 대체 가능하나 ALD/선택식각 비용 순증"
+        },
+        "yield_risk_ko": "하부 희생층 식각 시 스택 지지 불안정 및 BDI 보이드, 상부 Si0.7Ge0.3 오식각, 열저항 증가(Self-Heating)",
+        "device_and_ppa_advantage_ko": "오프 누설(Ioff=1.5 nA/μm) 극소화 및 S/D-기판 접합 정전용량 대폭 절감"
+      },
+      {
+        "id": "CMP-05",
+        "category_ko": "다중 Vt WFM 공간 제약 (Multi-Vt WFM Confinement)",
+        "category_en": "Multi-Vt WFM Space Confinement",
+        "finfet_5nm_3nm": {
+          "method_ko": "핀 간 수평 피치(24~30nm) 공간에 TiN/TiAlC 다층 WFM의 물리적 두께를 달리하여 다중 Vt 구현",
+          "difficulty_score_1_to_10": 7,
+          "key_limitation_ko": "핀 피치 축소에 따라 WFM 두께 기반 멀티-Vt 확장이 한계에 도달"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "T_sus=10nm 내 IL(0.5nm)+HfO2(1.5nm) 양면 증착 후 남은 6.0nm 틈새에서 La2O3/Al2O3 체적 비점유형 다이폴 + 초박막 WFM(≤2.5nm) 적용",
+          "difficulty_score_1_to_10": 10,
+          "key_innovation_ko": "물리 두께 증가 없이 4~5종 Multi-Vt(HVT/SVT/LVT/ULVT/ELVT)를 6.0nm 초협소 공간 내에 구현"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "+2 ~ +4 (Vt 플레이버별 다이폴 패터닝 마스크 증가)",
+          "process_step_delta_ko": "다이폴 ALD 증착-패터닝-드라이브인 어닐-희생층 제거 사이클 추가",
+          "cost_impact_ko": "멀티-Vt 마스크 수 및 클러스터 ALD 공정 시간 증가"
+        },
+        "yield_risk_ko": "6.0nm 갭 내 WFM 핀치오프 및 미충전 보이드, 다이폴 어닐에 의한 EOT(>0.85nm) 재성장 및 BTI 신뢰성 열화",
+        "device_and_ppa_advantage_ko": "표준셀 내 고밀도 Multi-Vt 혼합 배치 가능(Vt 경계 면적 페널티 축소) 및 칩 대기 누설 30~50% 절감"
+      },
+      {
+        "id": "CMP-06",
+        "category_ko": "S/D 에피 및 채널 응력 (S/D Epi & Channel Stress)",
+        "category_en": "S/D Epitaxy & Channel Stress Engineering",
+        "finfet_5nm_3nm": {
+          "method_ko": "핀 하단 기판과 측벽에서 다이아몬드 형상으로 병합 성장하는 S/D 에피택시 (Si:P / SiGe:B)",
+          "difficulty_score_1_to_10": 7,
+          "key_limitation_ko": "인접 핀 병합 시 부피 편차 및 채널 릴리즈 없는 하부 구속으로 응력 전달 효율 한계"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "BDI 상단에서 오직 3단 Si 시트 단면으로부터 수평 성장·병합되는 고농도 인시추 도핑 Si:P / Si0.5Ge0.5:B 에피",
+          "difficulty_score_1_to_10": 9,
+          "key_innovation_ko": "BDI가 기판 기생 성장을 차단하고, 현수 나노시트에 단축 압축/인장 응력을 집중 전달"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "동등 (nFET/pFET 에피 마스크)",
+          "process_step_delta_ko": "CDE(Cyclic Deposition-Etch) 멀티사이클 및 밀리초 레이저 어닐(MSA) 정밀 제어 강화",
+          "cost_impact_ko": "고농도 P/B 에피 및 레이저 활성화 장비 비용 소폭 상승"
+        },
+        "yield_risk_ko": "3단 시트 병합 보이드(Merge Void), 내부 스페이서 아래로의 도펀트 과확산, 6T 협피치 인접 S/D 브리지",
+        "device_and_ppa_advantage_ko": "(100) 수평 채널의 정공 이동도를 압축 응력으로 극대화하여 균형 잡힌 n/p 구동전류(780 / 720 μA/μm) 달성"
+      },
+      {
+        "id": "CMP-07",
+        "category_ko": "채널 폭 변조 유연성 (Width Modulation Flexibility)",
+        "category_en": "Continuous vs Discrete Channel Width Modulation",
+        "finfet_5nm_3nm": {
+          "method_ko": "고정된 핀 피치 기반의 이산적 핀 수(1-fin, 2-fin, 3-fin) 선택만 가능 (핀 양자화)",
+          "difficulty_score_1_to_10": 6,
+          "key_limitation_ko": "3nm 이하에서 2-fin -> 1-fin 전환 시 구동 전류가 급격히 반감(Fin Depopulation 페널티)"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "활성 마스크만으로 동일 웨이퍼·동일 셀 높이(132nm) 내에서 W_ns를 13nm~40nm 범위로 연속 변조(GT2N 10종 / TSMC NanoFlex / Samsung MBCFET)",
+          "difficulty_score_1_to_10": 8,
+          "key_innovation_ko": "이산적 양자화를 완전히 해소하고 성능·전력·면적을 나노미터 단위로 미세 튜닝"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "0 ~ +1 (다중 폭 OPC 복잡도 증가)",
+          "process_step_delta_ko": "공정 스텝 수 변화 미미하나 다중 폭별 식각 로딩 및 BDI/릴리즈 균일도 제어 난이도 상승",
+          "cost_impact_ko": "마스크 OPC 및 다중 폭 표준셀 라이브러리 특성화 비용 증가"
+        },
+        "yield_risk_ko": "동일 웨이퍼 내 협폭(13nm)과 광폭(40nm) 시트 공존 시 채널 릴리즈 과식각/미식각 로딩 편차 및 스틱션 위험 차등화",
+        "device_and_ppa_advantage_ko": "크리티컬 패스에는 광폭(31~40nm), 비크리티컬 경로에는 협폭(13~18nm) 셀을 조합해 동적/정적 전력 및 면적 동시 최적화"
+      },
+      {
+        "id": "CMP-08",
+        "category_ko": "전원 배선 및 콘택 (BSPDN / BPR / WAC)",
+        "category_en": "Power Delivery Network & Wrap-Around Contact",
+        "finfet_5nm_3nm": {
+          "method_ko": "전면 배선(FSPDN)의 M0/M1 트랙에 VDD/VSS 전원 레일과 신호선을 혼재 배치, 상면 중심 트렌치 콘택",
+          "difficulty_score_1_to_10": 7,
+          "key_limitation_ko": "전면 M0/M1 라우팅 극심한 혼잡, 미세 Cu 배선 저항 급증으로 인한 IR-Drop 한계"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "S/D 3면 Wrap-Around Contact(WAC) + STI 하부 Ru BPR + 웨이퍼 후면 박막화/nTSV 기반 BSPDN(PowerVia, BM1/BM2)",
+          "difficulty_score_1_to_10": 10,
+          "key_innovation_ko": "신호(전면)와 전원(후면) 배선의 물리적 분리로 6T(132nm) 극한 셀 스케일링 및 초저임피던스 전력망 구축"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "+4 ~ +6 (BPR, VBPR, 후면 nTSV, BM1/BM2 마스크 추가)",
+          "process_step_delta_ko": "웨이퍼 본딩/플립, 초정밀 후면 박막화, 양면 IR 정렬, nTSV 및 후면 배선 모듈 전면 추가",
+          "cost_impact_ko": "전체 2nm 공정 원가 상승의 약 35~40%를 차지하는 핵심 신규 인프라"
+        },
+        "yield_risk_ko": "후면 박막화 웨이퍼 뒤틀림 및 양면 오버레이 오차(±5nm 목표), SAC 게이트-WAC 단락, 웨이퍼 본딩 보이드",
+        "device_and_ppa_advantage_ko": "전면 M0(22nm) 라우팅 가용 트랙 대폭 확대(블록 면적 -10~18%), FSPDN(52.5 mV, 7.5% Vdd) 대비 BSPDN(12.6 mV, 1.8% Vdd) 기준 IR-Drop 약 75~76% 저감 및 WAC 접촉 저항 반감"
+      },
+      {
+        "id": "CMP-09",
+        "category_ko": "게이트 패터닝 및 소자 분리 (Gate Patterning & SDB)",
+        "category_en": "Gate Patterning & Single Diffusion Break (SDB)",
+        "finfet_5nm_3nm": {
+          "method_ko": "CPP=48~54nm 피치, Double Diffusion Break(DDB)에서 Single Diffusion Break(SDB)로 과도기적 전환",
+          "difficulty_score_1_to_10": 7,
+          "key_limitation_ko": "CPP 45nm 이하 축소 시 콘택-게이트 마진(CD/Overlay) 및 SDB 응력 손실 심화"
+        },
+        "gaa_nanosheet_2nm": {
+          "method_ko": "CPP=45.0nm(Lg=12nm, L_outer_spacer=5nm, L_sd=23nm) EUV 패터닝 + 완전한 SDB(Single Diffusion Break) 통합",
+          "difficulty_score_1_to_10": 9,
+          "key_innovation_ko": "45nm 초미세 CPP와 SDB, 6T(132nm) 셀의 결합으로 초고집적 로직 밀도 구현"
+        },
+        "mask_and_step_delta": {
+          "euv_mask_delta": "+1 ~ +2 (고해상도 EUV 컷 마스크 및 SDB 딥 트렌치 패터닝)",
+          "process_step_delta_ko": "SDB 유전체 절단(초격자+BDI 관통 식각 및 저응력 유전체 갭필) 공정 정밀화",
+          "cost_impact_ko": "고선량 EUV 노광 및 정밀 오버레이 계측 비용 증가"
+        },
+        "yield_risk_ko": "45nm CPP 내 SAC 브레이크다운, SDB 절단 시 인접 활성 나노시트 채널 응력 이완 및 경계 소자 Vth 변동",
+        "device_and_ppa_advantage_ko": "DDB 대비 표준셀 폭을 1 CPP(45nm) 절약하여 SRAM/로직 코어 집적도를 12~15% 추가 향상"
+      }
+    ]
+  },
+  "cross_domain_interfaces": {
+    "description_ko": "2nm GAA Nanosheet 공정(Process) 모듈에서 결정된 물리적 치수, 소재 물성, 공정 산포가 하위 4개 도메인(Device, TCAD, SPICE, Design)으로 전달되는 핵심 파라미터 핸드오프 매핑",
+    "Process_to_Device": {
+      "target_domain": "Device Physics & Electrostatics",
+      "handed_off_parameters": [
+        {
+          "process_step": "FEOL-01 / FEOL-08",
+          "parameters": ["N_sheet=3", "T_si=5.0nm (±0.25nm)", "W_ns=25.0nm [13~40nm]", "r_c=1.5nm", "W_eff_rect=180.0nm", "W_eff_rounded=172.27nm"],
+          "impact_ko": "양자 구속(Quantum Confinement) 밴드갭/서브밴드 에너지 분할, 실효 채널 둘레(W_eff), 표면 거칠기 산란 및 유효 이동도 결정"
+        },
+        {
+          "process_step": "FEOL-03 / FEOL-04 / FEOL-06",
+          "parameters": ["Lg=12.0nm", "L_isp=5.0nm", "BDI_thickness=10.0nm"],
+          "impact_ko": "단채널 효과(SS=65.5 mV/dec, DIBL=28.0 mV/V), 서브-핀 펀치스루 누설 차단 및 Ioff=1.5 nA/μm 달성"
+        },
+        {
+          "process_step": "FEOL-07 / FEOL-09",
+          "parameters": ["EOT=0.85nm (IL 0.5nm + HfO2 1.5nm)", "La/Al Dipole + TiN/TiAlC WFM", "Si:P / SiGe:B Uniaxial Stress"],
+          "impact_ko": "게이트 정전 결합력, Multi-Vt(HVT +80 / SVT 0 / LVT -55 / ULVT -105 mV) 제어, nFET/pFET 탄도성/이동도 향상(Ion_n=780, Ion_p=720 μA/μm)"
+        },
+        {
+          "process_step": "MOL-BSPDN-10",
+          "parameters": ["WAC 3-side TiSi2 Contact", "BDI + Thin Si Thermal Path"],
+          "impact_ko": "외부 직렬저항(Rsd) 저감 및 소자 자가 발열(Self-Heating ΔT) 경계 조건 설정"
+        }
+      ]
+    },
+    "Process_to_TCAD": {
+      "target_domain": "3D Sentaurus / Physics-Based TCAD Simulation",
+      "handed_off_parameters": [
+        {
+          "process_step": "FEOL-01 ~ FEOL-08",
+          "parameters": ["3D Mesh Geometry (N_sheet=3, Lg=12nm, W_ns=25nm, T_si=5nm, T_sus=10nm, r_c=1.5nm, L_isp=5nm, L_outer_spacer=5nm, BDI=10nm)"],
+          "impact_ko": "3D 유한요소(FEM) 소자 메시 구축 및 2D Y-Z 라운딩 코너 단면 양자 보정(Density-Gradient / Poisson-Schrödinger) 경계 정의"
+        },
+        {
+          "process_step": "FEOL-07",
+          "parameters": ["Channel Undoped (~1e15 cm^-3)", "S/D Si:P (2e20~4e20 cm^-3)", "S/D SiGe:B (3e20~6e20 cm^-3)", "Dopant Steepness (~2 nm/dec)", "3D Strain Tensor"],
+          "impact_ko": "드리프트-확산(DD) + 양자 보정/탄도 이동도 모델 및 피에조저항/k·p 변형 밴드구조 시뮬레이션 입력"
+        },
+        {
+          "process_step": "FEOL-06 / FEOL-08 / FEOL-09",
+          "parameters": ["SiOCN k=4.5~5.0", "HfO2 k~16.7 / T_HK=1.5nm", "SiO2 k=3.9 / T_IL=0.5nm", "Interface Trap Dit & Ge Residue Density", "Workfunction Value (eV)"],
+          "impact_ko": "실제 공정 기생 용량(Cgg, Cgd, Cgs), 계면 결함 산란, BTI 신뢰성 및 공정 산포 민감도(Sensitivity Matrix) 추출"
+        }
+      ]
+    },
+    "Process_to_SPICE": {
+      "target_domain": "BSIM-CMG Compact Model & Circuit Simulation",
+      "handed_off_parameters": [
+        {
+          "process_step": "FEOL-01 / FEOL-02 / FEOL-04",
+          "parameters": ["NFIN/NSHEET=3", "L=12nm", "TFIN/TSI=5nm", "WNS=25nm (13~40nm)", "EOT=0.85nm", "Weff_norm (180nm / 172.27nm)"],
+          "impact_ko": "BSIM-CMG 111.2.1(직사각형 GAA Nanosheet 모드 GEOMOD=5) 기본 기하 파라미터 및 단위 유효폭(W_eff) 정규화 전류/정전용량 모델링"
+        },
+        {
+          "process_step": "FEOL-06 / FEOL-07 / MOL-BSPDN-10",
+          "parameters": ["L_isp=5nm (k=4.7)", "L_outer_spacer=5nm", "WAC R_contact", "S/D R_ext", "RMG Rg", "Ru BPR & BSPDN R_power"],
+          "impact_ko": "BSIM-CMG 기생 정전용량(CF, CGEOMOD, CGSO/CGDO), 외부 직렬저항(RDSW/RS/RD), 게이트 저항(RG) 및 포스트-레이아웃 RC/IR-Drop 넷리스트 추출(FSPDN 52.5 mV [7.5% Vdd] → BSPDN 12.6 mV [1.8% Vdd], 약 75~76% 저감 반영)"
+        },
+        {
+          "process_step": "FEOL-01 ~ FEOL-09 (Statistical Variation)",
+          "parameters": ["3σ(T_si)=0.25nm", "3σ(Lg)=0.6nm", "3σ(L_isp)=0.4nm", "MGG σ_WF", "Multi-Vt PHIG Flavors (HVT/SVT/LVT/ULVT)"],
+          "impact_ko": "PVT 코너(SSG/TT/FFG), 몬테카를로(MC) 미스매치, Pelgrom 계수(A_VT) 및 Vdd=0.50~0.85V 동작 영역 지연/전력 모델링"
+        }
+      ]
+    },
+    "Process_to_Design": {
+      "target_domain": "Standard Cell DTCO, PDK & Physical Design (PPA)",
+      "handed_off_parameters": [
+        {
+          "process_step": "FEOL-02 / FEOL-04 / MOL-BSPDN-10",
+          "parameters": ["CPP=45.0nm", "M0_pitch=22.0nm", "M1_pitch=30.0nm", "6-Track Cell Height=132.0nm", "Single Diffusion Break (SDB)"],
+          "impact_ko": "6T 표준셀(INV, NAND2, NOR2, AOI21, DFF 등 GT2N 72종) 물리 레이아웃 디자인 룰(DRC) 및 셀 면적 산출 기준"
+        },
+        {
+          "process_step": "FEOL-02 / FEOL-09",
+          "parameters": ["Continuous W_ns Library (13~40nm; GT2N 13~31nm 10 flavors)", "5-Flavor Multi-Vt (HVT/SVT/LVT/ULVT/ELVT, Volume-less Dipole)"],
+          "impact_ko": "FinFET의 이산적 핀 수 제약을 대체하는 다중 폭/다중 Vt 합성 라이브러리 제공 및 셀 경계 Vt 간격 룰 완화"
+        },
+        {
+          "process_step": "MOL-BSPDN-10",
+          "parameters": ["Ru BPR", "BSPDN/PowerVia (nTSV + BM1/BM2)", "Frontside M0/M1 Power-Free Tracks"],
+          "impact_ko": "전면 M0/M1 신호 라우팅 가용성 극대화(블록 활용률 상승), P&R 혼잡도 해소, 칩 레벨 IR-Drop 약 75~76% 절감(FSPDN 52.5 mV [7.5% Vdd] → BSPDN 12.6 mV [1.8% Vdd]) 및 최종 블록 PPA 최적화"
+        }
+      ]
+    }
+  }
+}

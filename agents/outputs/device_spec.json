@@ -1,0 +1,1468 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "title": "2nm-Class GAA Nanosheet Logic Device Physics Specification & Interactive Model",
+    "author_agent": "logic-device-agent",
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "reference_baseline_path": "/Users/soodaddy/agworkspace/gaa-logic-dashboard/docs/reference_baseline.json",
+    "public_references": [
+      {
+        "id": "GT2N",
+        "name": "GT2N Open-Source 2nm Nanosheet PDK",
+        "institution": "Georgia Institute of Technology (Naeemi Research Group) / SiliconCompiler lambdapdk",
+        "publication": "D. Jang et al., 'GT2N: An Open-Source 2nm Nanosheet PDK Enabling Multi-Width/VT Benchmarking', IEEE ISCAS",
+        "highlights": [
+          "3-stack horizontal Si nanosheet GAAFET",
+          "Multi-width nanosheet library (13nm to 31nm, 10 width flavors)",
+          "Multi-Vt flavors (HVT, SVT, LVT, ULVT, ELVT)",
+          "6-Track (6T) standard cell architecture with INV, NAND2, NOR2, AOI21, DFF (72 cells)",
+          "Wrap-Around Contacts (WAC), Ruthenium Buried Power Rails (BPR), Backside Power Delivery Network (BSPDN: BM1/BM2)",
+          "BSIM-CMG compact device models"
+        ]
+      },
+      {
+        "id": "IRDS-2023",
+        "name": "IEEE IRDS More Moore 2nm Node",
+        "institution": "IEEE International Roadmap for Devices and Systems",
+        "highlights": [
+          "Lg = 12nm, CPP = 45nm, Tsi = 5nm, EOT = 0.85nm, Vdd = 0.70V",
+          "SS ~ 65 mV/dec, DIBL ~ 25-35 mV/V"
+        ]
+      },
+      {
+        "id": "IBM-2NM",
+        "name": "IBM 2nm Nanosheet Technology",
+        "institution": "IBM Research (VLSI / IEDM)",
+        "highlights": [
+          "3-stack Si nanosheets, Tsi = 5nm, Lg = 12nm, CPP = 44nm",
+          "Bottom Dielectric Isolation (BDI) to eliminate sub-fin punchthrough leakage",
+          "SiOCN inner spacer module and multi-Vt WFM dipole tuning"
+        ]
+      },
+      {
+        "id": "FOUNDRY-GAA",
+        "name": "Commercial GAA Industry Benchmarks",
+        "institution": "Samsung 3GAE/3GAP (MBCFET), Intel 18A (RibbonFET + PowerVia), TSMC N2 (NanoFlex), IMEC 2nm DTCO",
+        "highlights": [
+          "MBCFET continuous sheet width modulation vs FinFET discrete fin quantization",
+          "PowerVia / BSPDN frees frontside M0/M1 tracks from VDD/VSS routing",
+          "Single Diffusion Break (SDB) and Super-Via / nTSV for 6T/5T scaling"
+        ]
+      }
+    ],
+    "normalization_policy": {
+      "primary_device_basis": "W_eff_rect = N_sheet * 2 * (W_ns + T_si) = 180.0 nm at nominal",
+      "rounded_perimeter_basis": "W_eff_rounded = N_sheet * (2*(W_ns + T_si) - (8 - 2*pi)*r_c) = 172.27 nm at nominal (r_c = 1.5 nm)",
+      "footprint_basis": "W_ns = 25.0 nm active nanosheet width at nominal",
+      "absolute_basis": "Per 3-sheet transistor stack (uA, nA, aF)",
+      "rule": "Every current density (uA/um, nA/um) and capacitance density (fF/um) explicitly declares its normalization_basis and provides consistent conversions across all bases."
+    },
+    "physical_constants": {
+      "q_C": 1.602176634e-19,
+      "k_B_J_K": 1.380649e-23,
+      "hbar_J_s": 1.054571817e-34,
+      "m0_kg": 9.1093837015e-31,
+      "eps0_aF_nm": 0.0088541878128,
+      "eps_si": 11.7,
+      "eps_sio2": 3.9,
+      "eps_hfo2_effective_1p5nm": 16.71,
+      "eps_isp_SiOCN": 4.5,
+      "kT_over_q_300K_mV": 25.852,
+      "boltzmann_SS_limit_300K_mV_dec": 59.5264,
+      "enforced_SS_floor_300K_mV_dec": 60.0
+    }
+  },
+  "baseline_geometry_nm": {
+    "node_label": "2nm-class GAA Nanosheet (GT2N / IRDS aligned)",
+    "N_sheet": 3,
+    "Lg": 12.0,
+    "W_ns_nominal": 25.0,
+    "W_ns_range": [
+      13.0,
+      40.0
+    ],
+    "T_si": 5.0,
+    "T_si_range": [
+      4.0,
+      7.0
+    ],
+    "T_sus": 10.0,
+    "corner_radius_rc": 1.5,
+    "L_isp": 5.0,
+    "L_isp_range": [
+      3.0,
+      8.0
+    ],
+    "L_outer_spacer": 5.0,
+    "EOT": 0.85,
+    "T_IL_SiO2": 0.5,
+    "T_HK_HfO2": 1.5,
+    "available_WFM_gap_per_side_nm": 3.0,
+    "BDI_thickness": 10.0,
+    "CPP": 45.0,
+    "M0_pitch": 22.0,
+    "M1_pitch": 30.0,
+    "track_count": 6,
+    "cell_height": 132.0,
+    "W_eff_rect_per_stack": 180.0,
+    "W_eff_rounded_per_stack": 172.27,
+    "W_eff_rounded_exact_nm": 172.2743,
+    "effective_width_per_footprint_ratio_rect": 7.2,
+    "effective_width_per_footprint_ratio_rounded": 6.89
+  },
+  "baseline_electrical": {
+    "Vdd_nominal_V": 0.7,
+    "Vdd_range_V": [
+      0.5,
+      0.85
+    ],
+    "T_nominal_K": 300,
+    "Vth_n_SVT_V": 0.25,
+    "Vth_p_SVT_V": -0.25,
+    "Vt_flavors_delta_mV": {
+      "HVT": 80,
+      "SVT": 0,
+      "LVT": -55,
+      "ULVT": -105
+    },
+    "SS_target_mV_dec": 65.5,
+    "DIBL_target_mV_V": 28.0,
+    "Ion_n": {
+      "normalization_basis": "Explicitly reported for W_eff_rect = 180 nm, W_eff_rounded = 172.27 nm, footprint W_ns = 25 nm, and absolute 3-sheet stack",
+      "per_Weff_rect_180nm_uA_um": 780.0,
+      "per_Weff_rounded_172p27nm_uA_um": 814.979,
+      "per_Wns_25nm_footprint_uA_um": 5616.0,
+      "absolute_per_stack_uA": 140.4
+    },
+    "Ion_p": {
+      "normalization_basis": "Explicitly reported for W_eff_rect = 180 nm, W_eff_rounded = 172.27 nm, footprint W_ns = 25 nm, and absolute 3-sheet stack",
+      "per_Weff_rect_180nm_uA_um": 720.0,
+      "per_Weff_rounded_172p27nm_uA_um": 752.288,
+      "per_Wns_25nm_footprint_uA_um": 5184.0,
+      "absolute_per_stack_uA": 129.6
+    },
+    "Ioff_SVT": {
+      "normalization_basis": "Explicitly reported for W_eff_rect = 180 nm, W_eff_rounded = 172.27 nm, footprint W_ns = 25 nm, and absolute 3-sheet stack",
+      "per_Weff_rect_180nm_nA_um": 1.5,
+      "per_Weff_rounded_172p27nm_nA_um": 1.56727,
+      "per_Wns_25nm_footprint_nA_um": 10.8,
+      "absolute_per_stack_nA": 0.27
+    },
+    "capacitance_nominal": {
+      "normalization_basis": "Explicitly reported for W_eff_rect = 180 nm, W_eff_rounded = 172.27 nm, footprint W_ns = 25 nm, and absolute 3-sheet stack",
+      "CET_nm": 1.1671,
+      "C_ox_stack_aF": 63.909,
+      "C_para_stack_aF": 68.259,
+      "C_para_breakdown_aF": {
+        "C_ov_aF": 14.625,
+        "C_isp_aF": 16.734,
+        "C_fringe_aF": 36.9
+      },
+      "C_gg_stack_aF": 132.169,
+      "C_ox_per_Weff_rect_180nm_fF_um": 0.3551,
+      "C_para_per_Weff_rect_180nm_fF_um": 0.3792,
+      "C_gg_per_Weff_rect_180nm_fF_um": 0.7343,
+      "C_gg_per_Weff_rounded_172p27nm_fF_um": 0.7672,
+      "C_gg_per_Wns_25nm_footprint_fF_um": 5.2868
+    },
+    "R_sd_nominal": {
+      "normalization_basis": "Explicitly reported for W_eff_rect = 180 nm (cross-domain consensus anchor: 135 Ohm*um nFET / 150 Ohm*um pFET), W_eff_rounded = 172.27 nm, footprint W_ns = 25 nm, and absolute 3-sheet stack (R_stack = R_norm / W_um)",
+      "nFET": {
+        "per_Weff_rect_180nm_ohm_um": 135.0,
+        "per_Weff_rounded_172p27nm_ohm_um": 129.206,
+        "per_Wns_25nm_footprint_ohm_um": 18.75,
+        "absolute_per_stack_ohm": 750.0
+      },
+      "pFET": {
+        "per_Weff_rect_180nm_ohm_um": 150.0,
+        "per_Weff_rounded_172p27nm_ohm_um": 143.562,
+        "per_Wns_25nm_footprint_ohm_um": 20.833,
+        "absolute_per_stack_ohm": 833.33
+      }
+    },
+    "Ion_Ioff_ratio_n_SVT": 520000.0,
+    "intrinsic_CVI_delay_n_ps": 0.659,
+    "intrinsic_CVI_delay_p_ps": 0.7139
+  },
+  "electrostatics_360_control": {
+    "principle_summary": "A 360-degree Gate-All-Around (GAA) nanosheet encloses all four surfaces of each 5 nm ultra-thin Si channel (top/bottom (100) and left/right (110)), terminating drain electric field lines on the surrounding metal gate rather than allowing them to penetrate the channel body. Combined with a 10 nm Bottom Dielectric Isolation (BDI) layer beneath the bottom nanosheet, GAA eliminates both channel short-channel effects and sub-channel punchthrough leakage at Lg = 12 nm.",
+    "natural_length_models": {
+      "definition": "Natural electrostatic scaling length (lambda) governs exponential decay of drain potential into the channel via Poisson's equation; good short-channel immunity requires Lg / lambda >= 4.0.",
+      "architectures": [
+        {
+          "architecture": "Planar Bulk MOSFET (1-side gate)",
+          "formula_latex": "\\lambda_{\\text{planar}} = \\sqrt{\\frac{\\epsilon_{si}}{\\epsilon_{ox}} T_{\\text{dep}} \\cdot \\text{EOT}}",
+          "assumptions": "EOT = 0.85 nm, T_dep = 15.0 nm (heavily doped well)",
+          "lambda_nm": 6.185,
+          "Lg_over_lambda_at_12nm": 1.94,
+          "typical_SS_at_Lg12_mV_dec": "> 115 (punchthrough limited)",
+          "typical_DIBL_at_Lg12_mV_V": "> 180"
+        },
+        {
+          "architecture": "FDSOI Single-Gate (1-side gate, ultra-thin body)",
+          "formula_latex": "\\lambda_{\\text{SG}} = \\sqrt{\\frac{\\epsilon_{si}}{\\epsilon_{ox}} T_{si} \\cdot \\text{EOT}}",
+          "assumptions": "EOT = 0.85 nm, T_si = 5.0 nm",
+          "lambda_nm": 3.571,
+          "Lg_over_lambda_at_12nm": 3.36,
+          "typical_SS_at_Lg12_mV_dec": "74 - 78",
+          "typical_DIBL_at_Lg12_mV_V": "65 - 85"
+        },
+        {
+          "architecture": "FinFET Tri-Gate (3-side gate)",
+          "formula_latex": "\\frac{1}{\\lambda_{\\text{TG}}^2} = \\frac{1}{\\lambda_{\\text{DG}}(W_{\\text{fin}})^2} + \\frac{1}{\\lambda_{\\text{SG}}(H_{\\text{fin}})^2}",
+          "assumptions": "EOT = 0.85 nm, W_fin = 6.0 nm, H_fin = 45.0 nm (open bottom to substrate)",
+          "lambda_nm": 3.315,
+          "Lg_over_lambda_at_12nm": 3.62,
+          "typical_SS_at_Lg12_mV_dec": "73 - 78 (degraded by sub-fin leakage)",
+          "typical_DIBL_at_Lg12_mV_V": "55 - 70"
+        },
+        {
+          "architecture": "GAA Nanosheet Nominal (4-side 360-deg gate, W_ns = 25 nm)",
+          "formula_latex": "\\frac{1}{\\lambda_{\\text{GAA}}^2} = \\frac{1}{\\lambda_{\\text{DG},v}(T_{si})^2} + \\frac{1}{\\lambda_{\\text{DG},h}(W_{ns})^2},\\; \\lambda_{\\text{DG}}(t)^2 = \\frac{\\epsilon_{si}}{2\\epsilon_{ox}} t\\cdot\\text{EOT}\\left(1 + \\frac{\\epsilon_{ox} t}{4\\epsilon_{si}\\text{EOT}}\\right)",
+          "assumptions": "EOT = 0.85 nm, T_si = 5.0 nm, W_ns = 25.0 nm",
+          "lambda_nm": 2.957,
+          "Lg_over_lambda_at_12nm": 4.06,
+          "typical_SS_at_Lg12_mV_dec": "65.5 (canonical baseline)",
+          "typical_DIBL_at_Lg12_mV_V": "28.0 (canonical baseline)"
+        },
+        {
+          "architecture": "GAA Narrow Nanosheet (4-side 360-deg gate, W_ns = 13 nm)",
+          "formula_latex": "\\text{Same 2D rectangular GAA Poisson separation model}",
+          "assumptions": "EOT = 0.85 nm, T_si = 5.0 nm, W_ns = 13.0 nm",
+          "lambda_nm": 2.755,
+          "Lg_over_lambda_at_12nm": 4.36,
+          "typical_SS_at_Lg12_mV_dec": "64.65",
+          "typical_DIBL_at_Lg12_mV_V": "23.14"
+        },
+        {
+          "architecture": "GAA Square Nanowire Limit (W_ns = T_si = 5 nm)",
+          "formula_latex": "\\lambda_{\\text{NW}} = \\lambda_{\\text{DG}}(T_{si}) / \\sqrt{2}",
+          "assumptions": "EOT = 0.85 nm, T_si = 5.0 nm, W_ns = 5.0 nm (strongest electrostatics, lowest Ion/footprint)",
+          "lambda_nm": 2.179,
+          "Lg_over_lambda_at_12nm": 5.51,
+          "typical_SS_at_Lg12_mV_dec": "61.8",
+          "typical_DIBL_at_Lg12_mV_V": "6.8"
+        }
+      ]
+    },
+    "subthreshold_swing_physics": {
+      "boltzmann_limit_300K_mV_dec": 59.5264,
+      "enforced_floor_300K_mV_dec": 60.0,
+      "nominal_SS_mV_dec": 65.5,
+      "mechanism": "SS = ln(10)*(k_B*T/q) * (1 + (C_it + C_d_eff)/C_ox). In an undoped 5 nm GAA nanosheet, depletion capacitance C_d -> 0 and interface trap ratio C_it/C_ox ~ 0.018 yields a long-channel limit of 60.6 mV/dec. Residual 2D drain-to-channel capacitive coupling scales with BSIM-CMG SCE kernel theta_SCE = 0.5 / (cosh(Lg/(2*lambda)) - 1), raising SS to 65.5 mV/dec at Lg = 12 nm while strictly obeying the 300 K thermodynamic limit (>= 60 mV/dec)."
+    },
+    "dibl_physics": {
+      "nominal_DIBL_mV_V": 28.0,
+      "mechanism": "Drain bias V_ds lowers the source-to-channel potential barrier via 2D lateral field penetration, scaling proportionally to theta_SCE(Lg, lambda). At nominal Lg/lambda = 4.06, DIBL = 28.0 mV/V, causing only an 18.2 mV Vth shift between linear (V_ds = 0.05 V) and saturation (V_dd = 0.70 V)."
+    },
+    "bdi_subchannel_isolation": {
+      "BDI_thickness_nm": 10.0,
+      "material": "SiN / SiO2 dielectric layer formed via sacrificial SiGe(high-Ge) undercut and dielectric fill beneath the bottom nanosheet",
+      "mechanism": "FinFETs lack a bottom gate and require heavy Punchthrough-Stopper (PTS) well doping (~1e18-1e19 cm^-3) at the fin base to suppress sub-fin drain-to-source leakage, which causes random dopant fluctuation (RDF), mobility degradation, and high junction capacitance. The 10 nm BDI physically isolates both the bottom gate cavity and epitaxial S/D from the Si substrate, cutting sub-channel punchthrough leakage by >3 orders of magnitude, removing PTS doping, reducing S/D-to-substrate junction capacitance, and improving Vth variability (sigma_Vt)."
+    }
+  },
+  "finfet_vs_gaa_quantitative_comparison": {
+    "benchmark_conditions": "Evaluated at Lg = 12 nm, Vdd = 0.70 V, T = 300 K, EOT = 0.85 nm, SVT flavor. FinFET assumes 3nm/5nm-class geometry (W_fin = 6 nm, H_fin = 45 nm, P_fin = 24 nm, 1-fin W_eff = 96 nm) pushed to Lg = 12 nm; GAA assumes canonical 3-sheet stack (T_si = 5 nm, T_sus = 10 nm, L_isp = 5 nm).",
+    "architectural_advantages": {
+      "continuous_width_modulation": "FinFET W_eff is strictly quantized in discrete integer fins (1-fin = 96 nm, 2-fin = 192 nm, 3-fin = 288 nm). GAA Nanosheet allows continuous W_ns lithography modulation (e.g., 13 nm to 40 nm, GT2N uses 10 flavors from 13 to 31 nm), enabling fine-grained P/N beta tuning and cell-level PPA optimization within a fixed 6T (132 nm) cell height.",
+      "parasitic_capacitance_tradeoff": "GAA introduces Inner Spacer capacitance (C_isp ~ 16.7 aF at nominal, ~12.7% of C_gg) between the metal gate in the T_sus cavities and the epi S/D, in addition to outer gate-to-S/D fringe capacitance (C_fringe ~ 36.9 aF). Using low-k SiOCN (k ~ 4.5) at optimal L_isp = 5 nm keeps C_gg/W_eff competitive (0.734 fF/um) while delivering higher drive per footprint than 2-fin/3-fin FinFET."
+    },
+    "comparison_table": [
+      {
+        "device_variant": "FinFET 2-Fin (Discrete)",
+        "architecture": "FinFET",
+        "quantization": "Discrete (2 fins)",
+        "active_footprint_width_nm": 30.0,
+        "pitch_envelope_width_nm": 48.0,
+        "W_eff_rect_nm": 192.0,
+        "W_eff_per_active_footprint_ratio": 6.4,
+        "W_eff_per_pitch_envelope_ratio": 4.0,
+        "fits_in_6T_132nm_cell": true,
+        "SS_mV_dec": 75.0,
+        "DIBL_mV_V": 62.0,
+        "Ion_n_normalization_basis": "W_eff = 192 nm, active footprint = 30 nm, 2-pitch envelope = 48 nm",
+        "Ion_n_per_Weff_uA_um": 700.0,
+        "Ion_n_per_device_uA": 134.4,
+        "Ion_n_per_active_footprint_uA_um": 4480.0,
+        "Ion_n_per_pitch_envelope_uA_um": 2800.0,
+        "Ioff_n_per_Weff_nA_um": 4.5,
+        "Ioff_n_per_device_nA": 0.864,
+        "C_para_composition": "Outer fringe + MOL CA-to-gate + S/D-to-well junction (no inner spacer)",
+        "C_gg_per_Weff_fF_um": 0.69,
+        "C_para_per_Weff_fF_um": 0.345,
+        "C_gg_per_device_aF": 132.48
+      },
+      {
+        "device_variant": "FinFET 3-Fin (Discrete)",
+        "architecture": "FinFET",
+        "quantization": "Discrete (3 fins)",
+        "active_footprint_width_nm": 54.0,
+        "pitch_envelope_width_nm": 72.0,
+        "W_eff_rect_nm": 288.0,
+        "W_eff_per_active_footprint_ratio": 5.33,
+        "W_eff_per_pitch_envelope_ratio": 4.0,
+        "fits_in_6T_132nm_cell": false,
+        "SS_mV_dec": 75.0,
+        "DIBL_mV_V": 62.0,
+        "Ion_n_normalization_basis": "W_eff = 288 nm, active footprint = 54 nm, 3-pitch envelope = 72 nm",
+        "Ion_n_per_Weff_uA_um": 700.0,
+        "Ion_n_per_device_uA": 201.6,
+        "Ion_n_per_active_footprint_uA_um": 3733.3,
+        "Ion_n_per_pitch_envelope_uA_um": 2800.0,
+        "Ioff_n_per_Weff_nA_um": 4.5,
+        "Ioff_n_per_device_nA": 1.296,
+        "C_para_composition": "Outer fringe + inter-fin gate-to-epi + S/D-to-well junction (no inner spacer)",
+        "C_gg_per_Weff_fF_um": 0.68,
+        "C_para_per_Weff_fF_um": 0.335,
+        "C_gg_per_device_aF": 195.84
+      },
+      {
+        "device_variant": "GAA Nanosheet Narrow (W_ns = 13 nm, 3-sheet)",
+        "architecture": "GAA Nanosheet",
+        "quantization": "Continuous width",
+        "active_footprint_width_nm": 13.0,
+        "pitch_envelope_width_nm": 35.0,
+        "W_eff_rect_nm": 108.0,
+        "W_eff_rounded_nm": 100.2743,
+        "W_eff_per_active_footprint_ratio": 8.31,
+        "W_eff_per_pitch_envelope_ratio": 3.09,
+        "fits_in_6T_132nm_cell": true,
+        "SS_mV_dec": 64.65,
+        "DIBL_mV_V": 23.14,
+        "Ion_n_normalization_basis": "W_eff_rect = 108 nm, W_eff_rounded = 100.27 nm, active footprint W_ns = 13 nm",
+        "Ion_n_per_Weff_uA_um": 717.77,
+        "Ion_n_per_Weff_rounded_uA_um": 773.07,
+        "Ion_n_per_device_uA": 77.52,
+        "Ion_n_per_active_footprint_uA_um": 5963.0,
+        "Ioff_n_per_Weff_nA_um": 0.9419,
+        "Ioff_n_per_device_nA": 0.1017,
+        "C_para_composition": "C_isp=10.997 aF + C_fringe=28.26 aF + C_ov=8.775 aF (BDI eliminates junction cap)",
+        "C_gg_per_Weff_fF_um": 0.7998,
+        "C_para_per_Weff_fF_um": 0.4447,
+        "C_gg_per_device_aF": 86.378
+      },
+      {
+        "device_variant": "GAA Nanosheet Nominal (W_ns = 25 nm, 3-sheet)",
+        "architecture": "GAA Nanosheet",
+        "quantization": "Continuous width",
+        "active_footprint_width_nm": 25.0,
+        "pitch_envelope_width_nm": 47.0,
+        "W_eff_rect_nm": 180.0,
+        "W_eff_rounded_nm": 172.2743,
+        "W_eff_per_active_footprint_ratio": 7.2,
+        "W_eff_per_pitch_envelope_ratio": 3.83,
+        "fits_in_6T_132nm_cell": true,
+        "SS_mV_dec": 65.5,
+        "DIBL_mV_V": 28.0,
+        "Ion_n_normalization_basis": "W_eff_rect = 180 nm, W_eff_rounded = 172.27 nm, active footprint W_ns = 25 nm",
+        "Ion_n_per_Weff_uA_um": 780.0,
+        "Ion_n_per_Weff_rounded_uA_um": 814.98,
+        "Ion_n_per_device_uA": 140.4,
+        "Ion_n_per_active_footprint_uA_um": 5616.0,
+        "Ioff_n_per_Weff_nA_um": 1.5,
+        "Ioff_n_per_device_nA": 0.27,
+        "C_para_composition": "C_isp=16.734 aF + C_fringe=36.9 aF + C_ov=14.625 aF (BDI eliminates junction cap)",
+        "C_gg_per_Weff_fF_um": 0.7343,
+        "C_para_per_Weff_fF_um": 0.3792,
+        "C_gg_per_device_aF": 132.169
+      },
+      {
+        "device_variant": "GAA Nanosheet Wide (W_ns = 31 nm, 3-sheet)",
+        "architecture": "GAA Nanosheet",
+        "quantization": "Continuous width",
+        "active_footprint_width_nm": 31.0,
+        "pitch_envelope_width_nm": 53.0,
+        "W_eff_rect_nm": 216.0,
+        "W_eff_rounded_nm": 208.2743,
+        "W_eff_per_active_footprint_ratio": 6.97,
+        "W_eff_per_pitch_envelope_ratio": 4.08,
+        "fits_in_6T_132nm_cell": true,
+        "SS_mV_dec": 65.66,
+        "DIBL_mV_V": 28.94,
+        "Ion_n_normalization_basis": "W_eff_rect = 216 nm, W_eff_rounded = 208.27 nm, active footprint W_ns = 31 nm",
+        "Ion_n_per_Weff_uA_um": 794.71,
+        "Ion_n_per_Weff_rounded_uA_um": 824.19,
+        "Ion_n_per_device_uA": 171.66,
+        "Ion_n_per_active_footprint_uA_um": 5537.3,
+        "Ioff_n_per_Weff_nA_um": 1.6388,
+        "Ioff_n_per_device_nA": 0.354,
+        "C_para_composition": "C_isp=19.603 aF + C_fringe=41.22 aF + C_ov=17.55 aF (BDI eliminates junction cap)",
+        "C_gg_per_Weff_fF_um": 0.7179,
+        "C_para_per_Weff_fF_um": 0.3628,
+        "C_gg_per_device_aF": 155.064
+      }
+    ]
+  },
+  "quantum_confinement_and_orientation": {
+    "quantum_confinement": {
+      "physics_summary": "Reducing Si nanosheet thickness T_si below 6 nm strongly confines carriers in the vertical direction, lifting the ground subband energy Delta_E0 ~ 1/T_si^2 (raising Vth), pushing carriers toward the sheet center (volume inversion, modifying inversion charge centroid z_cent and CET), and sharply increasing thickness-fluctuation scattering (rate ~ 1/T_si^6) below 5 nm. Thus T_si = 5.0 nm represents the optimal trade-off between electrostatic control (SS/DIBL) and drive current/mobility.",
+      "equations": {
+        "ground_subband_shift_meV": "Delta_E0_k(T_si) = (hbar^2 * pi^2) / (2 * m_z_k * T_si^2) -> nFET: 410.51 / T_si^2 [meV] (m_z_n = 0.916 m0); pFET: 835.62 / T_si^2 [meV] (m_z_p_eff = 0.450 m0)",
+        "vth_quantum_shift_mV": "Delta_Vth_QM_n(T_si) = 595.24 / T_si^2 [mV] (includes 1.45x self-consistent field & finite-barrier factor); Delta_Vth_QM_p(T_si) = 835.62 / T_si^2 [mV]",
+        "inversion_centroid_nm": "z_cent(T_si) = 1 / (1 / (0.3513 * T_si) + 1 / 2.075); CET(T_si) = EOT + (eps_ox / eps_si) * z_cent(T_si)",
+        "mobility_TFS_matthiessen": "mu_eff_k(T_si) = mu_eff_k(5nm) * (1 + beta_TFS_k) / (1 + beta_TFS_k * (5.0 / T_si)^6), with beta_TFS_n = 0.16, beta_TFS_p = 0.18"
+      },
+      "T_si_sweep_table": [
+        {
+          "T_si_nm": 4.0,
+          "delta_E0_n_meV": 25.66,
+          "delta_E0_p_meV": 52.23,
+          "delta_Vth_QM_n_mV": 37.2,
+          "delta_Vth_QM_p_mV": 52.23,
+          "delta_Vth_QM_vs_5nm_n_mV": 13.39,
+          "delta_Vth_QM_vs_5nm_p_mV": 18.8,
+          "centroid_from_interface_nm": 0.838,
+          "centroid_to_half_body_ratio": 0.419,
+          "CET_nm": 1.129,
+          "mu_eff_n_cm2_Vs": 187.3,
+          "mu_eff_p_cm2_Vs": 115.4,
+          "mu_eff_n_relative": 0.72,
+          "mu_eff_p_relative": 0.7,
+          "SS_mV_dec": 63.98,
+          "DIBL_mV_V": 19.34,
+          "Ion_n_per_Weff_rect_uA_um": 615.1,
+          "Ion_p_per_Weff_rect_uA_um": 536.3
+        },
+        {
+          "T_si_nm": 4.5,
+          "delta_E0_n_meV": 20.27,
+          "delta_E0_p_meV": 41.27,
+          "delta_Vth_QM_n_mV": 29.39,
+          "delta_Vth_QM_p_mV": 41.27,
+          "delta_Vth_QM_vs_5nm_n_mV": 5.59,
+          "delta_Vth_QM_vs_5nm_p_mV": 7.84,
+          "centroid_from_interface_nm": 0.897,
+          "centroid_to_half_body_ratio": 0.399,
+          "CET_nm": 1.149,
+          "mu_eff_n_cm2_Vs": 231.8,
+          "mu_eff_p_cm2_Vs": 145.4,
+          "mu_eff_n_relative": 0.892,
+          "mu_eff_p_relative": 0.881,
+          "SS_mV_dec": 64.72,
+          "DIBL_mV_V": 23.57,
+          "Ion_n_per_Weff_rect_uA_um": 714.3,
+          "Ion_p_per_Weff_rect_uA_um": 643.6
+        },
+        {
+          "T_si_nm": 5.0,
+          "delta_E0_n_meV": 16.42,
+          "delta_E0_p_meV": 33.42,
+          "delta_Vth_QM_n_mV": 23.81,
+          "delta_Vth_QM_p_mV": 33.42,
+          "delta_Vth_QM_vs_5nm_n_mV": 0.0,
+          "delta_Vth_QM_vs_5nm_p_mV": 0.0,
+          "centroid_from_interface_nm": 0.951,
+          "centroid_to_half_body_ratio": 0.381,
+          "CET_nm": 1.167,
+          "mu_eff_n_cm2_Vs": 260.0,
+          "mu_eff_p_cm2_Vs": 165.0,
+          "mu_eff_n_relative": 1.0,
+          "mu_eff_p_relative": 1.0,
+          "SS_mV_dec": 65.5,
+          "DIBL_mV_V": 28.0,
+          "Ion_n_per_Weff_rect_uA_um": 780.0,
+          "Ion_p_per_Weff_rect_uA_um": 720.0
+        },
+        {
+          "T_si_nm": 5.5,
+          "delta_E0_n_meV": 13.57,
+          "delta_E0_p_meV": 27.62,
+          "delta_Vth_QM_n_mV": 19.68,
+          "delta_Vth_QM_p_mV": 27.62,
+          "delta_Vth_QM_vs_5nm_n_mV": -4.13,
+          "delta_Vth_QM_vs_5nm_p_mV": -5.8,
+          "centroid_from_interface_nm": 1.001,
+          "centroid_to_half_body_ratio": 0.364,
+          "CET_nm": 1.184,
+          "mu_eff_n_cm2_Vs": 276.6,
+          "mu_eff_p_cm2_Vs": 176.7,
+          "mu_eff_n_relative": 1.064,
+          "mu_eff_p_relative": 1.071,
+          "SS_mV_dec": 66.31,
+          "DIBL_mV_V": 32.61,
+          "Ion_n_per_Weff_rect_uA_um": 826.4,
+          "Ion_p_per_Weff_rect_uA_um": 777.5
+        },
+        {
+          "T_si_nm": 6.0,
+          "delta_E0_n_meV": 11.4,
+          "delta_E0_p_meV": 23.21,
+          "delta_Vth_QM_n_mV": 16.53,
+          "delta_Vth_QM_p_mV": 23.21,
+          "delta_Vth_QM_vs_5nm_n_mV": -7.28,
+          "delta_Vth_QM_vs_5nm_p_mV": -10.21,
+          "centroid_from_interface_nm": 1.046,
+          "centroid_to_half_body_ratio": 0.349,
+          "CET_nm": 1.199,
+          "mu_eff_n_cm2_Vs": 286.3,
+          "mu_eff_p_cm2_Vs": 183.6,
+          "mu_eff_n_relative": 1.101,
+          "mu_eff_p_relative": 1.113,
+          "SS_mV_dec": 67.14,
+          "DIBL_mV_V": 37.39,
+          "Ion_n_per_Weff_rect_uA_um": 862.2,
+          "Ion_p_per_Weff_rect_uA_um": 824.3
+        },
+        {
+          "T_si_nm": 6.5,
+          "delta_E0_n_meV": 9.72,
+          "delta_E0_p_meV": 19.78,
+          "delta_Vth_QM_n_mV": 14.09,
+          "delta_Vth_QM_p_mV": 19.78,
+          "delta_Vth_QM_vs_5nm_n_mV": -9.72,
+          "delta_Vth_QM_vs_5nm_p_mV": -13.65,
+          "centroid_from_interface_nm": 1.087,
+          "centroid_to_half_body_ratio": 0.334,
+          "CET_nm": 1.212,
+          "mu_eff_n_cm2_Vs": 291.9,
+          "mu_eff_p_cm2_Vs": 187.7,
+          "mu_eff_n_relative": 1.123,
+          "mu_eff_p_relative": 1.138,
+          "SS_mV_dec": 68.0,
+          "DIBL_mV_V": 42.3,
+          "Ion_n_per_Weff_rect_uA_um": 892.2,
+          "Ion_p_per_Weff_rect_uA_um": 864.9
+        },
+        {
+          "T_si_nm": 7.0,
+          "delta_E0_n_meV": 8.38,
+          "delta_E0_p_meV": 17.05,
+          "delta_Vth_QM_n_mV": 12.15,
+          "delta_Vth_QM_p_mV": 17.05,
+          "delta_Vth_QM_vs_5nm_n_mV": -11.66,
+          "delta_Vth_QM_vs_5nm_p_mV": -16.37,
+          "centroid_from_interface_nm": 1.125,
+          "centroid_to_half_body_ratio": 0.322,
+          "CET_nm": 1.225,
+          "mu_eff_n_cm2_Vs": 295.3,
+          "mu_eff_p_cm2_Vs": 190.2,
+          "mu_eff_n_relative": 1.136,
+          "mu_eff_p_relative": 1.152,
+          "SS_mV_dec": 68.88,
+          "DIBL_mV_V": 47.33,
+          "Ion_n_per_Weff_rect_uA_um": 918.7,
+          "Ion_p_per_Weff_rect_uA_um": 902.0
+        }
+      ]
+    },
+    "channel_orientation_and_stress": {
+      "wafer_and_channel_orientation": {
+        "substrate_surface": "(100) Si wafer",
+        "channel_transport_direction": "<110>",
+        "top_and_bottom_surfaces": "(100) / <110> — favors electrons (Delta_2 valley transport mass m_t = 0.19 m0); comprises 83.3% of nominal perimeter",
+        "left_and_right_sidewalls": "(110) / <110> — favors holes (higher intrinsic hole mobility ~2x vs unstrained (100), lower electron mobility ~0.55x); comprises 16.7% of nominal perimeter",
+        "rounded_corner_arcs": "Corner radius r_c = 1.5 nm transitions smoothly between (100) and (110), reducing electric-field crowding and premature corner turn-on while trimming nominal perimeter from 180.0 nm to 172.27 nm (-4.3%)"
+      },
+      "stress_engineering": {
+        "nfet_stressor": "Epitaxial tensile Si:P (high P doping ~3-5e20 cm^-3, optional C co-doping) S/D + tensile gate stress -> induces uniaxial <110> tensile channel stress (~0.8-1.2 GPa), boosting (100) electron mobility by +30-45% to reach Ion_n = 780 uA/um.",
+        "pfet_stressor": "Epitaxial compressive SiGe:B (35-45% Ge) S/D -> induces uniaxial <110> compressive channel stress (~1.5-2.0 GPa), boosting (100) hole mobility by ~2.0-2.5x so pFET achieves Ion_p = 720 uA/um (92.3% of nFET) despite (100)-dominant nanosheet surfaces."
+      },
+      "aspect_ratio_analysis_table": [
+        {
+          "W_ns_nm": 13.0,
+          "T_si_nm": 5.0,
+          "aspect_ratio_Wns_over_Tsi": 2.6,
+          "W_eff_rect_nm": 108.0,
+          "W_eff_rounded_nm": 100.2743,
+          "frac_100_rect_pct": 72.22,
+          "frac_110_rect_pct": 27.78,
+          "frac_100_flat_rounded_pct": 59.84,
+          "frac_110_flat_rounded_pct": 11.97,
+          "frac_corner_arc_rounded_pct": 28.2,
+          "Ion_n_per_Weff_rect_uA_um": 717.77,
+          "Ion_p_per_Weff_rect_uA_um": 718.3,
+          "p_to_n_drive_ratio": 1.0007
+        },
+        {
+          "W_ns_nm": 19.0,
+          "T_si_nm": 5.0,
+          "aspect_ratio_Wns_over_Tsi": 3.8,
+          "W_eff_rect_nm": 144.0,
+          "W_eff_rounded_nm": 136.2743,
+          "frac_100_rect_pct": 79.17,
+          "frac_110_rect_pct": 20.83,
+          "frac_100_flat_rounded_pct": 70.45,
+          "frac_110_flat_rounded_pct": 8.81,
+          "frac_corner_arc_rounded_pct": 20.75,
+          "Ion_n_per_Weff_rect_uA_um": 757.15,
+          "Ion_p_per_Weff_rect_uA_um": 720.23,
+          "p_to_n_drive_ratio": 0.9512
+        },
+        {
+          "W_ns_nm": 25.0,
+          "T_si_nm": 5.0,
+          "aspect_ratio_Wns_over_Tsi": 5.0,
+          "W_eff_rect_nm": 180.0,
+          "W_eff_rounded_nm": 172.2743,
+          "frac_100_rect_pct": 83.33,
+          "frac_110_rect_pct": 16.67,
+          "frac_100_flat_rounded_pct": 76.62,
+          "frac_110_flat_rounded_pct": 6.97,
+          "frac_corner_arc_rounded_pct": 16.41,
+          "Ion_n_per_Weff_rect_uA_um": 780.0,
+          "Ion_p_per_Weff_rect_uA_um": 720.0,
+          "p_to_n_drive_ratio": 0.9231
+        },
+        {
+          "W_ns_nm": 31.0,
+          "T_si_nm": 5.0,
+          "aspect_ratio_Wns_over_Tsi": 6.2,
+          "W_eff_rect_nm": 216.0,
+          "W_eff_rounded_nm": 208.2743,
+          "frac_100_rect_pct": 86.11,
+          "frac_110_rect_pct": 13.89,
+          "frac_100_flat_rounded_pct": 80.66,
+          "frac_110_flat_rounded_pct": 5.76,
+          "frac_corner_arc_rounded_pct": 13.58,
+          "Ion_n_per_Weff_rect_uA_um": 794.71,
+          "Ion_p_per_Weff_rect_uA_um": 719.12,
+          "p_to_n_drive_ratio": 0.9049
+        },
+        {
+          "W_ns_nm": 40.0,
+          "T_si_nm": 5.0,
+          "aspect_ratio_Wns_over_Tsi": 8.0,
+          "W_eff_rect_nm": 270.0,
+          "W_eff_rounded_nm": 262.2743,
+          "frac_100_rect_pct": 88.89,
+          "frac_110_rect_pct": 11.11,
+          "frac_100_flat_rounded_pct": 84.64,
+          "frac_110_flat_rounded_pct": 4.58,
+          "frac_corner_arc_rounded_pct": 10.78,
+          "Ion_n_per_Weff_rect_uA_um": 808.88,
+          "Ion_p_per_Weff_rect_uA_um": 717.59,
+          "p_to_n_drive_ratio": 0.8871
+        }
+      ]
+    }
+  },
+  "multi_vt_engineering": {
+    "T_sus_space_constraint": {
+      "T_sus_nm": 10.0,
+      "gate_dielectric_stack_per_side_nm": 2.0,
+      "total_dielectric_in_gap_nm": 4.0,
+      "remaining_metal_cavity_total_nm": 6.0,
+      "max_WFM_thickness_per_side_nm": 3.0,
+      "physical_challenge": "With T_sus = 10 nm and 2.0 nm gate dielectric (0.5 nm SiO2 IL + 1.5 nm HfO2 HK) on both top and bottom sheets, only 6.0 nm total (3.0 nm per side) remains for the entire Work Function Metal (WFM). Conventional FinFET multi-Vt relied on varying thick TiN/TiAlC metal stacks (5-8 nm per side), which physically pinch off the nanosheet inter-sheet gap and cause severe Vth non-uniformity across stacked sheets."
+    },
+    "dipole_engineering_solution": {
+      "mechanism": "Volume-less interfacial dielectric dipole engineering: ultra-thin (< 0.4 nm) ALD dipole-forming oxide caps (La2O3 or Y2O3 for negative eWF shift; Al2O3 or ZnO for positive eWF shift) are deposited on HfO2, driven to the SiO2/HfO2 interface by a rapid thermal anneal, and then selectively stripped prior to WFM deposition.",
+      "advantage": "Consumes virtually zero physical volume inside the 6 nm metal gap (delta_EOT < 0.05 nm), allowing a single uniform ultra-thin WFM (~2.0 nm TiAlC for nFET, ~2.0 nm TiN for pFET) to achieve 4 distinct Vt flavors spanning 185 mV (HVT to ULVT) without cavity pinch-off.",
+      "silicon_band_reference_eV": {
+        "conduction_band_Ec": 4.05,
+        "midgap_Emid": 4.61,
+        "valence_band_Ev": 5.17
+      }
+    },
+    "flavors": [
+      {
+        "flavor": "HVT",
+        "delta_Vt_mV": 80.0,
+        "Vth_n_V": 0.33,
+        "Vth_p_V": -0.33,
+        "eWF_n_eV": 4.46,
+        "eWF_p_eV": 4.775,
+        "implementation_nfet": "Al2O3 (+eWF dipole) + thin TiN/TiAlC WFM (<=2.2 nm/side)",
+        "implementation_pfet": "La2O3 (-eWF dipole) + thin TiN WFM (<=2.2 nm/side)",
+        "target_application": "Low-leakage SRAM periphery, non-critical paths, always-on / standby domains",
+        "nominal_Ion_n": {
+          "per_Weff_rect_uA_um": 610.704,
+          "per_Weff_rounded_uA_um": 638.092,
+          "per_Wns_footprint_uA_um": 4397.072,
+          "per_stack_uA": 109.9268
+        },
+        "nominal_Ion_p": {
+          "per_Weff_rect_uA_um": 558.237,
+          "per_Weff_rounded_uA_um": 583.271,
+          "per_Wns_footprint_uA_um": 4019.305,
+          "per_stack_uA": 100.4826
+        },
+        "nominal_Ioff_n": {
+          "per_Weff_rect_nA_um": 0.0901,
+          "per_Weff_rounded_nA_um": 0.09414,
+          "per_Wns_footprint_nA_um": 0.64871,
+          "per_stack_nA": 0.016218
+        },
+        "nominal_Ioff_p": {
+          "per_Weff_rect_nA_um": 0.0901,
+          "per_Weff_rounded_nA_um": 0.09414,
+          "per_Wns_footprint_nA_um": 0.64871,
+          "per_stack_nA": 0.016218
+        },
+        "Ion_Ioff_ratio_n": 6778192.6,
+        "CVI_delay_n_ps": 0.8416
+      },
+      {
+        "flavor": "SVT",
+        "delta_Vt_mV": 0.0,
+        "Vth_n_V": 0.25,
+        "Vth_p_V": -0.25,
+        "eWF_n_eV": 4.38,
+        "eWF_p_eV": 4.855,
+        "implementation_nfet": "Reference zero-dipole IL/HfO2 + thin TiAlC/TiN WFM (<=2.2 nm/side)",
+        "implementation_pfet": "Reference zero-dipole IL/HfO2 + thin high-WF TiN WFM (<=2.2 nm/side)",
+        "target_application": "Balanced PPA standard logic baseline (default 6T cell library)",
+        "nominal_Ion_n": {
+          "per_Weff_rect_uA_um": 780.0,
+          "per_Weff_rounded_uA_um": 814.979,
+          "per_Wns_footprint_uA_um": 5616.0,
+          "per_stack_uA": 140.4
+        },
+        "nominal_Ion_p": {
+          "per_Weff_rect_uA_um": 720.0,
+          "per_Weff_rounded_uA_um": 752.288,
+          "per_Wns_footprint_uA_um": 5184.0,
+          "per_stack_uA": 129.6
+        },
+        "nominal_Ioff_n": {
+          "per_Weff_rect_nA_um": 1.5,
+          "per_Weff_rounded_nA_um": 1.56727,
+          "per_Wns_footprint_nA_um": 10.8,
+          "per_stack_nA": 0.27
+        },
+        "nominal_Ioff_p": {
+          "per_Weff_rect_nA_um": 1.5,
+          "per_Weff_rounded_nA_um": 1.56727,
+          "per_Wns_footprint_nA_um": 10.8,
+          "per_stack_nA": 0.27
+        },
+        "Ion_Ioff_ratio_n": 520000.0,
+        "CVI_delay_n_ps": 0.659
+      },
+      {
+        "flavor": "LVT",
+        "delta_Vt_mV": -55.0,
+        "Vth_n_V": 0.195,
+        "Vth_p_V": -0.195,
+        "eWF_n_eV": 4.325,
+        "eWF_p_eV": 4.91,
+        "implementation_nfet": "Moderate La2O3 (-eWF dipole) + thin TiAlC WFM (<=2.2 nm/side)",
+        "implementation_pfet": "Moderate Al2O3 (+eWF dipole) + thin TiN WFM (<=2.2 nm/side)",
+        "target_application": "High-speed critical timing paths, ALU / CPU execution pipelines",
+        "nominal_Ion_n": {
+          "per_Weff_rect_uA_um": 900.934,
+          "per_Weff_rounded_uA_um": 941.337,
+          "per_Wns_footprint_uA_um": 6486.728,
+          "per_stack_uA": 162.1682
+        },
+        "nominal_Ion_p": {
+          "per_Weff_rect_uA_um": 836.44,
+          "per_Weff_rounded_uA_um": 873.951,
+          "per_Wns_footprint_uA_um": 6022.371,
+          "per_stack_uA": 150.5593
+        },
+        "nominal_Ioff_n": {
+          "per_Weff_rect_nA_um": 10.37017,
+          "per_Weff_rounded_nA_um": 10.83522,
+          "per_Wns_footprint_nA_um": 74.66523,
+          "per_stack_nA": 1.866631
+        },
+        "nominal_Ioff_p": {
+          "per_Weff_rect_nA_um": 10.37017,
+          "per_Weff_rounded_nA_um": 10.83522,
+          "per_Wns_footprint_nA_um": 74.66523,
+          "per_stack_nA": 1.866631
+        },
+        "Ion_Ioff_ratio_n": 86877.5,
+        "CVI_delay_n_ps": 0.5705
+      },
+      {
+        "flavor": "ULVT",
+        "delta_Vt_mV": -105.0,
+        "Vth_n_V": 0.145,
+        "Vth_p_V": -0.145,
+        "eWF_n_eV": 4.275,
+        "eWF_p_eV": 4.96,
+        "implementation_nfet": "High-dose La2O3/Y2O3 (-eWF dipole) + thin TiAlC WFM (<=2.2 nm/side)",
+        "implementation_pfet": "High-dose Al2O3/ZnO (+eWF dipole) + thin TiN WFM (<=2.2 nm/side)",
+        "target_application": "Ultra-high-frequency turbo paths, clock tree buffers, critical-path rescue",
+        "nominal_Ion_n": {
+          "per_Weff_rect_uA_um": 1013.783,
+          "per_Weff_rounded_uA_um": 1059.247,
+          "per_Wns_footprint_uA_um": 7299.241,
+          "per_stack_uA": 182.481
+        },
+        "nominal_Ion_p": {
+          "per_Weff_rect_uA_um": 945.665,
+          "per_Weff_rounded_uA_um": 988.073,
+          "per_Wns_footprint_uA_um": 6808.785,
+          "per_stack_uA": 170.2196
+        },
+        "nominal_Ioff_n": {
+          "per_Weff_rect_nA_um": 60.13741,
+          "per_Weff_rounded_nA_um": 62.83428,
+          "per_Wns_footprint_nA_um": 432.98933,
+          "per_stack_nA": 10.824733
+        },
+        "nominal_Ioff_p": {
+          "per_Weff_rect_nA_um": 60.13741,
+          "per_Weff_rounded_nA_um": 62.83428,
+          "per_Wns_footprint_nA_um": 432.98933,
+          "per_stack_nA": 10.824733
+        },
+        "Ion_Ioff_ratio_n": 16857.8,
+        "CVI_delay_n_ps": 0.507
+      }
+    ]
+  },
+  "interactive_physics_model": {
+    "description": "Closed-form, BSIM-CMG / Lundstrom quasi-ballistic aligned analytical model designed for real-time JavaScript/TypeScript evaluation in the 2nm GAA Logic Dashboard. Exact baseline targets are reproduced at the nominal point and all physical constraints (including SS >= 60.0 mV/dec @ 300 K) are enforced across the full parameter space.",
+    "input_parameters": {
+      "W_ns": {
+        "unit": "nm",
+        "nominal": 25.0,
+        "min": 13.0,
+        "max": 40.0,
+        "step": 1.0
+      },
+      "T_si": {
+        "unit": "nm",
+        "nominal": 5.0,
+        "min": 4.0,
+        "max": 7.0,
+        "step": 0.25
+      },
+      "Lg": {
+        "unit": "nm",
+        "nominal": 12.0,
+        "min": 10.0,
+        "max": 24.0,
+        "step": 0.5
+      },
+      "N_sheet": {
+        "unit": "count",
+        "nominal": 3,
+        "min": 1,
+        "max": 4,
+        "step": 1
+      },
+      "Vt_flavor": {
+        "unit": "enum",
+        "nominal": "SVT",
+        "options": [
+          "HVT",
+          "SVT",
+          "LVT",
+          "ULVT"
+        ]
+      },
+      "Vdd": {
+        "unit": "V",
+        "nominal": 0.7,
+        "min": 0.5,
+        "max": 0.85,
+        "step": 0.01
+      },
+      "L_isp": {
+        "unit": "nm",
+        "nominal": 5.0,
+        "min": 3.0,
+        "max": 8.0,
+        "step": 0.25
+      },
+      "fixed_defaults": {
+        "T_K": 300.0,
+        "EOT_nm": 0.85,
+        "r_c_nm": 1.5,
+        "T_sus_nm": 10.0
+      }
+    },
+    "coefficients": {
+      "eps_si": 11.7,
+      "eps_ox": 3.9,
+      "eps_isp": 4.5,
+      "eps0_aF_nm": 0.0088541878128,
+      "k_B_over_q_mV_K": 0.086173332621,
+      "SS_ideal_300K_mV_dec": 59.5264293323,
+      "SS_floor_300K_mV_dec": 60.0,
+      "m0_SS": 1.018,
+      "alpha_SS": 0.4725142688,
+      "alpha_DIBL_mV_V": 160.657525436,
+      "Vt_flavors_delta_V": {
+        "HVT": 0.08,
+        "SVT": 0.0,
+        "LVT": -0.055,
+        "ULVT": -0.105
+      },
+      "C_QM_n_V_nm2": 0.5952442523,
+      "C_QM_p_V_nm2": 0.8356225826,
+      "k_SCE_V": 0.22,
+      "Vth0_n_V": 0.2827326604,
+      "Vth0_p_mag_V": 0.2731175272,
+      "Vds_lin_V": 0.05,
+      "Ion_n_nom_uA_um": 780.0,
+      "Ion_p_nom_uA_um": 720.0,
+      "Vov_nom_V": 0.45,
+      "alpha_n": 1.25,
+      "alpha_p": 1.3,
+      "w110_n": 0.55,
+      "w110_p": 1.25,
+      "M_orient_n_nom": 0.925,
+      "M_orient_p_nom": 1.0416666667,
+      "beta_TFS_n": 0.16,
+      "beta_TFS_p": 0.18,
+      "T_si_ref_nm": 5.0,
+      "r_ball": 1.2,
+      "L_ball_nm": 16.0,
+      "Lg_nom_nm": 12.0,
+      "Rsd0_ohm_um": 135.0,
+      "Rsd0_n_ohm_um": 135.0,
+      "Rsd0_p_ohm_um": 150.0,
+      "r_isp_ohm_um_per_nm": 12.0,
+      "L_isp_nom_nm": 5.0,
+      "g0_S_um": 0.0016,
+      "Ioff_nom_nA_um": 1.5,
+      "Vth_nom_mag_V": 0.25,
+      "SS_nom_mV_dec": 65.5,
+      "z_cent_a": 0.3513,
+      "z_cent_sat_nm": 2.075,
+      "L_ov_nm": 1.0,
+      "c_fr_w_aF_nm": 0.72,
+      "c_fr_h_aF_nm": 0.42
+    },
+    "equations_js_reference": [
+      "W_eff_rect = N_sheet * 2 * (W_ns + T_si)",
+      "W_eff_rounded = N_sheet * (2 * (W_ns + T_si) - (8 - 2 * Math.PI) * r_c)",
+      "lam_v_sq = 0.5 * (eps_si / eps_ox) * T_si * EOT * (1 + (eps_ox / eps_si) * T_si / (4 * EOT))",
+      "lam_h_sq = 0.5 * (eps_si / eps_ox) * W_ns * EOT * (1 + (eps_ox / eps_si) * W_ns / (4 * EOT))",
+      "lambda = 1 / Math.sqrt(1 / lam_v_sq + 1 / lam_h_sq)",
+      "theta_sce = 0.5 / (Math.cosh(Lg / (2 * lambda)) - 1)",
+      "SS_ideal = Math.LN10 * k_B_over_q_mV_K * T",
+      "SS = Math.max(SS_floor_300K_mV_dec * (T / 300), SS_ideal * (m0_SS + alpha_SS * theta_sce))",
+      "DIBL = alpha_DIBL_mV_V * theta_sce",
+      "dv_flavor = Vt_flavors_delta_V[Vt_flavor]",
+      "Vth_n = Vth0_n_V + dv_flavor + C_QM_n_V_nm2 / (T_si * T_si) - k_SCE_V * theta_sce - (DIBL / 1000) * (Vdd - Vds_lin_V)",
+      "Vth_p_mag = Vth0_p_mag_V + dv_flavor + C_QM_p_V_nm2 / (T_si * T_si) - k_SCE_V * theta_sce - (DIBL / 1000) * (Vdd - Vds_lin_V)",
+      "Vth_p = -Vth_p_mag",
+      "f100 = W_ns / (W_ns + T_si); f110 = T_si / (W_ns + T_si)",
+      "f_orient_n = (f100 + w110_n * f110) / M_orient_n_nom; f_orient_p = (f100 + w110_p * f110) / M_orient_p_nom",
+      "mu_rel_n = (1 + beta_TFS_n) / (1 + beta_TFS_n * Math.pow(T_si_ref_nm / T_si, 6))",
+      "mu_rel_p = (1 + beta_TFS_p) / (1 + beta_TFS_p * Math.pow(T_si_ref_nm / T_si, 6))",
+      "f_mob_n = (1 + r_ball) / (r_ball + 1 / mu_rel_n); f_mob_p = (1 + r_ball) / (r_ball + 1 / mu_rel_p)",
+      "f_Lg = (L_ball_nm + Lg_nom_nm) / (L_ball_nm + Lg)",
+      "Rsd = Rsd0_ohm_um + r_isp_ohm_um_per_nm * (L_isp - L_isp_nom_nm)",
+      "f_Rsd = (1 + g0_S_um * Rsd0_ohm_um) / (1 + g0_S_um * Rsd)",
+      "Ion_n_rect = Ion_n_nom_uA_um * Math.pow(Math.max(Vdd - Vth_n, 0.01) / Vov_nom_V, alpha_n) * f_orient_n * f_mob_n * f_Lg * f_Rsd",
+      "Ion_p_rect = Ion_p_nom_uA_um * Math.pow(Math.max(Vdd - Vth_p_mag, 0.01) / Vov_nom_V, alpha_p) * f_orient_p * f_mob_p * f_Lg * f_Rsd",
+      "Ion_n_stack_uA = Ion_n_rect * (W_eff_rect / 1000); Ion_n_rounded = Ion_n_stack_uA / (W_eff_rounded / 1000); Ion_n_Wns = Ion_n_stack_uA / (W_ns / 1000)",
+      "Ion_p_stack_uA = Ion_p_rect * (W_eff_rect / 1000); Ion_p_rounded = Ion_p_stack_uA / (W_eff_rounded / 1000); Ion_p_Wns = Ion_p_stack_uA / (W_ns / 1000)",
+      "Ioff_n_rect = Ioff_nom_nA_um * Math.sqrt(Lg_nom_nm / Lg) * Math.pow(10, (Vth_nom_mag_V / (SS_nom_mV_dec / 1000)) - (Vth_n / (SS / 1000)))",
+      "Ioff_p_rect = Ioff_nom_nA_um * Math.sqrt(Lg_nom_nm / Lg) * Math.pow(10, (Vth_nom_mag_V / (SS_nom_mV_dec / 1000)) - (Vth_p_mag / (SS / 1000)))",
+      "Ioff_n_stack_nA = Ioff_n_rect * (W_eff_rect / 1000); Ioff_n_rounded = Ioff_n_stack_nA / (W_eff_rounded / 1000); Ioff_n_Wns = Ioff_n_stack_nA / (W_ns / 1000)",
+      "z_cent = 1 / (1 / (z_cent_a * T_si) + 1 / z_cent_sat_nm); CET = EOT + (eps_ox / eps_si) * z_cent",
+      "C_ox_aF = (eps_ox * eps0_aF_nm) * (W_eff_rect * Lg) / CET",
+      "C_ov_aF = 2 * (eps_ox * eps0_aF_nm) * (W_eff_rect * L_ov_nm) / EOT",
+      "C_isp_aF = 2 * (eps_isp * eps0_aF_nm) * (N_sheet * (W_ns + 2 * T_si) * T_sus) / L_isp",
+      "C_fringe_aF = c_fr_w_aF_nm * W_ns + c_fr_h_aF_nm * N_sheet * (T_si + T_sus)",
+      "C_para_aF = C_ov_aF + C_isp_aF + C_fringe_aF; C_gg_aF = C_ox_aF + C_para_aF",
+      "C_gg_per_Weff_rect_fF_um = C_gg_aF / W_eff_rect; C_gg_per_Weff_rounded_fF_um = C_gg_aF / W_eff_rounded; C_gg_per_Wns_fF_um = C_gg_aF / W_ns",
+      "CVI_n_ps = (C_gg_aF * Vdd) / Ion_n_stack_uA; CVI_p_ps = (C_gg_aF * Vdd) / Ion_p_stack_uA"
+    ],
+    "verification_test_points": [
+      {
+        "id": "TP1_Nominal_SVT",
+        "inputs": {
+          "W_ns": 25.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "SVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 180.0,
+          "W_eff_rounded_nm": 172.2743,
+          "lambda_nm": 2.9572,
+          "SS_mV_dec": 65.5,
+          "DIBL_mV_V": 28.0,
+          "Vth_n_V": 0.25,
+          "Vth_p_V": -0.25,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 780.0,
+            "per_Weff_rounded_uA_um": 814.979,
+            "per_Wns_footprint_uA_um": 5616.0,
+            "per_stack_uA": 140.4
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 720.0,
+            "per_Weff_rounded_uA_um": 752.288,
+            "per_Wns_footprint_uA_um": 5184.0,
+            "per_stack_uA": 129.6
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 1.5,
+            "per_Weff_rounded_nA_um": 1.56727,
+            "per_Wns_footprint_nA_um": 10.8,
+            "per_stack_nA": 0.27
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 1.5,
+            "per_Weff_rounded_nA_um": 1.56727,
+            "per_Wns_footprint_nA_um": 10.8,
+            "per_stack_nA": 0.27
+          },
+          "Ion_Ioff_ratio_n": 520000.0,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 63.909,
+            "C_ov_aF": 14.625,
+            "C_isp_aF": 16.734,
+            "C_fringe_aF": 36.9,
+            "C_para_aF": 68.259,
+            "C_gg_aF": 132.169,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.3792,
+            "C_gg_per_Weff_rect_fF_um": 0.7343,
+            "C_gg_per_Weff_rounded_fF_um": 0.7672,
+            "C_gg_per_Wns_footprint_fF_um": 5.2868
+          },
+          "intrinsic_delay_CVI_n_ps": 0.659,
+          "intrinsic_delay_CVI_p_ps": 0.7139
+        }
+      },
+      {
+        "id": "TP2_HVT_Nominal",
+        "inputs": {
+          "W_ns": 25.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "HVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 180.0,
+          "W_eff_rounded_nm": 172.2743,
+          "lambda_nm": 2.9572,
+          "SS_mV_dec": 65.5,
+          "DIBL_mV_V": 28.0,
+          "Vth_n_V": 0.33,
+          "Vth_p_V": -0.33,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 610.704,
+            "per_Weff_rounded_uA_um": 638.092,
+            "per_Wns_footprint_uA_um": 4397.072,
+            "per_stack_uA": 109.9268
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 558.237,
+            "per_Weff_rounded_uA_um": 583.271,
+            "per_Wns_footprint_uA_um": 4019.305,
+            "per_stack_uA": 100.4826
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 0.0901,
+            "per_Weff_rounded_nA_um": 0.09414,
+            "per_Wns_footprint_nA_um": 0.64871,
+            "per_stack_nA": 0.016218
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 0.0901,
+            "per_Weff_rounded_nA_um": 0.09414,
+            "per_Wns_footprint_nA_um": 0.64871,
+            "per_stack_nA": 0.016218
+          },
+          "Ion_Ioff_ratio_n": 6778192.6,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 63.909,
+            "C_ov_aF": 14.625,
+            "C_isp_aF": 16.734,
+            "C_fringe_aF": 36.9,
+            "C_para_aF": 68.259,
+            "C_gg_aF": 132.169,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.3792,
+            "C_gg_per_Weff_rect_fF_um": 0.7343,
+            "C_gg_per_Weff_rounded_fF_um": 0.7672,
+            "C_gg_per_Wns_footprint_fF_um": 5.2868
+          },
+          "intrinsic_delay_CVI_n_ps": 0.8416,
+          "intrinsic_delay_CVI_p_ps": 0.9207
+        }
+      },
+      {
+        "id": "TP3_LVT_Nominal",
+        "inputs": {
+          "W_ns": 25.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "LVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 180.0,
+          "W_eff_rounded_nm": 172.2743,
+          "lambda_nm": 2.9572,
+          "SS_mV_dec": 65.5,
+          "DIBL_mV_V": 28.0,
+          "Vth_n_V": 0.195,
+          "Vth_p_V": -0.195,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 900.934,
+            "per_Weff_rounded_uA_um": 941.337,
+            "per_Wns_footprint_uA_um": 6486.728,
+            "per_stack_uA": 162.1682
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 836.44,
+            "per_Weff_rounded_uA_um": 873.951,
+            "per_Wns_footprint_uA_um": 6022.371,
+            "per_stack_uA": 150.5593
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 10.37017,
+            "per_Weff_rounded_nA_um": 10.83522,
+            "per_Wns_footprint_nA_um": 74.66523,
+            "per_stack_nA": 1.866631
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 10.37017,
+            "per_Weff_rounded_nA_um": 10.83522,
+            "per_Wns_footprint_nA_um": 74.66523,
+            "per_stack_nA": 1.866631
+          },
+          "Ion_Ioff_ratio_n": 86877.5,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 63.909,
+            "C_ov_aF": 14.625,
+            "C_isp_aF": 16.734,
+            "C_fringe_aF": 36.9,
+            "C_para_aF": 68.259,
+            "C_gg_aF": 132.169,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.3792,
+            "C_gg_per_Weff_rect_fF_um": 0.7343,
+            "C_gg_per_Weff_rounded_fF_um": 0.7672,
+            "C_gg_per_Wns_footprint_fF_um": 5.2868
+          },
+          "intrinsic_delay_CVI_n_ps": 0.5705,
+          "intrinsic_delay_CVI_p_ps": 0.6145
+        }
+      },
+      {
+        "id": "TP4_ULVT_Nominal",
+        "inputs": {
+          "W_ns": 25.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "ULVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 180.0,
+          "W_eff_rounded_nm": 172.2743,
+          "lambda_nm": 2.9572,
+          "SS_mV_dec": 65.5,
+          "DIBL_mV_V": 28.0,
+          "Vth_n_V": 0.145,
+          "Vth_p_V": -0.145,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 1013.783,
+            "per_Weff_rounded_uA_um": 1059.247,
+            "per_Wns_footprint_uA_um": 7299.241,
+            "per_stack_uA": 182.481
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 945.665,
+            "per_Weff_rounded_uA_um": 988.073,
+            "per_Wns_footprint_uA_um": 6808.785,
+            "per_stack_uA": 170.2196
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 60.13741,
+            "per_Weff_rounded_nA_um": 62.83428,
+            "per_Wns_footprint_nA_um": 432.98933,
+            "per_stack_nA": 10.824733
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 60.13741,
+            "per_Weff_rounded_nA_um": 62.83428,
+            "per_Wns_footprint_nA_um": 432.98933,
+            "per_stack_nA": 10.824733
+          },
+          "Ion_Ioff_ratio_n": 16857.8,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 63.909,
+            "C_ov_aF": 14.625,
+            "C_isp_aF": 16.734,
+            "C_fringe_aF": 36.9,
+            "C_para_aF": 68.259,
+            "C_gg_aF": 132.169,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.3792,
+            "C_gg_per_Weff_rect_fF_um": 0.7343,
+            "C_gg_per_Weff_rounded_fF_um": 0.7672,
+            "C_gg_per_Wns_footprint_fF_um": 5.2868
+          },
+          "intrinsic_delay_CVI_n_ps": 0.507,
+          "intrinsic_delay_CVI_p_ps": 0.5435
+        }
+      },
+      {
+        "id": "TP5_Narrow_Wns13",
+        "inputs": {
+          "W_ns": 13.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "SVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 108.0,
+          "W_eff_rounded_nm": 100.2743,
+          "lambda_nm": 2.7546,
+          "SS_mV_dec": 64.6489,
+          "DIBL_mV_V": 23.1385,
+          "Vth_n_V": 0.25982,
+          "Vth_p_V": -0.25982,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 717.772,
+            "per_Weff_rounded_uA_um": 773.073,
+            "per_Wns_footprint_uA_um": 5963.031,
+            "per_stack_uA": 77.5194
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 718.305,
+            "per_Weff_rounded_uA_um": 773.647,
+            "per_Wns_footprint_uA_um": 5967.455,
+            "per_stack_uA": 77.5769
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 0.94187,
+            "per_Weff_rounded_nA_um": 1.01443,
+            "per_Wns_footprint_nA_um": 7.82473,
+            "per_stack_nA": 0.101721
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 0.94187,
+            "per_Weff_rounded_nA_um": 1.01443,
+            "per_Wns_footprint_nA_um": 7.82473,
+            "per_stack_nA": 0.101721
+          },
+          "Ion_Ioff_ratio_n": 762075.5,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 38.346,
+            "C_ov_aF": 8.775,
+            "C_isp_aF": 10.997,
+            "C_fringe_aF": 28.26,
+            "C_para_aF": 48.032,
+            "C_gg_aF": 86.378,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.4447,
+            "C_gg_per_Weff_rect_fF_um": 0.7998,
+            "C_gg_per_Weff_rounded_fF_um": 0.8614,
+            "C_gg_per_Wns_footprint_fF_um": 6.6444
+          },
+          "intrinsic_delay_CVI_n_ps": 0.78,
+          "intrinsic_delay_CVI_p_ps": 0.7794
+        }
+      },
+      {
+        "id": "TP6_Thin_Tsi4",
+        "inputs": {
+          "W_ns": 25.0,
+          "T_si": 4.0,
+          "Lg": 12.0,
+          "N_sheet": 3,
+          "Vt_flavor": "SVT",
+          "Vdd": 0.7,
+          "L_isp": 5.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 174.0,
+          "W_eff_rounded_nm": 166.2743,
+          "lambda_nm": 2.5825,
+          "SS_mV_dec": 63.9838,
+          "DIBL_mV_V": 19.3396,
+          "Vth_n_V": 0.28088,
+          "Vth_p_V": -0.28629,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 615.103,
+            "per_Weff_rounded_uA_um": 643.683,
+            "per_Wns_footprint_uA_um": 4281.119,
+            "per_stack_uA": 107.028
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 536.325,
+            "per_Weff_rounded_uA_um": 561.244,
+            "per_Wns_footprint_uA_um": 3732.82,
+            "per_stack_uA": 93.3205
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 0.40086,
+            "per_Weff_rounded_nA_um": 0.41949,
+            "per_Wns_footprint_nA_um": 2.79001,
+            "per_stack_nA": 0.06975
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 0.32996,
+            "per_Weff_rounded_nA_um": 0.3453,
+            "per_Wns_footprint_nA_um": 2.29655,
+            "per_stack_nA": 0.057414
+          },
+          "Ion_Ioff_ratio_n": 1534447.0,
+          "capacitance": {
+            "z_cent_nm": 0.8378,
+            "CET_nm": 1.1293,
+            "C_ox_aF": 63.848,
+            "C_ov_aF": 14.138,
+            "C_isp_aF": 15.778,
+            "C_fringe_aF": 35.64,
+            "C_para_aF": 65.556,
+            "C_gg_aF": 129.403,
+            "C_ox_per_Weff_rect_fF_um": 0.3669,
+            "C_para_per_Weff_rect_fF_um": 0.3768,
+            "C_gg_per_Weff_rect_fF_um": 0.7437,
+            "C_gg_per_Weff_rounded_fF_um": 0.7783,
+            "C_gg_per_Wns_footprint_fF_um": 5.1761
+          },
+          "intrinsic_delay_CVI_n_ps": 0.8463,
+          "intrinsic_delay_CVI_p_ps": 0.9707
+        }
+      },
+      {
+        "id": "TP7_HighDrive_Wns40_N4_Lisp3",
+        "inputs": {
+          "W_ns": 40.0,
+          "T_si": 5.0,
+          "Lg": 12.0,
+          "N_sheet": 4,
+          "Vt_flavor": "SVT",
+          "Vdd": 0.7,
+          "L_isp": 3.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 360.0,
+          "W_eff_rounded_nm": 349.6991,
+          "lambda_nm": 3.0255,
+          "SS_mV_dec": 65.8035,
+          "DIBL_mV_V": 29.7335,
+          "Vth_n_V": 0.2465,
+          "Vth_p_V": -0.2465,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 835.254,
+            "per_Weff_rounded_uA_um": 859.858,
+            "per_Wns_footprint_uA_um": 7517.29,
+            "per_stack_uA": 300.6916
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 740.992,
+            "per_Weff_rounded_uA_um": 762.819,
+            "per_Wns_footprint_uA_um": 6668.929,
+            "per_stack_uA": 266.7571
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 1.76559,
+            "per_Weff_rounded_nA_um": 1.8176,
+            "per_Wns_footprint_nA_um": 15.89033,
+            "per_stack_nA": 0.635613
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 1.76559,
+            "per_Weff_rounded_nA_um": 1.8176,
+            "per_Wns_footprint_nA_um": 15.89033,
+            "per_stack_nA": 0.635613
+          },
+          "Ion_Ioff_ratio_n": 473073.2,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 127.819,
+            "C_ov_aF": 29.25,
+            "C_isp_aF": 53.125,
+            "C_fringe_aF": 54.0,
+            "C_para_aF": 136.375,
+            "C_gg_aF": 264.194,
+            "C_ox_per_Weff_rect_fF_um": 0.3551,
+            "C_para_per_Weff_rect_fF_um": 0.3788,
+            "C_gg_per_Weff_rect_fF_um": 0.7339,
+            "C_gg_per_Weff_rounded_fF_um": 0.7555,
+            "C_gg_per_Wns_footprint_fF_um": 6.6048
+          },
+          "intrinsic_delay_CVI_n_ps": 0.615,
+          "intrinsic_delay_CVI_p_ps": 0.6933
+        }
+      },
+      {
+        "id": "TP8_LowPower_Lg18_Vdd0.55_Lisp7",
+        "inputs": {
+          "W_ns": 19.0,
+          "T_si": 5.0,
+          "Lg": 18.0,
+          "N_sheet": 3,
+          "Vt_flavor": "HVT",
+          "Vdd": 0.55,
+          "L_isp": 7.0
+        },
+        "outputs": {
+          "W_eff_rect_nm": 144.0,
+          "W_eff_rounded_nm": 136.2743,
+          "lambda_nm": 2.8906,
+          "SS_mV_dec": 61.9669,
+          "DIBL_mV_V": 7.8196,
+          "Vth_n_V": 0.37192,
+          "Vth_p_V": -0.37192,
+          "Ion_n": {
+            "per_Weff_rect_uA_um": 191.477,
+            "per_Weff_rounded_uA_um": 202.332,
+            "per_Wns_footprint_uA_um": 1451.193,
+            "per_stack_uA": 27.5727
+          },
+          "Ion_p": {
+            "per_Weff_rect_uA_um": 173.956,
+            "per_Weff_rounded_uA_um": 183.818,
+            "per_Wns_footprint_uA_um": 1318.401,
+            "per_stack_uA": 25.0496
+          },
+          "Ioff_n": {
+            "per_Weff_rect_nA_um": 0.008,
+            "per_Weff_rounded_nA_um": 0.00845,
+            "per_Wns_footprint_nA_um": 0.0606,
+            "per_stack_nA": 0.001151
+          },
+          "Ioff_p": {
+            "per_Weff_rect_nA_um": 0.008,
+            "per_Weff_rounded_nA_um": 0.00845,
+            "per_Wns_footprint_nA_um": 0.0606,
+            "per_stack_nA": 0.001151
+          },
+          "Ion_Ioff_ratio_n": 23947857.7,
+          "capacitance": {
+            "z_cent_nm": 0.9513,
+            "CET_nm": 1.1671,
+            "C_ox_aF": 76.691,
+            "C_ov_aF": 11.7,
+            "C_isp_aF": 9.904,
+            "C_fringe_aF": 32.58,
+            "C_para_aF": 54.184,
+            "C_gg_aF": 130.875,
+            "C_ox_per_Weff_rect_fF_um": 0.5326,
+            "C_para_per_Weff_rect_fF_um": 0.3763,
+            "C_gg_per_Weff_rect_fF_um": 0.9089,
+            "C_gg_per_Weff_rounded_fF_um": 0.9604,
+            "C_gg_per_Wns_footprint_fF_um": 6.8882
+          },
+          "intrinsic_delay_CVI_n_ps": 2.6106,
+          "intrinsic_delay_CVI_p_ps": 2.8736
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "phase": "Phase 2 — Interactive Dashboard Implementation Audit",
+  "audit_round": 2,
+  "verification_round": 2,
+  "timestamp": "2026-12-08T15:55:00Z",
+  "verified_by": "verification-agent",
+  "overall_status": "PASS",
+  "summary_counts": {
+    "total_checks": 11,
+    "pass": 11,
+    "warn": 0,
+    "fail": 0
+  },
+  "round1_summary": {
+    "round1_overall_status": "FAIL",
+    "round1_counts": {
+      "total_checks": 11,
+      "pass": 4,
+      "warn": 4,
+      "fail": 3
+    },
+    "resolved_issues_from_round1": [
+      {
+        "check_id": "DASH-02",
+        "round1_status": "FAIL",
+        "round2_status": "PASS",
+        "file": "src/views/process.js",
+        "resolution_summary_ko": "key_materials 객체 배열 태그 포맷 렌더링 및 process_equipment_and_method 구조화 출력으로 [object Object](4→0건) 및 raw JSON(1→0건) 완전 제거. Step 8 dummy_gate 체크를 !String(L.dummy_gate).startsWith('removed')로 수정하여 FEOL-08에서 더미 게이트 제거 빈 트렌치 정상 렌더링 확인."
+      },
+      {
+        "check_id": "DASH-06",
+        "round1_status": "FAIL",
+        "round2_status": "PASS",
+        "file": "src/physics_engine.js",
+        "resolution_summary_ko": "computeConductionBand1D() line 468의 'baseline * 0.35'를 'baseline'으로 수정하여 Vd=0.05V→0.70V 시 DIBL 장벽 하강 ΔΦ_B가 152.7 mV(8.4x 오류)에서 정확히 18.20 mV(Vg=0.0V/0.25V)로 복원됨."
+      },
+      {
+        "check_id": "DASH-09",
+        "round1_status": "FAIL",
+        "round2_status": "PASS",
+        "file": "src/views/design.js",
+        "resolution_summary_ko": "evaluateCellNets()를 실제 6T 레이아웃 트랜지스터 배치에 맞게 NAND2_X1 INT = (!stimA && stimB) ? 1 : 0, NOR2_X1 INT = (!stimA) ? 1 : 0으로 정정 완료."
+      },
+      {
+        "check_id": "DASH-03",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "file": "src/views/overview.js, process.js, tcad.js, spice.js",
+        "resolution_summary_ko": "FinFET 2-Fin 비교표(device_spec.json 192nm/75.0/62.0), SiOCN k≈4.5, FSPDN 방열 경로(tcad_spec.json 41/38/14/7%), PEX RO15 주파수(spice_spec.json 4.52/5.11 GHz), Y-Z 시트 두께 동적 state.T_si 표기 모두 SSoT JSON/state와 100% 동기화."
+      },
+      {
+        "check_id": "DASH-04",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "file": "src/views/agents.js",
+        "resolution_summary_ko": "21개 검증 항목 인스펙터에서 c.observed 정량 관측값 출력('불일치 없음.' 단독 행 12→0건) 및 c.status 연동 동적 배지 클래스 적용 완료."
+      },
+      {
+        "check_id": "DASH-07",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "file": "src/physics_engine.js",
+        "resolution_summary_ko": "INV_X1 VTC k_gain=33.8 보정으로 공칭 NMH=258.19 mV(+1.13% vs 255.31), NML=255.82 mV(+2.72% vs 249.04) 달성(기존 -13.4% 편차에서 <3% 이내 수렴)."
+      },
+      {
+        "check_id": "DASH-11",
+        "round1_status": "WARN",
+        "round2_status": "PASS",
+        "file": "server.mjs",
+        "resolution_summary_ko": "비정상 URI 퍼센트 인코딩(GET /%E0%A4%A) 시 URIError를 포착하여 HTTP 500 대신 HTTP 400 Bad Request 반환 확인."
+      }
+    ]
+  },
+  "categories": {
+    "dependencies_and_syntax": [
+      {
+        "check_id": "DASH-01",
+        "category": "dependencies_and_syntax",
+        "title_ko": "외부 의존성 0개, 전 JS/MJS 문법 검사 및 테스트 스위트 실행 무결성",
+        "status": "PASS",
+        "files_involved": [
+          "index.html",
+          "styles.css",
+          "server.mjs",
+          "src/*.js",
+          "src/views/*.js",
+          "tests/verify_dashboard.test.mjs"
+        ],
+        "expected": "외부 CDN URL 0건, bare npm import 0건, 전 JS/MJS node --check 통과, node --test 6/6 PASS",
+        "observed": "HTML/CSS/JS 전 파일 외부 HTTP(S) URL 0건, 12개 JS/MJS node --check 통과, 강화된 verify_dashboard.test.mjs(DIBL 18.2mV, NMH/NML <3%, 400 Bad Request 어설션 포함) 6/6 PASS (485ms).",
+        "issue_detail_ko": "문제 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "ssot_and_json_integrity": [
+      {
+        "check_id": "DASH-02",
+        "category": "ssot_and_json_integrity",
+        "title_ko": "Tab 2(process.js) JSON 스키마 바인딩 및 Step 8 더미게이트 제거 단면 렌더링",
+        "status": "PASS",
+        "files_involved": [
+          "src/views/process.js",
+          "agents/outputs/process_spec.json"
+        ],
+        "expected": "key_materials 및 process_equipment_and_method 정상 포맷팅([object Object]=0, rawJson=0), Step 8('removed_trench')에서 더미 게이트 미출력",
+        "observed": "Mock DOM 검증: [object Object]=0, rawJson=0, undefined=0, NaN=0; Step 8 클릭 시 'Dummy Poly Gate' 미출력(false) 확인.",
+        "issue_detail_ko": "Round 1 FAIL 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-03",
+        "category": "ssot_and_json_integrity",
+        "title_ko": "전 뷰(overview/process/tcad/spice) 정량 수치 SSoT JSON 및 state 동적 동기화",
+        "status": "PASS",
+        "files_involved": [
+          "src/views/overview.js",
+          "src/views/process.js",
+          "src/views/tcad.js",
+          "src/views/spice.js"
+        ],
+        "expected": "모든 표·차트·캔버스 수치가 Phase 1 검증된 JSON(SSoT) 및 state와 100% 일치",
+        "observed": "overview.js FinFET 2-Fin(192nm/SS 75.0/DIBL 62.0) 및 SiOCN k≈4.5 일치, process.js Y-Z 시트 두께 동적 state.T_si(4.0nm 테스트 통과), tcad.js FSPDN 방열 경로(Gate→M0 41%, S/D→M0 38% 일치), spice.js PEX RO15 주파수(4.52 GHz / 5.11 GHz 일치).",
+        "issue_detail_ko": "Round 1 WARN 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-04",
+        "category": "ssot_and_json_integrity",
+        "title_ko": "Tab 7(agents.js) 21개 검증 인스펙터 정량 관측값 출력 및 동적 상태 배지",
+        "status": "PASS",
+        "files_involved": [
+          "src/views/agents.js"
+        ],
+        "expected": "21개 항목 각각의 c.observed 정량 관측 결과 출력 및 c.status 기반 동적 배지 클래스",
+        "observed": "Mock DOM 검증: '불일치 없음.' 단독 출력 행 0건, 모든 21행 정량 관측 결과 및 동적 상태 배지 정상 렌더링.",
+        "issue_detail_ko": "Round 1 WARN 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "physics_engine_accuracy": [
+      {
+        "check_id": "DASH-05",
+        "category": "physics_engine_accuracy",
+        "title_ko": "공유 물리 엔진(physics_engine.js) 공칭 기준점(<1%), 432코너 불변식 및 PDN Mode 연동 검증",
+        "status": "PASS",
+        "files_involved": [
+          "src/physics_engine.js"
+        ],
+        "expected": "Device/TCAD IV-CV/SPICE RO15-FO4 공칭값 <1% 오차, 전 코너 SS>=60 mV/dec, t_stage=1000/(30*f), FO1<FO3<FO4, BSPDN/FSPDN 반영",
+        "observed": "모든 기준점 <0.4% 오차, 432개 다차원 슬라이더 조합 SS>=60 및 단조성 100% 통과(회귀 없음).",
+        "issue_detail_ko": "문제 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-06",
+        "category": "physics_engine_accuracy",
+        "title_ko": "physics_engine.js computeConductionBand1D() DIBL 장벽 하강 정확도 (18.2 mV)",
+        "status": "PASS",
+        "files_involved": [
+          "src/physics_engine.js",
+          "src/views/tcad.js"
+        ],
+        "expected": "Vd=0.05V→0.70V 시 전도대 장벽 하강 ΔΦ_B ≈ 18.2 mV (tcad_spec.json 18.2 mV 일치)",
+        "observed": "독립 검증: Vg=0.00V 시 peakLin=0.4602 eV, peakSat=0.4420 eV → ΔΦ_B = 18.20 mV; Vg=0.25V 시 ΔΦ_B = 18.20 mV; Vg=0.70V 시 ΔΦ_B = 19.15 mV.",
+        "issue_detail_ko": "Round 1 FAIL(152.7 mV 버그) 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-07",
+        "category": "physics_engine_accuracy",
+        "title_ko": "physics_engine.js INV_X1 VTC 노이즈 마진(NMH/NML) 정합성 (<3%)",
+        "status": "PASS",
+        "files_involved": [
+          "src/physics_engine.js"
+        ],
+        "expected": "공칭 INV_X1 NMH/NML이 spice_spec.json(255.31 / 249.04 mV)과 <3% 이내 일치",
+        "observed": "k_gain=33.8 보정 후 공칭 NMH = 258.19 mV (+1.13%), NML = 255.82 mV (+2.72%) — 모두 3% 이내 정합.",
+        "issue_detail_ko": "Round 1 WARN 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "dom_ids_and_views_functionality": [
+      {
+        "check_id": "DASH-08",
+        "category": "dom_ids_and_views_functionality",
+        "title_ko": "index.html ↔ src/main.js DOM ID 100% 일치 및 7개 탭 전 기능 Mock DOM 렌더링 검증",
+        "status": "PASS",
+        "files_involved": [
+          "index.html",
+          "src/main.js",
+          "src/views/*.js"
+        ],
+        "expected": "36개 DOM ID 100% 일치, 7개 탭 전체 mount/update/cleanup 예외 0건 및 [object Object]/undefined/NaN 0건",
+        "observed": "36/36 DOM ID 100% 일치. 7개 탭 전체 Mock DOM mount + state update + cleanup 예외 0건, [object Object]=0, undefined=0, NaN=0, rawJson=0.",
+        "issue_detail_ko": "문제 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-09",
+        "category": "dom_ids_and_views_functionality",
+        "title_ko": "Tab 6(design.js) NAND2_X1 및 NOR2_X1 레이아웃 논리 자극 INT 내부 노드 토폴로지 일치",
+        "status": "PASS",
+        "files_involved": [
+          "src/views/design.js",
+          "agents/outputs/design_spec.json"
+        ],
+        "expected": "NAND2_X1(nFET_A=VSS-INT, nFET_B=INT-Y) INT=(!stimA && stimB), NOR2_X1(pFET_A=VDD-INT, pFET_B=INT-Y) INT=(!stimA)",
+        "observed": "evaluateCellNets() 코드 및 논리 전수 확인: NAND2 INT = (!stimA && stimB) ? 1 : 0, NOR2 INT = (!stimA) ? 1 : 0 — 실제 6T 레이아웃 배선과 100% 일치.",
+        "issue_detail_ko": "Round 1 FAIL 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ],
+    "server_security": [
+      {
+        "check_id": "DASH-10",
+        "category": "server_security",
+        "title_ko": "정적 서버(server.mjs) 경로 탐색(403) 차단, MIME 타입 및 404 처리 검증",
+        "status": "PASS",
+        "files_involved": [
+          "server.mjs"
+        ],
+        "expected": "정상 경로 HTTP 200 + 정확한 MIME, 경로 탐색 403, 미존재 404",
+        "observed": "GET /, /index.html(200 text/html), /styles.css(200 text/css), /src/main.js(200 application/javascript); /../etc/passwd 및 /%2e%2e/%2e%2e/etc/passwd 모두 403; /nonexistent.xyz 404 정상.",
+        "issue_detail_ko": "문제 없음.",
+        "recommended_fix_ko": "조치 불필요."
+      },
+      {
+        "check_id": "DASH-11",
+        "category": "server_security",
+        "title_ko": "정적 서버(server.mjs) 비정상 URI 퍼센트 인코딩 요청 시 HTTP 400 Bad Request 반환",
+        "status": "PASS",
+        "files_involved": [
+          "server.mjs"
+        ],
+        "expected": "GET /%E0%A4%A 요청 시 HTTP 400 Bad Request 반환",
+        "observed": "GET /%E0%A4%A -> HTTP 400 (text/plain; charset=utf-8) 정상 반환 확인.",
+        "issue_detail_ko": "Round 1 WARN 완전 해소.",
+        "recommended_fix_ko": "조치 불필요."
+      }
+    ]
+  },
+  "action_items": []
+}
