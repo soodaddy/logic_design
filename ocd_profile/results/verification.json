@@ -1,0 +1,590 @@
+{
+ "round": 2,
+ "generated": "2026-12-12",
+ "verifier": "ocd-physics-verifier",
+ "note": "Round 1+2(+2b 하이브리드) 최종 상태. PASS 55 / FAIL 0 / WARN 9 / SKIP 0. 재현: .venv/bin/python -m pytest tests/test_physics.py -q. 상세: reports/verification_round2.md",
+ "counts": {
+  "PASS": 56,
+  "FAIL": 0,
+  "WARN": 8,
+  "SKIP": 0
+ },
+ "rows": [
+  {
+   "id": "V1",
+   "check": "분율 합=1, 0≤f≤1 (랜덤 24 + 경계 4)",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "max|Σ−1|<1e-6",
+   "criterion": "<1e-6",
+   "note": "R1·R2 동일"
+  },
+  {
+   "id": "V2",
+   "check": "부피 보존 (자체 해석 적분 대비)",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "4.6e-7 (박스 부피 기준)",
+   "criterion": "<2e-6",
+   "note": ""
+  },
+  {
+   "id": "V3",
+   "check": "x·y 거울 대칭",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "비트 단위 일치",
+   "criterion": "정확히 같음",
+   "note": ""
+  },
+  {
+   "id": "V4",
+   "check": "추출 profile vs 자체 해석 profile",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "max 0.155 nm",
+   "criterion": "<0.2 nm",
+   "note": "막두께 ≤1e-4 nm"
+  },
+  {
+   "id": "V5",
+   "check": "슬라이스 순서/z 좌표, 코너 막 분율",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "≤1e-6",
+   "criterion": "<1e-6",
+   "note": ""
+  },
+  {
+   "id": "V6",
+   "check": "90° 회전 = ell↔1/ell 재생성",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "1.2e-14",
+   "criterion": "<1e-6",
+   "note": ""
+  },
+  {
+   "id": "V7",
+   "check": "계면이 슬라이스 경계를 넘을 때 연속",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "0.01 nm 스텝 L1 일정",
+   "criterion": "max/min<2.5",
+   "note": ""
+  },
+  {
+   "id": "V8",
+   "check": "불가능한 입력 거부 (F3)",
+   "module": "voxel.py",
+   "status": "PASS",
+   "value": "3/3 ValueError",
+   "criterion": "ValueError",
+   "note": "R1 FAIL → R2 수정 확인"
+  },
+  {
+   "id": "M1",
+   "check": "Si n,k 문헌값 (Green/Aspnes)",
+   "module": "materials.py",
+   "status": "PASS",
+   "value": "n 오차 ≤1.5 %",
+   "criterion": "Green 전사 0, Aspnes n ±1.5 %",
+   "note": ""
+  },
+  {
+   "id": "M2",
+   "check": "SiO2·Si3N4 n 문헌값",
+   "module": "materials.py",
+   "status": "PASS",
+   "value": "SiO2 |Δn|<3e-4, SiN n(633)=2.010",
+   "criterion": "Malitson ±3e-4",
+   "note": ""
+  },
+  {
+   "id": "M3",
+   "check": "k≥0, 무흡수 물질 k=0",
+   "module": "materials.py",
+   "status": "PASS",
+   "value": "Im ε ≥ 0",
+   "criterion": "k≥0",
+   "note": ""
+  },
+  {
+   "id": "M4",
+   "check": "분산 형태 (정상분산, Si E1/E2)",
+   "module": "materials.py",
+   "status": "PASS",
+   "value": "E2 4.25 eV, E1 3.43 eV",
+   "criterion": "±0.1 eV",
+   "note": ""
+  },
+  {
+   "id": "W3",
+   "check": "Si3N4 UV k=0 단순화",
+   "module": "materials.py",
+   "status": "WARN",
+   "value": "250 nm k=0",
+   "criterion": "문서화된 단순화",
+   "note": "실제 질화막은 250 nm 근처 약흡수"
+  },
+  {
+   "id": "T1",
+   "check": "단일 계면 Fresnel",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "≤8e-16",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "check": "브루스터각 r_p≈0",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "≤1.2e-16",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "T3",
+   "check": "무손실 R+T=1",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "≤1.2e-15",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "T4",
+   "check": "두께 0 층·반파장 층 무효",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "≤3.5e-16",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "T5",
+   "check": "다층 vs 자체 Abeles",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "≤9.6e-16",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "T6",
+   "check": "bare Si Ψ,Δ (65°, 633 nm)",
+   "module": "tmm.py",
+   "status": "PASS",
+   "value": "Ψ=17.70°, Δ=180.36°",
+   "criterion": "Ψ±0.1°, 180<Δ<181",
+   "note": ""
+  },
+  {
+   "id": "R1",
+   "check": "균일 스택 RCWA = TMM (복소값)",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "≤3.4e-15",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "R2",
+   "check": "패턴 엔진, 광학적으로 균일한 층",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "≤1.6e-15",
+   "criterion": "<1e-12",
+   "note": "NV·Laurent"
+  },
+  {
+   "id": "R3",
+   "check": "p≡x 매핑 (선형 격자 EMT)",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "Ryy=TE EMT 0.05 %",
+   "criterion": "<0.2 %",
+   "note": ""
+  },
+  {
+   "id": "R4",
+   "check": "무손실 에너지 보존 ΣR+ΣT=1",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "≤3.6e-15",
+   "criterion": "<1e-10",
+   "note": "주기 400 nm, 회절 차수 >3"
+  },
+  {
+   "id": "R5",
+   "check": "흡수 구조 수동성, 0차=|J|²",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "1.1e-16",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "R6",
+   "check": "φ=0↔90°+전치, 거울, 상호성",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "≤5e-15",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "R7",
+   "check": "원형 홀 θ=0 Rxx=Ryy, r_pp=−r_ss",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "≤4e-15",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "R8",
+   "check": "측면 평행이동 불변 + 같은 계단 32↔64 격자 (W1)",
+   "module": "rcwa.py",
+   "status": "PASS",
+   "value": "NV 32↔64 5.8e-16",
+   "criterion": "<1e-10",
+   "note": "R1 WARN(7.7e-4) → F1 수정으로 해소"
+  },
+  {
+   "id": "R9",
+   "check": "연속 파라미터에 매끄러움 (cd_top 0.02 nm, 실사용 경로)",
+   "module": "rcwa.py / spectra.py",
+   "status": "PASS",
+   "value": "NV 1.03, Laurent 1.03",
+   "criterion": "최대/중앙 ≤1.5",
+   "note": "R1 FAIL(F1, 5.8) → 해소"
+  },
+  {
+   "id": "R10",
+   "check": "실사용 경로 vs 계면 정확 분할 기준 (4 구조)",
+   "module": "voxel.optical_layers / spectra.py",
+   "status": "PASS",
+   "value": "최대 8.6e-5 σ",
+   "criterion": "<0.05 σ",
+   "note": "R1 FAIL(F2, 42σ) → 해소. 마스크 계단 8 nm 사례 포함"
+  },
+  {
+   "id": "R10L",
+   "check": "(정보) 구 슬라이스별 선형 ε 혼합 오차",
+   "module": "spectra.py (구 경로)",
+   "status": "WARN",
+   "value": "TMM 51.7σ, NV 15σ",
+   "criterion": "정보용",
+   "note": "더 이상 쓰지 않는 경로. F2 근거 기록"
+  },
+  {
+   "id": "R11",
+   "check": "무패턴 막 (계면이 슬라이스 안) 실사용 경로 vs Abeles",
+   "module": "voxel.optical_layers / rcwa.py",
+   "status": "PASS",
+   "value": "≤5.8e-12 σ (49파장)",
+   "criterion": "<1e-6 σ",
+   "note": "R1 FAIL(51.7σ) → 해소"
+  },
+  {
+   "id": "R12",
+   "check": "계면 위치별 t_ox 감도 (실사용 vs 기준)",
+   "module": "voxel.optical_layers",
+   "status": "PASS",
+   "value": "위치별 차 1.4e-5, max/min 1.07",
+   "criterion": "차 <2 %, max/min <1.5",
+   "note": "R1 FAIL(톱니, 5.1) → 해소"
+  },
+  {
+   "id": "W4",
+   "check": "recipe.NOMINAL 계면이 슬라이스 경계 밖",
+   "module": "recipe.py",
+   "status": "PASS",
+   "value": "top 132.9, t_ox 108.3, −3.7",
+   "criterion": "경계에서 ≥0.5 nm",
+   "note": "R1 WARN → 해소"
+  },
+  {
+   "id": "W2",
+   "check": "NV (2,2) harmonics 절단 오차",
+   "module": "rcwa.py / SPEC",
+   "status": "WARN",
+   "value": "NOMINAL S_65 vs (5,5) 최대 8.4σ (650 nm)",
+   "criterion": "≤1σ 권장",
+   "note": "(4,4)↔(5,5) 0.38σ. (3,3)은 3.3σ. DB·측정·폐루프가 같은 (2,2)라 내부 일관성에는 무관"
+  },
+  {
+   "id": "S1",
+   "check": "N²+C²+S²=1, bare Si 전 경로 (실사용 경로)",
+   "module": "spectra.py",
+   "status": "PASS",
+   "value": "≤1e-12, Ψ=17.70°",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "S2",
+   "check": "원형 홀 θ=0 Rxx=Ryy (실사용 경로)",
+   "module": "spectra.py",
+   "status": "PASS",
+   "value": "≤1e-12",
+   "criterion": "<1e-12",
+   "note": ""
+  },
+  {
+   "id": "S3",
+   "check": "전체 DB N²+C²+S²=1",
+   "module": "database.py",
+   "status": "PASS",
+   "value": "9.9e-8 (float32)",
+   "criterion": "<1e-6",
+   "note": ""
+  },
+  {
+   "id": "S4",
+   "check": "노이즈 모델 통계 (2만 샘플)",
+   "module": "spectra.py",
+   "status": "PASS",
+   "value": "공분산 편차 ≤5 %, 백색화 χ² 1.00",
+   "criterion": "±5 %",
+   "note": ""
+  },
+  {
+   "id": "S5",
+   "check": "정답 구조 χ²≈1 (전체 DB 256 실현)",
+   "module": "spectra.py / recipe.py",
+   "status": "PASS",
+   "value": "평균 χ² ≈1",
+   "criterion": "|χ²−1|<0.03",
+   "note": ""
+  },
+  {
+   "id": "D1",
+   "check": "smoke DB 일관성 (현행 광학 모델로 새로 생성)",
+   "module": "database.py",
+   "status": "PASS",
+   "value": "6행 재현, float32 1 ulp 이내",
+   "criterion": "layering 일치, ≤1 ulp",
+   "note": "기존 data/db_smoke.npz는 layering 메타 없음(구버전) → 임시 재생성"
+  },
+  {
+   "id": "D2",
+   "check": "전체 DB (N=4000) 형상·결측값·범위·split·누수·메타·재계산",
+   "module": "database.py",
+   "status": "PASS",
+   "value": "split 3200/400/400, 중복 0, 재계산 차 3.0e-8",
+   "criterion": "float32 1 ulp, 누수 0",
+   "note": "layering=optical_layers/material, nv (2,2). uint8 합 편차 ≤1. W5(float32 params) 해소"
+  },
+  {
+   "id": "D3",
+   "check": "FD 자코비안 h vs h/2 (실사용 경로)",
+   "module": "recipe.py / rcwa.py",
+   "status": "PASS",
+   "value": "t_ox 0.005 %, cd_top 0.023 %, ell 0.0002 %",
+   "criterion": "≤0.5 %",
+   "note": "R1 FAIL(F1, 3–4 %) → 해소"
+  },
+  {
+   "id": "D4",
+   "check": "LM이 무노이즈 자기 데이터에서 정답 복원",
+   "module": "recipe.py",
+   "status": "PASS",
+   "value": "오차 ≤4e-8 nm, χ² 2e-15",
+   "criterion": "<0.02 nm",
+   "note": ""
+  },
+  {
+   "id": "ML1",
+   "check": "ml.py 대칭 헬퍼·평가 바닥값",
+   "module": "ml.py",
+   "status": "PASS",
+   "value": "D_eq 바닥 0.010 nm",
+   "criterion": "<0.05 nm",
+   "note": ""
+  },
+  {
+   "id": "MLR",
+   "check": "정규화 train 전용, 조기종료 val, test 최종 평가만",
+   "module": "ml.py",
+   "status": "PASS",
+   "value": "코드상 누수 없음",
+   "criterion": "누수 0",
+   "note": "n_train 3200 = DB train split"
+  },
+  {
+   "id": "W6",
+   "check": "잠재 보정 가중 W가 대각 (상관 노이즈 무시)",
+   "module": "ml.py",
+   "status": "WARN",
+   "value": "W=1/(σn²+σF²) 대각",
+   "criterion": "전공분산 권장",
+   "note": "R1과 동일, 미수정"
+  },
+  {
+   "id": "ML2",
+   "check": "테스트셋 지표 재계산 (400행) vs metrics_test.json",
+   "module": "scripts/03_evaluate.py",
+   "status": "PASS",
+   "value": "IoU 0.9768, D_eq 1.761 nm (일치)",
+   "criterion": "4자리 일치",
+   "note": "refined 0.9769 / 1.790 일치. uint8 정답 기준 차 4e-5 nm"
+  },
+  {
+   "id": "ML3",
+   "check": "예측 분율의 물리적 불가능성 (400행)",
+   "module": "ml.py",
+   "status": "PASS",
+   "value": "합 오차 2.4e-7, 음수 0, 떠 있는 물질 0",
+   "criterion": "위반 0",
+   "note": "홀 밖 막 컬럼 air ≤1.0 %, z<0 air 6e-5, 스택 위 고체 ≤1.3 %"
+  },
+  {
+   "id": "ML3s",
+   "check": "재료 순서 연성 위반 (계면 번짐)",
+   "module": "ml.py",
+   "status": "WARN",
+   "value": "최대 4.8 % (SiO2가 SiN 위)",
+   "criterion": "<2 % 권장",
+   "note": "p99 2.9 %, 중앙 0.09 %. 큰 불가능 구조는 아님"
+  },
+  {
+   "id": "ML4",
+   "check": "폐루프 χ² 재계산 (예측 frac → RCWA)",
+   "module": "scripts/03_evaluate.py",
+   "status": "PASS",
+   "value": "row 15: 29.96, row 396: 22.63 (일치)",
+   "criterion": "상대차 <0.2 %",
+   "note": "정답 χ² 중앙 0.987, 정답 voxel 재계산 = DB 스펙트럼"
+  },
+  {
+   "id": "ML4b",
+   "check": "closure.json 행 번호와 χ² 정렬",
+   "module": "scripts/03_evaluate.py / dashboard",
+   "status": "PASS",
+   "value": "행 순서 = χ² 순서 (row 77→13.56, 396→22.63, 15→29.96)",
+   "criterion": "행 번호 일치",
+   "note": "F4 수정: 03_evaluate.py가 반복 순서로 rows 저장, closure.json 재정렬 후 pytest ML4b 통과"
+  },
+  {
+   "id": "ML5",
+   "check": "고전 OCD χ² 재현 (8 사례 + RCWA 재계산 1)",
+   "module": "recipe.py / scripts/03_evaluate.py",
+   "status": "PASS",
+   "value": "저장 스펙트럼 χ² 차 ≤0.4 %",
+   "criterion": "상대차 <1 %",
+   "note": "bow=a2..a4=0 확인. 재계산 row 344 χ² 1.155 vs 1.025"
+  },
+  {
+   "id": "W7",
+   "check": "examples.json 고전 적합 파라미터 4자리 반올림",
+   "module": "scripts/03_evaluate.py",
+   "status": "WARN",
+   "value": "재계산 χ² +0.13~+0.23",
+   "criterion": "적합 χ² 재현",
+   "note": "t_ox를 0.1 nm 단위로 저장 → 적합 재현 불가. 6자리 이상 권장"
+  },
+  {
+   "id": "ML6",
+   "check": "ML 폐루프 χ²≈33의 원인 판정",
+   "module": "ml.py",
+   "status": "WARN",
+   "value": "모델 한계 (평가 버그 아님)",
+   "criterion": "χ²≈1이면 노이즈 수준",
+   "note": "정답+ML 막두께 오차만으로 χ² 2–282. σ_F/σ_noise 중앙 3.1 (NCS 3.6–5.9). 층 분할 모드 무관"
+  },
+  {
+   "id": "ML7",
+   "check": "노이즈 강건성 단조성",
+   "module": "scripts/03_evaluate.py",
+   "status": "PASS",
+   "value": "D_eq 1.743→1.766→1.804→1.995 nm",
+   "criterion": "레벨 증가 시 비감소",
+   "note": "IoU 비증가. ml_params 2.957→3.059"
+  },
+  {
+   "id": "ML8",
+   "check": "감도·CRB 타당성 (관측 불가 방향 3개)",
+   "module": "recipe.py",
+   "status": "PASS",
+   "value": "약한 방향 P0·P1 모멘트 ≤0.03",
+   "criterion": "<0.05 (cd_top=1)",
+   "note": "막두께·ell 성분 ≤2e-3, 마스크 직경 불변. 고전 7 CRB 3σ ≤범위의 5.1 %"
+  },
+  {
+   "id": "ML9",
+   "check": "summary.json 헤드라인 = 상세 파일",
+   "module": "scripts/03_evaluate.py",
+   "status": "PASS",
+   "value": "불일치 0",
+   "criterion": "4자리 일치",
+   "note": "test_set, classic_subset, closure, noise, sensitivity, strata"
+  },
+  {
+   "id": "W8",
+   "check": "metrics_test param_rmse 라벨",
+   "module": "scripts/03_evaluate.py",
+   "status": "WARN",
+   "value": "ml_direct·ml_refined 값 = 회귀 헤드",
+   "criterion": "방법별 값",
+   "note": "세 방법이 같은 params_hat을 보고함. 오해 소지"
+  },
+  {
+   "id": "H1",
+   "check": "하이브리드 누수 없음 (prior는 val로만 보정, 측정=03 seed 0, 적합에 정답 미사용)",
+   "module": "scripts/04_hybrid.py",
+   "status": "PASS",
+   "value": "val 96행으로 σ_cal 재계산, 상대차 3.6e-4",
+   "criterion": "val 전용·test와 겹침 0",
+   "note": "측정 스펙트럼이 examples.json과 일치. 정답 없이 재현한 적합이 hybrid.json과 같음(H2)"
+  },
+  {
+   "id": "H2",
+   "check": "하이브리드 적합 재현 + RCWA 재계산 χ² (3행)",
+   "module": "scripts/04_hybrid.py / recipe.py",
+   "status": "PASS",
+   "value": "row 15/392/356: χ² 0.911/1.024/0.969 (일치)",
+   "criterion": "상대차 <0.2 %",
+   "note": "정답을 쓰지 않는 독립 경로로 재현. prior χ²와 초기 χ²도 일치"
+  },
+  {
+   "id": "H3",
+   "check": "하이브리드 D_eq RMSE z>0 재계산 (3행)",
+   "module": "scripts/04_hybrid.py",
+   "status": "PASS",
+   "value": "0.541/0.450/0.421 nm (일치)",
+   "criterion": "차 <1e-3 nm",
+   "note": "정답 기준은 extract_profile(voxelize(true)). 전체 0.831 nm·IoU 0.994·χ² 중앙 0.968은 summary와 일치"
+  },
+  {
+   "id": "H4",
+   "check": "적합 파라미터의 물리적 타당성",
+   "module": "recipe.py / voxel.py",
+   "status": "PASS",
+   "value": "3행 모두 생성 범위 안, validate_params 통과",
+   "criterion": "FIT 범위 안, ValueError 없음",
+   "note": ""
+  },
+  {
+   "id": "H6",
+   "check": "하이브리드 오차 vs 베이즈 CRB (데이터+ML prior)",
+   "module": "recipe.py",
+   "status": "PASS",
+   "value": "실제 0.42–0.54 nm, CRB 1σ 0.60–0.85 nm",
+   "criterion": "CRB보다 지나치게 작지 않음",
+   "note": "CRB와 같은 수준이라 누수 징후 없음. 24행 샘플별 중앙 0.62 nm"
+  },
+  {
+   "id": "H5",
+   "check": "공정성 단서 (하이브리드 생성기 = 정답 모형 족, 고전 = 사다리꼴)",
+   "module": "reports / scripts/04_hybrid.py",
+   "status": "PASS",
+   "value": "hybrid.json·summary.json에 caveat 필드, 대시보드 3곳에 명시",
+   "criterion": "대시보드 입력에도 명시",
+   "note": "H5 해소: 생성기 모형 족 일치 + 분포 내 prior 보정 단서를 데이터·페이지에 반영"
+  }
+ ]
+}

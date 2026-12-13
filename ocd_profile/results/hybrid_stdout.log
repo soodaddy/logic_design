@@ -1,0 +1,34 @@
+[eval 03:32:18] measurement reproduction vs examples.json: max rel. diff 4.5e-04 (4-digit rounding)
+[eval 03:32:18] 24 classic-subset rows, seed 0, prior 'ml', max_nfev 8, workers 6
+[eval 03:35:22] prior sigma: t_mask 0.731, t_ox 1.2, d_rec 0.838, cd_top 3.72, taper_r 0.0734, bow_amp 3.71, bow_pos 0.14, bow_w 0.0711, a2 2.08, a3 1.81, a4 1.7, mask_dcd 3.71, ell 0.0275  (184s)
+[eval 03:36:09] ML predict 0.4s, projection 48s (mean 11.3s/sample/worker)
+[eval 03:38:54]   hybrid #15: chi2 28.9 -> 0.91  prior 0.43  nsim 73  164s  (1/24, 164s)
+[eval 03:39:18]   hybrid #19: chi2 53.1 -> 0.81  prior 1.96  nsim 86  189s  (2/24, 189s)
+[eval 03:39:52]   hybrid #57: chi2 27.0 -> 0.97  prior 6.00  nsim 99  222s  (3/24, 222s)
+[eval 03:40:08]   hybrid #14: chi2 23.3 -> 0.75  prior 4.72  nsim 99  239s  (4/24, 239s)
+[eval 03:41:38]   hybrid #69: chi2 10.6 -> 1.09  prior 2.85  nsim 112  329s  (5/24, 329s)
+[eval 03:41:45]   hybrid #0: chi2 44.7 -> 0.98  prior 8.79  nsim 112  336s  (6/24, 336s)
+[eval 03:44:08]   hybrid #118: chi2 111.9 -> 1.07  prior 5.06  nsim 86  257s  (7/24, 479s)
+[eval 03:44:34]   hybrid #93: chi2 119.3 -> 0.86  prior 17.05  nsim 112  316s  (8/24, 505s)
+[eval 03:44:40]   hybrid #77: chi2 14.4 -> 0.88  prior 5.93  nsim 112  346s  (9/24, 510s)
+[eval 03:45:16]   hybrid #148: chi2 12.6 -> 0.99  prior 3.28  nsim 99  308s  (10/24, 546s)
+[eval 03:45:30]   hybrid #203: chi2 43.8 -> 1.21  prior 12.47  nsim 86  225s  (11/24, 560s)
+[eval 03:45:36]   hybrid #194: chi2 80.1 -> 0.91  prior 4.95  nsim 112  237s  (12/24, 566s)
+[eval 03:48:45]   hybrid #239: chi2 16.1 -> 0.93  prior 2.55  nsim 99  210s  (13/24, 756s)
+[eval 03:49:09]   hybrid #206: chi2 17.3 -> 0.82  prior 3.48  nsim 112  300s  (14/24, 779s)
+[eval 03:49:34]   hybrid #211: chi2 24.2 -> 0.84  prior 2.75  nsim 112  299s  (15/24, 804s)
+[eval 03:49:59]   hybrid #307: chi2 60.4 -> 1.02  prior 1.44  nsim 85  263s  (16/24, 829s)
+[eval 03:50:25]   hybrid #225: chi2 37.5 -> 0.94  prior 3.47  nsim 112  346s  (17/24, 856s)
+[eval 03:50:28]   hybrid #260: chi2 86.5 -> 1.04  prior 6.74  nsim 112  298s  (18/24, 858s)
+[eval 03:53:15]   hybrid #356: chi2 4.4 -> 0.97  prior 0.53  nsim 86  221s  (19/24, 1026s)
+[eval 03:53:17]   hybrid #344: chi2 65.6 -> 1.16  prior 9.36  nsim 99  248s  (20/24, 1027s)
+[eval 03:53:28]   hybrid #392: chi2 36.5 -> 1.02  prior 2.20  nsim 73  210s  (21/24, 1039s)
+[eval 03:53:54]   hybrid #397: chi2 6.6 -> 0.96  prior 4.85  nsim 112  206s  (22/24, 1064s)
+[eval 03:53:54]   hybrid #396: chi2 25.8 -> 1.00  prior 9.72  nsim 112  209s  (23/24, 1064s)
+[eval 03:54:00]   hybrid #310: chi2 6.4 -> 1.08  prior 22.45  nsim 112  315s  (24/24, 1071s)
+[eval 03:54:01] hybrid: D_eq z>0 RMSE 0.83 nm (init 2.04, ML 2.07); closure chi2 median 0.97 (init 28.0, truth 0.98); total 21.7 min -> results/hybrid.json
+[eval 03:54:01]    bow<4                            n=11  hybrid 0.79  hybrid_init 1.60  ml_refined 1.62
+[eval 03:54:01]    bow4-8                           n= 8  hybrid 0.75  hybrid_init 2.08  ml_refined 2.11
+[eval 03:54:01]    bow>=8                           n= 5  hybrid 1.04  hybrid_init 2.79  ml_refined 2.81
+[eval 03:54:01]    near_trapezoid(bow<3,|a|sum<2)   n= 3  hybrid 1.35  hybrid_init 2.13  ml_refined 2.14
+[eval 03:54:01] added 'hybrid' block to summary.json

@@ -1,0 +1,71 @@
+[eval 02:54:23] evaluating 400 samples (test) from data/db.npz
+[eval 02:54:35] (a) ML metrics on 400 samples in 10.9s -> metrics_test.json (11 kB)
+[eval 02:54:35]     ml_direct  IoU 0.9768  D_eq z>0 RMSE 1.76 nm  Dx 2.28  t_ox 0.63  d_rec 0.95
+[eval 02:54:35]     ml_refined IoU 0.9769  D_eq z>0 RMSE 1.79 nm  Dx 2.27  t_ox 0.65  d_rec 0.92
+[eval 02:54:35]     ml_params  IoU 0.9360  D_eq z>0 RMSE 2.96 nm  Dx 3.15  t_ox 2.31  d_rec 1.54
+[eval 02:55:18] (d) noise sweep [0.0, 1.0, 2.0, 4.0] on 400 samples in 42.2s
+[eval 02:55:18] subsets: classic 24, closure 48, hybrid 0, cases [77, 396, 344, 203, 206, 194, 19, 15]
+[eval 02:55:19] building classic library (800 entries) -> data/classic_lib.npz
+[eval 03:00:34] library built in 315s
+[eval 03:02:36]   1/218 tasks, 122s | classic #194: chi2 0.92 gof 0.99999 nsim 64 122s
+[eval 03:02:53]   2/218 tasks, 139s | classic #396: chi2 2.07 gof 0.99998 nsim 64 139s
+[eval 03:03:03]   3/218 tasks, 149s | classic #344: chi2 1.03 gof 0.99999 nsim 64 149s
+[eval 03:03:06]   4/218 tasks, 152s | classic #206: chi2 1.80 gof 0.99998 nsim 64 152s
+[eval 03:03:33]   5/218 tasks, 179s | classic #77: chi2 1.32 gof 0.99997 nsim 64 179s
+[eval 03:04:51]   6/218 tasks, 257s | classic #19: chi2 0.89 gof 0.99999 nsim 64 135s
+[eval 03:05:03]   7/218 tasks, 269s | classic #397: chi2 1.11 gof 0.99999 nsim 64 117s
+[eval 03:05:15]   8/218 tasks, 282s | classic #15: chi2 0.93 gof 0.99999 nsim 64 142s
+[eval 03:06:14]   9/218 tasks, 340s | classic #118: chi2 1.81 gof 0.99997 nsim 64 161s
+[eval 03:07:15]   10/218 tasks, 402s | classic #203: chi2 2.91 gof 0.99996 nsim 170 402s
+[eval 03:07:35]   11/218 tasks, 421s | classic #211: chi2 0.99 gof 0.99999 nsim 64 152s
+[eval 03:07:43]   12/218 tasks, 429s | classic #239: chi2 2.47 gof 0.99997 nsim 48 89s
+[eval 03:08:13]   13/218 tasks, 459s | classic #69: chi2 1.16 gof 0.99998 nsim 64 178s
+[eval 03:10:11]   14/218 tasks, 577s | classic #307: chi2 1.16 gof 0.99998 nsim 64 176s
+[eval 03:10:40]   15/218 tasks, 607s | classic #148: chi2 1.47 gof 0.99997 nsim 64 177s
+[eval 03:11:21]   16/218 tasks, 647s | classic #0: chi2 0.99 gof 0.99998 nsim 64 188s
+[eval 03:11:36]   17/218 tasks, 662s | classic #392: chi2 6.73 gof 0.99988 nsim 184 513s
+[eval 03:12:40]   18/218 tasks, 727s | classic #356: chi2 1.28 gof 0.99998 nsim 64 149s
+[eval 03:13:08]   19/218 tasks, 755s | classic #225: chi2 3.41 gof 0.99993 nsim 177 497s
+[eval 03:13:38]   20/218 tasks, 785s | classic #14: chi2 0.83 gof 0.99999 nsim 57 137s
+[eval 03:14:28]   21/218 tasks, 834s | classic #260: chi2 6.01 gof 0.99989 nsim 176 413s
+[eval 03:14:37]   22/218 tasks, 843s | classic #310: chi2 1.75 gof 0.99996 nsim 41 117s
+[eval 03:15:17]   23/218 tasks, 884s | oracle #396: chi2 2.12 gof 0.99998 nsim 48 99s
+[eval 03:15:24]   24/218 tasks, 890s | oracle #77: chi2 1.32 gof 0.99997 nsim 48 136s
+[eval 03:16:23]   25/218 tasks, 949s | oracle #344: chi2 1.03 gof 0.99999 nsim 48 115s
+[eval 03:16:25]   26/218 tasks, 951s | oracle #203: chi2 2.92 gof 0.99996 nsim 48 108s
+[eval 03:16:43]   27/218 tasks, 970s | classic #57: chi2 7.63 gof 0.99988 nsim 168 363s
+[eval 03:16:52]   28/218 tasks, 978s | oracle #194: chi2 0.91 gof 0.99999 nsim 48 88s
+[eval 03:17:13]   29/218 tasks, 999s | oracle #206: chi2 1.80 gof 0.99998 nsim 48 116s
+[eval 03:17:50]   30/218 tasks, 1036s | oracle #19: chi2 0.89 gof 0.99999 nsim 41 87s
+[eval 03:18:13]   31/218 tasks, 1059s | oracle #15: chi2 0.93 gof 0.99999 nsim 48 108s
+[eval 03:18:27]   32/218 tasks, 1074s | oracle #397: chi2 1.07 gof 0.99999 nsim 48 96s
+[eval 03:18:59]   33/218 tasks, 1105s | oracle #392: chi2 7.34 gof 0.99989 nsim 48 136s
+[eval 03:19:15]   34/218 tasks, 1121s | oracle #118: chi2 1.50 gof 0.99998 nsim 48 122s
+[eval 03:19:47]   35/218 tasks, 1153s | classic #93: chi2 2.42 gof 0.99996 nsim 184 491s
+[eval 03:19:50]   36/218 tasks, 1156s | oracle #211: chi2 0.99 gof 0.99999 nsim 40 97s
+[eval 03:20:06]   37/218 tasks, 1172s | oracle #225: chi2 1.08 gof 0.99998 nsim 48 136s
+[eval 03:20:35]   38/218 tasks, 1201s | oracle #239: chi2 2.21 gof 0.99998 nsim 48 96s
+[eval 03:20:41]   39/218 tasks, 1208s | oracle #69: chi2 1.32 gof 0.99998 nsim 48 134s
+[eval 03:21:28]   40/218 tasks, 1254s | oracle #307: chi2 1.32 gof 0.99998 nsim 48 133s
+[eval 03:21:42]   41/218 tasks, 1269s | oracle #260: chi2 6.03 gof 0.99989 nsim 48 115s
+[eval 03:22:01]   42/218 tasks, 1287s | oracle #148: chi2 1.35 gof 0.99998 nsim 48 131s
+[eval 03:22:21]   43/218 tasks, 1307s | oracle #0: chi2 0.99 gof 0.99998 nsim 48 135s
+[eval 03:22:25]   44/218 tasks, 1312s | oracle #57: chi2 8.84 gof 0.99986 nsim 48 104s
+[eval 03:22:32]   45/218 tasks, 1318s | oracle #356: chi2 1.71 gof 0.99998 nsim 48 117s
+[eval 03:22:42]   50/218 tasks, 1328s
+[eval 03:23:06]   59/218 tasks, 1352s | oracle #14: chi2 0.83 gof 0.99999 nsim 41 98s
+[eval 03:23:33]   75/218 tasks, 1379s
+[eval 03:23:50]   85/218 tasks, 1396s | oracle #93: chi2 1.87 gof 0.99997 nsim 48 127s
+[eval 03:23:58]   92/218 tasks, 1404s | oracle #310: chi2 1.75 gof 0.99996 nsim 41 117s
+[eval 03:24:09]   100/218 tasks, 1416s
+[eval 03:24:43]   125/218 tasks, 1449s
+[eval 03:25:13]   150/218 tasks, 1479s
+[eval 03:25:42]   175/218 tasks, 1509s
+[eval 03:26:06]   200/218 tasks, 1532s
+[eval 03:26:12]   218/218 tasks, 1538s
+[eval 03:26:12] RCWA tasks done in 1538s
+[eval 03:26:12] (b) classic on 24: D_eq z>0 RMSE 2.04 nm (ML refined 2.07, ML params 3.35); classic chi2 median 1.40
+[eval 03:26:13] (c) closure chi2 median: ml_refined 34.85, ml_direct 32.68, ml_params 728.89, classic 1.40, classic_oracle 1.34, truth 0.99
+[eval 03:26:14] (e) sensitivity: weak (no prior) = t_mask, t_ox, d_rec, cd_top, taper_r, bow_amp, bow_pos, bow_w, a2, a3, a4, mask_dcd | weak with range prior = cd_top, taper_r, bow_amp, bow_pos, bow_w, a2, a3, a4, mask_dcd
+[eval 03:26:14] (f) 8 example cases -> examples.json (1099 kB)
+[eval 03:26:14] (g) summary.json; total JSON 1.18 MB; total time 31.9 min

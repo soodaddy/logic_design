@@ -1,0 +1,1982 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.vx {
+  --mat-air: color-mix(in srgb, var(--color-fg) 9%, var(--color-bg));
+  --mat-si: color-mix(in srgb, var(--color-fg) 50%, var(--color-bg));
+  --mat-sio2: color-mix(in srgb, #3b8ed4 70%, var(--color-bg));
+  --mat-sin: color-mix(in srgb, #d6932a 82%, var(--color-bg));
+  --vx-tick: var(--cds-text-secondary, var(--color-fg-muted));
+  container-type: inline-size;
+  container-name: vx;
+  font-family: var(--font-anthropic-sans);
+  color: var(--color-fg);
+  font-size: var(--cds-font-size-body);
+  line-height: 1.55;
+}
+.vx [hidden] { display: none !important; }
+.vx-head { padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
+.vx-kicker { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.vx-title { margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.25; }
+.vx-lede { margin: 0 0 var(--cds-gap-lg); max-width: 72ch; font-size: var(--cds-font-size-heading); line-height: 1.5; }
+.vx-lede b, .vx-p b, .vx-tile-sub b, .vx-why b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.vx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--cds-gap-md); }
+.vx-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.vx-tile-k { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-tile-v { margin: var(--cds-gap-xs) 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.vx-tile-v small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: .25em; }
+.vx-tile-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.vx-stage { display: flex; gap: .6em; margin: 0 0 var(--cds-gap-sm); max-width: 78ch; font-size: var(--cds-font-size-body); line-height: 1.6; }
+.vx-stage b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.vx-stage-k { margin-right: .35em; }
+.vx-stage-no { flex: none; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; border: 1px solid var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; margin-right: .5em; }
+.vx-stage > .vx-stage-no { margin-right: 0; margin-top: .1em; }
+.vx-caveat { margin: var(--cds-gap-sm) 0 var(--cds-gap-lg); max-width: 78ch; padding: var(--cds-pad-sm) var(--cds-pad-md); border-left: 3px solid var(--color-warn); background: color-mix(in srgb, var(--color-warn) 8%, transparent); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-caveat b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.vx-stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--cds-gap-md); }
+.vx-st-hy { border-color: var(--color-fg); }
+.vx-tiles-h { margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; }
+.vx-good { color: var(--color-ok); }
+.vx-bad { color: var(--color-bad); }
+.vx-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin-top: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); }
+.vx-nav a { color: var(--color-fg-muted); text-decoration: none; border-bottom: 1px solid var(--color-border-line); }
+.vx-nav a:hover { color: var(--color-fg); }
+.vx-sec { margin-top: var(--cds-gap-xl); padding-top: var(--cds-pad-md); }
+.vx-h2 { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.vx-h2 .vx-no { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; margin-right: .4em; }
+.vx-h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.vx-p { margin: 0 0 var(--cds-gap-md); max-width: 78ch; color: var(--color-fg-muted); }
+.vx-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; margin-bottom: var(--cds-gap-md); }
+.vx-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm) var(--cds-gap-md); margin-bottom: var(--cds-gap-sm); }
+.vx-sub { margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-md); }
+.vx-grid-2 > .vx-card { margin-bottom: 0; }
+.vx-stack { display: grid; gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+.vx-chart { position: relative; min-height: 220px; }
+.vx-chart.vx-short { min-height: 150px; }
+.vx-chart svg { display: block; max-width: 100%; overflow: hidden; }
+.vx-chart .vx-ax text, .vx-chart text.vx-lab { fill: var(--vx-tick); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.vx-chart .vx-ax path, .vx-chart .vx-ax line { stroke: var(--cds-chart-axis, var(--color-border-line)); }
+.vx-chart .vx-gridl line { stroke: var(--cds-chart-grid, var(--color-border-line)); }
+.vx-chart .vx-gridl path { display: none; }
+.vx-chart .vx-ref { stroke: var(--cds-chart-reference, var(--color-fg-muted)); stroke-dasharray: 3 3; fill: none; }
+.vx-chart text.vx-val { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.vx-tip { position: absolute; pointer-events: none; z-index: 3; background: var(--cds-surface-popover, var(--color-panel)); border: 1px solid var(--cds-border, var(--color-border-line)); box-shadow: var(--cds-shadow-popover, none); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary, var(--color-fg-muted)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vx-tip b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.vx-fail, .vx-empty, .vx-note { margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-fail { color: var(--color-bad); }
+.vx-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: var(--cds-gap-sm) 0 0; padding: 0; list-style: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-legend li { display: inline-flex; align-items: center; gap: .4em; }
+.vx-sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: var(--sw, var(--color-fg)); border: 1px solid var(--color-border-line); }
+.vx-sw.vx-line { height: 0; border: 0; border-top: 2px solid var(--sw, var(--color-fg)); border-radius: 0; }
+.vx-sw.vx-dash { height: 0; border: 0; border-top: 2px dashed var(--sw, var(--color-fg)); border-radius: 0; }
+.vx-sw.vx-dot { width: 8px; height: 8px; border-radius: 50%; }
+.vx-sw.vx-band { background: color-mix(in srgb, var(--sw, var(--color-fg)) 25%, transparent); border-color: transparent; }
+.vx-sw.vx-err { width: 6px; height: 6px; border-radius: 50%; background: var(--color-bad); border: 0; }
+.vx-m-air { --sw: var(--mat-air); } .vx-m-si { --sw: var(--mat-si); } .vx-m-sio2 { --sw: var(--mat-sio2); } .vx-m-sin { --sw: var(--mat-sin); }
+.vx-sw.vx-fg { --sw: var(--color-fg); }
+.vx-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.vx-seg button { appearance: none; border: 0; background: transparent; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 10px; cursor: pointer; border-right: 1px solid var(--color-border-line); }
+.vx-seg button:last-child { border-right: 0; }
+.vx-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+.vx-seg button:focus-visible, .vx-chip:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.vx-ctl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-ctl label { display: inline-flex; gap: .35em; align-items: center; cursor: pointer; }
+.vx-chips { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); min-height: 30px; }
+.vx-chip { appearance: none; font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.vx-chip[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.vx-case-desc { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-case-desc b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.vx-xs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.8fr); gap: var(--cds-gap-md); align-items: start; }
+.vx-xs-grid figure { margin: 0; min-width: 0; }
+.vx-xs-grid figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; min-height: 26px; }
+.vx-xs-grid .vx-chart { min-height: 260px; }
+@container vx (max-width: 820px) {
+  .vx-xs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vx-xs-prof { grid-column: 1 / -1; }
+}
+.vx-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: var(--cds-gap-md); }
+.vx-mini-grid figure { margin: 0; min-width: 0; }
+.vx-mini-grid figcaption { font-size: var(--cds-font-size-caption); color: var(--color-fg); margin-bottom: 2px; }
+.vx-scroll { overflow-x: auto; max-width: 100%; }
+.vx-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.vx-table th, .vx-table td { padding: 5px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; vertical-align: top; }
+.vx-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); white-space: nowrap; }
+.vx-table th.vx-l, .vx-table td.vx-l { text-align: left; }
+.vx-table td.vx-l { white-space: normal; min-width: 8em; }
+.vx-table tbody tr.vx-sel td { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+.vx-table tbody tr.vx-click { cursor: pointer; }
+.vx-table tbody tr.vx-em td:first-child { font-weight: var(--cds-font-weight-medium); }
+.vx-table caption { text-align: left; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding-bottom: 4px; }
+.vx-pill { display: inline-block; min-width: 3.6em; text-align: center; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; }
+.vx-pill.vx-pass { color: var(--color-ok); } .vx-pill.vx-fail-s { color: var(--color-bad); } .vx-pill.vx-warn { color: var(--color-warn); } .vx-pill.vx-skip { color: var(--color-fg-muted); }
+.vx-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--cds-gap-md); margin: 0; padding: 0; list-style: none; }
+.vx-why li { border-top: 2px solid var(--color-fg); padding-top: var(--cds-pad-sm); }
+.vx-why h4 { margin: 0 0 4px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.vx-why p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-pl-wide { display: block; width: 100%; height: auto; }
+.vx-pl-narrow { display: none; }
+@container vx (max-width: 760px) {
+  .vx-pl-wide { display: none; }
+  .vx-pl-narrow { display: block; }
+}
+.vx-pl-box { fill: var(--color-bg); stroke: var(--color-border-line); stroke-width: 1; }
+.vx-pl-box.vx-pl-key { stroke: var(--color-fg); stroke-width: 1.4; }
+.vx-pl-t { fill: var(--color-fg); font-size: 13px; font-weight: 600; font-family: var(--font-anthropic-sans); }
+.vx-pl-s { fill: var(--color-fg-muted); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.vx-pl-row { fill: var(--color-fg-muted); font-size: 11px; letter-spacing: .06em; font-family: var(--font-anthropic-sans); }
+.vx-pl-a { stroke: var(--color-fg); stroke-width: 1.3; fill: none; }
+.vx-pl-a2 { stroke: var(--color-fg-muted); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+.vx-pl-head { fill: var(--color-fg); }
+.vx-pl-head2 { fill: var(--color-fg-muted); }
+.vx-pl-vox rect { stroke: var(--color-bg); stroke-width: .6; }
+.vx-flow { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+.vx-flow li { position: relative; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-bg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-flow li b { display: block; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+.vx-flow li + li::before { content: "↓"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); color: var(--color-fg-muted); line-height: 18px; }
+.vx-flow-h { margin: var(--cds-gap-md) 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .06em; }
+.vx-flow-loop { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 2px dashed var(--color-border-line); padding-left: var(--cds-pad-sm); }
+.vx-details { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); }
+.vx-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.vx-details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; color: var(--color-fg-muted); }
+.vx-details li { margin-bottom: 6px; max-width: 80ch; }
+.vx-details li b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.vx-foot { margin-top: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+code.vx-c { font-size: .92em; background: color-mix(in srgb, var(--color-fg) 7%, transparent); padding: 0 .3em; border-radius: 3px; }
+@container vx (max-width: 480px) {
+  .vx-card { padding: var(--cds-pad-md); }
+  .vx-tile { padding: var(--cds-pad-md); }
+}
+/* ---- ⓪ 쉽게 알아보기 (plain-language intro + single method-comparison chart) ---- */
+.vx-kid { margin: 0 0 var(--cds-gap-xl); padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.vx-kid-tag { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .06em; }
+.vx-kid-title { margin: var(--cds-gap-xs) 0 var(--cds-gap-md); font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.25; text-wrap: balance; }
+.vx-kid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-lg); align-items: start; }
+.vx-kid-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+.vx-kid-steps li { display: grid; grid-template-columns: 2em 1fr; gap: .5em; font-size: var(--cds-font-size-body); line-height: 1.7; max-width: 62ch; }
+.vx-kid-steps .vx-kid-n { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--color-border-line); background: var(--color-bg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.vx-kid-steps b { font-weight: var(--cds-font-weight-medium); }
+.vx-kid-chart { min-width: 0; }
+.vx-kid-chart h3 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.vx-kid-chart .vx-kid-cap { margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.vx-mb { position: relative; min-height: 260px; display: grid; gap: var(--cds-gap-sm); }
+.vx-mb-row { display: grid; grid-template-columns: 1.6em minmax(0, 13em) minmax(0, 1fr) auto; gap: .6em; align-items: center; font-size: var(--cds-font-size-caption); }
+.vx-mb-num { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; color: var(--color-bg); font-weight: var(--cds-font-weight-medium); }
+.vx-mb-name { min-width: 0; line-height: 1.35; }
+.vx-mb-name b { display: block; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.vx-mb-name span { color: var(--color-fg-muted); }
+.vx-mb-track { position: relative; height: 1.4em; background: color-mix(in srgb, var(--color-fg) 6%, transparent); border-radius: 3px; min-width: 0; }
+.vx-mb-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.vx-mb-val { position: absolute; top: 50%; transform: translateY(-50%); padding: 0 .4em; color: var(--color-fg); font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.vx-mb-chip { white-space: nowrap; padding: .1em .5em; border-radius: 999px; border: 1px solid currentColor; font-variant-numeric: tabular-nums; }
+.vx-mb-chip.vx-good { color: var(--color-ok); } .vx-mb-chip.vx-bad { color: var(--color-bad); }
+.vx-mb-best { margin-left: .4em; color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+@container vx (max-width: 560px) { .vx-mb-row { grid-template-columns: 1.6em minmax(0, 1fr); } .vx-mb-track, .vx-mb-chip { grid-column: 2; } .vx-mb-chip { justify-self: start; } }
+.vx-vs-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); min-width: 560px; }
+.vx-vs-table th, .vx-vs-table td { text-align: left; vertical-align: top; padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); font-variant-numeric: tabular-nums; }
+.vx-vs-table thead th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.vx-vs-table tbody th { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.vx-pill.vx-same { color: var(--color-fg-muted); } .vx-pill.vx-diff { color: var(--color-warn); }
+.vx-sig-yes { color: var(--color-ok); } .vx-sig-worse { color: var(--color-bad); } .vx-sig-no { color: var(--color-fg-muted); }
+.vx-vs-concl { margin-top: var(--cds-gap-lg); max-width: 78ch; }
+.vx-vs { margin-bottom: var(--cds-gap-xl); padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
+.vx-vs-roles { margin: 0 0 var(--cds-gap-md); padding-left: 1.4em; display: grid; gap: var(--cds-gap-xs); line-height: 1.65; }
+.vx-h3 { margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+@media print {
+  .vx-nav, .vx-ctl-print-hide { display: none; }
+  .vx-card, .vx-tile { break-inside: avoid; }
+}
+</style>
+
+<div class="vx" id="top">
+
+<!-- ⓪ 쉽게 알아보기 -->
+<section class="vx-kid" id="easy" aria-labelledby="easy-title">
+  <p class="vx-kid-tag">처음 보는 사람을 위한 쉬운 설명</p>
+  <h2 class="vx-kid-title" id="easy-title">빛을 비춰서, 눈에 안 보이는 구멍의 모양을 맞혀요</h2>
+  <div class="vx-kid-grid">
+    <ol class="vx-kid-steps">
+      <li><span class="vx-kid-n">1</span><span>반도체 칩 안에는 <b>머리카락보다 천 배쯤 가는 구멍</b>이 아주 많이 뚫려 있어요. 너무 작아서 현미경으로도 보기 어려워요. 그런데 구멍이 위에서 아래까지 어떤 모양인지 꼭 알아야 칩을 잘 만들 수 있어요.</span></li>
+      <li><span class="vx-kid-n">2</span><span>그래서 <b>빛을 비춰 봐요.</b> 구멍 모양이 조금만 달라져도 되돌아오는 빛의 색깔 무늬(스펙트럼)가 달라져요. 빛 무늬는 구멍 모양의 <b>지문</b> 같은 거예요.</span></li>
+      <li><span class="vx-kid-n">3</span><span>구멍이 있는 부분을 아주 작은 <b>레고 블록</b>(voxel)으로 쌓았다고 생각해요. 블록마다 공기, 실리콘, 유리(SiO2), 질화막(Si3N4) 중 무엇인지 정해져 있어요. 블록 그림만 알면 구멍 모양을 알 수 있어요.</span></li>
+      <li><span class="vx-kid-n">4</span><span>컴퓨터에게 블록 그림 수천 개와 그 빛 무늬를 보여 주며 공부시켰어요. 이제 컴퓨터는 <b>새 빛 무늬만 보고도 블록 그림을 그려요.</b></span></li>
+      <li><span class="vx-kid-n">5</span><span>그런데 컴퓨터의 첫 그림은 조금씩 틀려요. 그래서 모양을 <b>자세히 적을 수 있는 설계도</b>(숫자 13개)로 옮긴 뒤, <b>물리 법칙으로 빛을 다시 계산</b>하면서 측정한 빛 무늬와 똑같아질 때까지 고쳐요.</span></li>
+      <li><span class="vx-kid-n">6</span><span>실험해 보니 제일 중요한 건 <b>자세한 설계도로 고치기</b>였어요. 기존 방법의 결과에서 출발해도 <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=classic13">—</b> nm, 컴퓨터 그림에서 출발하면 <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=ml13">—</b> nm까지 좋아져요(기존 방법은 <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=classic">—</b> nm). 컴퓨터 그림은 출발점을 빨리 주고, 구멍이 휘었는지 미리 보여 주는 역할을 해요.</span></li>
+    </ol>
+    <div class="vx-kid-chart" id="method-compare-card" data-embeddable>
+      <h3>여섯 가지 방법 한눈에 비교</h3>
+      <p class="vx-kid-cap">막대가 <b>짧을수록</b> 구멍 모양을 잘 맞힌 방법이에요. 오른쪽 표시는 측정한 빛 무늬와 맞는지예요. 모두 같은 <b data-draw="v" data-source="method_compare" data-field="n" data-where="method=hybrid" data-fmt="0">—</b>개 구멍, 같은 측정값으로 비교했어요.</p>
+      <div class="vx-mb dash-skeleton" data-draw="method-bars" data-source="method_compare" role="img" aria-label="방법별 구멍 모양 오차(D_eq RMSE, nm) 막대그래프와 빛 무늬 일치 여부(χ²)"></div>
+      <p class="vx-kid-cap">빛 무늬 차이(χ²)가 약 1이면 측정 잡음만 남았다는 뜻이에요(정답 구조: <b data-draw="v" data-source="method_compare" data-field="chi2_median" data-where="method=truth" data-fmt="chi">—</b>). 2 이하를 "맞음"으로 봤어요.</p>
+      <p class="vx-fail" hidden>방법 비교 데이터를 불러오지 못했어요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⓪-2 고전 OCD와의 차이 -->
+<section class="vx-sec vx-vs" id="vs-classic" aria-labelledby="vs-title">
+  <h2 class="vx-h2" id="vs-title">고전 OCD와 무엇이 같고, 무엇이 다른가</h2>
+  <p class="vx-p">마지막 단계는 고전 OCD와 <b>같다</b>. RCWA로 계산한 스펙트럼을 측정 스펙트럼에 맞추는 회귀(LM)로 끝난다. 다른 것은 <b>무엇을</b>(형상 모델), <b>어디서부터</b>(출발점), <b>무엇을 근거로</b>(모델 선택·불확도) 맞추느냐다.</p>
+  <div class="vx-scroll">
+  <table class="vx-vs-table">
+    <thead><tr><th scope="col">단계</th><th scope="col">고전 OCD</th><th scope="col">Voxel-OCD</th><th scope="col">같음/다름</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">순방향 계산</th><td>RCWA (구조 → 스펙트럼)</td><td>RCWA, 같은 물질 상수·측정 채널</td><td><span class="vx-pill vx-same">같음</span></td></tr>
+      <tr><th scope="row">최종 판정</th><td>RCWA LM 회귀, χ²</td><td>RCWA LM 회귀, χ²</td><td><span class="vx-pill vx-same">같음</span></td></tr>
+      <tr><th scope="row">형상 모델</th><td>사람이 미리 정한 사다리꼴 (7개 파라미터)</td><td>voxel 예측으로 형상을 보고, 자유형 13개 파라미터로 회귀</td><td><span class="vx-pill vx-diff">다름</span></td></tr>
+      <tr><th scope="row">출발점</th><td>라이브러리 검색 (형상 모델을 바꾸면 라이브러리를 다시 계산)</td><td>ML voxel 예측을 13개 파라미터로 투영 (측정마다 RCWA 없이 수 초)</td><td><span class="vx-pill vx-diff">다름</span></td></tr>
+      <tr><th scope="row">모델 오차 진단</th><td>χ²만 본다. 보잉 구조에서 χ² <b data-draw="v" data-source="method_compare" data-field="chi2_median" data-where="method=classic" data-fmt="chi">—</b>로 "맞았다"고 보이면서 모양은 <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=classic">—</b> nm 틀림</td><td>voxel 그림에서 보잉·굴곡이 보이면 형상 모델을 넓혀야 한다는 신호</td><td><span class="vx-pill vx-diff">다름</span></td></tr>
+      <tr><th scope="row">불확도</th><td>파라미터 CRB (모델 안에서만 유효)</td><td>voxel별 앙상블 분산 + 정밀화 후 CRB</td><td><span class="vx-pill vx-diff">다름</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="vx-h3" id="vs-ablation">정확도는 어디서 나왔나: 비교 실험</h3>
+  <p class="vx-p">같은 24개 구조·같은 측정값에서 하나씩만 바꿔 비교했다. 음수면 앞 방법이 더 정확하다. 신뢰구간이 0을 포함하면 24개 구조로는 차이를 단정할 수 없다.</p>
+  <div class="vx-scroll">
+  <table class="vx-vs-table" data-source="ablation" data-row-key="pair">
+    <thead><tr>
+      <th scope="col" data-field="what">무엇의 효과</th>
+      <th scope="col" data-field="label">비교</th>
+      <th scope="col" data-field="diff">오차 차이 (nm)</th>
+      <th scope="col" data-field="ci_lo">95% 신뢰구간 하한 (nm)</th>
+      <th scope="col" data-field="ci_hi">상한 (nm)</th>
+      <th scope="col" data-field="better">앞 방법이 나은 구조</th>
+      <th scope="col" data-field="verdict">판정</th>
+    </tr></thead>
+    <tbody data-draw="abl-body"></tbody>
+  </table>
+  </div>
+  <p class="vx-fail" hidden>비교 실험 데이터를 불러오지 못했다.</p>
+
+  <div class="vx-vs-concl">
+    <p class="vx-p"><b>결론.</b> 정확도 향상의 대부분은 <b>형상 모델을 사다리꼴에서 자유형으로 넓힌 것</b>에서 나왔다. 고전 OCD 결과에서 출발해 13개 파라미터로 다시 맞추기만 해도 <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=classic">—</b> nm → <b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=classic13">—</b> nm가 된다. ML voxel 출발점은 여기서 <b data-draw="v" data-source="ablation" data-field="diff" data-where="pair=B_vs_A" data-fmt="+2">—</b> nm를 더하지만(<b data-draw="v" data-source="ablation" data-field="verdict" data-where="pair=B_vs_A" data-fmt="text">—</b>), ML로 보정한 prior는 넓은 범위 prior보다 <b data-draw="v" data-source="ablation" data-field="diff" data-where="pair=hyb_vs_B" data-fmt="+2">—</b> nm 나빴다.</p>
+    <p class="vx-p"><b>그럼 voxel·ML은 무엇에 쓰나.</b></p>
+    <ol class="vx-vs-roles">
+      <li><b>라이브러리 없는 출발점.</b> 고전 방식은 형상 모델을 바꿀 때마다 라이브러리를 새로 계산해야 하고, 파라미터가 늘면 라이브러리 크기가 기하급수로 커진다. 13개 파라미터 라이브러리는 비현실적이다. ML은 한 번 학습하면 측정마다 RCWA 없이 출발점을 준다. 이번 데모에서 A가 잘 된 것은 사다리꼴 적합 결과가 이미 정답 근처였기 때문이다.</li>
+      <li><b>형상 모델 선택.</b> 고전 OCD는 χ²가 작아도 모델 오차를 숨긴다. voxel 예측은 보잉·굴곡을 그림으로 보여 줘서 어떤 파라미터를 추가해야 하는지 알려 준다.</li>
+      <li><b>모델에 묶이지 않는 결과.</b> voxel은 특정 파라미터화에 의존하지 않아, 어떤 형상 모델로든 투영할 수 있다.</li>
+    </ol>
+    <p class="vx-p"><b>현재 데이터 기준 권장 레서피.</b> 자유형 형상 모델 + RCWA 회귀가 핵심이다. 출발점은 ML voxel 예측을 쓰고, prior는 넓은 범위로 둔다(<b data-draw="v" data-source="method_compare" data-field="deq_rmse" data-where="method=ml13">—</b> nm, χ² <b data-draw="v" data-source="method_compare" data-field="chi2_median" data-where="method=ml13" data-fmt="chi">—</b>). 단, 고전 결과에서 출발하는 방법과의 차이는 24개 구조로 확정되지 않았고, 두 방법 모두 13-파라미터 생성기가 정답과 같은 모형 족이라는 조건에서의 결과다.</p>
+  </div>
+</section>
+
+
+<header class="vx-head" id="overview">
+  <p class="vx-kicker">Voxel-OCD · 3D 컨택 홀 어레이 · 시뮬레이션 측정 데이터 · 테스트셋 <b data-draw="v" data-source="headline" data-field="value" data-where="key=n_test" data-fmt="0" class="dash-skeleton">—</b>개 구조</p>
+  <h1 class="vx-title">스펙트럼에서 물질 voxel 배치를 직접 복원하는 OCD</h1>
+  <div class="vx-lede" id="takeaway" data-variants>
+    <p class="vx-stage"><span class="vx-stage-no">1</span><span><b class="vx-stage-k">voxel-ML 단독</b> 테스트셋 <b data-draw="v" data-source="headline" data-field="value" data-where="key=n_test" data-fmt="0">—</b>개 구조에서 산화막 CD(z)를 RMSE <b data-draw="v" data-source="headline" data-field="value" data-where="key=cd_test">—</b> nm로 맞히는 좋은 형상 추정이다.<span data-variant="s1:nc" hidden> 그러나 예측 voxel을 RCWA로 다시 계산하면 χ² 중앙값이 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_ml" data-fmt="chi">—</b>로, 스펙트럼을 노이즈 수준까지 설명하지 못한다.</span><span data-variant="s1:c" hidden> 예측 voxel을 RCWA로 다시 계산한 χ² 중앙값도 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_ml" data-fmt="chi">—</b>로 노이즈 수준이다.</span></span></p>
+    <p class="vx-stage"><span class="vx-stage-no">2</span><span><b class="vx-stage-k">고전 사다리꼴 OCD</b><span data-variant="s2:cb" hidden> 스펙트럼은 닫지만(χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_classic" data-fmt="chi">—</b>), 보잉 ≥ 8 nm 구조에서 CD(z) RMSE가 <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_classic">—</b> nm로 보잉이 작은 구조(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=bow8_classic">—</b> nm)보다 커진다. 모델에 보잉이 없어서 생기는 편향이다.</span><span data-variant="s2:c" hidden> 스펙트럼을 닫고(χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_classic" data-fmt="chi">—</b>), 보잉 ≥ 8 nm 구조에서도 CD(z) RMSE <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_classic">—</b> nm로 보잉이 작은 구조(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=bow8_classic">—</b> nm)보다 크지 않다.</span><span data-variant="s2:n" hidden> 스펙트럼을 노이즈 수준까지 닫지 못하고(χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_classic" data-fmt="chi">—</b>), 보잉 ≥ 8 nm 구조에서 CD(z) RMSE는 <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_classic">—</b> nm다.</span><span data-variant="s2:x" hidden> 이 실행에는 고전 OCD 비교 결과가 없다.</span></span></p>
+    <p class="vx-stage"><span class="vx-stage-no">3</span><span><b class="vx-stage-k">ML + 물리 정밀화</b><span data-variant="s3:best" hidden> ML voxel을 13-파라미터 구조로 투영한 뒤 RCWA로 정밀화하면, 같은 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_hybrid" data-fmt="0">—</b>개 구조에서 스펙트럼이 노이즈 바닥까지 닫히고(χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_hybrid" data-fmt="chi">—</b>, 정답 구조 <b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=chi2_hybrid" data-fmt="chi">—</b>) CD(z) RMSE는 <b data-draw="v" data-source="headline" data-field="value" data-where="key=cd_hybrid">—</b> nm로 고전 OCD(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_hybrid">—</b> nm)와 voxel-ML 단독(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_hybrid_vs_ml">—</b> nm)보다 작다.</span><span data-variant="s3:c" hidden> 같은 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_hybrid" data-fmt="0">—</b>개 구조에서 스펙트럼은 닫히지만(χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_hybrid" data-fmt="chi">—</b>), CD(z) RMSE <b data-draw="v" data-source="headline" data-field="value" data-where="key=cd_hybrid">—</b> nm는 고전 OCD(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_hybrid">—</b> nm)나 voxel-ML 단독(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_hybrid_vs_ml">—</b> nm)보다 작지 않다.</span><span data-variant="s3:n" hidden> 같은 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_hybrid" data-fmt="0">—</b>개 구조에서 CD(z) RMSE <b data-draw="v" data-source="headline" data-field="value" data-where="key=cd_hybrid">—</b> nm, χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_hybrid" data-fmt="chi">—</b>로 스펙트럼을 노이즈 수준까지 닫지 못했다.</span><span data-variant="s3:x" hidden> 이 실행에는 하이브리드 결과가 없다.</span></span></p>
+    <span data-draw="lede-pick" data-source="headline" class="dash-skeleton"></span>
+    <p class="vx-caveat" id="caveat-head" style="margin-bottom: var(--cds-gap-xs)"><span data-draw="v" data-source="hybrid" data-field="caveat" data-row="0" data-fmt="text">—</span></p>
+    <p class="vx-sub">따라서 이 비교가 보여 주는 것은 "자유도가 높은 형상 모델로 RCWA 회귀를 하면 사다리꼴보다 낫다"이다. ML prior 자체의 효과는 위 비교 실험(⓪-2)에서 따로 확인했다. "스펙트럼이 닫힌다"는 폐루프 χ² 중앙값이 <b data-draw="close-chi2">—</b> 이하라는 뜻이다(노이즈만 남으면 약 1).</p>
+  </div>
+
+  <div class="vx-stages" id="stages" data-embeddable>
+    <div class="vx-tile vx-st-ml" id="stage-ml">
+      <p class="vx-tile-k"><span class="vx-stage-no">1</span>voxel-ML 단독</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=cd_subset" class="dash-skeleton">—</span><small>nm D_eq RMSE</small></p>
+      <p class="vx-tile-sub">폐루프 χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_ml" data-fmt="chi">—</b> · 보잉 ≥ 8 nm <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_ml">—</b> nm</p>
+    </div>
+    <div class="vx-tile vx-st-cl" id="stage-classic">
+      <p class="vx-tile-k"><span class="vx-stage-no">2</span>고전 사다리꼴 OCD</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_subset" class="dash-skeleton">—</span><small>nm D_eq RMSE</small></p>
+      <p class="vx-tile-sub">폐루프 χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_classic" data-fmt="chi">—</b> · 보잉 ≥ 8 nm <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_classic">—</b> nm</p>
+    </div>
+    <div class="vx-tile vx-st-hy" id="stage-hybrid">
+      <p class="vx-tile-k"><span class="vx-stage-no">3</span>ML + 물리 정밀화 (ML prior)</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=cd_hybrid" class="dash-skeleton">—</span><small>nm D_eq RMSE</small></p>
+      <p class="vx-tile-sub">폐루프 χ² 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_hybrid" data-fmt="chi">—</b> · 보잉 ≥ 8 nm <b data-draw="v" data-source="headline" data-field="value" data-where="key=bow8_hybrid">—</b> nm · 고전 OCD 대비 <b data-draw="v" data-source="headline" data-field="delta" data-where="key=cd_hybrid" data-fmt="+2" data-tone="1">—</b> nm</p>
+    </div>
+  </div>
+  <p class="vx-sub">세 단계 모두 고전 OCD를 적합한 같은 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_hybrid" data-fmt="0">—</b>개 테스트 구조와 같은 측정 노이즈에서 쟀다. D_eq RMSE는 산화막 구간(z &gt; 0) 기준이다. voxel-ML의 χ²는 폐루프 부분집합 <b data-draw="v" data-source="headline" data-field="n" data-where="key=chi2_ml" data-fmt="0">—</b>개(이 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_hybrid" data-fmt="0">—</b>개 포함)의 값이다. 정답 구조의 χ² 중앙값(노이즈 바닥)은 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_truth" data-fmt="chi">—</b>다.</p>
+
+  <p class="vx-tiles-h">voxel-ML 단독 · 테스트셋 전체</p>
+  <div class="vx-tiles" id="tiles">
+    <div class="vx-tile" id="tile-iou" data-embeddable>
+      <p class="vx-tile-k">voxel IoU (물질 평균) · 테스트셋 <b data-draw="v" data-source="headline" data-field="n" data-where="key=iou" data-fmt="0">—</b>개</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=iou" data-fmt="3" class="dash-skeleton">—</span></p>
+      <p class="vx-tile-sub">ML 파라미터 회귀 기준선 <b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=iou" data-fmt="3">—</b> · 차이 <b data-draw="v" data-source="headline" data-field="delta" data-where="key=iou" data-fmt="+3" data-tone="1">—</b></p>
+      <p class="vx-tile-sub">예측·정답 voxel의 물질별 겹침(soft IoU)을 4개 물질로 평균한 값. 1이 완전 일치.</p>
+    </div>
+    <div class="vx-tile" id="tile-cd" data-embeddable>
+      <p class="vx-tile-k">산화막 CD(z) RMSE · D_eq, z &gt; 0 · 테스트셋</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=cd_test" class="dash-skeleton">—</span><small>nm</small></p>
+      <p class="vx-tile-sub">고전 비교 부분집합 <b data-draw="v" data-source="headline" data-field="n" data-where="key=cd_subset" data-fmt="0">—</b>개: voxel-ML <b data-draw="v" data-source="headline" data-field="value" data-where="key=cd_subset">—</b> nm · 고전 OCD <b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=cd_subset">—</b> nm · 차이 <b data-draw="v" data-source="headline" data-field="delta" data-where="key=cd_subset" data-fmt="+2" data-tone="1">—</b> nm</p>
+      <p class="vx-tile-sub">D_eq = 슬라이스 홀 면적과 같은 원의 직경. 정답·예측 모두 같은 추출기(extract_profile)로 계산.</p>
+    </div>
+    <div class="vx-tile" id="tile-film" data-embeddable>
+      <p class="vx-tile-k">막 두께 RMSE · voxel에서 추출 · 테스트셋</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=t_ox_test" class="dash-skeleton">—</span><small>nm (SiO2)</small></p>
+      <p class="vx-tile-sub">Si3N4 <b data-draw="v" data-source="headline" data-field="value" data-where="key=t_mask_test">—</b> nm · Si 리세스 <b data-draw="v" data-source="headline" data-field="value" data-where="key=d_rec_test">—</b> nm</p>
+      <p class="vx-tile-sub">부분집합 SiO2: voxel-ML <b data-draw="v" data-source="headline" data-field="value" data-where="key=t_ox_subset">—</b> nm · 고전 OCD <b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=t_ox_subset">—</b> nm</p>
+    </div>
+    <div class="vx-tile" id="tile-chi2" data-embeddable>
+      <p class="vx-tile-k">RCWA 폐루프 χ² 중앙값 · 예측 voxel 재계산 · <b data-draw="v" data-source="headline" data-field="n" data-where="key=chi2_ml" data-fmt="0">—</b>개</p>
+      <p class="vx-tile-v"><span data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_ml" data-fmt="chi" class="dash-skeleton">—</span></p>
+      <p class="vx-tile-sub">정답 구조(노이즈 바닥) <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_truth" data-fmt="chi">—</b> · 고전 OCD 적합 <b data-draw="v" data-source="headline" data-field="value" data-where="key=chi2_classic" data-fmt="chi">—</b></p>
+      <p class="vx-tile-sub">χ² = 장비 노이즈 공분산으로 백색화한 잔차 제곱 평균. 노이즈만 남으면 약 1.</p>
+    </div>
+  </div>
+
+  <nav class="vx-nav" aria-label="섹션">
+    <a href="#easy">⓪ 쉽게 알아보기</a>
+    <a href="#vs-classic">⓪-2 고전 OCD와 차이</a>
+    <a href="#method">② 방법과 데이터베이스</a>
+    <a href="#explorer">③ 예제: 스펙트럼 → voxel → CD(z)</a>
+    <a href="#performance">④ 성능 비교 (정밀화 포함)</a>
+    <a href="#sensitivity">⑤ 감도와 식별성</a>
+    <a href="#verification">⑥ 물리 검증</a>
+    <a href="#limits">⑦ 한계</a>
+  </nav>
+</header>
+
+<!-- ② 방법 -->
+<section class="vx-sec" id="method">
+  <h2 class="vx-h2"><span class="vx-no">②</span>방법: 파라미터 대신 물질 voxel을 복원한다</h2>
+  <p class="vx-p">고전 OCD는 단면을 몇 개의 기하 파라미터(사다리꼴의 CD·두께·테이퍼)로 가정하고 그 값을 라이브러리 검색과 비선형 회귀로 맞춘다. 실제 단면에 보잉이나 자유형 변형이 있으면 모델이 표현하지 못하는 부분이 다른 파라미터로 새어 들어가 편향이 된다. Voxel-OCD는 단면의 물질 배치 자체(voxel마다 air·Si·SiO2·Si3N4 분율)를 스펙트럼에서 직접 복원하고, 그 voxel에서 깊이별 CD(z)와 막 두께를 추출한다.</p>
+
+  <div class="vx-card" id="card-pipeline" data-embeddable>
+    <div class="vx-card-head"><h3 class="vx-h3">파이프라인</h3><span class="vx-sub">실선: 데이터 흐름 · 점선: 학습·보정·검증 루프</span></div>
+    <svg class="vx-pl-wide" viewBox="0 0 1000 448" role="img" aria-label="파이프라인 다이어그램. 위 줄은 정방향 시뮬레이션: 생성 파라미터, voxel 구조, optical_layers, RCWA, 스펙트럼 DB. 아래 줄은 역문제: 측정 스펙트럼, 인코더 앙상블, 잠재 벡터 보정, voxel 디코더, voxel 분율과 불확도, CD(z) 추출. 스펙트럼 DB에서 인코더로 학습 화살표, 잠재 보정과 측정 스펙트럼 사이의 대리모델 루프, 예측 voxel에서 RCWA로 가는 폐루프 검증 화살표가 있다. 셋째 줄은 정밀화 단계: 예측 voxel을 13-파라미터 구조로 투영하고, prior를 둔 RCWA LM으로 정밀화해 최종 CD(z)와 폐루프 χ²를 얻는다.">
+      <defs>
+        <marker id="vx-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vx-pl-head" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="vx-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vx-pl-head2" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+      <text class="vx-pl-row" x="10" y="16">정방향 시뮬레이션 · 데이터베이스 생성</text>
+      <rect class="vx-pl-box" x="10" y="26" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="22" y="50">생성 파라미터 13개</text>
+      <text class="vx-pl-s" x="22" y="68">사다리꼴 + 보잉 + Legendre</text>
+      <text class="vx-pl-s" x="22" y="84">잔차 · 타원비 · 막 두께</text>
+      <rect class="vx-pl-box" x="208" y="26" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="220" y="50">voxel 구조</text>
+      <text class="vx-pl-s" x="220" y="68">z 40 × y 32 × x 32</text>
+      <text class="vx-pl-s" x="220" y="84">voxel마다 4물질 분율</text>
+      <g class="vx-pl-vox" transform="translate(330,40)">
+        <rect x="0" y="0" width="10" height="10" style="fill:var(--mat-sin)"/><rect x="10" y="0" width="10" height="10" style="fill:var(--mat-air)"/><rect x="20" y="0" width="10" height="10" style="fill:var(--mat-sin)"/>
+        <rect x="0" y="10" width="10" height="10" style="fill:var(--mat-sio2)"/><rect x="10" y="10" width="10" height="10" style="fill:var(--mat-air)"/><rect x="20" y="10" width="10" height="10" style="fill:var(--mat-sio2)"/>
+        <rect x="0" y="20" width="10" height="10" style="fill:var(--mat-sio2)"/><rect x="10" y="20" width="10" height="10" style="fill:var(--mat-air)"/><rect x="20" y="20" width="10" height="10" style="fill:var(--mat-sio2)"/>
+        <rect x="0" y="30" width="10" height="10" style="fill:var(--mat-si)"/><rect x="10" y="30" width="10" height="10" style="fill:var(--mat-si)"/><rect x="20" y="30" width="10" height="10" style="fill:var(--mat-si)"/>
+      </g>
+      <rect class="vx-pl-box" x="406" y="26" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="418" y="50">optical_layers</text>
+      <text class="vx-pl-s" x="418" y="68">2상 컬럼 모델로 슬라이스를</text>
+      <text class="vx-pl-s" x="418" y="84">계면 기준 하위층으로 분할</text>
+      <rect class="vx-pl-box vx-pl-key" x="604" y="26" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="616" y="50">RCWA</text>
+      <text class="vx-pl-s" x="616" y="68">2D 주기 · NV 인수분해</text>
+      <text class="vx-pl-s" x="616" y="84">0° 반사 + 65° 엘립소메트리</text>
+      <rect class="vx-pl-box" x="802" y="26" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="814" y="50">스펙트럼 DB</text>
+      <text class="vx-pl-s" x="814" y="68">Rxx, Ryy, N, C, S × 파장</text>
+      <text class="vx-pl-s" x="814" y="84">+ 장비 노이즈 모델</text>
+      <path class="vx-pl-a" d="M178,63 H206" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M376,63 H404" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M574,63 H602" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M772,63 H800" marker-end="url(#vx-ah)"/>
+
+      <path class="vx-pl-a2" d="M886,100 V132 H292 V196" marker-end="url(#vx-ah2)"/>
+      <text class="vx-pl-s" x="304" y="126">학습: 스펙트럼 ↔ voxel 쌍 (train/val, 노이즈 증강)</text>
+      <path class="vx-pl-a2" d="M900,196 V160 H688 V102" marker-end="url(#vx-ah2)"/>
+      <text class="vx-pl-s" x="700" y="154">RCWA 폐루프: 예측 voxel → 스펙트럼 → χ²</text>
+
+      <text class="vx-pl-row" x="10" y="186">역문제 · Voxel-OCD 추론</text>
+      <rect class="vx-pl-box" x="10" y="198" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="22" y="222">측정 스펙트럼 S</text>
+      <text class="vx-pl-s" x="22" y="240">5채널 × 파장</text>
+      <text class="vx-pl-s" x="22" y="256">채널별 표준화</text>
+      <rect class="vx-pl-box" x="208" y="198" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="220" y="222">스펙트럼 인코더</text>
+      <text class="vx-pl-s" x="220" y="240">1D CNN 앙상블</text>
+      <text class="vx-pl-s" x="220" y="256">→ 잠재 벡터 z₀</text>
+      <rect class="vx-pl-box vx-pl-key" x="406" y="198" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="418" y="222">잠재 보정 z*</text>
+      <text class="vx-pl-s" x="418" y="240">정방향 대리모델 F(z) ≈ S</text>
+      <text class="vx-pl-s" x="418" y="256">‖F(z)−S‖²_W + λ‖z−z₀‖² 최소</text>
+      <rect class="vx-pl-box" x="604" y="198" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="616" y="222">voxel 디코더</text>
+      <text class="vx-pl-s" x="616" y="240">사분면 예측 + 거울 복제</text>
+      <text class="vx-pl-s" x="616" y="256">물질 softmax 분율</text>
+      <rect class="vx-pl-box vx-pl-key" x="802" y="198" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="814" y="222">voxel 분율 + σ</text>
+      <text class="vx-pl-s" x="814" y="240">extract_profile →</text>
+      <text class="vx-pl-s" x="814" y="256">CD(z), 막 두께</text>
+      <path class="vx-pl-a" d="M178,235 H206" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M376,235 H404" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M574,235 H602" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M772,235 H800" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a2" d="M490,272 V300 H94 V274" marker-end="url(#vx-ah2)"/>
+      <text class="vx-pl-s" x="106" y="318">잠재 보정 루프: 대리모델 스펙트럼 F(z)를 측정 S와 노이즈 가중으로 비교</text>
+
+      <text class="vx-pl-row" x="10" y="372">정밀화 · ML voxel → 13-파라미터 RCWA 회귀</text>
+      <text class="vx-pl-s" x="10" y="392">ML이 스펙트럼으로 안 보이는 방향을,</text>
+      <text class="vx-pl-s" x="10" y="408">RCWA가 보이는 방향을 정한다</text>
+      <path class="vx-pl-a" d="M850,272 V334 H490 V350" marker-end="url(#vx-ah)"/>
+      <rect class="vx-pl-box" x="406" y="352" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="418" y="376">13-파라미터 투영</text>
+      <text class="vx-pl-s" x="418" y="394">voxel에 가장 가까운 구조</text>
+      <text class="vx-pl-s" x="418" y="410">(RCWA 없음, 항상 물리적)</text>
+      <rect class="vx-pl-box vx-pl-key" x="604" y="352" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="616" y="376">RCWA LM + ML prior</text>
+      <text class="vx-pl-s" x="616" y="394">13개 전부, 노이즈 공분산</text>
+      <text class="vx-pl-s" x="616" y="410">prior σ는 val split에서 보정</text>
+      <rect class="vx-pl-box vx-pl-key" x="802" y="352" width="168" height="74" rx="6"/>
+      <text class="vx-pl-t" x="814" y="376">최종 CD(z) + χ²</text>
+      <text class="vx-pl-s" x="814" y="394">스펙트럼을 노이즈 바닥까지</text>
+      <text class="vx-pl-s" x="814" y="410">설명하는 구조</text>
+      <path class="vx-pl-a" d="M574,389 H602" marker-end="url(#vx-ah)"/>
+      <path class="vx-pl-a" d="M772,389 H800" marker-end="url(#vx-ah)"/>
+    </svg>
+
+    <div class="vx-pl-narrow">
+      <p class="vx-flow-h">정방향 시뮬레이션 · 데이터베이스 생성</p>
+      <ol class="vx-flow">
+        <li><b>생성 파라미터 13개</b>사다리꼴 + 보잉 + Legendre 잔차 · 타원비 · 막 두께</li>
+        <li><b>voxel 구조</b>z 40 × y 32 × x 32, voxel마다 4물질 분율</li>
+        <li><b>optical_layers</b>2상 컬럼 모델로 슬라이스를 계면 기준 하위층으로 분할</li>
+        <li><b>RCWA</b>2D 주기, NV 인수분해, 0° 반사 + 65° 엘립소메트리</li>
+        <li><b>스펙트럼 DB</b>Rxx, Ryy, N, C, S × 파장 + 장비 노이즈 모델</li>
+      </ol>
+      <p class="vx-flow-loop">학습: DB의 스펙트럼 ↔ voxel 쌍으로 인코더·디코더·대리모델을 함께 학습 (노이즈 증강)</p>
+      <p class="vx-flow-h">역문제 · Voxel-OCD 추론</p>
+      <ol class="vx-flow">
+        <li><b>측정 스펙트럼 S</b>5채널 × 파장, 채널별 표준화</li>
+        <li><b>스펙트럼 인코더</b>1D CNN 앙상블 → 잠재 벡터 z₀</li>
+        <li><b>잠재 보정 z*</b>대리모델 F(z)를 측정 S에 맞춤: ‖F(z)−S‖²_W + λ‖z−z₀‖² 최소</li>
+        <li><b>voxel 디코더</b>사분면 예측 + 거울 복제, 물질 softmax 분율</li>
+        <li><b>voxel 분율 + σ → CD(z)</b>extract_profile로 깊이별 직경과 막 두께 추출</li>
+      </ol>
+      <p class="vx-flow-loop">RCWA 폐루프: 예측 voxel을 다시 RCWA로 계산해 측정 스펙트럼과의 χ²로 검증</p>
+      <p class="vx-flow-h">정밀화 · ML voxel → 13-파라미터 RCWA 회귀</p>
+      <ol class="vx-flow">
+        <li><b>13-파라미터 투영</b>예측 voxel에 가장 가까운 생성기 구조 (RCWA 없음, 항상 물리적)</li>
+        <li><b>RCWA LM + ML prior</b>13개 파라미터 전부, 노이즈 공분산 백색화, prior σ는 val split에서 보정</li>
+        <li><b>최종 CD(z) + χ²</b>스펙트럼을 노이즈 바닥까지 설명하는 구조</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="vx-card" id="card-why">
+    <div class="vx-card-head"><h3 class="vx-h3">왜 voxel인가: 측정 물리가 정하는 설계</h3></div>
+    <ul class="vx-why">
+      <li><h4>식별성</h4><p>13-파라미터 생성 모델에는 서로 보상되는 방향이 있다(Fisher 비관측 고유방향 <b data-draw="v" data-source="headline" data-field="value" data-where="key=n_unobs" data-fmt="0">—</b>개). 파라미터 하나하나는 정해지지 않아도 그들이 만드는 단면 모양은 정해진다. 그래서 출력은 파라미터가 아니라 voxel이다.</p></li>
+      <li><h4>평행이동 불변</h4><p>0차 반사는 홀을 주기 셀 안에서 옮겨도 변하지 않는다. 절대 위치는 원리적으로 측정할 수 없으므로 모든 구조는 홀을 셀 중앙에 둔 정규화 좌표로 표현한다.</p></li>
+      <li><h4>거울 대칭</h4><p>구조가 x·y 거울 대칭이므로 사분면만 예측하고 정확히 복제한다. 출력 자유도가 4분의 1로 줄고 비대칭 잡음이 생기지 않는다.</p></li>
+      <li><h4>서브파장 관측성</h4><p>주기가 파장보다 짧아 0차 회절만 전파한다. 각 슬라이스는 유효 유전율과 저차 Fourier 성분으로만 스펙트럼에 기여하므로 슬라이스 평균 분율과 2차 모멘트(Dx, Dy)가 관측량이다. CD(z)는 이 2차 모멘트로 추출하고, 더 미세한 디테일은 불확도 σ로 표시한다.</p></li>
+      <li><h4>ML + 물리, 역할 분담</h4><p>Fisher 분석에서 스펙트럼으로 안 보이는 방향(cd_top·mask_dcd·보잉·Legendre 조합)은 ML 기하가 prior로 정하고, 보이는 방향은 RCWA 회귀가 정한다. prior 폭은 테스트가 아닌 검증(val) split에서 잰 투영 오차다.</p></li>
+      <li><h4>감도 결과</h4><p>범위 사전을 넣은 CRB에서 파라미터 3σ는 생성 범위의 최대 <b data-draw="v" data-source="headline" data-field="value" data-where="key=param_rel_max" data-fmt="0">—</b> %(<b data-draw="v" data-source="headline" data-field="note" data-where="key=param_rel_max" data-fmt="text">—</b>)까지 커지지만, 같은 공분산을 D_eq(z)로 전파한 3σ는 산화막 구간 중앙값 <b data-draw="v" data-source="headline" data-field="value" data-where="key=crb_profile">—</b> nm다. 이 차이가 프로파일을 직접 복원 대상으로 삼는 근거다.</p></li>
+    </ul>
+  </div>
+
+  <div class="vx-grid-2" id="db">
+    <div class="vx-card" id="card-params" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">데이터베이스: 생성 파라미터</h3></div>
+      <p class="vx-sub">각 DB 구조는 아래 13개 파라미터를 생성 범위에서 균일 샘플해 voxel화한다. 명목값은 감도 분석 기준점. 고전 OCD는 보잉과 Legendre 잔차를 0으로 고정한 7-파라미터 사다리꼴 모델이다.</p>
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="sensitivity" data-row-key="param">
+          <thead><tr><th class="vx-l" data-field="param">기호</th><th class="vx-l" data-field="name_ko">의미</th><th data-field="unit">단위</th><th data-field="nominal">명목값</th><th data-field="range">범위 폭</th><th data-field="in_classic7">고전 모델</th></tr></thead>
+          <tbody data-draw="param-gen-body" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <p class="vx-fail" hidden>이 표의 데이터를 불러오지 못했다.</p>
+    </div>
+    <div class="vx-card" id="card-nominal" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">데이터베이스: 5채널 스펙트럼 (명목 구조)</h3></div>
+      <p class="vx-sub">수직입사 반사율 Rxx, Ryy(x·y 편광)와 65° 엘립소메트리 N = cos2Ψ, C = sin2Ψ cosΔ, S = sin2Ψ sinΔ. 가로축 파장 [nm], 세로축 무차원.</p>
+      <div class="vx-mini-grid">
+        <figure><figcaption>Rxx (0°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="nom-mini" data-ch="Rxx_0" data-source="nominal_spectrum"></div></figure>
+        <figure><figcaption>Ryy (0°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="nom-mini" data-ch="Ryy_0" data-source="nominal_spectrum"></div></figure>
+        <figure><figcaption>N (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="nom-mini" data-ch="N_65" data-source="nominal_spectrum"></div></figure>
+        <figure><figcaption>C (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="nom-mini" data-ch="C_65" data-source="nominal_spectrum"></div></figure>
+        <figure><figcaption>S (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="nom-mini" data-ch="S_65" data-source="nominal_spectrum"></div></figure>
+      </div>
+      <p class="vx-fail" hidden>스펙트럼 데이터를 불러오지 못했다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 예제 -->
+<section class="vx-sec" id="explorer">
+  <h2 class="vx-h2"><span class="vx-no">③</span>예제: 측정 스펙트럼 → voxel 배치 → CD(z)</h2>
+  <p class="vx-p">사례를 고르면 같은 구조에 대해 정답 단면, voxel-ML이 측정 스펙트럼만 보고 복원한 단면, 그 불확도, 고전 OCD 적합 결과를 나란히 보여 준다. 오른쪽 프로파일은 단면과 같은 z 축이다.</p>
+
+  <div class="vx-card" id="case-picker">
+    <div class="vx-card-head"><h3 class="vx-h3">사례 선택</h3><span class="vx-sub">평가 스크립트가 선택 이유별로 고른 테스트 구조</span></div>
+    <div class="vx-chips dash-skeleton" data-draw="case-chips" data-source="cases" role="group" aria-label="예제 사례"></div>
+    <p class="vx-case-desc">선택: <b data-draw="case-title" data-source="cases">—</b></p>
+    <p class="vx-fail" hidden>사례 목록을 불러오지 못했다.</p>
+  </div>
+
+  <div class="vx-card" id="card-xsec" data-embeddable>
+    <div class="vx-card-head">
+      <h3 class="vx-h3">홀 중심 단면 (voxel 물질 분율)과 CD 프로파일</h3>
+      <div class="vx-ctl">
+        <div class="vx-seg" data-group="plane" role="group" aria-label="단면 방향">
+          <button type="button" data-value="x" aria-pressed="true">x–z 단면</button><button type="button" data-value="y" aria-pressed="false">y–z 단면</button>
+        </div>
+        <label><input type="checkbox" data-ctl="showErr" checked> 정답과 물질이 다른 voxel 표시</label>
+      </div>
+    </div>
+    <div class="vx-xs-grid">
+      <figure><figcaption>정답</figcaption><div class="vx-chart dash-skeleton" data-draw="xs-true" data-source="case_xsec"></div><p class="vx-fail" hidden>단면 데이터를 불러오지 못했다.</p></figure>
+      <figure><figcaption>voxel-ML 예측</figcaption><div class="vx-chart dash-skeleton" data-draw="xs-ml" data-source="case_xsec"></div><p class="vx-fail" hidden>단면 데이터를 불러오지 못했다.</p></figure>
+      <figure><figcaption>ML 불확도 σ</figcaption><div class="vx-chart dash-skeleton" data-draw="xs-std" data-source="case_xsec_std"></div><p class="vx-fail" hidden>불확도 데이터를 불러오지 못했다.</p></figure>
+      <figure><figcaption>고전 OCD (사다리꼴)</figcaption><div class="vx-chart dash-skeleton" data-draw="xs-classic" data-source="case_xsec"></div><p class="vx-note" data-note="no-classic" hidden>이 사례는 고전 OCD 적합 부분집합에 없다.</p><p class="vx-fail" hidden>단면 데이터를 불러오지 못했다.</p></figure>
+      <figure class="vx-xs-prof"><figcaption><span>CD 프로파일 D(z)</span>
+          <span class="vx-seg" data-group="prof" role="group" aria-label="직경 종류"><button type="button" data-value="D_eq" aria-pressed="true">D_eq</button><button type="button" data-value="Dx" aria-pressed="false">Dx</button><button type="button" data-value="Dy" aria-pressed="false">Dy</button></span></figcaption>
+        <div class="vx-chart dash-skeleton" data-draw="profile" data-source="case_profile"></div>
+        <p class="vx-fail" hidden>프로파일 데이터를 불러오지 못했다.</p>
+      </figure>
+    </div>
+    <ul class="vx-legend" aria-label="단면 범례">
+      <li><span class="vx-sw vx-m-air"></span>air</li>
+      <li><span class="vx-sw vx-m-si"></span>Si</li>
+      <li><span class="vx-sw vx-m-sio2"></span>SiO2</li>
+      <li><span class="vx-sw vx-m-sin"></span>Si3N4</li>
+      <li><span class="vx-sw vx-err"></span>정답과 다른 물질(argmax)</li>
+      <li>불확도 σ (물질 분율 표준편차, 4물질 중 최대) <span data-draw="xs-std-legend" data-source="case_xsec_std"></span></li>
+    </ul>
+    <ul class="vx-legend" aria-label="프로파일 범례" data-legend="profile">
+      <li data-m="true"><span class="vx-sw vx-line vx-fg"></span>정답</li>
+      <li data-m="ml"><span class="vx-sw vx-line" data-ci="0"></span>voxel-ML</li>
+      <li data-m="ml"><span class="vx-sw vx-band" data-ci="0"></span>ML ±σ 앙상블 분산 (epistemic)</li>
+      <li data-m="classic"><span class="vx-sw vx-line" data-ci="1"></span>고전 OCD</li>
+      <li data-m="ml_params"><span class="vx-sw vx-dash" data-ci="5"></span>ML 파라미터 회귀</li>
+      <li data-m="hybrid"><span class="vx-sw vx-line" data-ci="2"></span>ML + 물리 정밀화</li>
+    </ul>
+    <p class="vx-sub">단면: 가로축 x 또는 y [nm](셀 한 주기, 홀 중심 기준), 세로축 z [nm](z = 0이 원래 Si 표면, 점선). 색은 voxel의 물질 분율을 섞은 것이라 흐린 경계는 부분 점유 또는 예측 불확실성을 뜻한다. 프로파일: 가로축 직경 [nm], 배경은 정답 막 구간(Si3N4, SiO2, Si). ±σ 띠는 앙상블 분산(epistemic): 앙상블 헤드 간 프로파일 표준편차다. 노이즈에 의한 불확도(aleatoric)는 들어 있지 않다. 하이브리드 결과는 사례별 프로파일이 결과 파일에 없어 곡선이 아니라 아래 사례 표의 수치로만 보인다.</p>
+  </div>
+
+  <div class="vx-card" id="card-spectra" data-embeddable>
+    <div class="vx-card-head">
+      <h3 class="vx-h3">스펙트럼: 측정 vs RCWA 폐루프</h3>
+      <div class="vx-seg vx-ctl-print-hide" data-group="ch" role="group" aria-label="채널">
+        <button type="button" data-value="all" aria-pressed="true">전체</button><button type="button" data-value="Rxx_0" aria-pressed="false">Rxx</button><button type="button" data-value="Ryy_0" aria-pressed="false">Ryy</button><button type="button" data-value="N_65" aria-pressed="false">N</button><button type="button" data-value="C_65" aria-pressed="false">C</button><button type="button" data-value="S_65" aria-pressed="false">S</button>
+      </div>
+    </div>
+    <p class="vx-sub">측정 = 정답 구조 스펙트럼 + 장비 노이즈. voxel-ML 곡선은 예측 voxel을 RCWA로 다시 계산한 것이고(학습에 쓰지 않은 독립 검증), 고전 OCD 곡선은 사다리꼴 적합 결과다. 가로축 파장 [nm].</p>
+    <div class="vx-spec-all vx-mini-grid" data-view="all">
+      <figure><figcaption>Rxx (0°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="spec-mini" data-ch="Rxx_0" data-source="case_spectra"></div></figure>
+      <figure><figcaption>Ryy (0°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="spec-mini" data-ch="Ryy_0" data-source="case_spectra"></div></figure>
+      <figure><figcaption>N (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="spec-mini" data-ch="N_65" data-source="case_spectra"></div></figure>
+      <figure><figcaption>C (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="spec-mini" data-ch="C_65" data-source="case_spectra"></div></figure>
+      <figure><figcaption>S (65°)</figcaption><div class="vx-chart vx-short dash-skeleton" data-draw="spec-mini" data-ch="S_65" data-source="case_spectra"></div></figure>
+    </div>
+    <div class="vx-spec-one" data-view="one" hidden>
+      <div class="vx-chart dash-skeleton" data-draw="spec-big" data-source="case_spectra"></div>
+      <p class="vx-sub">위: 스펙트럼(점 = 측정 ±σ). 아래: 잔차 (모델 − 측정)/σ, 회색 띠 ±1, 점선 ±3.</p>
+    </div>
+    <p class="vx-fail" hidden>스펙트럼 데이터를 불러오지 못했다.</p>
+    <ul class="vx-legend" aria-label="스펙트럼 범례">
+      <li><span class="vx-sw vx-dot vx-fg"></span>측정</li>
+      <li><span class="vx-sw vx-line" data-ci="0"></span>voxel-ML → RCWA</li>
+      <li><span class="vx-sw vx-line" data-ci="1"></span>고전 OCD 적합</li>
+    </ul>
+  </div>
+
+  <div class="vx-card" id="card-cases" data-embeddable>
+    <div class="vx-card-head"><h3 class="vx-h3">사례별 오차와 폐루프 χ²</h3><span class="vx-sub">행을 누르면 그 사례를 연다</span></div>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="cases" data-row-key="case">
+        <thead><tr><th class="vx-l" data-field="label_ko">사례</th><th data-field="ml_rmse">voxel-ML D_eq RMSE [nm]</th><th data-field="hybrid_rmse">ML + 물리 [nm]</th><th data-field="classic_rmse">고전 OCD [nm]</th><th data-field="ml_params_rmse">파라미터 회귀 [nm]</th><th data-field="ml_iou">ML IoU</th><th data-field="chi2_ml">χ² ML</th><th data-field="chi2_hybrid">χ² ML + 물리</th><th data-field="chi2_classic">χ² 고전</th><th data-field="chi2_truth">χ² 정답</th></tr></thead>
+        <tbody data-draw="case-body" class="dash-skeleton"></tbody>
+      </table>
+    </div>
+    <p class="vx-sub">D_eq RMSE는 산화막 구간(z &gt; 0) 기준. "ML + 물리"는 ML prior를 쓴 하이브리드이고, 고전 비교 부분집합에 없는 사례는 —로 표시한다. χ² 정답은 같은 측정에 대한 노이즈 바닥.</p>
+    <p class="vx-fail" hidden>사례 표를 불러오지 못했다.</p>
+  </div>
+  <div class="vx-card" id="card-case-params" data-embeddable>
+    <div class="vx-card-head"><h3 class="vx-h3">선택 사례: 파라미터와 막 두께</h3><span class="vx-sub">선택: <b data-draw="case-title" data-source="cases">—</b></span></div>
+    <div class="vx-grid-2">
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="case_params" data-row-key="key">
+          <caption>생성 파라미터. ML 회귀 열은 파라미터 회귀 헤드로, 퇴화 방향에서는 크게 틀릴 수 있다.</caption>
+          <thead><tr><th class="vx-l" data-field="name">기호</th><th data-field="unit">단위</th><th data-field="true">정답</th><th data-field="ml_params">ML 회귀</th><th data-field="classic">고전 OCD</th></tr></thead>
+          <tbody data-draw="param-body" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="case_params" data-row-key="key">
+          <caption>voxel에서 추출한 막 두께 [nm]. voxel-ML 열은 예측 voxel에서 직접 추출한 값이다.</caption>
+          <thead><tr><th class="vx-l" data-field="name_ko">막</th><th data-field="true">정답</th><th data-field="ml">voxel-ML</th><th data-field="ml_params">ML 회귀</th><th data-field="classic">고전 OCD</th></tr></thead>
+          <tbody data-draw="film-body" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vx-fail" hidden>파라미터 표를 불러오지 못했다.</p>
+  </div>
+</section>
+
+<!-- ④ 성능 -->
+<section class="vx-sec" id="performance">
+  <h2 class="vx-h2"><span class="vx-no">④</span>성능 비교: voxel-ML · 고전 OCD · ML + 물리 정밀화</h2>
+  <p class="vx-p">고전 OCD는 RCWA를 반복 호출하는 비싼 회귀라 테스트셋 일부(부분집합)에서만 돌렸다. 방법 간 비교는 그 부분집합에서, ML 단독 수치는 테스트셋 전체에서 읽는다. "고전 OCD (정답 근방 시작)"은 참 파라미터의 사다리꼴 투영에서 시작한 적합으로, 라이브러리 탐색 실패를 뺀 순수 모델 오차를 보여 준다. "ML + 물리 정밀화"는 ML prior를 쓴 하이브리드이며(prior를 넓은 범위로 둔 쪽이 더 정확했다: ⓪-2 참고), 같은 부분집합 행과 같은 측정 노이즈에서 돌렸다.</p>
+  <p class="vx-caveat" id="caveat-performance"><span data-draw="v" data-source="hybrid" data-field="caveat" data-row="0" data-fmt="text">—</span></p>
+
+  <div class="vx-card" id="card-summary" data-embeddable>
+    <div class="vx-card-head"><h3 class="vx-h3">방법별 요약</h3></div>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="summary" data-row-key="key">
+        <thead><tr><th class="vx-l" data-field="method_ko">방법</th><th class="vx-l" data-field="scope_ko">평가 집합</th><th data-field="n">n</th><th data-field="iou_mean">IoU</th><th data-field="D_eq_rmse_zpos">D_eq RMSE z&gt;0 [nm]</th><th data-field="D_eq_bias_zpos">D_eq 편향 [nm]</th><th data-field="ps_median">샘플별 중앙값 [nm]</th><th data-field="t_mask_rmse">Si3N4 [nm]</th><th data-field="t_ox_rmse">SiO2 [nm]</th><th data-field="d_rec_rmse">리세스 [nm]</th></tr></thead>
+        <tbody data-draw="summary-body" class="dash-skeleton"></tbody>
+      </table>
+    </div>
+    <p class="vx-sub">막 두께 열은 RMSE. 편향 = 예측 − 정답의 평균(양수면 CD를 크게 봄). 샘플별 중앙값 = 샘플마다 D_eq(z &gt; 0) RMSE를 구한 뒤의 중앙값.</p>
+    <p class="vx-fail" hidden>요약 데이터를 불러오지 못했다.</p>
+  </div>
+
+  <div class="vx-grid-2">
+    <div class="vx-card" id="card-depth" data-embeddable>
+      <div class="vx-card-head">
+        <h3 class="vx-h3">깊이별 CD 오차</h3>
+        <div class="vx-ctl">
+          <div class="vx-seg" data-group="dscope" role="group" aria-label="평가 집합"><button type="button" data-value="subset" aria-pressed="true">고전 비교 부분집합</button><button type="button" data-value="test" aria-pressed="false">테스트셋 (ML)</button></div>
+          <div class="vx-seg" data-group="dmetric" role="group" aria-label="지표"><button type="button" data-value="deq_rmse" aria-pressed="true">RMSE</button><button type="button" data-value="deq_bias" aria-pressed="false">편향</button></div>
+        </div>
+      </div>
+      <div class="vx-chart dash-skeleton" data-draw="depth-chart" data-source="depth_rmse" style="min-height:300px"></div>
+      <p class="vx-fail" hidden>깊이별 데이터를 불러오지 못했다.</p>
+      <ul class="vx-legend" data-legend="depth">
+        <li data-m="hybrid"><span class="vx-sw vx-line" data-ci="2"></span>ML + 물리 정밀화</li>
+        <li data-m="ml_refined"><span class="vx-sw vx-line" data-ci="0"></span>voxel-ML (잠재 보정)</li>
+        <li data-m="ml_direct"><span class="vx-sw vx-dash" data-ci="4"></span>voxel-ML (직접)</li>
+        <li data-m="ml_params"><span class="vx-sw vx-dash" data-ci="5"></span>ML 파라미터 회귀</li>
+        <li data-m="classic"><span class="vx-sw vx-line" data-ci="1"></span>고전 OCD</li>
+        <li data-m="classic_oracle"><span class="vx-sw vx-dash" data-ci="3"></span>고전 OCD (정답 근방 시작)</li>
+      </ul>
+      <p class="vx-sub">세로축 z [nm], 가로축 D_eq 오차 [nm]. 슬라이스 중심마다 점을 이었다. 부분집합 보기에는 주요 방법만 그렸다(나머지는 요약 표).</p>
+    </div>
+
+    <div class="vx-card" id="card-bow" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">보잉이 클수록: 사다리꼴 모델 오차</h3></div>
+      <div class="vx-chart dash-skeleton" data-draw="bow-scatter" data-source="classic_vs_ml" style="min-height:240px"></div>
+      <p class="vx-fail" hidden>샘플별 비교 데이터를 불러오지 못했다.</p>
+      <ul class="vx-legend">
+        <li><span class="vx-sw vx-dot" data-ci="2"></span>ML + 물리 정밀화</li>
+        <li><span class="vx-sw vx-dot" data-ci="0"></span>voxel-ML</li>
+        <li><span class="vx-sw vx-dot" data-ci="1"></span>고전 OCD</li>
+        <li><span class="vx-sw vx-dot" data-ci="3"></span>고전 OCD (정답 근방 시작, 빈 원)</li>
+      </ul>
+      <p class="vx-sub">고전 부분집합의 샘플별 D_eq(z &gt; 0) RMSE [nm] vs 정답 보잉 진폭 [nm]. 같은 샘플의 방법들을 세로선으로 이었다.</p>
+      <div class="vx-chart dash-skeleton" data-draw="strata-chart" data-source="strata" style="min-height:200px"></div>
+      <p class="vx-fail" hidden>층별 데이터를 불러오지 못했다.</p>
+      <p class="vx-sub">보잉 크기 층별 D_eq(z &gt; 0) RMSE [nm] (고전 비교 부분집합). 막대 순서: ML + 물리 정밀화, voxel-ML, 고전 OCD, 고전 OCD (정답 근방 시작, 옅은 색). 색은 위 범례와 같다.</p>
+      <p class="vx-caveat" data-variants><span data-variant="s4:cl" hidden>사다리꼴에 가까운 구조(n <b data-draw="v" data-source="headline" data-field="n" data-where="key=trap_hybrid" data-fmt="0">—</b>)에서는 고전 OCD가 <b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=trap_hybrid">—</b> nm로 하이브리드(<b data-draw="v" data-source="headline" data-field="value" data-where="key=trap_hybrid">—</b> nm)보다 정확하다. 모델이 정확히 맞으면 자유도가 적은 쪽이 유리하고, 하이브리드는 스펙트럼으로 안 보이는 방향의 잔여 불확도를 그대로 가진다.</span><span data-variant="s4:hy" hidden>사다리꼴에 가까운 구조(n <b data-draw="v" data-source="headline" data-field="n" data-where="key=trap_hybrid" data-fmt="0">—</b>)에서도 하이브리드가 <b data-draw="v" data-source="headline" data-field="value" data-where="key=trap_hybrid">—</b> nm로 고전 OCD(<b data-draw="v" data-source="headline" data-field="ref_value" data-where="key=trap_hybrid">—</b> nm)보다 정확하다.</span><span data-draw="lede-pick" data-source="headline" class="dash-skeleton"></span></p>
+    </div>
+  </div>
+
+  <div class="vx-grid-2">
+    <div class="vx-card" id="card-closure" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">RCWA 폐루프 χ² 분포</h3></div>
+      <div class="vx-chart dash-skeleton" data-draw="closure-chart" data-source="closure" style="min-height:220px"></div>
+      <p class="vx-fail" hidden>폐루프 데이터를 불러오지 못했다.</p>
+      <p class="vx-sub">가로축 χ² (로그). 점 = 샘플, 세로 막대 = 중앙값, 점선 = 정답 구조의 χ² 중앙값(노이즈 바닥). 노이즈 바닥에 가까울수록 예측 구조가 측정을 설명한다. 하이브리드 초기값은 투영 직후, 하이브리드는 RCWA 정밀화 후의 값이다.</p>
+      <div class="vx-scroll">
+        <table class="vx-table" data-source="closure_stats" data-row-key="method">
+          <thead><tr><th class="vx-l" data-field="method_ko">방법</th><th data-field="n">n</th><th data-field="chi2_median">χ² 중앙값</th><th data-field="chi2_p90">χ² p90</th><th data-field="frac_lt_2_pct">χ² &lt; 2 [%]</th><th data-field="gof_r2_median">GOF R²</th></tr></thead>
+          <tbody data-draw="closure-body" class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="vx-card" id="card-noise" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">노이즈 강건성</h3></div>
+      <div class="vx-chart dash-skeleton" data-draw="noise-chart" data-source="noise" style="min-height:240px"></div>
+      <p class="vx-fail" hidden>노이즈 스윕 데이터를 불러오지 못했다.</p>
+      <ul class="vx-legend" data-legend="noise">
+        <li data-m="ml_refined"><span class="vx-sw vx-line" data-ci="0"></span>voxel-ML (잠재 보정)</li>
+        <li data-m="ml_direct"><span class="vx-sw vx-dash" data-ci="4"></span>voxel-ML (직접)</li>
+        <li data-m="ml_params"><span class="vx-sw vx-dash" data-ci="5"></span>ML 파라미터 회귀</li>
+        <li data-m="crb_classic7_1s"><span class="vx-sw vx-dash" data-ci="1"></span>고전 7-파라미터 CRB 1σ</li>
+      </ul>
+      <p class="vx-sub">가로축 노이즈 수준(장비 노이즈 모델의 배수, 1 = 기준), 세로축 테스트셋 D_eq(z &gt; 0) RMSE [nm]. 하이브리드는 노이즈 수준 1에서만 평가했다. 고전 OCD는 노이즈 스윕을 돌리지 않았고, 그 정밀도 한계(모델이 맞을 때의 CRB)는 노이즈에 비례한다는 점을 선으로 표시했다. 모델 오차는 이 선에 들어 있지 않다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 감도 -->
+<section class="vx-sec" id="sensitivity">
+  <h2 class="vx-h2"><span class="vx-no">⑤</span>감도와 식별성: 파라미터는 퇴화, 프로파일은 관측</h2>
+  <p class="vx-p">명목 구조에서 RCWA 야코비안과 장비 노이즈 공분산으로 Cramér–Rao 하한(CRB)을 계산했다. 파라미터 하나만 풀면 아주 정밀하지만, 13개를 함께 풀면 서로 보상되는 방향 때문에 불확도가 크게 늘어난다. 같은 공분산을 단면 프로파일로 옮기면 불확도는 다시 작아진다.</p>
+  <div class="vx-grid-2">
+    <div class="vx-card" id="card-crb" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">파라미터 CRB 3σ / 생성 범위</h3></div>
+      <div class="vx-chart dash-skeleton" data-draw="crb-chart" data-source="sensitivity" style="min-height:340px"></div>
+      <p class="vx-fail" hidden>감도 데이터를 불러오지 못했다.</p>
+      <ul class="vx-legend">
+        <li><span class="vx-sw vx-dot" data-ci="4"></span>단독 (나머지 고정)</li>
+        <li><span class="vx-sw vx-dot" data-ci="3"></span>13개 동시 (사전 없음)</li>
+        <li><span class="vx-sw vx-dot" data-ci="0"></span>13개 동시 + 범위 사전</li>
+        <li><span class="vx-sw vx-dot" data-ci="1"></span>고전 7-파라미터</li>
+      </ul>
+      <p class="vx-sub">가로축 3σ를 생성 범위 폭으로 나눈 값 [%] (로그). 점선 = 범위의 <b data-draw="weak-rel">—</b> %, 이보다 크면 약관측.</p>
+    </div>
+    <div class="vx-card" id="card-crb-profile" data-embeddable>
+      <div class="vx-card-head"><h3 class="vx-h3">프로파일 D_eq(z)의 CRB 3σ</h3></div>
+      <div class="vx-chart dash-skeleton" data-draw="crb-profile" data-source="sens_profile" style="min-height:300px"></div>
+      <p class="vx-fail" hidden>프로파일 CRB 데이터를 불러오지 못했다.</p>
+      <ul class="vx-legend">
+        <li><span class="vx-sw vx-line" data-ci="0"></span>13-파라미터 + 범위 사전</li>
+        <li><span class="vx-sw vx-dash" data-ci="3"></span>13-파라미터, 사전 없음</li>
+        <li><span class="vx-sw vx-line" data-ci="1"></span>고전 7-파라미터 (모델이 맞을 때)</li>
+      </ul>
+      <p class="vx-sub">세로축 z [nm], 가로축 D_eq 3σ [nm] (로그). 산화막 구간 중앙값: 13 + 사전 <b data-draw="v" data-source="headline" data-field="value" data-where="key=crb_profile">—</b> nm, 고전 7 <b data-draw="v" data-source="headline" data-field="value" data-where="key=crb_profile_classic7">—</b> nm. 고전 모델의 작은 3σ는 보잉이 없을 때만의 정밀도다.</p>
+    </div>
+  </div>
+  <div class="vx-grid-2">
+    <div class="vx-card" id="card-corr" data-embeddable>
+      <div class="vx-card-head">
+        <h3 class="vx-h3">파라미터 상관 (CRB)</h3>
+        <div class="vx-ctl">
+          <div class="vx-seg" data-group="corrset" role="group" aria-label="모델"><button type="button" data-value="full13" aria-pressed="true">13-파라미터</button><button type="button" data-value="classic7" aria-pressed="false">고전 7</button></div>
+          <div class="vx-seg" data-group="corrprior" role="group" aria-label="사전"><button type="button" data-value="corr_prior" aria-pressed="true">범위 사전</button><button type="button" data-value="corr" aria-pressed="false">사전 없음</button></div>
+        </div>
+      </div>
+      <div class="vx-chart dash-skeleton" data-draw="corr-heat" data-source="correlation" style="min-height:280px"></div>
+      <p class="vx-fail" hidden>상관 데이터를 불러오지 못했다.</p>
+      <p class="vx-sub">색: 양의 상관(첫 계열색) ↔ 음의 상관(둘째 계열색), 진할수록 |ρ|가 1에 가깝다. |ρ| ≈ 1인 쌍은 합이나 차만 정해진다(예: 마스크 홀 직경 = cd_top + mask_dcd).</p>
+    </div>
+    <div class="vx-card" id="card-sensspec" data-embeddable>
+      <div class="vx-card-head">
+        <h3 class="vx-h3">감도 스펙트럼: 어디서 보이는가</h3>
+        <div class="vx-seg" data-group="sensch" role="group" aria-label="채널">
+          <button type="button" data-value="Rxx_0" aria-pressed="true">Rxx</button><button type="button" data-value="Ryy_0" aria-pressed="false">Ryy</button><button type="button" data-value="N_65" aria-pressed="false">N</button><button type="button" data-value="C_65" aria-pressed="false">C</button><button type="button" data-value="S_65" aria-pressed="false">S</button>
+        </div>
+      </div>
+      <div class="vx-chart dash-skeleton" data-draw="sens-heat" data-source="sens_spectra" style="min-height:260px"></div>
+      <p class="vx-fail" hidden>감도 스펙트럼을 불러오지 못했다.</p>
+      <p class="vx-sub">파라미터를 생성 범위의 10 % 바꿀 때 스펙트럼 변화를 노이즈 σ 단위로 표시(부호 포함). 가로축 파장 [nm]. 색 범위는 채널마다 |값|의 95번째 백분위에서 자른다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 검증 -->
+<section class="vx-sec" id="verification">
+  <h2 class="vx-h2"><span class="vx-no">⑥</span>물리 검증</h2>
+  <p class="vx-p">작성자 코드와 독립적으로 만든 기준(자체 Fresnel·Abeles 식, 문헌 굴절률 표, 계면을 정확히 분할한 층 스택)으로 각 모듈을 검사한 결과다. 판정: PASS <b data-draw="v" data-source="headline" data-field="value" data-where="key=ver_PASS" data-fmt="0">—</b> · FAIL <b data-draw="v" data-source="headline" data-field="value" data-where="key=ver_FAIL" data-fmt="0">—</b> · WARN <b data-draw="v" data-source="headline" data-field="value" data-where="key=ver_WARN" data-fmt="0">—</b> · SKIP <b data-draw="v" data-source="headline" data-field="value" data-where="key=ver_SKIP" data-fmt="0">—</b> (전체 <b data-draw="v" data-source="headline" data-field="value" data-where="key=ver_total" data-fmt="0">—</b>개).</p>
+  <div class="vx-card" id="card-verification" data-embeddable>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="verification" data-row-key="id">
+        <thead><tr><th class="vx-l" data-field="id">ID</th><th class="vx-l" data-field="check">검사 항목</th><th class="vx-l" data-field="module">모듈</th><th class="vx-l" data-field="status">판정</th><th class="vx-l" data-field="value">측정값</th><th class="vx-l" data-field="criterion">기준</th></tr></thead>
+        <tbody data-draw="ver-body" class="dash-skeleton"></tbody>
+      </table>
+    </div>
+    <p class="vx-empty" data-empty="ver" hidden>검증 결과 파일(results/verification.json)이 아직 없다.</p>
+    <p class="vx-fail" hidden>검증 결과를 불러오지 못했다.</p>
+  </div>
+</section>
+
+<!-- ⑦ 한계 -->
+<section class="vx-sec" id="limits">
+  <h2 class="vx-h2"><span class="vx-no">⑦</span>한계</h2>
+  <details class="vx-details">
+    <summary>이 결과를 읽을 때 알아야 할 가정과 한계</summary>
+    <ul>
+      <li><b>측정은 시뮬레이션이다.</b> "측정 스펙트럼"은 같은 RCWA 모델의 정답 스펙트럼에 장비 노이즈 모델을 더한 합성 데이터다. 물질 상수 오차, 표면 거칠기, 조명 대역폭·각도 퍼짐 같은 실측 모델 오차는 들어 있지 않다.</li>
+      <li><b>voxel 이산화.</b> 측면 3.75 nm, 수직 5 nm 격자다. optical_layers가 막 계면을 하위층으로 정확히 나누지만, 슬라이스 안에서 직경이 연속으로 변하는 테이퍼·보잉은 계단 근사다. DB·측정·폐루프가 같은 모델을 쓰므로 방법 간 비교는 공정하지만, 연속 구조에 대한 절대 정확도는 아니다.</li>
+      <li><b>RCWA 절단.</b> 정규벡터(NV) 인수분해에 낮은 Fourier 차수를 쓴다. 차수를 올릴 때의 변화가 장비 노이즈보다 클 수 있다(검증 표의 수렴 항목). 실측에 적용하려면 더 높은 차수가 필요하다.</li>
+      <li><b>절대 위치는 측정 대상이 아니다.</b> 0차 반사가 평행이동에 불변이므로 홀은 정규화(셀 중앙) 좌표로만 복원된다.</li>
+      <li><b>물질 모델 단순화.</b> Si3N4의 UV 흡수를 무시하고, Si는 문헌 표를 보간한다.</li>
+      <li><b>CRB는 국소 값이다.</b> 감도와 CRB는 명목 구조 한 점의 선형 근사다. 구조가 바뀌면 값도 바뀐다.</li>
+      <li><b>고전 OCD 기준선의 조건.</b> 라이브러리 크기와 LM 반복 수가 제한되어 있다(아래 실행 설정). 더 큰 라이브러리나 다중 시작이면 탐색 실패가 줄 수 있으며, 그 하한이 "정답 근방 시작" 결과다.</li>
+      <li><b>프로파일 불확도 띠는 앙상블 분산(epistemic)이다.</b> 앙상블 헤드 사이의 퍼짐이며, 측정 노이즈가 주는 불확도나 생성기 밖 형상에 대한 모델 오차는 포함하지 않는다.</li>
+      <li><b>하이브리드의 모형 족.</b> 하이브리드는 예측 voxel을 정답과 같은 13-파라미터 생성기로 투영한다. 실제 형상이 그 생성기 밖에 있으면 투영 단계에서 모델 오차가 생기고, 그때는 voxel 공간에서 직접 정밀화하는 쪽이 대안이다(비용이 더 크다). prior는 스펙트럼으로 안 보이는 방향을 ML 기하에 묶으므로, 그 방향의 잔여 불확도는 그대로 남는다.</li>
+      <li><b>노이즈 스윕은 ML만.</b> 고전 OCD는 비용 때문에 노이즈 수준별로 다시 적합하지 않았다.</li>
+      <li><b>적용 범위.</b> 단일 구조 패밀리(정사각 격자의 타원 컨택 홀, 고정 주기와 막 순서)에서 학습·평가했다. 다른 패턴이나 물질 스택에는 DB 재생성과 재학습이 필요하다.</li>
+    </ul>
+  </details>
+
+  <div class="vx-card" id="card-run" style="margin-top: var(--cds-gap-md)">
+    <div class="vx-card-head"><h3 class="vx-h3">실행 설정</h3></div>
+    <div class="vx-scroll">
+      <table class="vx-table" data-source="run_info" data-row-key="key">
+        <thead><tr><th class="vx-l" data-field="label">항목</th><th class="vx-l" data-field="value">값</th></tr></thead>
+        <tbody data-draw="run-body" class="dash-skeleton"></tbody>
+      </table>
+    </div>
+    <p class="vx-fail" hidden>실행 설정을 불러오지 못했다.</p>
+  </div>
+  <p class="vx-foot">모든 수치는 평가 스크립트(scripts/03_evaluate.py)가 쓴 results/*.json을 dashboard/build_datasets.py로 옮긴 데이터셋에서 온다. 각 데이터셋의 원본 파일과 변환 코드는 Sources에서 볼 수 있다.</p>
+</section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ state and constants
+  var S = { case: null, plane: 'x', ch: 'all', prof: 'D_eq', dscope: 'subset', dmetric: 'deq_rmse',
+            corrset: 'full13', corrprior: 'corr_prior', sensch: 'Rxx_0', showErr: true };
+  var WEAK_REL = 10; // % of the generation range: "weakly observed" threshold of the metrology report
+  var CLOSE_CHI2 = 2; // closure chi2 median at or below this counts as "spectrum closed" (noise floor is about 1)
+  var METHOD_CI = { ml_refined: 0, classic: 1, hybrid: 2, classic_oracle: 3, ml_direct: 4, ml_params: 5, hybrid_init: 6, 'hybrid_ml+lm13': 7, crb_classic7_1s: 1 };
+  var DASHED = { ml_params: true, classic_oracle: true, ml_direct: true, hybrid_init: true, 'hybrid_ml+lm13': true, crb_classic7_1s: true };
+  var DEPTH_SUBSET = ['hybrid', 'ml_refined', 'classic', 'classic_oracle', 'ml_params'];
+  var MAT_VARS = ['--mat-air', '--mat-si', '--mat-sio2', '--mat-sin'];
+  var MAT_KEYS = ['air', 'si', 'sio2', 'sin'];
+  var CASE_DRAWS = ['case-chips', 'case-title', 'xs-true', 'xs-ml', 'xs-std', 'xs-classic', 'xs-std-legend', 'profile',
+                    'spec-mini', 'spec-big', 'case-body', 'param-body', 'film-body'];
+  var GROUP_DRAWS = { plane: ['xs-true', 'xs-ml', 'xs-std', 'xs-classic'], prof: ['profile'], ch: ['spec-big', 'spec-mini'],
+                      dscope: ['depth-chart'], dmetric: ['depth-chart'], corrset: ['corr-heat'], corrprior: ['corr-heat'],
+                      sensch: ['sens-heat'] };
+
+  function col(i) { var c = dash.colors || []; return c.length ? c[i % c.length] : 'var(--color-fg)'; }
+  function mcol(m) { return col(METHOD_CI[m] != null ? METHOD_CI[m] : 6); }
+  function redraw(names) { names.forEach(function (n) { try { dash.draw(n); } catch (e) { /* drawing not registered */ } }); }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ------------------------------------------------------------------ data helpers
+  function ds(id) {
+    var g = dash.data(id) || {};
+    var rows = Array.isArray(g.data) ? g.data : (g.data && Array.isArray(g.data.rows) ? g.data.rows : []);
+    return { status: g.status || 'loading', rows: rows };
+  }
+  function failNote(el) {
+    // the nearest following .vx-fail paragraph in the same parent (or the table's card)
+    var host = el.closest('.vx-scroll') || el;
+    var p = host.parentNode, found = null, seen = false;
+    if (!p) return null;
+    for (var i = 0; i < p.children.length; i++) {
+      var c = p.children[i];
+      if (c === host) { seen = true; continue; }
+      if (seen && c.classList.contains('vx-fail')) { found = c; break; }
+    }
+    if (!found && el.closest('.vx-mini-grid')) {
+      var grid = el.closest('.vx-mini-grid');
+      var q = grid.nextElementSibling;
+      while (q && !q.classList.contains('vx-fail')) q = q.nextElementSibling;
+      found = q || null;
+    }
+    if (!found) {
+      var card = el.closest('.vx-card');
+      if (card) for (var k = card.children.length - 1; k >= 0; k--) if (card.children[k].classList.contains('vx-fail')) { found = card.children[k]; break; }
+    }
+    return found;
+  }
+  function setFail(el, on) { var f = failNote(el); if (f) f.hidden = !on; }
+  function clearEl(el) {
+    var tag = (el.tagName || '').toLowerCase();
+    if (tag === 'tbody' || tag === 'select' || tag === 'div' || tag === 'ul') el.replaceChildren();
+    else el.textContent = '—';
+  }
+  // Standard drawing wrapper: loading -> skeleton, error -> note, otherwise render(el, rowsById...)
+  function chart(name, ids, render) {
+    dash.draw(name, function (el) {
+      var gs = ids.map(ds);
+      var loading = gs.some(function (g) { return (g.status === 'loading') && !g.rows.length; });
+      var failed = gs.some(function (g) { return g.status === 'error' && !g.rows.length; });
+      if (loading) { el.classList.add('dash-skeleton'); clearEl(el); setFail(el, false); return; }
+      el.classList.remove('dash-skeleton');
+      setFail(el, failed);
+      if (failed) { clearEl(el); return; }
+      render.apply(null, [el].concat(gs.map(function (g) { return g.rows; })));
+    });
+  }
+  function parseWhere(w) {
+    var out = [];
+    (w || '').split('&').forEach(function (p) {
+      if (!p) return;
+      var i = p.indexOf('=');
+      out.push([decodeURIComponent(p.slice(0, i)), decodeURIComponent(p.slice(i + 1))]);
+    });
+    return out;
+  }
+  function findRow(rows, where, rowIdx) {
+    if (rowIdx != null && rowIdx !== '') return rows[+rowIdx] || null;
+    var cond = parseWhere(where);
+    for (var i = 0; i < rows.length; i++) {
+      var ok = cond.every(function (c) { return String(rows[i][c[0]]) === c[1]; });
+      if (ok) return rows[i];
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ formatting
+  var f0 = d3.format(',.0f'), f1 = d3.format(',.1f'), f2 = d3.format(',.2f'), f3 = d3.format(',.3f');
+  function fmtv(v, spec) {
+    if (spec === 'text') return (v == null || v === '') ? '—' : String(v);
+    if (!isNum(v)) return '—';
+    var s = spec || '2';
+    var signed = s.charAt(0) === '+';
+    if (signed) s = s.slice(1);
+    var out;
+    if (s === 'chi') out = fchi(v);
+    else if (s === 'pct') out = f1(v);
+    else out = d3.format(',.' + (+s || 0) + 'f')(v);
+    if (signed && v > 0) out = '+' + out;
+    return out.replace('-', '−');
+  }
+  function fchi(v) {
+    if (!isNum(v)) return '—';
+    if (Math.abs(v) >= 1e4) return d3.format('.3~s')(v);
+    if (Math.abs(v) >= 100) return f0(v);
+    if (Math.abs(v) >= 10) return f1(v);
+    return f2(v);
+  }
+  function fsmart(v) {
+    if (!isNum(v)) return '—';
+    var a = Math.abs(v);
+    if (a === 0) return '0';
+    if (a >= 1e4 || a < 1e-3) return d3.format('.3~e')(v).replace('-', '−');
+    if (a >= 100) return f1(v);
+    if (a >= 1) return f2(v);
+    return d3.format('.3~r')(v).replace('-', '−');
+  }
+
+  // ------------------------------------------------------------------ colour resolution (theme tokens -> rgb)
+  var _cv = null;
+  function rgbOf(host, css) {
+    var probe = document.createElement('span');
+    probe.style.color = css;
+    probe.style.display = 'none';
+    host.appendChild(probe);
+    var c = '';
+    try { c = window.getComputedStyle ? getComputedStyle(probe).color : ''; } catch (e) { c = ''; }
+    host.removeChild(probe);
+    var r = c ? d3.color(c) : null;
+    if (!r && c) {
+      var m = /color\(srgb\s+([\d.e+-]+)\s+([\d.e+-]+)\s+([\d.e+-]+)/.exec(c);
+      if (m) r = d3.rgb(255 * +m[1], 255 * +m[2], 255 * +m[3]);
+    }
+    if (!r && c) {
+      try {
+        _cv = _cv || document.createElement('canvas');
+        var ctx = _cv.getContext && _cv.getContext('2d');
+        if (ctx) { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); var d = ctx.getImageData(0, 0, 1, 1).data; r = d3.rgb(d[0], d[1], d[2]); }
+      } catch (e) { r = null; }
+    }
+    return r ? r.rgb() : d3.rgb(140, 140, 140);
+  }
+  function matColors(el) { return MAT_VARS.map(function (v) { return rgbOf(el, 'var(' + v + ')'); }); }
+
+  // ------------------------------------------------------------------ chart scaffolding
+  function widthOf(el, fallback) { var w = el.clientWidth || 0; return w > 40 ? w : (fallback || 320); }
+  function newSvg(el, w, h, label) {
+    el.replaceChildren();
+    var svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('viewBox', '0 0 ' + w + ' ' + h)
+      .attr('role', 'img').attr('aria-label', label);
+    return svg;
+  }
+  function tip(el) {
+    var t = document.createElement('div');
+    t.className = 'vx-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    return {
+      show: function (html, x, y) {
+        t.innerHTML = html; t.hidden = false;
+        var W = el.clientWidth || 300, tw = t.offsetWidth || 160;
+        var left = Math.min(Math.max(0, x + 12), Math.max(0, W - tw));
+        t.style.left = left + 'px'; t.style.top = Math.max(0, y + 10) + 'px';
+      },
+      hide: function () { t.hidden = true; }
+    };
+  }
+  function textW(sel) {
+    var n = sel && sel.node && sel.node();
+    var l = 0;
+    try { l = n && n.getComputedTextLength ? n.getComputedTextLength() : 0; } catch (e) { l = 0; }
+    return l || ((n && n.textContent ? n.textContent.length : 0) * 6.6);
+  }
+  function maxLabelW(svg, labels) {
+    var g = svg.append('g').attr('class', 'vx-ax');
+    var m = 0;
+    labels.forEach(function (s) { m = Math.max(m, textW(g.append('text').text(s))); });
+    g.remove();
+    return m;
+  }
+  function axisL(g, y, n, fmt) { g.attr('class', 'vx-ax').call(d3.axisLeft(y).ticks(n).tickFormat(fmt || null).tickSizeOuter(0)); }
+  function axisB(g, x, n, fmt) { g.attr('class', 'vx-ax').call(d3.axisBottom(x).ticks(n).tickFormat(fmt || null).tickSizeOuter(0)); }
+  function gridX(g, x, h, n) { g.attr('class', 'vx-gridl').call(d3.axisBottom(x).ticks(n).tickSize(h).tickFormat('')); }
+  function gridXlog(g, x, h) { g.attr('class', 'vx-gridl').call(d3.axisBottom(x).tickValues(x.ticks().filter(function (v) { return logTick(v) !== ''; })).tickSize(h).tickFormat('')); }
+  function gridY(g, y, w, n) { g.attr('class', 'vx-gridl').call(d3.axisRight(y).ticks(n).tickSize(w).tickFormat('')); }
+  function nfmt(v) { return fsmart(v); }
+  function tickFmt(v) { var a = Math.abs(v); return (a !== 0 && (a < 0.01 || a >= 1e5)) ? d3.format('.0e')(v) : d3.format('~g')(v); }
+  function logTick(v) { var e = Math.log10(v); return Math.abs(e - Math.round(e)) < 1e-6 ? d3.format('~g')(v) : ''; }
+
+  // ------------------------------------------------------------------ selected case
+  function caseRows(rows) { return rows.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
+  function curCase(rows) {
+    if (!rows || !rows.length) return null;
+    var ids = rows.map(function (r) { return r.case; });
+    if (S.case != null && ids.indexOf(S.case) >= 0) return S.case;
+    var p = null;
+    try { p = dash.params && dash.params().case; } catch (e) { p = null; }
+    if (p != null && ids.indexOf(+p) >= 0) { S.case = +p; return S.case; }
+    S.case = caseRows(rows)[0].case;
+    return S.case;
+  }
+  function selectCase(c) {
+    S.case = c;
+    try { if (dash.setParams) dash.setParams({ case: String(c) }); } catch (e) { /* no params */ }
+    redraw(CASE_DRAWS);
+  }
+
+  // ------------------------------------------------------------------ marked single values
+  dash.draw('v', function (el) {
+    var g = ds(el.getAttribute('data-source'));
+    if (g.status === 'loading' && !g.rows.length) { el.classList.add('dash-skeleton'); el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    var row = findRow(g.rows, el.getAttribute('data-where'), el.getAttribute('data-row'));
+    var v = row ? row[el.getAttribute('data-field')] : null;
+    el.textContent = fmtv(v, el.getAttribute('data-fmt'));
+    if (el.hasAttribute('data-tone')) {
+      el.classList.toggle('vx-good', !!row && row.good === true);
+      el.classList.toggle('vx-bad', !!row && row.good === false);
+    }
+  });
+  dash.draw('weak-rel', function (el) { el.textContent = f0(WEAK_REL); });
+
+  // takeaway sentences: the data decides which whole sentence of each stage shows
+  dash.draw('close-chi2', function (el) { el.textContent = f0(CLOSE_CHI2); });
+  dash.draw('lede-pick', function (el) {
+    var g = ds('headline');
+    var host = el.closest('[data-variants]') || el.parentNode;
+    if (!host) return;
+    if (g.status === 'loading' && !g.rows.length) { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    var H = function (k) { return findRow(g.rows, 'key=' + k) || {}; };
+    var closes = function (v) { return isNum(v) && v <= CLOSE_CHI2; };
+    var pick = {};
+    var c1 = H('chi2_ml').value;
+    pick.s1 = isNum(c1) ? (closes(c1) ? 'c' : 'nc') : 'none';
+    var c2 = H('chi2_classic').value, b8 = H('bow8_classic');
+    pick.s2 = !isNum(c2) ? 'x' : (!closes(c2) ? 'n' : (b8.good === false ? 'cb' : 'c'));
+    var c3 = H('chi2_hybrid').value, d3h = H('cd_hybrid'), d3m = H('cd_hybrid_vs_ml');
+    pick.s3 = !isNum(c3) || !isNum(d3h.value) ? 'x' : (!closes(c3) ? 'n' : (d3h.good === true && d3m.good === true ? 'best' : 'c'));
+    pick.s4 = H('trap_hybrid').good === false ? 'cl' : (H('trap_hybrid').good === true ? 'hy' : 'none');
+    var spans = host.querySelectorAll('[data-variant]');
+    for (var i = 0; i < spans.length; i++) {
+      var p = spans[i].getAttribute('data-variant').split(':');
+      spans[i].hidden = pick[p[0]] !== p[1];
+    }
+  });
+
+  // ------------------------------------------------------------------ case picker
+  chart('case-chips', ['cases'], function (el, rows) {
+    el.replaceChildren();
+    var c = curCase(rows);
+    caseRows(rows).forEach(function (r) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vx-chip';
+      b.textContent = r.short_ko || r.label_ko || String(r.case);
+      b.setAttribute('aria-pressed', String(r.case === c));
+      b.title = r.label_ko || '';
+      b.addEventListener('click', function () { selectCase(r.case); });
+      el.appendChild(b);
+    });
+  });
+  chart('case-title', ['cases'], function (el, rows) {
+    var c = curCase(rows);
+    var r = rows.filter(function (x) { return x.case === c; })[0];
+    el.textContent = r ? (r.label_ko || r.label || '—') : '—';
+  });
+
+  // ------------------------------------------------------------------ cross-sections
+  function decodeNums(str, nx) {
+    if (!str) return new Array(nx).fill(0);
+    var a = String(str).split(',').map(Number);
+    return a.length * 2 === nx ? a.concat(a.slice().reverse()) : a;
+  }
+  function decodeLab(str, nx) {
+    var a = String(str || '').split('').map(Number);
+    return a.length * 2 === nx ? a.concat(a.slice().reverse()) : a;
+  }
+  function xsGeom(el, grid) {
+    var W = widthOf(el, 150);
+    var m = { l: 30, r: 12, t: 6, b: 22 };
+    var pw = Math.max(40, W - m.l - m.r);
+    var ph = pw * (grid.z_top - grid.z_bot) / grid.px;
+    return { W: W, H: ph + m.t + m.b, m: m, pw: pw, ph: ph };
+  }
+  function stdMax(rows) {
+    var mx = 0;
+    rows.forEach(function (r) { MAT_KEYS.forEach(function (k) { var s = r['s_' + k]; if (s) s.split(',').forEach(function (v) { if (+v > mx) mx = +v; }); }); });
+    return Math.max(20, mx) / 1000;
+  }
+  function xsAxes(svg, G, grid) {
+    var y = d3.scaleLinear().domain([grid.z_top, grid.z_bot]).range([G.m.t, G.m.t + G.ph]);
+    var x = d3.scaleLinear().domain([0, grid.px]).range([G.m.l, G.m.l + G.pw]);
+    svg.append('g').attr('transform', 'translate(' + G.m.l + ',0)').call(function (g) { axisL(g, y, 5, d3.format('~g')); });
+    svg.append('g').attr('transform', 'translate(0,' + (G.m.t + G.ph) + ')').call(function (g) {
+      g.attr('class', 'vx-ax').call(d3.axisBottom(x).tickValues([0, grid.px / 2, grid.px]).tickFormat(d3.format('~g')).tickSizeOuter(0));
+    });
+    if (grid.z_bot < 0 && grid.z_top > 0) svg.append('line').attr('class', 'vx-ref').attr('x1', G.m.l).attr('x2', G.m.l + G.pw).attr('y1', y(0)).attr('y2', y(0));
+    return { x: x, y: y };
+  }
+  function xsDraw(kind) {
+    return function (el, xrows, grows, crows) {
+      var grid = grows[0];
+      var c = curCase(crows);
+      var notes = el.parentNode ? el.parentNode.querySelectorAll('.vx-note[data-note="no-classic"]') : [];
+      if (!grid || c == null) { el.replaceChildren(); return; }
+      var nx = grid.nx, nz = grid.nz;
+      var mine = xrows.filter(function (r) { return r.case === c && r.plane === S.plane && (kind === 'std' || r.kind === kind); })
+        .sort(function (a, b) { return a.iz - b.iz; });
+      for (var q = 0; q < notes.length; q++) notes[q].hidden = !(kind === 'classic' && !mine.length);
+      if (!mine.length) { el.replaceChildren(); return; }
+      var G = xsGeom(el, grid);
+      var name = { true: '정답', ml: 'voxel-ML 예측', classic: '고전 OCD', std: 'ML 불확도' }[kind];
+      var svg = newSvg(el, G.W, G.H, name + ' 단면 (' + S.plane + '–z), 가로 0–' + grid.px + ' nm, 세로 z ' + grid.z_bot + '–' + grid.z_top + ' nm');
+      var cw = G.pw / nx, chh = G.ph / nz;
+      var cells = [];
+      var mats = (grid.materials || 'air,Si,SiO2,Si3N4').split(',');
+      if (kind === 'std') {
+        var vmax = stdMax(xrows);
+        var lo = rgbOf(el, 'var(--color-panel)'), hi = rgbOf(el, 'var(--color-bad)');
+        var ip = d3.interpolateRgb(lo, hi);
+        mine.forEach(function (r) {
+          var arrs = MAT_KEYS.map(function (k) { return decodeNums(r['s_' + k], nx); });
+          for (var ix = 0; ix < nx; ix++) {
+            var s = 0, arg = 0;
+            for (var k = 0; k < 4; k++) if (arrs[k][ix] > s) { s = arrs[k][ix]; arg = k; }
+            s = s / 1000;
+            cells.push({ ix: ix, iz: r.iz, z: r.z, fill: ip(Math.min(1, s / vmax)), s: s, m: mats[arg] });
+          }
+        });
+      } else {
+        var mc = matColors(el);
+        var truth = {};
+        if (kind !== 'true' && S.showErr) {
+          xrows.forEach(function (r) { if (r.case === c && r.plane === S.plane && r.kind === 'true') truth[r.iz] = decodeLab(r.lab, nx); });
+        }
+        mine.forEach(function (r) {
+          var arrs = MAT_KEYS.map(function (k) { return decodeNums(r['f_' + k], nx); });
+          var lab = decodeLab(r.lab, nx);
+          for (var ix = 0; ix < nx; ix++) {
+            var R = 0, Gc = 0, B = 0, tot = 0, fr = [];
+            for (var k = 0; k < 4; k++) { var f = arrs[k][ix] || 0; fr.push(f); tot += f; R += f * mc[k].r; Gc += f * mc[k].g; B += f * mc[k].b; }
+            tot = tot || 1;
+            var bad = truth[r.iz] ? truth[r.iz][ix] !== lab[ix] : false;
+            cells.push({ ix: ix, iz: r.iz, z: r.z, fill: d3.rgb(R / tot, Gc / tot, B / tot).formatHex(), fr: fr, bad: bad, lab: lab[ix] });
+          }
+        });
+      }
+      var g = svg.append('g');
+      g.selectAll('rect').data(cells).join('rect')
+        .attr('x', function (d) { return G.m.l + d.ix * cw; }).attr('y', function (d) { return G.m.t + d.iz * chh; })
+        .attr('width', cw + 0.4).attr('height', chh + 0.4).style('fill', function (d) { return d.fill; });
+      if (kind !== 'std' && kind !== 'true' && S.showErr) {
+        var r0 = Math.max(1, Math.min(cw, chh) * 0.22);
+        g.selectAll('circle').data(cells.filter(function (d) { return d.bad; })).join('circle')
+          .attr('cx', function (d) { return G.m.l + (d.ix + 0.5) * cw; }).attr('cy', function (d) { return G.m.t + (d.iz + 0.5) * chh; })
+          .attr('r', r0).style('fill', 'var(--color-bad)');
+      }
+      xsAxes(svg, G, grid);
+      var tt = tip(el);
+      svg.on('pointermove', function (ev) {
+        var p = d3.pointer(ev, svg.node());
+        var ix = Math.floor((p[0] - G.m.l) / cw), iz = Math.floor((p[1] - G.m.t) / chh);
+        if (ix < 0 || ix >= nx || iz < 0 || iz >= nz) { tt.hide(); return; }
+        var d = cells[cells.length / nz * iz + ix] || null;
+        if (!d || d.iz !== iz) d = cells.filter(function (q) { return q.iz === iz && q.ix === ix; })[0];
+        if (!d) { tt.hide(); return; }
+        var xpos = (ix + 0.5) * grid.px / nx;
+        var head = '<b>z ' + f1(d.z) + ' nm · ' + S.plane + ' ' + f1(xpos) + ' nm</b><br>';
+        var body;
+        if (kind === 'std') body = '최대 σ ' + f3(d.s) + ' (' + esc(d.m) + ')';
+        else body = d.fr.map(function (f, k) { return f ? esc(mats[k]) + ' ' + f0(f) + ' %' : null; }).filter(Boolean).join(' · ') + (d.bad ? '<br>정답과 물질 다름' : '');
+        tt.show(head + body, p[0], p[1]);
+      }).on('pointerleave', function () { tt.hide(); });
+    };
+  }
+  chart('xs-true', ['case_xsec', 'grid', 'cases'], xsDraw('true'));
+  chart('xs-ml', ['case_xsec', 'grid', 'cases'], xsDraw('ml'));
+  chart('xs-classic', ['case_xsec', 'grid', 'cases'], xsDraw('classic'));
+  chart('xs-std', ['case_xsec_std', 'grid', 'cases'], xsDraw('std'));
+  chart('xs-std-legend', ['case_xsec_std'], function (el, rows) {
+    var w = 120, h = 22;
+    var vmax = stdMax(rows);
+    el.replaceChildren();
+    var svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img')
+      .attr('aria-label', '불확도 색 범례, 0에서 ' + f3(vmax) + '까지').style('vertical-align', 'middle').style('overflow', 'visible');
+    var lo = rgbOf(el, 'var(--color-panel)'), hi = rgbOf(el, 'var(--color-bad)');
+    var ip = d3.interpolateRgb(lo, hi);
+    for (var i = 0; i < 20; i++) svg.append('rect').attr('x', 18 + i * 3.4).attr('y', 5).attr('width', 3.6).attr('height', 10).style('fill', ip(i / 19));
+    svg.append('text').attr('class', 'vx-lab').attr('x', 14).attr('y', 14).attr('text-anchor', 'end').text('0').style('fill', 'var(--color-fg-muted)').style('font-size', '11px');
+    svg.append('text').attr('class', 'vx-lab').attr('x', 18 + 20 * 3.4 + 4).attr('y', 14).text(f2(vmax)).style('fill', 'var(--color-fg-muted)').style('font-size', '11px');
+  });
+
+  // ------------------------------------------------------------------ profile D(z)
+  chart('profile', ['case_profile', 'grid', 'cases'], function (el, prows, grows, crows) {
+    var grid = grows[0];
+    var c = curCase(crows);
+    var crow = crows.filter(function (r) { return r.case === c; })[0];
+    var rows = prows.filter(function (r) { return r.case === c; }).sort(function (a, b) { return a.iz - b.iz; });
+    if (!grid || !rows.length) { el.replaceChildren(); return; }
+    var p = S.prof;
+    var W = widthOf(el, 320);
+    // align with the cross-section panels when they share the row
+    var host = el.closest('.vx-xs-grid'), ref = host && host.querySelector('[data-draw="xs-true"]');
+    var aligned = false, ph;
+    if (ref) {
+      var a = ref.getBoundingClientRect ? ref.getBoundingClientRect() : { top: 0 }, b = el.getBoundingClientRect ? el.getBoundingClientRect() : { top: 0 };
+      aligned = Math.abs((a.top || 0) - (b.top || 0)) < 6 && (ref.clientWidth || 0) > 40;
+    }
+    var m = { l: 34, r: 16, t: 6, b: 22 };
+    if (aligned) ph = xsGeom(ref, grid).ph; else ph = Math.max(260, Math.min(440, W * 0.75));
+    var H = ph + m.t + m.b, pw = Math.max(60, W - m.l - m.r);
+    var series = [
+      { k: 'true', key: 'true_' + p, color: 'var(--color-fg)', w: 1.8 },
+      { k: 'ml', key: 'ml_' + p, color: col(0), w: 1.8, sd: 'ml_' + p + '_sd' },
+      { k: 'classic', key: 'classic_' + p, color: col(1), w: 1.6 },
+      { k: 'ml_params', key: 'ml_params_' + p, color: col(5), w: 1.3, dash: '5 3' },
+      { k: 'hybrid', key: 'hybrid_' + p, color: col(2), w: 1.8 }
+    ].filter(function (s) { return rows.some(function (r) { return isNum(r[s.key]); }); });
+    var legend = el.closest('.vx-card') && el.closest('.vx-card').querySelectorAll('[data-legend="profile"] [data-m]');
+    if (legend) for (var i = 0; i < legend.length; i++) legend[i].hidden = !series.some(function (s) { return s.k === legend[i].getAttribute('data-m'); });
+    var vals = [];
+    series.forEach(function (s) { rows.forEach(function (r) { if (isNum(r[s.key])) { vals.push(r[s.key]); if (s.sd && isNum(r[s.sd])) { vals.push(r[s.key] - r[s.sd]); vals.push(r[s.key] + r[s.sd]); } } }); });
+    var ext = d3.extent(vals);
+    if (!isNum(ext[0])) { el.replaceChildren(); return; }
+    var pad = Math.max(2, (ext[1] - ext[0]) * 0.08);
+    var x = d3.scaleLinear().domain([Math.max(0, ext[0] - pad), ext[1] + pad]).nice().range([m.l, m.l + pw]);
+    var y = d3.scaleLinear().domain([grid.z_top, grid.z_bot]).range([m.t, m.t + ph]);
+    var svg = newSvg(el, W, H, 'CD 프로파일 ' + p + '(z): 정답, voxel-ML, 고전 OCD 비교. 가로 직경 nm, 세로 z nm');
+    // film bands from the true parameters
+    if (crow && isNum(crow.true_t_ox)) {
+      var mc = matColors(el);
+      var bands = [
+        { z0: 0, z1: crow.true_t_ox, k: 2 },
+        { z0: crow.true_t_ox, z1: crow.true_t_ox + (crow.true_t_mask || 0), k: 3 },
+        { z0: grid.z_bot, z1: 0, k: 1 }
+      ];
+      bands.forEach(function (bd) {
+        if (!(bd.z1 > bd.z0)) return;
+        svg.append('rect').attr('x', m.l).attr('width', pw).attr('y', y(bd.z1)).attr('height', Math.max(0, y(bd.z0) - y(bd.z1)))
+          .style('fill', mc[bd.k].formatHex()).style('opacity', 0.22);
+      });
+    }
+    svg.append('g').attr('transform', 'translate(0,' + m.t + ')').call(function (g) { gridX(g, x, ph, 5); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 5, d3.format('~g')); });
+    svg.append('g').attr('transform', 'translate(0,' + (m.t + ph) + ')').call(function (g) { axisB(g, x, Math.max(3, Math.floor(pw / 70)), d3.format('~g')); });
+    if (grid.z_bot < 0) svg.append('line').attr('class', 'vx-ref').attr('x1', m.l).attr('x2', m.l + pw).attr('y1', y(0)).attr('y2', y(0));
+    series.forEach(function (s) {
+      if (s.sd) {
+        var area = d3.area().defined(function (r) { return isNum(r[s.key]) && isNum(r[s.sd]); })
+          .y(function (r) { return y(r.z); }).x0(function (r) { return x(Math.max(x.domain()[0], r[s.key] - r[s.sd])); })
+          .x1(function (r) { return x(Math.min(x.domain()[1], r[s.key] + r[s.sd])); });
+        svg.append('path').attr('d', area(rows)).style('fill', s.color).style('opacity', 0.16);
+      }
+      var line = d3.line().defined(function (r) { return isNum(r[s.key]); }).x(function (r) { return x(r[s.key]); }).y(function (r) { return y(r.z); });
+      svg.append('path').attr('d', line(rows)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.w)
+        .style('stroke-dasharray', s.dash || null);
+      svg.append('g').selectAll('circle').data(rows.filter(function (r) { return isNum(r[s.key]); })).join('circle')
+        .attr('cx', function (r) { return x(r[s.key]); }).attr('cy', function (r) { return y(r.z); }).attr('r', 1.7).style('fill', s.color);
+    });
+    var tt = tip(el);
+    var hl = svg.append('line').attr('class', 'vx-ref').attr('x1', m.l).attr('x2', m.l + pw).style('opacity', 0);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node());
+      var z = y.invert(pt[1]);
+      var r = rows.reduce(function (best, q) { return Math.abs(q.z - z) < Math.abs(best.z - z) ? q : best; }, rows[0]);
+      hl.attr('y1', y(r.z)).attr('y2', y(r.z)).style('opacity', 1);
+      var names = { true: '정답', ml: 'voxel-ML', classic: '고전 OCD', ml_params: 'ML 회귀', hybrid: 'ML + 물리 정밀화' };
+      var html = '<b>z ' + f1(r.z) + ' nm</b>' + series.map(function (s) {
+        return '<br>' + names[s.k] + ' ' + (isNum(r[s.key]) ? f2(r[s.key]) + ' nm' + (s.sd && isNum(r[s.sd]) ? ' ± ' + f2(r[s.sd]) : '') : '—');
+      }).join('');
+      tt.show(html, pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); hl.style('opacity', 0); });
+  });
+
+  // ------------------------------------------------------------------ spectra
+  function specChart(el, rows, ch, big) {
+    var r = rows.filter(function (q) { return q.ch === ch; }).sort(function (a, b) { return a.wl - b.wl; });
+    if (!r.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, big ? 640 : 220);
+    var series = [{ key: 'ml', color: col(0), name: 'voxel-ML → RCWA' }, { key: 'classic', color: col(1), name: '고전 OCD' }]
+      .filter(function (s) { return r.some(function (q) { return isNum(q[s.key]); }); });
+    var vals = [];
+    r.forEach(function (q) { if (isNum(q.meas)) vals.push(q.meas); series.forEach(function (s) { if (isNum(q[s.key])) vals.push(q[s.key]); }); });
+    var ext = d3.extent(vals);
+    var pad = (ext[1] - ext[0]) * 0.06 || 0.01;
+    var H = big ? Math.max(300, Math.min(420, W * 0.5)) : 150;
+    var resH = big ? Math.round(H * 0.3) : 0;
+    var svg0 = newSvg(el, W, H, '스펙트럼 ' + ch + ': 측정, voxel-ML 폐루프, 고전 OCD 적합. 가로 파장 nm');
+    var yl = maxLabelW(svg0, [d3.format('.2~f')(ext[0] - pad), d3.format('.2~f')(ext[1] + pad), '−0.00']);
+    var m = { l: Math.ceil(yl) + 10, r: big ? 18 : 10, t: 6, b: 22 };
+    var gap = big ? 18 : 0;
+    var mainH = H - m.t - m.b - resH - gap;
+    var x = d3.scaleLinear().domain(d3.extent(r, function (q) { return q.wl; })).range([m.l, W - m.r]);
+    var y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice().range([m.t + mainH, m.t]);
+    var nxT = Math.max(2, Math.floor((W - m.l - m.r) / 80));
+    svg0.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { gridY(g, y, W - m.l - m.r, big ? 5 : 3); });
+    svg0.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, big ? 5 : 3, null); });
+    if (!big) svg0.append('g').attr('transform', 'translate(0,' + (m.t + mainH) + ')').call(function (g) { axisB(g, x, nxT, d3.format('~g')); });
+    if (big) {
+      svg0.append('g').selectAll('line').data(r.filter(function (q) { return isNum(q.meas) && isNum(q.sigma); })).join('line')
+        .attr('x1', function (q) { return x(q.wl); }).attr('x2', function (q) { return x(q.wl); })
+        .attr('y1', function (q) { return y(q.meas - q.sigma); }).attr('y2', function (q) { return y(q.meas + q.sigma); })
+        .style('stroke', 'var(--color-fg)').style('stroke-width', 1);
+    }
+    series.forEach(function (s) {
+      var line = d3.line().defined(function (q) { return isNum(q[s.key]); }).x(function (q) { return x(q.wl); }).y(function (q) { return y(q[s.key]); });
+      svg0.append('path').attr('d', line(r)).style('fill', 'none').style('stroke', s.color).style('stroke-width', big ? 1.8 : 1.4);
+    });
+    svg0.append('g').selectAll('circle').data(r.filter(function (q) { return isNum(q.meas); })).join('circle')
+      .attr('cx', function (q) { return x(q.wl); }).attr('cy', function (q) { return y(q.meas); }).attr('r', big ? 2.2 : 1.6)
+      .style('fill', 'var(--color-fg)');
+    var yr = null;
+    if (big) {
+      var t0 = m.t + mainH + gap;
+      var res = [];
+      r.forEach(function (q) { series.forEach(function (s) { if (isNum(q[s.key]) && isNum(q.meas) && q.sigma) res.push((q[s.key] - q.meas) / q.sigma); }); });
+      var lim = Math.max(4, d3.max(res, function (v) { return Math.abs(v); }) || 4);
+      lim = Math.min(lim, 1e6);
+      yr = d3.scaleLinear().domain([-lim, lim]).nice().range([t0 + resH, t0]);
+      svg0.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', yr(1)).attr('height', Math.max(0, yr(-1) - yr(1)))
+        .style('fill', 'var(--color-fg)').style('opacity', 0.08);
+      [-3, 3].forEach(function (v) { if (Math.abs(v) <= yr.domain()[1]) svg0.append('line').attr('class', 'vx-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr(v)).attr('y2', yr(v)); });
+      svg0.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yr(0)).attr('y2', yr(0)).style('stroke', 'var(--cds-chart-axis, var(--color-border-line))');
+      svg0.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, yr, 3, tickFmt); });
+      svg0.append('g').attr('transform', 'translate(0,' + (t0 + resH) + ')').call(function (g) { axisB(g, x, nxT, d3.format('~g')); });
+      series.forEach(function (s) {
+        var line = d3.line().defined(function (q) { return isNum(q[s.key]) && isNum(q.meas) && q.sigma; })
+          .x(function (q) { return x(q.wl); }).y(function (q) { return yr(Math.max(-lim, Math.min(lim, (q[s.key] - q.meas) / q.sigma))); });
+        svg0.append('path').attr('d', line(r)).style('fill', 'none').style('stroke', s.color).style('stroke-width', 1.3);
+      });
+    }
+    var tt = tip(el);
+    var vl = svg0.append('line').attr('class', 'vx-ref').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    svg0.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg0.node());
+      var wl = x.invert(pt[0]);
+      var q = r.reduce(function (b, a) { return Math.abs(a.wl - wl) < Math.abs(b.wl - wl) ? a : b; }, r[0]);
+      vl.attr('x1', x(q.wl)).attr('x2', x(q.wl)).style('opacity', 1);
+      var html = '<b>' + f1(q.wl) + ' nm</b><br>측정 ' + fsmart(q.meas) + (isNum(q.sigma) ? ' (σ ' + fsmart(q.sigma) + ')' : '') +
+        series.map(function (s) {
+          var z = (isNum(q[s.key]) && isNum(q.meas) && q.sigma) ? (q[s.key] - q.meas) / q.sigma : null;
+          return '<br>' + s.name + ' ' + fsmart(q[s.key]) + (z != null ? ' (' + (z > 0 ? '+' : '') + f1(z) + 'σ)' : '');
+        }).join('');
+      tt.show(html, pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); vl.style('opacity', 0); });
+  }
+  chart('spec-mini', ['case_spectra', 'cases'], function (el, rows, crows) {
+    var c = curCase(crows);
+    specChart(el, rows.filter(function (q) { return q.case === c; }), el.getAttribute('data-ch'), false);
+  });
+  chart('spec-big', ['case_spectra', 'cases'], function (el, rows, crows) {
+    if (S.ch === 'all') return;
+    var c = curCase(crows);
+    specChart(el, rows.filter(function (q) { return q.case === c; }), S.ch, true);
+  });
+  chart('nom-mini', ['nominal_spectrum'], function (el, rows) {
+    var ch = el.getAttribute('data-ch');
+    var r = rows.filter(function (q) { return q.ch === ch; }).sort(function (a, b) { return a.wl - b.wl; });
+    if (!r.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, 220), H = 150;
+    var ext = d3.extent(r, function (q) { return q.value; });
+    var svg = newSvg(el, W, H, '명목 구조 스펙트럼 ' + ch + ', 가로 파장 nm');
+    var yl = maxLabelW(svg, [d3.format('.2~f')(ext[0]), d3.format('.2~f')(ext[1]), '−0.00']);
+    var m = { l: Math.ceil(yl) + 10, r: 8, t: 6, b: 22 };
+    var x = d3.scaleLinear().domain(d3.extent(r, function (q) { return q.wl; })).range([m.l, W - m.r]);
+    var y = d3.scaleLinear().domain(ext).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { gridY(g, y, W - m.l - m.r, 3); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 3, null); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) { axisB(g, x, Math.max(2, Math.floor((W - m.l - m.r) / 80)), d3.format('~g')); });
+    svg.append('path').attr('d', d3.line().defined(function (q) { return isNum(q.value); }).x(function (q) { return x(q.wl); }).y(function (q) { return y(q.value); })(r))
+      .style('fill', 'none').style('stroke', col(0)).style('stroke-width', 1.6);
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node()), wl = x.invert(pt[0]);
+      var q = r.reduce(function (b, a) { return Math.abs(a.wl - wl) < Math.abs(b.wl - wl) ? a : b; }, r[0]);
+      tt.show('<b>' + f1(q.wl) + ' nm</b><br>' + fsmart(q.value) + ' (노이즈 σ ' + fsmart(q.sigma) + ')', pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+
+  // ------------------------------------------------------------------ tables
+  function td(tr, text, cls) { var c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); return c; }
+  chart('case-body', ['cases'], function (el, rows) {
+    el.replaceChildren();
+    var c = curCase(rows);
+    caseRows(rows).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', String(r.case));
+      tr.className = 'vx-click' + (r.case === c ? ' vx-sel' : '');
+      tr.setAttribute('aria-selected', String(r.case === c));
+      td(tr, r.label_ko || r.label, 'vx-l');
+      td(tr, fmtv(r.ml_rmse)); td(tr, fmtv(r.hybrid_rmse)); td(tr, fmtv(r.classic_rmse)); td(tr, fmtv(r.ml_params_rmse)); td(tr, fmtv(r.ml_iou, '3'));
+      td(tr, fchi(r.chi2_ml)); td(tr, fchi(r.chi2_hybrid)); td(tr, fchi(r.chi2_classic)); td(tr, fchi(r.chi2_truth));
+      tr.addEventListener('click', function () { selectCase(r.case); });
+      el.appendChild(tr);
+    });
+  });
+  function paramVal(r, k) {
+    var v = r[k];
+    if (!isNum(v)) return '—';
+    var a = Math.abs(v);
+    return a >= 10 ? f2(v) : (a >= 1 ? f2(v) : d3.format(',.3f')(v));
+  }
+  chart('param-body', ['case_params', 'cases'], function (el, rows, crows) {
+    el.replaceChildren();
+    var c = curCase(crows);
+    rows.filter(function (r) { return r.case === c && r.group === 'param'; }).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      td(tr, r.name, 'vx-l'); td(tr, r.unit || '—'); td(tr, paramVal(r, 'true')); td(tr, paramVal(r, 'ml_params')); td(tr, paramVal(r, 'classic'));
+      el.appendChild(tr);
+    });
+  });
+  chart('film-body', ['case_params', 'cases'], function (el, rows, crows) {
+    el.replaceChildren();
+    var c = curCase(crows);
+    rows.filter(function (r) { return r.case === c && r.group === 'film'; }).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      td(tr, r.name_ko || r.name, 'vx-l'); td(tr, paramVal(r, 'true')); td(tr, paramVal(r, 'ml')); td(tr, paramVal(r, 'ml_params')); td(tr, paramVal(r, 'classic'));
+      el.appendChild(tr);
+    });
+  });
+  chart('param-gen-body', ['sensitivity'], function (el, rows) {
+    el.replaceChildren();
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.param);
+      td(tr, r.param, 'vx-l'); td(tr, r.name_ko || '', 'vx-l'); td(tr, r.unit || '—'); td(tr, fsmart(r.nominal)); td(tr, fsmart(r.range));
+      td(tr, r.in_classic7 ? '자유' : '고정');
+      el.appendChild(tr);
+    });
+  });
+  var SCOPE_ORDER = { test: 0, subset: 1 };
+  var METHOD_ORDER = { hybrid: 0, ml_refined: 1, ml_direct: 2, ml_params: 3, hybrid_init: 4, 'hybrid_ml+lm13': 5, classic: 6, classic_oracle: 7, truth: 8 };
+  function mord(m) { return METHOD_ORDER[m] != null ? METHOD_ORDER[m] : 9; }
+  chart('summary-body', ['summary'], function (el, rows) {
+    el.replaceChildren();
+    rows.slice().sort(function (a, b) { return (SCOPE_ORDER[a.scope] - SCOPE_ORDER[b.scope]) || (mord(a.method) - mord(b.method)); }).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      if (r.method === 'ml_refined' || r.method === 'classic' || r.method === 'hybrid') tr.className = 'vx-em';
+      td(tr, r.method_ko, 'vx-l'); td(tr, r.scope_ko, 'vx-l'); td(tr, fmtv(r.n, '0')); td(tr, fmtv(r.iou_mean, '3'));
+      td(tr, fmtv(r.D_eq_rmse_zpos)); td(tr, fmtv(r.D_eq_bias_zpos, '+2')); td(tr, fmtv(r.ps_median));
+      td(tr, fmtv(r.t_mask_rmse)); td(tr, fmtv(r.t_ox_rmse)); td(tr, fmtv(r.d_rec_rmse));
+      el.appendChild(tr);
+    });
+  });
+  chart('closure-body', ['closure_stats'], function (el, rows) {
+    el.replaceChildren();
+    rows.slice().sort(function (a, b) { return mord(a.method) - mord(b.method); }).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.method);
+      td(tr, r.method_ko, 'vx-l'); td(tr, fmtv(r.n, '0')); td(tr, fchi(r.chi2_median)); td(tr, fchi(r.chi2_p90));
+      td(tr, fmtv(r.frac_lt_2_pct, '0')); td(tr, isNum(r.gof_r2_median) ? d3.format('.4f')(r.gof_r2_median).replace('-', '−') : '—');
+      el.appendChild(tr);
+    });
+  });
+  chart('ver-body', ['verification'], function (el, rows) {
+    el.replaceChildren();
+    var card = el.closest('.vx-card');
+    var empty = card ? card.querySelectorAll('[data-empty="ver"]') : [];
+    for (var i = 0; i < empty.length; i++) empty[i].hidden = rows.length > 0;
+    var cls = { PASS: 'vx-pass', FAIL: 'vx-fail-s', WARN: 'vx-warn', SKIP: 'vx-skip' };
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.id);
+      td(tr, r.id, 'vx-l'); td(tr, r.check, 'vx-l'); td(tr, r.module, 'vx-l');
+      var c = td(tr, '', 'vx-l');
+      var pill = document.createElement('span');
+      pill.className = 'vx-pill ' + (cls[r.status] || 'vx-skip');
+      pill.textContent = r.status || '—';
+      c.appendChild(pill);
+      td(tr, r.value || '—', 'vx-l'); td(tr, r.criterion || '—', 'vx-l');
+      el.appendChild(tr);
+    });
+  });
+  chart('run-body', ['run_info'], function (el, rows) {
+    el.replaceChildren();
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-key', r.key);
+      td(tr, r.label, 'vx-l'); td(tr, r.value, 'vx-l');
+      el.appendChild(tr);
+    });
+  });
+
+  // ------------------------------------------------------------------ depth chart
+  function hideLegend(el, name, present) {
+    var card = el.closest('.vx-card');
+    var items = card ? card.querySelectorAll('[data-legend="' + name + '"] [data-m]') : [];
+    for (var i = 0; i < items.length; i++) items[i].hidden = present.indexOf(items[i].getAttribute('data-m')) < 0;
+  }
+  chart('depth-chart', ['depth_rmse'], function (el, rows) {
+    var mrows = rows.filter(function (r) { return r.scope === S.dscope && (S.dscope !== 'subset' || DEPTH_SUBSET.indexOf(r.method) >= 0); });
+    var key = S.dmetric;
+    var methods = [];
+    mrows.forEach(function (r) { if (isNum(r[key]) && methods.indexOf(r.method) < 0) methods.push(r.method); });
+    methods.sort(function (a, b) { return mord(b) - mord(a); });
+    hideLegend(el, 'depth', methods);
+    if (!methods.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, 420), H = Math.max(300, Math.min(420, W * 0.75));
+    var m = { l: 40, r: 16, t: 8, b: 26 };
+    var zs = d3.extent(mrows, function (r) { return r.z; });
+    var vals = mrows.filter(function (r) { return isNum(r[key]); }).map(function (r) { return r[key]; });
+    var xd = key === 'deq_bias' ? (function () { var a = d3.max(vals, Math.abs) || 1; return [-a, a]; })() : [0, d3.max(vals) || 1];
+    var x = d3.scaleLinear().domain(xd).nice().range([m.l, W - m.r]);
+    var y = d3.scaleLinear().domain([zs[1] + 2.5, zs[0] - 2.5]).range([m.t, H - m.b]);
+    var svg = newSvg(el, W, H, '깊이별 D_eq ' + (key === 'deq_bias' ? '편향' : 'RMSE') + ', 방법별 비교. 세로 z nm, 가로 nm');
+    svg.append('g').attr('transform', 'translate(0,' + m.t + ')').call(function (g) { gridX(g, x, H - m.t - m.b, 5); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 6, d3.format('~g')); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) { axisB(g, x, Math.max(3, Math.floor((W - m.l - m.r) / 70)), d3.format('~g')); });
+    if (zs[0] < 0) svg.append('line').attr('class', 'vx-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+    if (key === 'deq_bias') svg.append('line').attr('class', 'vx-ref').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b);
+    var by = {};
+    methods.forEach(function (mm) { by[mm] = mrows.filter(function (r) { return r.method === mm; }).sort(function (a, b) { return a.iz - b.iz; }); });
+    methods.forEach(function (mm) {
+      var line = d3.line().defined(function (r) { return isNum(r[key]); }).x(function (r) { return x(r[key]); }).y(function (r) { return y(r.z); });
+      svg.append('path').attr('d', line(by[mm])).style('fill', 'none').style('stroke', mcol(mm)).style('stroke-width', mm === 'ml_refined' || mm === 'classic' || mm === 'hybrid' ? 2.2 : 1.4)
+        .style('stroke-dasharray', DASHED[mm] ? '5 3' : null);
+      svg.append('g').selectAll('circle').data(by[mm].filter(function (r) { return isNum(r[key]); })).join('circle')
+        .attr('cx', function (r) { return x(r[key]); }).attr('cy', function (r) { return y(r.z); }).attr('r', 1.8).style('fill', mcol(mm));
+    });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node()), z = y.invert(pt[1]);
+      var ref = by[methods[0]];
+      var r0 = ref.reduce(function (b, a) { return Math.abs(a.z - z) < Math.abs(b.z - z) ? a : b; }, ref[0]);
+      var html = '<b>z ' + f1(r0.z) + ' nm</b>' + methods.slice().reverse().map(function (mm) {
+        var q = by[mm].filter(function (a) { return a.iz === r0.iz; })[0];
+        return '<br>' + esc(q ? q.method_ko : mm) + ' ' + (q && isNum(q[key]) ? f2(q[key]) + ' nm (n ' + q.count + ')' : '—');
+      }).join('');
+      tt.show(html, pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+
+  // ------------------------------------------------------------------ bow scatter and strata
+  chart('bow-scatter', ['classic_vs_ml'], function (el, rows) {
+    var r = rows.filter(function (q) { return isNum(q.bow_amp); });
+    if (!r.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, 420), H = Math.max(240, Math.min(340, W * 0.6));
+    var m = { l: 40, r: 16, t: 8, b: 28 };
+    var ys = [];
+    var KS = ['classic_rmse', 'ml_rmse', 'oracle_rmse', 'hybrid_rmse'];
+    r.forEach(function (q) { KS.forEach(function (k) { if (isNum(q[k]) && q[k] > 0) ys.push(q[k]); }); });
+    var x = d3.scaleLinear().domain([0, d3.max(r, function (q) { return q.bow_amp; }) || 1]).nice().range([m.l, W - m.r]);
+    var ymax = d3.max(ys) || 1, ymin = d3.min(ys) || 0.1;
+    var useLog = ymax / Math.max(ymin, 1e-6) > 30;
+    var y = useLog ? d3.scaleLog().domain([ymin * 0.8, ymax * 1.2]).range([H - m.b, m.t]) : d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    var svg = newSvg(el, W, H, '샘플별 D_eq RMSE와 보잉 진폭, 고전 OCD와 voxel-ML 비교');
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { gridY(g, y, W - m.l - m.r, 4); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 4, useLog ? logTick : d3.format('~g')); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) { axisB(g, x, Math.max(3, Math.floor((W - m.l - m.r) / 70)), d3.format('~g')); });
+    var ok = function (v) { return isNum(v) && (!useLog || v > 0); };
+    var span = function (q) { return d3.extent(KS.map(function (k) { return q[k]; }).filter(ok)); };
+    svg.append('g').selectAll('line').data(r.filter(function (q) { return KS.filter(function (k) { return ok(q[k]); }).length > 1; })).join('line')
+      .attr('x1', function (q) { return x(q.bow_amp); }).attr('x2', function (q) { return x(q.bow_amp); })
+      .attr('y1', function (q) { return y(span(q)[0]); }).attr('y2', function (q) { return y(span(q)[1]); })
+      .style('stroke', 'var(--cds-chart-grid, var(--color-border-line))').style('stroke-width', 1.5);
+    [['oracle_rmse', 3, 3], ['classic_rmse', 1, 3.6], ['ml_rmse', 0, 3.6], ['hybrid_rmse', 2, 3.6]].forEach(function (s) {
+      svg.append('g').selectAll('circle').data(r.filter(function (q) { return ok(q[s[0]]); })).join('circle')
+        .attr('cx', function (q) { return x(q.bow_amp); }).attr('cy', function (q) { return y(q[s[0]]); }).attr('r', s[2])
+        .style('fill', s[0] === 'oracle_rmse' ? 'none' : col(s[1])).style('stroke', col(s[1])).style('stroke-width', 1.3);
+    });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node()), bx = x.invert(pt[0]);
+      var q = r.reduce(function (b, a) { return Math.abs(a.bow_amp - bx) < Math.abs(b.bow_amp - bx) ? a : b; }, r[0]);
+      tt.show('<b>샘플 ' + esc(q.row) + ' · 보잉 ' + f2(q.bow_amp) + ' nm</b><br>voxel-ML ' + fmtv(q.ml_rmse) + ' nm<br>고전 OCD ' + fmtv(q.classic_rmse) +
+        ' nm (χ² ' + fchi(q.classic_chi2) + ')<br>정답 근방 시작 ' + fmtv(q.oracle_rmse) + ' nm (χ² ' + fchi(q.oracle_chi2) + ')' +
+        '<br>ML + 물리 정밀화 ' + fmtv(q.hybrid_rmse) + ' nm (χ² ' + fchi(q.hybrid_chi2) + ')', pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+  var STRATA_ORDER = ['bow<4', 'bow4-8', 'bow>=8', 'near_trapezoid(bow<3,|a|sum<2)'];
+  chart('strata-chart', ['strata'], function (el, rows) {
+    var r = rows.filter(function (q) { return q.scope === 'subset'; });
+    if (!r.length) r = rows.filter(function (q) { return q.scope === 'test'; });
+    if (!r.length) { el.replaceChildren(); return; }
+    var methods = ['hybrid', 'ml_refined', 'classic', 'classic_oracle'].filter(function (mm) { return r.some(function (q) { return q.method === mm && isNum(q.D_eq_rmse_zpos); }); });
+    var strata = STRATA_ORDER.filter(function (s) { return r.some(function (q) { return q.stratum === s; }); });
+    r.forEach(function (q) { if (strata.indexOf(q.stratum) < 0) strata.push(q.stratum); });
+    var W = widthOf(el, 420);
+    var bh = 9, gh = 18 + methods.length * (bh + 3) + 8;
+    var H = strata.length * gh + 30;
+    var m = { l: 8, r: 46, t: 4, b: 24 };
+    var vmax = d3.max(r, function (q) { return q.D_eq_rmse_zpos; }) || 1;
+    var x = d3.scaleLinear().domain([0, vmax]).nice().range([m.l, W - m.r]);
+    var svg = newSvg(el, W, H, '보잉 크기 층별 D_eq RMSE, 방법별 막대');
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) { axisB(g, x, Math.max(3, Math.floor((W - m.l - m.r) / 70)), d3.format('~g')); });
+    strata.forEach(function (s, i) {
+      var g0 = m.t + i * gh;
+      var nrow = r.filter(function (q) { return q.stratum === s; })[0];
+      var any = r.filter(function (q) { return q.stratum === s && isNum(q.n); }).map(function (q) { return q.n; });
+      var n = d3.max(any);
+      svg.append('text').attr('class', 'vx-lab').attr('x', m.l).attr('y', g0 + 12).text((nrow ? nrow.stratum_ko : s) + ' · n ' + (isNum(n) ? n : 0))
+        .style('fill', 'var(--color-fg)');
+      methods.forEach(function (mm, j) {
+        var q = r.filter(function (a) { return a.stratum === s && a.method === mm; })[0];
+        var yy = g0 + 18 + j * (bh + 3);
+        if (!q || !isNum(q.D_eq_rmse_zpos)) return;
+        svg.append('rect').attr('x', m.l).attr('y', yy).attr('height', bh).attr('width', Math.max(1, x(q.D_eq_rmse_zpos) - m.l))
+          .style('fill', mm === 'ml_params' ? 'none' : mcol(mm)).style('stroke', mcol(mm)).style('stroke-dasharray', mm === 'ml_params' ? '3 2' : null)
+          .style('opacity', mm === 'classic_oracle' ? 0.55 : 1);
+        svg.append('text').attr('class', 'vx-val').attr('x', x(q.D_eq_rmse_zpos) + 4).attr('y', yy + bh - 1).text(f2(q.D_eq_rmse_zpos));
+      });
+    });
+  });
+
+  // ------------------------------------------------------------------ closure strip plot
+  chart('closure-chart', ['closure', 'closure_stats'], function (el, rows, stats) {
+    var methods = [];
+    rows.forEach(function (r) { if (isNum(r.chi2) && r.chi2 > 0 && methods.indexOf(r.method) < 0) methods.push(r.method); });
+    methods.sort(function (a, b) { return mord(a) - mord(b); });
+    if (!methods.length) { el.replaceChildren(); return; }
+    var st = {}; stats.forEach(function (s) { st[s.method] = s; });
+    var W = widthOf(el, 420), rowH = 40;
+    var H = methods.length * rowH + 34;
+    var m = { l: 8, r: 14, t: 6, b: 24 };
+    var vals = rows.filter(function (r) { return isNum(r.chi2) && r.chi2 > 0; }).map(function (r) { return r.chi2; });
+    var tr = st.truth && st.truth.chi2_median;
+    if (isNum(tr)) vals.push(tr);
+    var x = d3.scaleLog().domain([Math.min(0.5, d3.min(vals)), Math.max(10, d3.max(vals) * 1.3)]).range([m.l, W - m.r]);
+    var svg = newSvg(el, W, H, '방법별 RCWA 폐루프 카이제곱 분포, 로그 축');
+    svg.append('g').attr('transform', 'translate(0,' + m.t + ')').call(function (g) { gridXlog(g, x, H - m.t - m.b); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) {
+      g.attr('class', 'vx-ax').call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - m.l - m.r) / 60))).tickFormat(logTick).tickSizeOuter(0));
+    });
+    if (isNum(tr)) svg.append('line').attr('class', 'vx-ref').attr('x1', x(tr)).attr('x2', x(tr)).attr('y1', m.t).attr('y2', H - m.b);
+    var tt = tip(el);
+    methods.forEach(function (mm, i) {
+      var y0 = m.t + i * rowH;
+      var rr = rows.filter(function (r) { return r.method === mm && isNum(r.chi2) && r.chi2 > 0; });
+      var med = st[mm] && st[mm].chi2_median;
+      svg.append('text').attr('class', 'vx-lab').attr('x', m.l).attr('y', y0 + 12).style('fill', 'var(--color-fg)')
+        .text((rr[0] ? rr[0].method_ko : mm) + ' · 중앙값 ' + fchi(med));
+      var cy = y0 + 27;
+      svg.append('g').selectAll('circle').data(rr).join('circle')
+        .attr('cx', function (r) { return x(r.chi2); }).attr('cy', function (r, k) { return cy + ((k % 3) - 1) * 3; }).attr('r', 3)
+        .style('fill', mcol(mm)).style('opacity', 0.75)
+        .on('pointerenter', function (ev, r) { var p = d3.pointer(ev, svg.node()); tt.show('<b>' + esc(r.method_ko) + '</b><br>샘플 ' + esc(r.row) + ' · χ² ' + fchi(r.chi2) + (isNum(r.gof_r2) ? ' · R² ' + d3.format('.4f')(r.gof_r2) : ''), p[0], p[1]); })
+        .on('pointerleave', function () { tt.hide(); });
+      if (isNum(med) && med > 0) svg.append('line').attr('x1', x(med)).attr('x2', x(med)).attr('y1', cy - 9).attr('y2', cy + 9).style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+    });
+  });
+
+  // ------------------------------------------------------------------ noise robustness
+  chart('noise-chart', ['noise'], function (el, rows) {
+    var methods = [];
+    rows.forEach(function (r) { if (isNum(r.D_eq_rmse_zpos) && methods.indexOf(r.method) < 0) methods.push(r.method); });
+    hideLegend(el, 'noise', methods);
+    if (!methods.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, 420), H = Math.max(240, Math.min(340, W * 0.6));
+    var m = { l: 40, r: 50, t: 10, b: 26 };
+    var levels = d3.extent(rows, function (r) { return r.level; });
+    var x = d3.scaleLinear().domain(levels).range([m.l, W - m.r]);
+    var vmax = d3.max(rows, function (r) { return r.D_eq_rmse_zpos; }) || 1;
+    var y = d3.scaleLinear().domain([0, vmax]).nice().range([H - m.b, m.t]);
+    var svg = newSvg(el, W, H, '노이즈 수준별 D_eq RMSE, ML 방법과 고전 모델 CRB 비교');
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { gridY(g, y, W - m.l - m.r, 4); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 4, d3.format('~g')); });
+    var lv = []; rows.forEach(function (r) { if (lv.indexOf(r.level) < 0) lv.push(r.level); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) {
+      g.attr('class', 'vx-ax').call(d3.axisBottom(x).tickValues(lv.sort(d3.ascending)).tickFormat(function (v) { return d3.format('~g')(v) + '×'; }).tickSizeOuter(0));
+    });
+    var ends = [];
+    methods.forEach(function (mm) {
+      var rr = rows.filter(function (r) { return r.method === mm && isNum(r.D_eq_rmse_zpos); }).sort(function (a, b) { return a.level - b.level; });
+      svg.append('path').attr('d', d3.line().x(function (r) { return x(r.level); }).y(function (r) { return y(r.D_eq_rmse_zpos); })(rr))
+        .style('fill', 'none').style('stroke', mcol(mm)).style('stroke-width', mm === 'ml_refined' ? 2 : 1.4).style('stroke-dasharray', DASHED[mm] ? '5 3' : null);
+      svg.append('g').selectAll('circle').data(rr).join('circle').attr('cx', function (r) { return x(r.level); }).attr('cy', function (r) { return y(r.D_eq_rmse_zpos); })
+        .attr('r', 2.6).style('fill', mcol(mm));
+      var last = rr[rr.length - 1];
+      if (last) ends.push({ x: x(last.level) + 6, y: y(last.D_eq_rmse_zpos) + 4, v: last.D_eq_rmse_zpos });
+    });
+    // end labels: keep at least 12 px apart so close values stay readable
+    ends.sort(function (a, b) { return a.y - b.y; });
+    for (var e = 1; e < ends.length; e++) if (ends[e].y - ends[e - 1].y < 12) ends[e].y = ends[e - 1].y + 12;
+    ends.forEach(function (d) { svg.append('text').attr('class', 'vx-val').attr('x', d.x).attr('y', d.y).text(f2(d.v)); });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node()), L = x.invert(pt[0]);
+      var l0 = lv.reduce(function (b, a) { return Math.abs(a - L) < Math.abs(b - L) ? a : b; }, lv[0]);
+      var html = '<b>노이즈 ' + d3.format('~g')(l0) + '×</b>' + methods.map(function (mm) {
+        var q = rows.filter(function (r) { return r.method === mm && r.level === l0; })[0];
+        return '<br>' + esc(q ? q.method_ko : mm) + ' ' + (q ? fmtv(q.D_eq_rmse_zpos) + ' nm' : '—');
+      }).join('');
+      tt.show(html, pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+
+  // ------------------------------------------------------------------ sensitivity: CRB dot plot
+  chart('crb-chart', ['sensitivity'], function (el, rows) {
+    if (!rows.length) { el.replaceChildren(); return; }
+    var keys = [['rel_single_pct', 4, '단독'], ['rel_full_pct', 3, '13개 동시'], ['rel_prior_pct', 0, '13개 + 사전'], ['rel_classic7_pct', 1, '고전 7']];
+    var vals = [];
+    rows.forEach(function (r) { keys.forEach(function (k) { if (isNum(r[k[0]]) && r[k[0]] > 0) vals.push(r[k[0]]); }); });
+    if (!vals.length) { el.replaceChildren(); return; }
+    var W = widthOf(el, 420), rowH = 24;
+    var H = rows.length * rowH + 34;
+    var svg = newSvg(el, W, H, '파라미터별 CRB 3시그마를 생성 범위 대비 백분율로, 로그 축');
+    var lw = maxLabelW(svg, rows.map(function (r) { return r.param; }));
+    var m = { l: Math.ceil(lw) + 12, r: 14, t: 6, b: 26 };
+    var x = d3.scaleLog().domain([Math.min(d3.min(vals), WEAK_REL) * 0.7, Math.max(d3.max(vals), WEAK_REL) * 1.4]).range([m.l, W - m.r]);
+    var y = d3.scaleBand().domain(rows.map(function (r) { return r.param; })).range([m.t, H - m.b]).padding(0.3);
+    svg.append('g').attr('transform', 'translate(0,' + m.t + ')').call(function (g) { gridXlog(g, x, H - m.t - m.b); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { g.attr('class', 'vx-ax').call(d3.axisLeft(y).tickSizeOuter(0)); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) {
+      g.attr('class', 'vx-ax').call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - m.l - m.r) / 55))).tickFormat(logTick).tickSizeOuter(0));
+    });
+    svg.append('line').attr('class', 'vx-ref').attr('x1', x(WEAK_REL)).attr('x2', x(WEAK_REL)).attr('y1', m.t).attr('y2', H - m.b);
+    rows.forEach(function (r) {
+      var cy = y(r.param) + y.bandwidth() / 2;
+      var pts = keys.filter(function (k) { return isNum(r[k[0]]) && r[k[0]] > 0; });
+      if (pts.length > 1) {
+        var ex = d3.extent(pts, function (k) { return r[k[0]]; });
+        svg.append('line').attr('x1', x(ex[0])).attr('x2', x(ex[1])).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--cds-chart-grid, var(--color-border-line))').style('stroke-width', 2);
+      }
+      pts.forEach(function (k) {
+        svg.append('circle').attr('cx', x(r[k[0]])).attr('cy', cy).attr('r', k[0] === 'rel_prior_pct' ? 4.5 : 3.6)
+          .style('fill', k[0] === 'rel_full_pct' ? 'none' : col(k[1])).style('stroke', col(k[1])).style('stroke-width', 1.4);
+      });
+    });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node());
+      var idx = Math.floor((pt[1] - m.t) / ((H - m.t - m.b) / rows.length));
+      var r = rows[Math.max(0, Math.min(rows.length - 1, idx))];
+      var u = r.unit ? ' ' + r.unit : '';
+      tt.show('<b>' + esc(r.param) + '</b> · ' + esc(r.name_ko) + '<br>범위 폭 ' + fsmart(r.range) + u +
+        '<br>단독 3σ ' + fsmart(r.crb3_single) + u + '<br>13개 동시 3σ ' + fsmart(r.crb3_full) + u +
+        '<br>13개 + 사전 3σ ' + fsmart(r.crb3_prior) + u + ' (' + fmtv(r.rel_prior_pct, '1') + ' %)' +
+        '<br>고전 7 3σ ' + fsmart(r.crb3_classic7) + u, pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+  chart('crb-profile', ['sens_profile'], function (el, rows) {
+    var series = [['deq_prior', 0, null], ['deq_full', 3, '5 3'], ['deq_classic7', 1, null]]
+      .filter(function (s) { return rows.some(function (r) { return isNum(r[s[0]]) && r[s[0]] > 0; }); });
+    if (!series.length) { el.replaceChildren(); return; }
+    var vals = [];
+    rows.forEach(function (r) { series.forEach(function (s) { if (isNum(r[s[0]]) && r[s[0]] > 0) vals.push(r[s[0]]); }); });
+    var W = widthOf(el, 420), H = Math.max(300, Math.min(420, W * 0.75));
+    var m = { l: 40, r: 14, t: 8, b: 26 };
+    var zs = d3.extent(rows, function (r) { return r.z; });
+    var x = d3.scaleLog().domain([d3.min(vals) * 0.8, d3.max(vals) * 1.25]).range([m.l, W - m.r]);
+    var y = d3.scaleLinear().domain([zs[1] + 2.5, zs[0] - 2.5]).range([m.t, H - m.b]);
+    var svg = newSvg(el, W, H, '프로파일 D_eq의 CRB 3시그마, 깊이별, 로그 축');
+    svg.append('g').attr('transform', 'translate(0,' + m.t + ')').call(function (g) { gridXlog(g, x, H - m.t - m.b); });
+    svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(function (g) { axisL(g, y, 6, d3.format('~g')); });
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) {
+      g.attr('class', 'vx-ax').call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((W - m.l - m.r) / 55))).tickFormat(logTick).tickSizeOuter(0));
+    });
+    if (zs[0] < 0) svg.append('line').attr('class', 'vx-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+    var srt = rows.slice().sort(function (a, b) { return a.iz - b.iz; });
+    series.forEach(function (s) {
+      var ok = function (r) { return isNum(r[s[0]]) && r[s[0]] > 0; };
+      svg.append('path').attr('d', d3.line().defined(ok).x(function (r) { return x(r[s[0]]); }).y(function (r) { return y(r.z); })(srt))
+        .style('fill', 'none').style('stroke', col(s[1])).style('stroke-width', 1.7).style('stroke-dasharray', s[2]);
+      svg.append('g').selectAll('circle').data(srt.filter(ok)).join('circle').attr('cx', function (r) { return x(r[s[0]]); }).attr('cy', function (r) { return y(r.z); })
+        .attr('r', 1.8).style('fill', col(s[1]));
+    });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node()), z = y.invert(pt[1]);
+      var r = srt.reduce(function (b, a) { return Math.abs(a.z - z) < Math.abs(b.z - z) ? a : b; }, srt[0]);
+      tt.show('<b>z ' + f1(r.z) + ' nm</b><br>13 + 사전 ' + fsmart(r.deq_prior) + ' nm<br>13, 사전 없음 ' + fsmart(r.deq_full) + ' nm<br>고전 7 ' + fsmart(r.deq_classic7) + ' nm', pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+
+  // ------------------------------------------------------------------ correlation and sensitivity heatmaps
+  function diverging(el) {
+    var mid = rgbOf(el, 'var(--color-panel)'), pos = rgbOf(el, col(0)), neg = rgbOf(el, col(1));
+    var ip = d3.interpolateRgb(mid, pos), inn = d3.interpolateRgb(mid, neg);
+    return function (t) { t = Math.max(-1, Math.min(1, t)); return t >= 0 ? ip(t) : inn(-t); };
+  }
+  chart('corr-heat', ['correlation'], function (el, rows) {
+    var r = rows.filter(function (q) { return q.set === S.corrset; });
+    if (!r.length) { el.replaceChildren(); return; }
+    var n = d3.max(r, function (q) { return q.i; }) + 1;
+    var names = []; r.forEach(function (q) { names[q.i] = q.p1; });
+    var W = widthOf(el, 420);
+    var svg0 = newSvg(el, W, 10, '');
+    var lw = maxLabelW(svg0, names);
+    var m = { l: Math.ceil(lw) + 8, r: Math.ceil(lw * 0.66) + 6, t: Math.ceil(lw * 0.8) + 10, b: 6 };
+    var cell = Math.max(8, Math.min(44, (W - m.l - m.r) / n));
+    var H = m.t + n * cell + m.b;
+    var svg = newSvg(el, W, H, '파라미터 상관 행렬 히트맵, ' + (S.corrset === 'full13' ? '13-파라미터' : '고전 7-파라미터'));
+    var cf = diverging(el);
+    var key = S.corrprior;
+    svg.append('g').selectAll('rect').data(r).join('rect')
+      .attr('x', function (q) { return m.l + q.j * cell; }).attr('y', function (q) { return m.t + q.i * cell; })
+      .attr('width', cell - 1).attr('height', cell - 1).style('fill', function (q) { return isNum(q[key]) ? cf(q[key]) : 'var(--color-panel)'; });
+    if (cell >= 30) {
+      svg.append('g').selectAll('text').data(r.filter(function (q) { return isNum(q[key]) && q.i !== q.j; })).join('text')
+        .attr('class', 'vx-val').attr('x', function (q) { return m.l + q.j * cell + cell / 2; }).attr('y', function (q) { return m.t + q.i * cell + cell / 2 + 4; })
+        .attr('text-anchor', 'middle').style('font-size', '10px').text(function (q) { return d3.format('.1f')(q[key]).replace('-', '−'); });
+    }
+    var g1 = svg.append('g').attr('class', 'vx-ax');
+    names.forEach(function (nm, i) {
+      g1.append('text').attr('x', m.l - 6).attr('y', m.t + i * cell + cell / 2 + 4).attr('text-anchor', 'end').text(nm);
+      g1.append('text').attr('transform', 'translate(' + (m.l + i * cell + cell / 2 + 3) + ',' + (m.t - 6) + ') rotate(-50)').text(nm);
+    });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node());
+      var j = Math.floor((pt[0] - m.l) / cell), i = Math.floor((pt[1] - m.t) / cell);
+      var q = r.filter(function (a) { return a.i === i && a.j === j; })[0];
+      if (!q) { tt.hide(); return; }
+      tt.show('<b>' + esc(q.p1) + ' × ' + esc(q.p2) + '</b><br>ρ (범위 사전) ' + fmtv(q.corr_prior, '3') + '<br>ρ (사전 없음) ' + fmtv(q.corr, '3'), pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+  chart('sens-heat', ['sens_spectra', 'sensitivity'], function (el, rows, srows) {
+    var r = rows.filter(function (q) { return q.ch === S.sensch && isNum(q.value); });
+    if (!r.length) { el.replaceChildren(); return; }
+    var params = srows.length ? srows.map(function (q) { return q.param; }) : [];
+    r.forEach(function (q) { if (params.indexOf(q.param) < 0) params.push(q.param); });
+    var wls = []; r.forEach(function (q) { if (wls.indexOf(q.wl) < 0) wls.push(q.wl); }); wls.sort(d3.ascending);
+    var W = widthOf(el, 420);
+    var svg0 = newSvg(el, W, 10, '');
+    var lw = maxLabelW(svg0, params);
+    var m = { l: Math.ceil(lw) + 10, r: 6, t: 6, b: 26 };
+    var cw = (W - m.l - m.r) / wls.length, ch = 18;
+    var H = m.t + params.length * ch + m.b;
+    var svg = newSvg(el, W, H, '감도 스펙트럼 히트맵, 채널 ' + S.sensch + ', 파라미터 × 파장');
+    var abs = r.map(function (q) { return Math.abs(q.value); }).sort(d3.ascending);
+    var clip = d3.quantileSorted(abs, 0.95) || 1;
+    var cf = diverging(el);
+    var wi = {}; wls.forEach(function (w, i) { wi[w] = i; });
+    var pi = {}; params.forEach(function (p, i) { pi[p] = i; });
+    svg.append('g').selectAll('rect').data(r).join('rect')
+      .attr('x', function (q) { return m.l + wi[q.wl] * cw; }).attr('y', function (q) { return m.t + pi[q.param] * ch; })
+      .attr('width', cw + 0.3).attr('height', ch - 1).style('fill', function (q) { return cf(q.value / clip); });
+    var x = d3.scaleLinear().domain(d3.extent(wls)).range([m.l + cw / 2, W - m.r - cw / 2]);
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(function (g) { axisB(g, x, Math.max(3, Math.floor((W - m.l - m.r) / 70)), d3.format('~g')); });
+    var g1 = svg.append('g').attr('class', 'vx-ax');
+    params.forEach(function (p, i) { g1.append('text').attr('x', m.l - 6).attr('y', m.t + i * ch + ch / 2 + 4).attr('text-anchor', 'end').text(p); });
+    var tt = tip(el);
+    svg.on('pointermove', function (ev) {
+      var pt = d3.pointer(ev, svg.node());
+      var i = Math.floor((pt[1] - m.t) / ch), j = Math.floor((pt[0] - m.l) / cw);
+      if (i < 0 || i >= params.length || j < 0 || j >= wls.length) { tt.hide(); return; }
+      var q = r.filter(function (a) { return a.param === params[i] && a.wl === wls[j]; })[0];
+      if (!q) { tt.hide(); return; }
+      tt.show('<b>' + esc(q.param) + ' · ' + f1(q.wl) + ' nm</b><br>' + fmtv(q.value, '2') + ' σ (범위 10 % 변화)', pt[0], pt[1]);
+    }).on('pointerleave', function () { tt.hide(); });
+  });
+
+  // ------------------------------------------------------------------ controls (outside drawings: listen + class/hidden/aria only)
+  function setGroup(group, value) {
+    S[group] = value;
+    var grps = document.querySelectorAll('.vx [data-group="' + group + '"]');
+    for (var i = 0; i < grps.length; i++) {
+      var bs = grps[i].querySelectorAll('button[data-value]');
+      for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', String(bs[j].getAttribute('data-value') === value));
+    }
+    if (group === 'ch') {
+      var all = document.querySelectorAll('.vx [data-view="all"]'), one = document.querySelectorAll('.vx [data-view="one"]');
+      for (var a = 0; a < all.length; a++) all[a].hidden = value !== 'all';
+      for (var b = 0; b < one.length; b++) one[b].hidden = value === 'all';
+    }
+    redraw(GROUP_DRAWS[group] || []);
+  }
+  var groups = document.querySelectorAll('.vx [data-group]');
+  for (var gi = 0; gi < groups.length; gi++) {
+    (function (grp) {
+      var name = grp.getAttribute('data-group');
+      var bs = grp.querySelectorAll('button[data-value]');
+      for (var j = 0; j < bs.length; j++) {
+        (function (b) { b.addEventListener('click', function () { setGroup(name, b.getAttribute('data-value')); }); })(bs[j]);
+      }
+    })(groups[gi]);
+  }
+  var errBoxes = document.querySelectorAll('.vx input[data-ctl="showErr"]');
+  for (var eb = 0; eb < errBoxes.length; eb++) {
+    errBoxes[eb].addEventListener('change', function (ev) { S.showErr = !!ev.target.checked; redraw(['xs-ml', 'xs-classic']); });
+  }
+  // series swatches take the theme's series colours
+  var sws = document.querySelectorAll('.vx [data-ci]');
+  for (var si = 0; si < sws.length; si++) sws[si].style.setProperty('--sw', col(+sws[si].getAttribute('data-ci')));
+
+  // printing: show every spectrum channel
+  var chBeforePrint = null;
+  window.addEventListener('beforeprint', function () { if (chBeforePrint == null) { chBeforePrint = S.ch; setGroup('ch', 'all'); } });
+  window.addEventListener('afterprint', function () { if (chBeforePrint != null) { var c = chBeforePrint; chBeforePrint = null; setGroup('ch', c); } });
+
+  // links: keep the visible section in the copied link, and open at location.hash
+  try {
+    if (typeof IntersectionObserver !== 'undefined' && dash.setLink) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) dash.setLink(e.target.id); });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      var secs = document.querySelectorAll('.vx section[id]');
+      for (var k = 0; k < secs.length; k++) io.observe(secs[k]);
+    }
+    var h = (location.hash || '').slice(1);
+    if (h) { var tgt = document.getElementById(h); if (tgt && tgt.closest('.vx') && tgt.scrollIntoView) tgt.scrollIntoView(); }
+  } catch (e) { /* links are optional */ }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  // ⓪ method comparison bars + ⓪-2 ablation table
+  var CLOSE = 2;   // same "spectrum closed" threshold as the rest of the page
+  var CI = { ml_params: 5, ml_refined: 0, classic: 1, classic13: 3, hybrid: 2, ml13: 4 };
+  function col(m) { var c = dash.colors || []; var i = CI[m] != null ? CI[m] : 6; return c.length ? c[i % c.length] : 'var(--color-fg)'; }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function rows(id) { var g = dash.data(id) || {}; return { status: g.status || 'loading', rows: Array.isArray(g.data) ? g.data : [] }; }
+  function failNote(el, on) {
+    var host = el.closest('.vx-kid-chart, .vx-vs');
+    var n = host && host.querySelector('.vx-fail');
+    if (n) n.hidden = !on;
+  }
+  function f2(v) { return d3.format('.2f')(v).replace('-', '−'); }
+  function fchi(v) { return v >= 100 ? d3.format(',.0f')(v) : v >= 10 ? d3.format('.1f')(v) : d3.format('.2f')(v); }
+  function span(cls, text) { var e = document.createElement('span'); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  dash.draw('method-bars', function (el) {
+    var g = rows('method_compare');
+    if (g.status !== 'ok' || !g.rows.length) {
+      el.replaceChildren(); el.classList.toggle('dash-skeleton', g.status === 'loading');
+      failNote(el, g.status === 'error' || (g.status === 'ok' && !g.rows.length));
+      return;
+    }
+    el.classList.remove('dash-skeleton'); failNote(el, false);
+    var meth = g.rows.filter(function (r) { return r.method !== 'truth' && isNum(r.deq_rmse); })
+      .sort(function (a, b) { return a.deq_rmse - b.deq_rmse; });
+    var xmax = d3.max(meth, function (r) { return r.deq_rmse; }) * 1.08;
+    var best = meth.length ? meth[0].method : null;
+    el.replaceChildren();
+    meth.forEach(function (r) {
+      var row = span('vx-mb-row');
+      var num = span('vx-mb-num', String(r.order)); num.style.background = col(r.method); row.appendChild(num);
+      var name = span('vx-mb-name');
+      var b = document.createElement('b'); b.textContent = r.kid_ko; name.appendChild(b);
+      name.appendChild(span(null, r.label_ko)); row.appendChild(name);
+      var track = span('vx-mb-track');
+      var bar = span('vx-mb-bar'); var w = Math.max(0.5, 100 * r.deq_rmse / xmax);
+      bar.style.width = w + '%'; bar.style.background = col(r.method); bar.style.opacity = '0.85'; track.appendChild(bar);
+      var val = span('vx-mb-val', f2(r.deq_rmse) + ' nm');
+      if (w > 60) { val.style.right = (100 - w) + '%'; val.style.color = 'var(--color-bg)'; } else { val.style.left = w + '%'; }
+      track.appendChild(val);
+      if (r.method === best) { var be = span('vx-mb-best', '가장 정확'); be.style.position = 'absolute'; be.style.top = '50%'; be.style.transform = 'translateY(-50%)'; be.style.left = 'calc(' + w + '% + 4.6em)'; track.appendChild(be); }
+      row.appendChild(track);
+      var ok = isNum(r.chi2_median) && r.chi2_median <= CLOSE;
+      row.appendChild(span('vx-mb-chip ' + (ok ? 'vx-good' : 'vx-bad'), (ok ? '빛 무늬 맞음' : '빛 무늬 안 맞음') + ' · χ² ' + (isNum(r.chi2_median) ? fchi(r.chi2_median) : '—')));
+      el.appendChild(row);
+    });
+  });
+
+  dash.draw('abl-body', function (el) {
+    var g = rows('ablation');
+    if (g.status !== 'ok' || !g.rows.length) {
+      el.replaceChildren(); failNote(el, g.status === 'error' || (g.status === 'ok' && !g.rows.length)); return;
+    }
+    failNote(el, false);
+    el.replaceChildren();
+    g.rows.forEach(function (r) {
+      var tr = document.createElement('tr'); tr.setAttribute('data-key', r.pair);
+      var td = function (t, cls) { var c = document.createElement('td'); c.textContent = t; if (cls) c.className = cls; tr.appendChild(c); return c; };
+      td(r.what); td(r.label);
+      td((r.diff > 0 ? '+' : '') + f2(r.diff));
+      td((r.ci_lo > 0 ? '+' : '') + f2(r.ci_lo));
+      td((r.ci_hi > 0 ? '+' : '') + f2(r.ci_hi));
+      td(r.better + ' / ' + r.n);
+      td(r.verdict, r.ci_hi < 0 ? 'vx-sig-yes' : r.ci_lo > 0 ? 'vx-sig-worse' : 'vx-sig-no');
+      el.appendChild(tr);
+    });
+  });
+})();
+</script>
+

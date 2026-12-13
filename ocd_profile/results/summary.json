@@ -1,0 +1,278 @@
+{
+ "db": "data/db.npz",
+ "models": "models/",
+ "n_eval": 400,
+ "split": "test",
+ "test_set": {
+  "ml_direct": {
+   "n": 400,
+   "iou_mean": 0.9768,
+   "D_eq_rmse_zpos": 1.761,
+   "D_eq_bias_zpos": -0.103,
+   "Dx_rmse": 2.278,
+   "Dy_rmse": 2.243,
+   "t_mask_rmse": 0.659,
+   "t_ox_rmse": 0.6285,
+   "d_rec_rmse": 0.9471
+  },
+  "ml_refined": {
+   "n": 400,
+   "iou_mean": 0.9769,
+   "D_eq_rmse_zpos": 1.79,
+   "D_eq_bias_zpos": -0.1261,
+   "Dx_rmse": 2.267,
+   "Dy_rmse": 2.228,
+   "t_mask_rmse": 0.6805,
+   "t_ox_rmse": 0.6464,
+   "d_rec_rmse": 0.9188
+  },
+  "ml_params": {
+   "n": 400,
+   "iou_mean": 0.936,
+   "D_eq_rmse_zpos": 2.96,
+   "D_eq_bias_zpos": -0.5134,
+   "Dx_rmse": 3.147,
+   "Dy_rmse": 3.186,
+   "t_mask_rmse": 1.489,
+   "t_ox_rmse": 2.313,
+   "d_rec_rmse": 1.541
+  }
+ },
+ "classic_subset": {
+  "classic": {
+   "n": 24,
+   "iou_mean": 0.981,
+   "D_eq_rmse_zpos": 2.045,
+   "D_eq_bias_zpos": 0.3286,
+   "Dx_rmse": 2.241,
+   "Dy_rmse": 2.149,
+   "t_mask_rmse": 0.5973,
+   "t_ox_rmse": 0.5701,
+   "d_rec_rmse": 0.9438
+  },
+  "ml_direct": {
+   "n": 24,
+   "iou_mean": 0.9751,
+   "D_eq_rmse_zpos": 1.981,
+   "D_eq_bias_zpos": -0.3691,
+   "Dx_rmse": 2.451,
+   "Dy_rmse": 2.687,
+   "t_mask_rmse": 0.6266,
+   "t_ox_rmse": 0.491,
+   "d_rec_rmse": 1.095
+  },
+  "ml_refined": {
+   "n": 24,
+   "iou_mean": 0.9747,
+   "D_eq_rmse_zpos": 2.066,
+   "D_eq_bias_zpos": -0.319,
+   "Dx_rmse": 2.531,
+   "Dy_rmse": 2.618,
+   "t_mask_rmse": 0.5582,
+   "t_ox_rmse": 0.5583,
+   "d_rec_rmse": 1.226
+  },
+  "ml_params": {
+   "n": 24,
+   "iou_mean": 0.9325,
+   "D_eq_rmse_zpos": 3.353,
+   "D_eq_bias_zpos": -0.7534,
+   "Dx_rmse": 3.46,
+   "Dy_rmse": 3.686,
+   "t_mask_rmse": 1.829,
+   "t_ox_rmse": 2.584,
+   "d_rec_rmse": 1.18
+  },
+  "classic_oracle": {
+   "n": 24,
+   "iou_mean": 0.983,
+   "D_eq_rmse_zpos": 2.021,
+   "D_eq_bias_zpos": 0.2556,
+   "Dx_rmse": 2.205,
+   "Dy_rmse": 2.144,
+   "t_mask_rmse": 0.5096,
+   "t_ox_rmse": 0.5334,
+   "d_rec_rmse": 0.5859
+  }
+ },
+ "classic_subset_by_bow": {
+  "bow<4": {
+   "classic": 1.394,
+   "ml_direct": 1.583,
+   "ml_refined": 1.621,
+   "ml_params": 3.174,
+   "classic_oracle": 1.332
+  },
+  "bow4-8": {
+   "classic": 1.628,
+   "ml_direct": 2.144,
+   "ml_refined": 2.114,
+   "ml_params": 3.478,
+   "classic_oracle": 1.546
+  },
+  "bow>=8": {
+   "classic": 3.514,
+   "ml_direct": 2.476,
+   "ml_refined": 2.807,
+   "ml_params": 3.535,
+   "classic_oracle": 3.566
+  },
+  "near_trapezoid(bow<3,|a|sum<2)": {
+   "classic": 0.6068,
+   "ml_direct": 2.012,
+   "ml_refined": 2.139,
+   "ml_params": 4.111,
+   "classic_oracle": 0.6088
+  }
+ },
+ "closure_chi2_median": {
+  "ml_refined": 34.85,
+  "ml_direct": 32.68,
+  "ml_params": 728.9,
+  "classic": 1.399,
+  "classic_oracle": 1.339
+ },
+ "closure_truth_chi2_median": 0.9869,
+ "noise_D_eq_rmse_zpos": {
+  "ml_direct": {
+   "0.0": 1.743,
+   "1.0": 1.766,
+   "2.0": 1.804,
+   "4.0": 1.995
+  },
+  "ml_refined": {
+   "0.0": 1.772,
+   "1.0": 1.797,
+   "2.0": 1.841,
+   "4.0": 2.034
+  },
+  "ml_params": {
+   "0.0": 2.957,
+   "1.0": 2.962,
+   "2.0": 2.962,
+   "4.0": 3.059
+  }
+ },
+ "sensitivity": {
+  "weak13": [
+   "t_mask",
+   "t_ox",
+   "d_rec",
+   "cd_top",
+   "taper_r",
+   "bow_amp",
+   "bow_pos",
+   "bow_w",
+   "a2",
+   "a3",
+   "a4",
+   "mask_dcd"
+  ],
+  "weak13_with_prior": [
+   "cd_top",
+   "taper_r",
+   "bow_amp",
+   "bow_pos",
+   "bow_w",
+   "a2",
+   "a3",
+   "a4",
+   "mask_dcd"
+  ],
+  "weak_classic7": [],
+  "profile_crb3_prior_D_eq_zpos_median": 1.917,
+  "profile_crb3_classic7_D_eq_zpos_median": 0.2739,
+  "crb3_prior13": {
+   "t_mask": 0.5083,
+   "t_ox": 0.5142,
+   "d_rec": 0.7868,
+   "cd_top": 7.215,
+   "taper_r": 0.1137,
+   "bow_amp": 6.075,
+   "bow_pos": 0.1996,
+   "bow_w": 0.1423,
+   "a2": 3.771,
+   "a3": 3.482,
+   "a4": 3.455,
+   "mask_dcd": 7.21,
+   "ell": 0.007539
+  },
+  "crb3_classic7": {
+   "t_mask": 0.1946,
+   "t_ox": 0.1515,
+   "d_rec": 0.4061,
+   "cd_top": 0.3876,
+   "taper_r": 0.01043,
+   "mask_dcd": 0.5014,
+   "ell": 0.006893
+  },
+  "n_unobservable_dirs13": 3
+ },
+ "noise_model": {
+  "R": "white 0.15% rel + 5e-4 abs, correlated gain 0.1% + 0.05% tilt (common Rxx/Ryy)",
+  "NCS": "white 1.5e-3, correlated offset 8e-4 + tilt 5e-4 per channel"
+ },
+ "layering": "optical_layers/material",
+ "factorization": "nv",
+ "timing": {
+  "truth_s": 1.922,
+  "ml_full_s": 10.88,
+  "noise_sweep_s": 42.18,
+  "classic_lib_build_s": 314.8,
+  "rcwa_tasks_s": 1538.0,
+  "rcwa_cpu_s": {
+   "classic": 5340.0,
+   "oracle": 2750.0,
+   "hybrid": 0.0,
+   "sim": 1135.0
+  },
+  "classic_fit_s_mean": 222.5,
+  "total_s": 1912.0
+ },
+ "harmonics": [
+  2,
+  2
+ ],
+ "workers": 6,
+ "seed": 0,
+ "hybrid": {
+  "description": "ML voxel -> 13-param projection -> RCWA LM with ML-calibrated Gaussian prior (scripts/04_hybrid.py)",
+  "classic_subset": {
+   "n": 24,
+   "iou_mean": 0.9937,
+   "D_eq_rmse_zpos": 0.8313,
+   "D_eq_bias_zpos": -0.03799,
+   "Dx_rmse": 0.8586,
+   "Dy_rmse": 0.8384,
+   "t_mask_rmse": 0.2293,
+   "t_ox_rmse": 0.2404,
+   "d_rec_rmse": 0.3027
+  },
+  "init_projection": {
+   "n": 24,
+   "iou_mean": 0.9761,
+   "D_eq_rmse_zpos": 2.041,
+   "D_eq_bias_zpos": -0.3201,
+   "Dx_rmse": 2.405,
+   "Dy_rmse": 2.372,
+   "t_mask_rmse": 0.5193,
+   "t_ox_rmse": 0.5466,
+   "d_rec_rmse": 1.276
+  },
+  "by_bow": {
+   "bow<4": 0.7902,
+   "bow4-8": 0.7549,
+   "bow>=8": 1.035,
+   "near_trapezoid(bow<3,|a|sum<2)": 1.347
+  },
+  "closure_chi2_median": 0.9677,
+  "init_chi2_median": 27.99,
+  "prior": "ml",
+  "max_nfev": 8,
+  "nsim_mean": 100.6,
+  "wall_s": 1304.0,
+  "workers": 6,
+  "file": "hybrid.json",
+  "caveat": "공정성 단서: 하이브리드의 13-파라미터 자유형 생성기는 정답 구조와 같은 모형 족이고, ML prior도 같은 분포의 train/val로 보정되었다(분포 내 결과). 고전 OCD는 사다리꼴 모델이라 보잉·자유형 잔차가 모델 오차가 된다. 실제 형상이 생성기 밖이면 투영 단계에서 모델 오차가 생긴다. 거의 사다리꼴인 구조에서는 고전 OCD가 더 정확하다."
+ }
+}
