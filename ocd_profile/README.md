@@ -74,6 +74,27 @@ prof = ml.extract_profile_pred(r["frac"])   # z별 Dx, Dy, D_eq, 막두께
 # 정밀화: scripts/04_hybrid.py 의 project → recipe.refine(prior_mu, prior_sigma) 흐름 참고
 ```
 
+## GAA 나노시트 게이트 확장 (2026-12-16)
+
+로직 GAA 3-시트 게이트(채널 릴리스 직후, RMG 직전), 15 파라미터, 5 물질(air/Si/SiO2/Si3N4/SiGe) voxel 48×32×32.
+결정 기록은 `SPEC.md` G1–G8, 결과는 `results/gaa/`, 보고서는 `reports/gaa_*.md`·`logic_expert.md`·`verification_gaa_round*.md`.
+
+- 24개 구조 L0 통과 지표 수: 고전 11-파라미터 OCD 6 → A(고전 → 15 회귀) 11 → B(ML → 15 회귀) 16 (31개 중).
+  가장 큰 몫은 형상 모델 확장이다. B의 추가 이득은 학습(생성기) 분포의 사전정보라 낙관적 상한이고, Lg_gap_mean 차이는 유의하지 않다.
+- 약관측 B군 지표는 모든 방법이 0/10이고, 현행 5채널 구성은 CRB부터 초점 지표 12개 중 1개만 한계 이하다. φ = 90° 방위 + 수직입사 위상(1 mrad)을 추가하면 7/12.
+- 물리 검증 Round 2: PASS 18 · FAIL 0 · WARN 3(처리), pytest 49개 통과.
+
+```bash
+.venv/bin/python scripts/gaa_01_generate_db.py --help     # DB 생성 (RCWA), 이어서 gaa_02_train → gaa_03_evaluate → gaa_04_refine → gaa_05_compare_ab
+.venv/bin/python -m pytest tests/test_gaa_physics.py -q
+.venv/bin/python dashboard/gaa/build_datasets.py          # 대시보드 데이터 (dashboard/gaa/datasets/)
+python3 dashboard/gaa/build_standalone.py                 # 공유용 단일 HTML → dashboard/gaa_dashboard.html
+python3 scripts/progress.py                               # 진행 바
+```
+
+**공유용 대시보드: `dashboard/gaa_dashboard.html`**. 데이터와 d3를 모두 넣은 단일 파일이라 메일·메신저로 보내 브라우저에서 바로 열 수 있다(인터넷 불필요, 약 1 MB).
+claude.ai 버전: https://claude.ai/artifact/GiudTVd1dbMfGQ3rwZiYci (비공개).
+
 ## 구성
 
 | 경로 | 내용 | 담당 에이전트 |
@@ -84,7 +105,9 @@ prof = ml.extract_profile_pred(r["frac"])   # z별 Dx, Dy, D_eq, 막두께
 | `ocdvox/ml.py`, `scripts/02_train.py` | voxel 오토인코더, 스펙트럼 인코더 앙상블, 대리모델, 잠재 보정 | ocd-ml-expert |
 | `tests/test_physics.py`, `reports/verification_*.md` | 물리 전수 검사 | ocd-physics-verifier |
 | `dashboard/` | 대시보드 (claude.ai Data artifact) | ocd-dashboard-expert |
-| `SPEC.md` | 통합 사양·결정 기록 (v1.0–v1.4) | ocd-manager |
+| `ocdvox/gaa_*.py`, `scripts/gaa_*.py` | GAA 형상·voxel·스펙트럼·DB·ML·레서피 | ocd-logic-expert 외 각 담당 |
+| `dashboard/gaa/`, `dashboard/gaa_dashboard.html` | GAA 대시보드 소스, 공유용 단일 HTML | ocd-dashboard-expert |
+| `SPEC.md` | 통합 사양·결정 기록 (v1.0–v2.5, GAA G1–G8) | ocd-manager |
 
 에이전트 정의: `.claude/agents/*.md`.
 
