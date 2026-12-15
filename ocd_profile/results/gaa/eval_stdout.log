@@ -1,0 +1,65 @@
+[gaa-eval 00:20:01] evaluating 400 samples (test) from data/gaa/db.npz, harmonics (3, 2)
+[gaa-eval 00:20:20] (a) ml          ok 1.000  pass L0 11/31 L1 11  Lg_gap1 4.36  Lg_gap2 3.33  Lg_gap3 2.84  Lg_top5 0.94  t_sh2 0.26
+[gaa-eval 00:20:20] (a) ml_refined  ok 1.000  pass L0 11/31 L1 11  Lg_gap1 4.31  Lg_gap2 3.22  Lg_gap3 2.76  Lg_top5 0.89  t_sh2 0.25
+[gaa-eval 00:20:20] (a) ml_params   ok 1.000  pass L0 0/31 L1 0  Lg_gap1 5.31  Lg_gap2 4.23  Lg_gap3 4.07  Lg_top5 1.54  t_sh2 0.44
+[gaa-eval 00:20:50] (d) noise sweep [0.0, 1.0, 2.0, 4.0] on 200 samples in 30.1s
+[gaa-eval 00:20:50] subsets: classic 24, closure 30, cases [367, 328, 23, 68, 308, 329]
+[gaa-eval 00:20:53] classic library cached: data/gaa/classic_lib.npz (1500 entries)
+[gaa-eval 00:29:26]   1/168 tasks, 512s | classic #329: chi2 0.91 nsim 72 512s
+[gaa-eval 00:29:46]   2/168 tasks, 533s | classic #23: chi2 2.95 nsim 72 533s
+[gaa-eval 00:29:49]   3/168 tasks, 536s | classic #86: chi2 2.67 nsim 72 536s
+[gaa-eval 00:30:04]   4/168 tasks, 551s | classic #367: chi2 2.02 nsim 72 551s
+[gaa-eval 00:30:09]   5/168 tasks, 556s | classic #68: chi2 1.56 nsim 72 556s
+[gaa-eval 00:30:12]   6/168 tasks, 558s | classic #299: chi2 1.42 nsim 72 558s
+[gaa-eval 00:30:16]   7/168 tasks, 563s | classic #308: chi2 1.91 nsim 72 563s
+[gaa-eval 00:37:41]   8/168 tasks, 1008s | classic #124: chi2 1.47 nsim 72 496s
+[gaa-eval 00:38:35]   9/168 tasks, 1061s | classic #338: chi2 1.97 nsim 72 526s
+[gaa-eval 00:38:40]   10/168 tasks, 1067s | classic #379: chi2 1.29 nsim 72 534s
+[gaa-eval 00:38:48]   11/168 tasks, 1075s | classic #293: chi2 2.27 nsim 72 524s
+[gaa-eval 00:38:54]   12/168 tasks, 1081s | classic #54: chi2 1.05 nsim 72 517s
+[gaa-eval 00:39:00]   13/168 tasks, 1087s | classic #301: chi2 2.63 nsim 72 529s
+[gaa-eval 00:44:30]   14/168 tasks, 1416s | classic #328: chi2 1.87 nsim 192 1416s
+[gaa-eval 00:46:55]   15/168 tasks, 1562s | classic #140: chi2 1.11 nsim 72 554s
+[gaa-eval 00:47:10]   16/168 tasks, 1577s | classic #93: chi2 1.79 nsim 72 510s
+[gaa-eval 00:47:27]   17/168 tasks, 1594s | classic #344: chi2 2.53 nsim 72 533s
+[gaa-eval 00:47:32]   18/168 tasks, 1599s | classic #89: chi2 0.98 nsim 72 512s
+[gaa-eval 00:47:43]   19/168 tasks, 1610s | classic #31: chi2 1.53 nsim 72 534s
+[gaa-eval 00:47:46]   20/168 tasks, 1613s | classic #104: chi2 1.76 nsim 72 532s
+[gaa-eval 00:53:01]   21/168 tasks, 1927s | oracle #328: chi2 2.03 nsim 48 328s
+[gaa-eval 00:53:03]   22/168 tasks, 1930s | oracle #367: chi2 1.54 nsim 48 336s
+[gaa-eval 00:53:13]   23/168 tasks, 1939s | oracle #23: chi2 2.96 nsim 48 330s
+[gaa-eval 00:53:22]   24/168 tasks, 1948s | oracle #68: chi2 1.11 nsim 48 335s
+[gaa-eval 00:54:30]   25/168 tasks, 2016s | classic #332: chi2 1.28 nsim 192 1460s
+[gaa-eval 00:54:44]   26/168 tasks, 2031s | classic #286: chi2 1.56 nsim 72 469s
+[gaa-eval 00:55:02]   27/168 tasks, 2048s | classic #192: chi2 1.61 nsim 72 471s
+[gaa-eval 00:58:24]   28/168 tasks, 2251s | oracle #299: chi2 1.60 nsim 37 302s
+[gaa-eval 00:58:43]   29/168 tasks, 2270s | oracle #329: chi2 0.89 nsim 48 340s
+[gaa-eval 00:59:15]   30/168 tasks, 2302s | oracle #86: chi2 1.70 nsim 48 362s
+[gaa-eval 00:59:37]   31/168 tasks, 2323s | oracle #308: chi2 1.39 nsim 48 396s
+[gaa-eval 00:59:46]   32/168 tasks, 2333s | classic #90: chi2 1.20 nsim 132 917s
+[gaa-eval 01:00:32]   33/168 tasks, 2379s | oracle #124: chi2 0.88 nsim 48 362s
+[gaa-eval 01:01:30]   34/168 tasks, 2437s | oracle #379: chi2 1.21 nsim 48 406s
+[gaa-eval 01:01:37]   35/168 tasks, 2444s | oracle #338: chi2 1.17 nsim 48 395s
+[gaa-eval 01:06:51]   36/168 tasks, 2758s | oracle #293: chi2 1.31 nsim 48 507s
+[gaa-eval 01:09:11]   37/168 tasks, 2897s | oracle #332: chi2 1.36 nsim 48 628s
+[gaa-eval 01:09:16]   38/168 tasks, 2903s | oracle #301: chi2 0.99 nsim 48 601s
+[gaa-eval 01:10:04]   39/168 tasks, 2950s | oracle #54: chi2 1.07 nsim 48 627s
+[gaa-eval 01:11:44]   40/168 tasks, 3050s | oracle #140: chi2 1.06 nsim 48 717s
+[gaa-eval 01:12:54]   41/168 tasks, 3121s | oracle #344: chi2 1.19 nsim 48 742s
+[gaa-eval 01:14:47]   47/168 tasks, 3233s | oracle #93: chi2 1.13 nsim 48 796s
+[gaa-eval 01:15:08]   50/168 tasks, 3255s
+[gaa-eval 01:15:26]   51/168 tasks, 3273s | oracle #31: chi2 1.21 nsim 48 830s
+[gaa-eval 01:18:22]   75/168 tasks, 3449s
+[gaa-eval 01:20:59]   100/168 tasks, 3606s
+[gaa-eval 01:23:22]   119/168 tasks, 3749s | oracle #104: chi2 0.90 nsim 48 991s
+[gaa-eval 01:23:58]   125/168 tasks, 3785s
+[gaa-eval 01:24:43]   135/168 tasks, 3830s | oracle #90: chi2 1.43 nsim 48 928s
+[gaa-eval 01:24:45]   136/168 tasks, 3831s | oracle #89: chi2 0.98 nsim 48 934s
+[gaa-eval 01:25:13]   144/168 tasks, 3860s | oracle #286: chi2 1.29 nsim 48 909s
+[gaa-eval 01:25:29]   150/168 tasks, 3876s
+[gaa-eval 01:26:21]   168/168 tasks, 3928s | oracle #192: chi2 1.35 nsim 48 877s
+[gaa-eval 01:26:22] (b) classic subset KEY 3sigma: classic: Lg_gap1=5.00 Lg_gap3=3.73 Lg_top5=1.79 | ml: Lg_gap1=4.25 Lg_gap3=2.14 Lg_top5=0.99 | ml_refined: Lg_gap1=4.01 Lg_gap3=1.99 Lg_top5=0.93 | ml_params: Lg_gap1=4.94 Lg_gap3=3.79 Lg_top5=1.77 | classic_oracle: Lg_gap1=4.64 Lg_gap3=3.12 Lg_top5=0.71
+[gaa-eval 01:26:22] (c) closure chi2 median: ml 12.19, ml_refined 11.64, ml_params 97.14, classic 1.59, classic_oracle 1.21, truth 1.01
+[gaa-eval 01:26:26] (e) CRB 3sigma (no prior) KEY: Lg_gap_mean 1.05/1.0, Lg_top5 3.74/0.8, cd_mid 1.89/0.6, tisp_mean 0.59/0.6, t_sh2 0.09/0.3, t_gap2 0.07/0.4, W_sh2 0.18/1.0, t_spc 0.11/0.5, h_tr 0.24/1.0, cd_side 0.53/0.8, res_w 0.36/1.0
+[gaa-eval 01:26:26] (f) 6 cases -> examples.json (379 kB)
+[gaa-eval 01:26:26] (g) summary.json; total 66.4 min

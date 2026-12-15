@@ -1,0 +1,1585 @@
+{
+ "round": "GAA round 2",
+ "generated": "2026-12-16 02:38:06",
+ "mode": "light",
+ "counts": {
+  "PASS": 18,
+  "FAIL": 0,
+  "WARN": 3,
+  "NOT_CHECKED": 1
+ },
+ "items": [
+  {
+   "id": "G2D1",
+   "name": "전체 DB 형식: (4000,5,49), NaN 없음, R∈[0,1], N²+C²+S²≤1 (=1 무소편), 범위·제약, 메타데이터",
+   "status": "PASS",
+   "value": {
+    "shape": [
+     4000,
+     5,
+     49
+    ],
+    "finite": true,
+    "R_min": 1.6322748308539303e-07,
+    "R_max": 0.4473249912261963,
+    "ncs_max": 1.0000000953080352,
+    "ncs_dev": 9.819929047694131e-08,
+    "params_in_range": true,
+    "feasible": 1.0,
+    "harmonics": [
+     3,
+     2
+    ],
+    "symmetry": true,
+    "factorization": "nv",
+    "layering_matches": true,
+    "wavelengths_ok": true,
+    "channels": [
+     "Rxx_0",
+     "Ryy_0",
+     "N_65",
+     "C_65",
+     "S_65"
+    ],
+    "materials": [
+     "air",
+     "Si",
+     "SiO2",
+     "Si3N4",
+     "SiGe"
+    ],
+    "n_layers": [
+     43,
+     56
+    ]
+   },
+   "threshold": "ncs dev < 1e-6 (float32)",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2D2",
+   "name": "split 3200/400/400 재현, params 재현, 중복 없음·누수 없음(최근접 거리), voxel u8 재생성·대칭·n_layers",
+   "status": "PASS",
+   "value": {
+    "split_counts": [
+     3200,
+     400,
+     400
+    ],
+    "split_reproducible": true,
+    "params_regen_maxdiff": 0.0,
+    "unique_params": 4000,
+    "unique_spectra": 4000,
+    "nn_test_train_min": 0.4537719307054521,
+    "nn_test_train_median": 0.7147335402244146,
+    "nn_train_train_median": 0.7151945132391458,
+    "vox_dtype": "uint8",
+    "vox_shape": [
+     4000,
+     48,
+     32,
+     32,
+     5
+    ],
+    "vox_regen_maxdiff_60": 0,
+    "vox_asym_60": 0,
+    "n_layers_regen_dev_60": 0,
+    "u8_sum_range": [
+     254,
+     256
+    ]
+   },
+   "threshold": "0 diff; NN test-train ~ NN train-train",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2D3",
+   "name": "DB 스펙트럼 재계산 일치 (현재 코드 = DB 생성 코드, G-F1 수정 포함)",
+   "status": "PASS",
+   "value": {
+    "max_sigma": 1.621240267259219e-05,
+    "rows": [
+     0,
+     3999
+    ],
+    "heavy": {
+     "rows": [
+      0,
+      1234,
+      3999
+     ],
+     "max_sigma": [
+      1.66e-05,
+      1.7e-05,
+      1.72e-05
+     ],
+     "max_abs": 2.95e-08,
+     "setting": "gaa_spectra.simulate_params(params) vs db.npz spectra, 49 wl",
+     "status": "PASS"
+    }
+   },
+   "threshold": "< 1e-3 σ (float32)",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2O1",
+   "name": "G-F1 수정 확인: Round 1의 44 구조 조사 재현 (분율 ≥ 0, Im ε ≥ 0, 부피 보존) + 노이즈 voxel",
+   "status": "PASS",
+   "value": {
+    "n": 44,
+    "n_negative": 0,
+    "min_frac": 0.0,
+    "n_Im_eps_negative": 0,
+    "min_Im_eps": 0.0,
+    "max_volume_residual_nm": 1.3686569246829094e-06,
+    "noisy_min_frac": 0.0,
+    "round1": {
+     "n_negative": 44,
+     "min_frac": -0.0082,
+     "n_Im_negative": 35,
+     "min_Im": -0.353
+    }
+   },
+   "threshold": "0 negative, Im eps >= 0, vol res < 1e-5 nm",
+   "owner": "voxel",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2M1",
+   "name": "test 400 지표 독립 재계산 (predict(add_noise seed 2024) → extract_profile → logic_metrics, 자체 3σ·판정·집계) vs metrics_test.json·summary.json",
+   "status": "PASS",
+   "value": {
+    "ml": {
+     "max_rel_3sigma": 0.00039275881139597064,
+     "worst": "tisp_mean",
+     "max_rel_vs_fine": 0.0003927590312834912,
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 11,
+      "_pass_L0_A1": "5/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 11,
+      "_pass_L1_A1": "5/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true,
+     "ok_rate": 1.0,
+     "ok_rate_json": 1.0,
+     "summary_key_dev": 0.0,
+     "summary_counts_equal": true
+    },
+    "ml_refined": {
+     "max_rel_3sigma": 0.000375756787452545,
+     "worst": "res_w",
+     "max_rel_vs_fine": 0.0003757566806466785,
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 11,
+      "_pass_L0_A1": "5/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 11,
+      "_pass_L1_A1": "5/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true,
+     "ok_rate": 1.0,
+     "ok_rate_json": 1.0,
+     "summary_key_dev": 0.0,
+     "summary_counts_equal": true
+    },
+    "ml_params": {
+     "max_rel_3sigma": 0.00037014045287144307,
+     "worst": "cd_mid",
+     "max_rel_vs_fine": 0.0002983872625020155,
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 0,
+      "_pass_L0_A1": "0/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 0,
+      "_pass_L1_A1": "0/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true,
+     "ok_rate": 1.0,
+     "ok_rate_json": 1.0,
+     "summary_key_dev": 0.0,
+     "summary_counts_equal": true
+    }
+   },
+   "threshold": "rel < 2e-3 (4 유효숫자), 판정·집계 동일",
+   "owner": "ml/metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2M2",
+   "name": "예측 voxel 물리 가능성 (400×2): 분율 합=1·[0,1]·대칭, 떠 있는 고체 0, 갇힌 air 0, 격자 바닥 air, 시트 3개(독립 컬럼 계수), optical_layers ≥ 0·Im ε ≥ 0",
+   "status": "PASS",
+   "value": {
+    "ml": {
+     "sum_dev": 1.7788627104664556e-07,
+     "fmin": 9.999995970177977e-11,
+     "fmax": 1.0,
+     "asym": 0.0,
+     "floating": 0,
+     "enclosed_air": 0,
+     "air_bottom": 0.00013696416863240302,
+     "air_below_true_sti": 16,
+     "sheets3": 400,
+     "ol_min": 8.811336163507577e-21,
+     "ol_min_Im": 1.0253876714263001e-16,
+     "sheets3_rate": 1.0
+    },
+    "ml_refined": {
+     "sum_dev": 1.7549123754179163e-07,
+     "fmin": 9.999995970177977e-11,
+     "fmax": 1.0,
+     "asym": 0.0,
+     "floating": 0,
+     "enclosed_air": 0,
+     "air_bottom": 0.00021535389532800764,
+     "air_below_true_sti": 15,
+     "sheets3": 400,
+     "ol_min": 1.1498592324424138e-20,
+     "ol_min_Im": 9.83847109559816e-17,
+     "sheets3_rate": 1.0
+    }
+   },
+   "threshold": "0 / 0 / < 1e-2 / 100 %",
+   "owner": "ml",
+   "note": "air_below_true_sti = 정답 STI 상면 아래에 예측 air>0.5 (STI 높이 회귀 오차, 위쪽 air와 연결 — 불가능 구조 아님)",
+   "mode": "light"
+  },
+  {
+   "id": "G2M3",
+   "name": "예측 voxel RCWA 폐루프 χ² 재계산 (row 367, 독립 χ² = r'C⁻¹r/N) vs closure.json·summary.json",
+   "status": "PASS",
+   "value": {
+    "ml": {
+     "recomputed": 103.76849757446895,
+     "json": 103.8
+    },
+    "truth": {
+     "recomputed": 0.946481567321336
+    },
+    "median_consistency": 0.00010294420424135387,
+    "summary_equal": true,
+    "heavy": {
+     "setting": "model.predict(S_meas, refine=False/True) float frac -> simulate_spectrum; chi2 = r'C^-1 r / 245, C = spectra.noise_cov(meas); S_meas = add_noise(test spectra, default_rng(2024))",
+     "ml_367": [
+      103.768,
+      103.8
+     ],
+     "ml_328": [
+      27.104,
+      27.1
+     ],
+     "ml_23": [
+      79.807,
+      79.81
+     ],
+     "ml_refined_367": [
+      6.481,
+      6.481
+     ],
+     "ml_params_367": [
+      8.146,
+      8.146
+     ],
+     "classic_23_from_4digit_params": [
+      2.913,
+      2.948
+     ],
+     "truth_23": 1.0115,
+     "note": "[recomputed, closure.json]; classic from the 4-significant-digit params in classic_vs_ml.json",
+     "status": "PASS"
+    }
+   },
+   "threshold": "rel < 2e-3",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2E1",
+   "name": "결과 JSON 교차 일관성: summary ↔ classic_vs_ml·sensitivity·refine (key 표, 통과 집계, CRB 블록, 행, A 출발점)",
+   "status": "PASS",
+   "value": {
+    "issues": []
+   },
+   "threshold": "동일",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2E2",
+   "name": "refine.json per_sample params(4 유효숫자) → voxelize → 지표 독립 재계산: key 3σ·L0/L1 판정·집계",
+   "status": "PASS",
+   "value": {
+    "classic_to_15": {
+     "max_rel_3sigma": 0.006381260096182009,
+     "worst": "h_tr",
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 11,
+      "_pass_L0_A1": "5/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 11,
+      "_pass_L1_A1": "5/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true
+    },
+    "classic11": {
+     "max_rel_3sigma": 0.0002868602020255818,
+     "worst": "tisp_mean",
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 6,
+      "_pass_L0_A1": "3/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 6,
+      "_pass_L1_A1": "3/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true
+    },
+    "ml_to_15": {
+     "max_rel_3sigma": 0.018547839288763485,
+     "worst": "t_gap1",
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 16,
+      "_pass_L0_A1": "7/7",
+      "_pass_L0_A2": "3/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 16,
+      "_pass_L1_A1": "7/7",
+      "_pass_L1_A2": "3/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true
+    },
+    "ml_start": {
+     "max_rel_3sigma": 0.004617688186342344,
+     "worst": "t_gap1",
+     "pass_mismatch": [],
+     "counts": {
+      "_n_pass_L0": 11,
+      "_pass_L0_A1": "5/7",
+      "_pass_L0_A2": "0/4",
+      "_pass_L0_B": "0/10",
+      "_n_pass_L1": 11,
+      "_pass_L1_A1": "5/7",
+      "_pass_L1_A2": "0/4",
+      "_pass_L1_B": "0/10"
+     },
+     "counts_equal": true
+    }
+   },
+   "threshold": "rel < 3 % (파라미터 반올림), 판정·집계 동일",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2E3",
+   "name": "A/B 짝 bootstrap 재계산 (점추정·CI·유의 목록) + SPEC G7 수치 = JSON",
+   "status": "PASS",
+   "value": {
+    "point_estimate_max_rel_dev": 0.00015383650111368152,
+    "sig_json": [
+     "Lg_top5",
+     "cd_mid",
+     "tisp_mean",
+     "W_sh2",
+     "cd_side",
+     "Lg_gap3",
+     "Lg_spread",
+     "swa",
+     "foot5"
+    ],
+    "sig_own_majority_of_40_runs": [
+     "Lg_top5",
+     "cd_mid",
+     "tisp_mean",
+     "W_sh2",
+     "cd_side",
+     "Lg_gap3",
+     "Lg_spread",
+     "swa",
+     "foot5"
+    ],
+    "spec_sig": [
+     "Lg_top5",
+     "cd_mid",
+     "tisp_mean",
+     "W_sh2",
+     "cd_side",
+     "Lg_gap3",
+     "Lg_spread",
+     "swa",
+     "foot5"
+    ],
+    "borderline": {
+     "Lg_gap2": {
+      "diff": -0.7271026035837758,
+      "ci_upper_json": 0.03927,
+      "ci_upper_median": 0.006230276150668389,
+      "frac_runs_significant": 0.325
+     },
+     "Lg_gap3": {
+      "diff": -0.7921986464902928,
+      "ci_upper_json": -0.02128,
+      "ci_upper_median": -0.01429615576868812,
+      "frac_runs_significant": 0.85
+     }
+    },
+    "g7": {
+     "chi2_A": 1.019,
+     "chi2_B": 0.9672,
+     "chi2_truth": 1.01,
+     "start_classic": 1.611,
+     "start_ml": 11.59,
+     "pass_classic11": 6,
+     "pass_A": 11,
+     "pass_B": 16,
+     "B_groups": [
+      "7/7",
+      "3/4",
+      "0/10"
+     ],
+     "all_B_0of10": true,
+     "Lg_gap_mean": [
+      -0.5963,
+      -1.367,
+      0.06748
+     ],
+     "ab_B": 4000,
+     "ab_ref": "classic_to_15",
+     "n_rows": 24
+    },
+    "spec_numbers_match": true,
+    "ab_vs_refine_3sigma_max_rel": 0.01872659176029964,
+    "seed_robustness": {
+     "setting": "B-A paired bootstrap, B=4000, 200 seeds, metrics recomputed from refine.json per_sample params",
+     "frac_seeds_CI_upper_below_0": {
+      "Lg_gap2": 0.35,
+      "Lg_gap3": 0.84,
+      "Lg_gap_mean": 0.0,
+      "tisp_mean": 1.0,
+      "t_sh2": 0.0,
+      "tisp_gap2": 0.0
+     },
+     "CI_upper_median": {
+      "Lg_gap2": 0.0064,
+      "Lg_gap3": -0.0144,
+      "Lg_gap_mean": 0.059
+     },
+     "status": "WARN"
+    }
+   },
+   "threshold": "점추정 rel < 2e-3, G7 수치 일치",
+   "owner": "metrology/manager",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2E3w",
+   "name": "G7 유의/비유의 분류의 경계 지표 (CI 상한이 bootstrap MC 오차 안에서 0)",
+   "status": "WARN",
+   "value": {
+    "borderline": {
+     "Lg_gap2": {
+      "diff": -0.7271026035837758,
+      "ci_upper_json": 0.03927,
+      "ci_upper_median": 0.006230276150668389,
+      "frac_runs_significant": 0.325
+     },
+     "Lg_gap3": {
+      "diff": -0.7921986464902928,
+      "ci_upper_json": -0.02128,
+      "ci_upper_median": -0.01429615576868812,
+      "frac_runs_significant": 0.85
+     }
+    },
+    "frac_seeds_significant_200": {
+     "Lg_gap2": 0.35,
+     "Lg_gap3": 0.84,
+     "Lg_gap_mean": 0.0,
+     "tisp_mean": 1.0,
+     "t_sh2": 0.0,
+     "tisp_gap2": 0.0
+    }
+   },
+   "threshold": "유의 판정이 bootstrap 시드에 안정 (5–95 % 밖)",
+   "owner": "metrology/manager",
+   "note": "Lg_gap2(SPEC: n.s.)는 200 시드 중 35 %에서 유의, Lg_gap3(SPEC: 유의)는 84 % — '경계'로 표기 권장",
+   "mode": "light"
+  },
+  {
+   "id": "G2E3p",
+   "name": "refine_compare_AB.json 출처·정밀도: 생성 스크립트 없음, 4 유효숫자 per_sample params에서 재계산 → refine.json·summary.json 3σ와 최대 1.9% 차; gaa_04의 A 출발점도 반올림 params (χ²_init 중앙 1.611 vs 고전 1.586)",
+   "status": "WARN",
+   "value": {
+    "ab_vs_refine_3sigma_max_rel": 0.01872659176029964
+   },
+   "threshold": "같은 값",
+   "owner": "metrology",
+   "note": "AB 생성 코드를 scripts/gaa_04_refine.py(또는 별도 스크립트)에 넣고 full-precision params(npz)로 계산 권장",
+   "mode": "light"
+  },
+  {
+   "id": "G2E5",
+   "name": "refine 최종 χ² RCWA 재계산 (4 유효숫자 params) vs refine.json",
+   "status": "PASS",
+   "value": {
+    "classic_23": {
+     "recomputed": 1.0481119158263017,
+     "json": 1.04
+    },
+    "truth_23": {
+     "recomputed": 1.0115029252969363,
+     "json": 1.012
+    },
+    "heavy": {
+     "setting": "refine.json per_sample params (4 significant digits) -> simulate_params -> chi2 vs S_meas",
+     "classic_23": [
+      1.048,
+      1.04
+     ],
+     "classic_367": [
+      1.134,
+      1.131
+     ],
+     "ml_23": [
+      1.061,
+      1.057
+     ],
+     "ml_367": [
+      0.889,
+      0.885
+     ],
+     "truth_23": [
+      1.0115,
+      1.012
+     ],
+     "truth_367": [
+      0.9465,
+      0.9465
+     ],
+     "max_rel": 0.008,
+     "status": "PASS"
+    }
+   },
+   "threshold": "rel < 2 % (반올림), truth < 1e-3",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2C1",
+   "name": "summary.json CRB 블록 독립 재계산 (15 no prior / range prior / 고전 11 / 고전 모델오차, KEY 11지표)",
+   "status": "PASS",
+   "value": {
+    "worst_rel": {
+     "full15_no_prior": [
+      "h_tr",
+      0.0074840202051382745
+     ],
+     "full15_range_prior": [
+      "Lg_top5",
+      0.0010662371361193819
+     ],
+     "classic11": [
+      "t_sh2",
+      0.00028240548541045446
+     ],
+     "classic11_model_error": [
+      "t_sh2",
+      0.000979014300297774
+     ]
+    },
+    "pass_mismatch": [],
+    "J_source": "sensitivity.json",
+    "heavy": {
+     "setting": "own J at NOMINAL: central FD with DEFAULT_STEPS (res_w one-sided at 0), (3,2)+sym 49 wl, 31 solves; own metric Jacobian (logic_metrics(extract_profile(voxelize))); F = J' noise_cov^-1 J",
+     "worst_rel": {
+      "full15_no_prior": 0.0004,
+      "full15_range_prior": 0.0003,
+      "classic11": 0.0002,
+      "classic11_model_error": 0.0002,
+      "classic11_bias_rms": 0.0003
+     },
+     "pass_flag_mismatch": 0,
+     "J_vs_sensitivity_json_rel_max": 0.00049,
+     "status": "PASS"
+    }
+   },
+   "threshold": "rel < 0.02",
+   "owner": "metrology",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2C2",
+   "name": "crb_configs: 정보 추가 단조성(구성 포함관계·σφ 1<3<10 mrad), prior ≤ no prior, SPEC G8 표, NOMINAL base = summary CRB",
+   "status": "PASS",
+   "value": {
+    "n_structures": 4,
+    "monotonic_violations": 0,
+    "max_rel_increase": 0.0,
+    "prior_gt_noprior": 0,
+    "g8_table": {
+     "base": [
+      1,
+      6
+     ],
+     "a_phi90": [
+      2,
+      8
+     ],
+     "b_phase_1mrad": [
+      4,
+      9
+     ],
+     "c_phi90+phase_1mrad": [
+      7,
+      10
+     ],
+     "b_phase_3mrad": [
+      2,
+      7
+     ],
+     "c_phi90+phase_3mrad": [
+      5,
+      9
+     ],
+     "b_phase_10mrad": [
+      2,
+      7
+     ],
+     "c_phi90+phase_10mrad": [
+      2,
+      8
+     ]
+    },
+    "g8_rep": {
+     "base": [
+      1.13,
+      3.52,
+      5.04,
+      1.78
+     ],
+     "a_phi90": [
+      0.56,
+      2.66,
+      1.89,
+      0.86
+     ],
+     "b_phase_1mrad": [
+      0.42,
+      1.49,
+      2.24,
+      0.81
+     ],
+     "c_phi90+phase_1mrad": [
+      0.29,
+      1.19,
+      1.47,
+      0.56
+     ],
+     "b_phase_3mrad": [
+      0.63,
+      2.1,
+      2.97,
+      1.11
+     ],
+     "c_phi90+phase_3mrad": [
+      0.39,
+      1.66,
+      1.69,
+      0.74
+     ],
+     "b_phase_10mrad": [
+      0.91,
+      3.02,
+      4.29,
+      1.5
+     ],
+     "c_phi90+phase_10mrad": [
+      0.52,
+      2.37,
+      1.81,
+      0.85
+     ]
+    },
+    "c1_outside": [
+     "Lg_gap2",
+     "swa",
+     "foot5",
+     "Lg_top5",
+     "Lg_spread"
+    ],
+    "c1_worst_structure_pass": 3,
+    "spec_g8_match": true,
+    "nominal_base_vs_summary_rel": 0.0
+   },
+   "threshold": "위반 0, G8 수치 일치",
+   "owner": "metrology/manager",
+   "note": "",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GV5w",
+   "name": "Round 1 WARN GV5w 처리 확인",
+   "status": "PASS",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "logic",
+   "note": "logic_expert.md 4절 정정(중점 규칙 0.083 nm 명시)",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GD5",
+   "name": "Round 1 WARN GD5 처리 확인",
+   "status": "PASS",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "metrology",
+   "note": "계측 보고서 4절이 현재 smoke·본 DB(seed 0, layering 문자열) 기술",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GD4",
+   "name": "Round 1 WARN GD4 처리 확인",
+   "status": "PASS",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "metrology/ml",
+   "note": "폐루프·정답 스펙트럼은 float voxelize 경로(closure.json closure_path에도 명시) — 바닥은 수용(문서화)",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GM4",
+   "name": "Round 1 WARN GM4 처리 확인",
+   "status": "PASS",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "optics",
+   "note": "광학 보고서 7절 영향 평가: 단조 보정 시 최악 0.17σ, 지표 편향 ≤ L0의 2 % → 수용",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GV7i",
+   "name": "Round 1 WARN GV7i 처리 확인",
+   "status": "PASS",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "logic",
+   "note": "정보성(한계의 ~3 %), 수용",
+   "mode": "light"
+  },
+  {
+   "id": "G2W-GML5",
+   "name": "Round 1 WARN GML5 처리 확인",
+   "status": "WARN",
+   "value": null,
+   "threshold": "보고서 반영",
+   "owner": "ml",
+   "note": "라벨·8.4 대조표·9절 표기 규칙 반영; 잔여: 2절 표 '평가는 항상 … vs true_metrics(params)' (SPEC G1과 반대, 무라벨)",
+   "mode": "light"
+  },
+  {
+   "id": "G2X-dash",
+   "name": "결과 JSON ↔ 대시보드 GAA 수치 일치",
+   "status": "NOT_CHECKED",
+   "value": null,
+   "threshold": "-",
+   "owner": "dashboard",
+   "note": "dashboard/에 GAA 내용 없음(검색 0건) — 대시보드 반영 후 Round 3",
+   "mode": "light"
+  }
+ ],
+ "round1_regression": {
+  "counts": {
+   "PASS": 33,
+   "FAIL": 0,
+   "WARN": 4
+  },
+  "items": [
+   {
+    "id": "GV1",
+    "name": "voxel 분율 합=1, 0<=f<=1, x·y 거울대칭 (21 구조)",
+    "status": "PASS",
+    "value": {
+     "sum_dev": 4.470348358154297e-08,
+     "min": 0.0,
+     "max": 1.0,
+     "asym": 0.0
+    },
+    "threshold": "sum dev<1e-6 (float32), asym=0",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV2",
+    "name": "물질별 부피: SiGe 해석식, voxel별 미세 샘플 수렴, MC 총부피",
+    "status": "PASS",
+    "value": {
+     "sige_exact": 2026.2147391491874,
+     "sige_voxel": 2026.2147370004095,
+     "fine_err_8x8x20": 0.03792890310287478,
+     "fine_err_32x32x80": 0.00540924072265625,
+     "mc_z": 1.1606397967629154
+    },
+    "threshold": "rel<1e-6; fine err ~1/n; |z|<4.5",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV3",
+    "name": "물리 제약: 내부 스페이서>=2.5, Lg>=9, S/D>=12, 범위, 불가능 입력 거부",
+    "status": "PASS",
+    "value": {
+     "t_isp_min": 2.5217222241038417,
+     "Lg_min": 9.011317592913148,
+     "sd_x_min": 12.1643156741643,
+     "res_margin_ok": true,
+     "in_range": true,
+     "res0_frac": 0.494,
+     "accepted_impossible": []
+    },
+    "threshold": "t_isp>=2.5, Lg>=9, sd_x>=12, 4 impossible inputs rejected",
+    "owner": "logic",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV4",
+    "name": "떠 있는 물질 없음(6-연결), STI 아래·격자 바닥 air 없음, 시트 위치·두께(중심축)",
+    "status": "PASS",
+    "value": {
+     "floating_components": 0,
+     "air_below_sti": 0.0,
+     "air_bottom_slice": 0.0,
+     "sheet_thickness_dev_nm": 1.073535784712476e-07
+    },
+    "threshold": "0, 0, 0, <1e-5 nm",
+    "owner": "voxel/logic",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV5",
+    "name": "extract_profile(voxelize) vs reference_profile (nsub 20000)",
+    "status": "PASS",
+    "value": {
+     "fine": {
+      "a_u": 2.191530847805989e-05,
+      "lg_c": 0.00041441108250062086,
+      "isp_c": 0.00014562131236850462,
+      "w_c": 0.0006504017890733849,
+      "res_c": 0.0001778658824269641,
+      "lt_e": 0.000296547760653354,
+      "sp_e": 0.00010363334692620185,
+      "si_c": 2.2853649471576976e-05
+     },
+     "nsub200": {
+      "a_u": 0.002282741645594999,
+      "lg_c": 0.042444939235363854,
+      "isp_c": 0.016858604553293688,
+      "w_c": 0.07156360850248333,
+      "res_c": 0.016507554024297377,
+      "lt_e": 0.043670609980171915,
+      "sp_e": 0.012603415935625084,
+      "si_c": 0.0024542808166998498
+     }
+    },
+    "threshold": "max < 0.002 nm (reference midpoint error ~1/nsub)",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV5w",
+    "name": "reference_profile 기본 nsub=200 중점 오차 — logic_expert.md 4절 정정 확인 (round 2)",
+    "status": "PASS",
+    "value": {
+     "max_nsub200": 0.07156360850248333,
+     "key": "w_c",
+     "doc_corrected": true
+    },
+    "threshold": "doc states the nsub error",
+    "owner": "logic",
+    "note": "round 2: 문서 정정으로 해소",
+    "mode": "light"
+   },
+   {
+    "id": "GV6",
+    "name": "logic_metrics(extract_profile(voxel)) vs true_metrics (61 구조)",
+    "status": "PASS",
+    "value": {
+     "ok_rate": 1.0,
+     "worst_ratio_to_limit": 0.08968268138868456,
+     "worst_metric": "foot5",
+     "top": {
+      "foot5": 0.08968268138868456,
+      "Lg_top5": 0.0719222121679497,
+      "dLg_gap3": 0.057537770615034844,
+      "dLg_gap1": 0.05753776556080581,
+      "dLg_gap2": 0.05753776137535738
+     }
+    },
+    "threshold": "ok 100 %, |d| < 15 % of 3σ limit",
+    "owner": "voxel/logic",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV7",
+    "name": "지표 정의 타당성: Lg_gap=내부 스페이서 사이 캐비티 x 길이(선 스캔), tisp, Lg_top5, t_sh",
+    "status": "PASS",
+    "value": {
+     "Lg": 0.0010000000000012221,
+     "tisp": 0.0009243793435471659,
+     "Lg_param": 7.105427357601002e-15,
+     "top5": 0.002002876361164141,
+     "t_sh": 0.010833876262932307,
+     "t_sh_param": 0.010709483248865226,
+     "t_gap_param": 0.00786600856619124,
+     "topology_violations": 0
+    },
+    "threshold": "scan resolution (0.001 nm), t_sh < 0.02",
+    "owner": "logic",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GV7i",
+    "name": "true_metrics t_sh/t_gap 미세격자(0.05 nm, nsub 4) 양자화",
+    "status": "WARN",
+    "value": {
+     "t_sh": 0.010709483248865226,
+     "t_gap": 0.00786600856619124
+    },
+    "threshold": "정답 기준 오차 << 한계(0.3/0.4)",
+    "owner": "logic",
+    "note": "한계의 ~4 % — 정보성",
+    "mode": "light"
+   },
+   {
+    "id": "GV8",
+    "name": "material_at ≡ slice_rects (4 사분면 무작위 점), 분할 면적=PX·PY/4",
+    "status": "PASS",
+    "value": {
+     "mismatches": 0,
+     "area_dev": 1.1368683772161603e-13
+    },
+    "threshold": "0",
+    "owner": "logic",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GM1",
+    "name": "SiGe30 n,k 대표값(633 nm, Si<SiGe<Ge), Ge 분율 단조, k>=0",
+    "status": "PASS",
+    "value": {
+     "Si": "(3.8735+0.0161j)",
+     "SiGe30": "(4.0994+0.0387j)",
+     "n_trend_15_25_30_35": [
+      3.9742452002646282,
+      4.058118027531247,
+      4.099416451391225,
+      4.144401209601346
+     ],
+     "k_min_all": 0.0
+    },
+    "threshold": "n in [4.0,4.25], k in [0.02,0.07], monotone in x",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GM2",
+    "name": "SiGe E1 임계점 저에너지 이동(ε1 최대), E2 불변, 3.0 eV 흡수 증가",
+    "status": "PASS",
+    "value": {
+     "eps1max_Si": 3.306245146666667,
+     "eps1max_SiGe15": 3.1913563191763195,
+     "eps1max_SiGe30": 2.959049952267303,
+     "E1_shift_eV": 0.34719519439936386,
+     "E2_Si": 4.238775829059829,
+     "E2_SiGe": 4.238775829059829,
+     "eps2_3p0eV_Si": 2.1921175887889834,
+     "eps2_3p0eV_SiGe": 16.259837108296498
+    },
+    "threshold": "shift 0.2-0.55 eV, |ΔE2|<0.08",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GM4",
+    "name": "SiGe k(λ) 500–850 nm 단조 감소 (간접 갭 흡수단 아래)",
+    "status": "WARN",
+    "value": {
+     "Si": {
+      "n_rises": 0,
+      "max_bump": 0.0
+     },
+     "SiGe": {
+      "n_rises": 679,
+      "max_bump": 0.002203894614264389
+     }
+    },
+    "threshold": "k decreasing with λ (as Si)",
+    "owner": "optics",
+    "note": "Jellison 표 k 양자화(3자리)로 630–840 nm에 ±0.002 요철; 잔류 SiGe 부피 작아 영향 미미",
+    "mode": "light"
+   },
+   {
+    "id": "GM3",
+    "name": "기존 4물질 불변(문헌 앵커 + 이름·순서)",
+    "status": "PASS",
+    "value": {
+     "Si633": "(3.8735+0.0161j)",
+     "SiO2_633": 1.4570121246412515,
+     "Si3N4_633": 2.01047284848256
+    },
+    "threshold": "Si 3.88+0.018i, SiO2 1.457, SiN 2.01",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GM3b",
+    "name": "컨택 홀 DB 행 재현 (물질·rcwa 기본 경로 불변)",
+    "status": "PASS",
+    "value": {
+     "max_sigma": 1.7312021819263393e-05
+    },
+    "threshold": "< 1e-3 σ (float32 저장)",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GR1",
+    "name": "균일층(SiGe 포함) RCWA = TMM (복소 r, 0°/65°/40°φ30°, 두 엔진, 대칭 on/off)",
+    "status": "PASS",
+    "value": {
+     "max_abs_dr": 6.658807862121803e-16
+    },
+    "threshold": "< 1e-12",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GR2",
+    "name": "symmetry=True = 대칭 끔 (NOMINAL, (3,2), 0°/65°/65°φ30°), 비대칭 맵 자동 전체풀이",
+    "status": "PASS",
+    "value": {
+     "sym_vs_full": 3.3588833880056666e-15,
+     "asym_fallback": 2.4431213812753797e-15
+    },
+    "threshold": "<= 2e-13 (SPEC 2e-14 수준)",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GR3",
+    "name": "무손실 GAA 구조 에너지 보존 ΣR+ΣT=1, 흡수 시 수동성",
+    "status": "PASS",
+    "value": {
+     "max_abs_RT_minus_1": 5.551115123125783e-15,
+     "absorbing_R_plus_T": [
+      0.28285140275535225,
+      0.99765779034456
+     ]
+    },
+    "threshold": "< 1e-10",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GR4",
+    "name": "측면 평행이동 불변(반 셀 x, (5,3) voxel), 0차 Jones",
+    "status": "PASS",
+    "value": {
+     "half_cell_x": 0.0,
+     "x5_y3": 3.236828524569468e-15
+    },
+    "threshold": "< 1e-12",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GR5",
+    "name": "φ=0 교차편광≈0 (거울대칭), x↔y 전치 + φ=90° ≡ φ=0",
+    "status": "PASS",
+    "value": {
+     "crosspol": 7.935023799443658e-17,
+     "transpose_phi90": 1.787596980229968e-15
+    },
+    "threshold": "< 1e-13 / < 1e-12",
+    "owner": "optics",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GO1",
+    "name": "optical_layers 물질 부피 보존(voxel 컬럼별), 하위층 합=1, 총두께 120 nm",
+    "status": "PASS",
+    "value": {
+     "volume_residual_nm": 1.3495303790023172e-06,
+     "sum_dev": 2.220446049250313e-16,
+     "thick_dev": 2.842170943040401e-14
+    },
+    "threshold": "< 1e-5 nm",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GO2",
+    "name": "optical_layers 분율 >= 0, 혼합 ε 수동성(Im ε >= 0)",
+    "status": "PASS",
+    "value": {
+     "n_struct": 10,
+     "n_negative": 0,
+     "min_frac": 0.0,
+     "n_active_medium": 0,
+     "min_Im_eps": 0.0
+    },
+    "threshold": "min frac >= -1e-6, Im eps >= 0",
+    "owner": "voxel",
+    "note": "원인: IPF_ITERS=100 미수렴 → 덧셈 부피 보정이 음수 생성 (1000회 -3e-5, 10000회 0). 스펙트럼 영향 <= 0.1σ",
+    "mode": "light"
+   },
+   {
+    "id": "GO3",
+    "name": "optical_layers vs exact_layers |ΔS|/σ (harmonics (1, 1))",
+    "status": "PASS",
+    "value": {
+     "max_sigma": [
+      0.06573062495999504,
+      0.019877770999500673
+     ],
+     "median_sigma": [
+      0.004361646988725116,
+      0.0024531181382329414
+     ]
+    },
+    "threshold": "worst <= 1σ, median << 1σ (SPEC G4)",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GO4",
+    "name": "연속성: t_gap 9.39–9.51, 0.02 nm 스텝 ||ΔS/σ|| 최대/중앙",
+    "status": "PASS",
+    "value": {
+     "ratio": 1.0117371434112463,
+     "n_layers": [
+      49,
+      50
+     ]
+    },
+    "threshold": "<= 1.5 (v1.3 F1 기준)",
+    "owner": "voxel",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GD1",
+    "name": "db_smoke 형식: NaN 없음, R∈[0,1], N²+C²+S²=1(무소편), 범위·제약, 메타데이터",
+    "status": "PASS",
+    "value": {
+     "shape": [
+      16,
+      5,
+      49
+     ],
+     "finite": true,
+     "R_min": 0.0003168412367813289,
+     "R_max": 0.40063008666038513,
+     "ncs_dev": 9.575736115152722e-08,
+     "params_in_range": true,
+     "feasible": true,
+     "harmonics": [
+      3,
+      2
+     ],
+     "symmetry": true,
+     "layering_matches": true,
+     "channels": [
+      "Rxx_0",
+      "Ryy_0",
+      "N_65",
+      "C_65",
+      "S_65"
+     ],
+     "materials": [
+      "air",
+      "Si",
+      "SiO2",
+      "Si3N4",
+      "SiGe"
+     ]
+    },
+    "threshold": "ncs dev < 1e-6 (float32)",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GD2",
+    "name": "voxel 재생성 일치(u8), split·params 재현, 중복 행 없음(누수 없음)",
+    "status": "PASS",
+    "value": {
+     "voxel_u8_maxdiff": 0,
+     "split_reproducible": true,
+     "params_maxdiff": 0.0,
+     "unique_rows": true,
+     "split_counts": [
+      13,
+      2,
+      1
+     ]
+    },
+    "threshold": "0 / True",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GD3",
+    "name": "db_smoke 스펙트럼 재계산 일치 (실사용 경로)",
+    "status": "PASS",
+    "value": {
+     "max_sigma": 1.2606786466975289e-05
+    },
+    "threshold": "< 1e-3 σ (float32)",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GP1",
+    "name": "CRB 독립 재계산 (자체 중앙차분 J + noise_cov 직접 풀이, harmonics (1, 1))",
+    "status": "PASS",
+    "value": {
+     "crb3_independent": [
+      0.006616997377665533,
+      0.01392951277596241,
+      0.07537403319767627
+     ],
+     "crb3_module": [
+      0.006616997377665537,
+      0.01392951277596241,
+      0.07537403319767635
+     ],
+     "metric_crb3": [
+      0.006616997377665533,
+      0.1642491404462657
+     ],
+     "rel": 1.1047136966720495e-15
+    },
+    "threshold": "rel < 1e-8",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GP2",
+    "name": "LM 무노이즈 자기 데이터 복원 ((1,1), 3 부동)",
+    "status": "PASS",
+    "value": {
+     "chi2_init": 26.334804845707247,
+     "chi2": 3.563886418627552e-13,
+     "max_rel_err": 8.32143124777455e-09,
+     "nsim": 32
+    },
+    "threshold": "rel err < 1e-4",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GP3",
+    "name": "voxel→15 파라미터 투영 정확 복원, init_from_profile",
+    "status": "PASS",
+    "value": {
+     "project_max_rel": 1.5530153311497468e-08,
+     "init_max_rel_excl_trench": 8.801330331209556e-09
+    },
+    "threshold": "< 1e-5 / < 2 %",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GML1",
+    "name": "torch profile 손실(면적형) = 공식 extract_profile, 빠른 사분면 지표 = 공식",
+    "status": "PASS",
+    "value": {
+     "profile_max_nm": 7.179628624953693e-07,
+     "metric_max": 4.148849654939113e-07
+    },
+    "threshold": "< 1e-5 nm",
+    "owner": "ml",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GML2",
+    "name": "ML 출력 구조: 분율 합=1, [0,1], x·y 대칭 보장 (band/raster/dense, 미학습 모델)",
+    "status": "PASS",
+    "value": {
+     "band": {
+      "sum_dev": 1.1920928955078125e-07,
+      "min": 0.19447605311870575,
+      "max": 0.20415237545967102,
+      "asym": 0.0
+     },
+     "raster": {
+      "sum_dev": 1.1920928955078125e-07,
+      "min": 0.19692519307136536,
+      "max": 0.20370449125766754,
+      "asym": 0.0
+     },
+     "dense": {
+      "sum_dev": 1.1920928955078125e-07,
+      "min": 0.1877521574497223,
+      "max": 0.21126186847686768,
+      "asym": 0.0
+     }
+    },
+    "threshold": "sum dev < 1e-5, asym = 0",
+    "owner": "ml",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GML3",
+    "name": "데이터 누수 위험(코드 검토): 정규화·잠재 백색화=train, 보정·SiGe 임계=val, test=최종 평가만",
+    "status": "PASS",
+    "value": {
+     "norm_train_only": true,
+     "latent_whitening_train_only": true,
+     "calibration_on_val": true,
+     "test_only_in_final": true,
+     "sige_threshold_on_val": true
+    },
+    "threshold": "all True",
+    "owner": "ml",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GML4",
+    "name": "SiGe→air 정리가 게이트 캐비티(lg_c) 불변, res만 변경",
+    "status": "PASS",
+    "value": {
+     "max_dlg": 0.0
+    },
+    "threshold": "< 1e-5",
+    "owner": "ml",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GD4",
+    "name": "uint8 voxel 저장 바닥: 지표 오차/한계 (스펙트럼 바닥 0.62σ max, χ² 0.02 — HEAVY)",
+    "status": "WARN",
+    "value": {
+     "worst_metric": "swa",
+     "worst_ratio": 0.03692842185535028,
+     "spectral_floor": {
+      "setting": "(3,2), smoke row 0: optical_layers(voxels_smoke u8/255) vs DB spectrum",
+      "max_sigma": 0.623,
+      "median_sigma": 0.071,
+      "chi2": 0.02,
+      "n_layers_u8": 43,
+      "n_layers_float": 49,
+      "status": "WARN"
+     }
+    },
+    "threshold": "metric floor < 5 % of limit; spectral max < 1σ",
+    "owner": "metrology/ml",
+    "note": "u8 정답 voxel 로 폐루프 χ²를 계산하면 0.02 바닥, 점별 0.6σ; 정답은 voxelize(p) float 사용 권장 (03은 이미 사용)",
+    "mode": "light"
+   },
+   {
+    "id": "GD5",
+    "name": "계측 보고서 4절 smoke DB 기술 = 실제 파일 (seed, layering)",
+    "status": "PASS",
+    "value": {
+     "file_seed": 0,
+     "file_layering": "gaa_voxel.optical_layers/TAU_EPS=0.0001,T_DROP=1e-07+sym",
+     "report_mentions_seed": true,
+     "report_mentions_layering": true
+    },
+    "threshold": "일치",
+    "owner": "metrology",
+    "note": "",
+    "mode": "light"
+   },
+   {
+    "id": "GML5",
+    "name": "ML 학습 로그 최종 평가 기준 = SPEC G1(voxel 정답 추출)인가",
+    "status": "WARN",
+    "value": {
+     "reference_true_metrics_fine": true,
+     "reports_vox_floor": true
+    },
+    "threshold": "G1: voxel truth",
+    "owner": "ml",
+    "note": "gaa_02 로그 수치는 0.05 nm 해석 정답 기준 — 대시보드·03(G1 기준)과 혼용 금지, 라벨 명시 권장",
+    "mode": "light"
+   }
+  ]
+ },
+ "heavy_measurements": {
+  "G2D3_full_db_regen": {
+   "rows": [
+    0,
+    1234,
+    3999
+   ],
+   "max_sigma": [
+    1.66e-05,
+    1.7e-05,
+    1.72e-05
+   ],
+   "max_abs": 2.95e-08,
+   "setting": "gaa_spectra.simulate_params(params) vs db.npz spectra, 49 wl",
+   "status": "PASS"
+  },
+  "G2M3_full_closure": {
+   "setting": "model.predict(S_meas, refine=False/True) float frac -> simulate_spectrum; chi2 = r'C^-1 r / 245, C = spectra.noise_cov(meas); S_meas = add_noise(test spectra, default_rng(2024))",
+   "ml_367": [
+    103.768,
+    103.8
+   ],
+   "ml_328": [
+    27.104,
+    27.1
+   ],
+   "ml_23": [
+    79.807,
+    79.81
+   ],
+   "ml_refined_367": [
+    6.481,
+    6.481
+   ],
+   "ml_params_367": [
+    8.146,
+    8.146
+   ],
+   "classic_23_from_4digit_params": [
+    2.913,
+    2.948
+   ],
+   "truth_23": 1.0115,
+   "note": "[recomputed, closure.json]; classic from the 4-significant-digit params in classic_vs_ml.json",
+   "status": "PASS"
+  },
+  "G2E5_full_refine_chi2": {
+   "setting": "refine.json per_sample params (4 significant digits) -> simulate_params -> chi2 vs S_meas",
+   "classic_23": [
+    1.048,
+    1.04
+   ],
+   "classic_367": [
+    1.134,
+    1.131
+   ],
+   "ml_23": [
+    1.061,
+    1.057
+   ],
+   "ml_367": [
+    0.889,
+    0.885
+   ],
+   "truth_23": [
+    1.0115,
+    1.012
+   ],
+   "truth_367": [
+    0.9465,
+    0.9465
+   ],
+   "max_rel": 0.008,
+   "status": "PASS"
+  },
+  "G2C1_full_crb": {
+   "setting": "own J at NOMINAL: central FD with DEFAULT_STEPS (res_w one-sided at 0), (3,2)+sym 49 wl, 31 solves; own metric Jacobian (logic_metrics(extract_profile(voxelize))); F = J' noise_cov^-1 J",
+   "worst_rel": {
+    "full15_no_prior": 0.0004,
+    "full15_range_prior": 0.0003,
+    "classic11": 0.0002,
+    "classic11_model_error": 0.0002,
+    "classic11_bias_rms": 0.0003
+   },
+   "pass_flag_mismatch": 0,
+   "J_vs_sensitivity_json_rel_max": 0.00049,
+   "status": "PASS"
+  },
+  "G2E3_bootstrap_seed_robustness": {
+   "setting": "B-A paired bootstrap, B=4000, 200 seeds, metrics recomputed from refine.json per_sample params",
+   "frac_seeds_CI_upper_below_0": {
+    "Lg_gap2": 0.35,
+    "Lg_gap3": 0.84,
+    "Lg_gap_mean": 0.0,
+    "tisp_mean": 1.0,
+    "t_sh2": 0.0,
+    "tisp_gap2": 0.0
+   },
+   "CI_upper_median": {
+    "Lg_gap2": 0.0064,
+    "Lg_gap3": -0.0144,
+    "Lg_gap_mean": 0.059
+   },
+   "status": "WARN"
+  },
+  "G2M2_air_below_true_sti": {
+   "n": 16,
+   "of": 400,
+   "note": "ML puts the STI top ~1-2.7 nm (one slice) too low; the air stays connected to the top (enclosed air components 0), bottom slice air <= 2.2e-4 -> regression error, not an impossible structure",
+   "status": "INFO"
+  }
+ },
+ "report": "reports/verification_gaa_round2.md",
+ "command": ".venv/bin/python -m pytest tests/test_gaa_physics.py -q -rfEw -k R2"
+}

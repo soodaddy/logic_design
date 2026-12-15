@@ -1,0 +1,292 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="style.css">
+<div class="gx">
+
+<header class="gx-head" id="gx-top">
+  <p class="gx-kicker">Voxel-OCD · 로직 GAA 나노시트 게이트 · 합성 측정 데이터 · 테스트 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_test" data-fmt="0">—</b>개 구조</p>
+  <h1 class="gx-title">GAA 게이트 형상: 스펙트럼 → voxel → RCWA 회귀, 고전 OCD와 비교</h1>
+  <p class="gx-lede">고전 부분집합 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개 구조에서 관리 한계가 있는 지표 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_limited" data-fmt="0">—</b>개 중 L0 한계를 통과한 수는 고전 OCD <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=classic11" data-fmt="0">—</b>개, A(고전 → 15 파라미터 회귀) <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=classic_to_15" data-fmt="0">—</b>개, ML voxel 단독 <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=ml_voxel" data-fmt="0">—</b>개, B(ML → 15 파라미터 회귀) <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=ml_to_15" data-fmt="0">—</b>개다.</p>
+
+  <div class="gx-card" id="gx-overview" data-embeddable>
+    <div class="gx-card-head"><h2 class="gx-h3">방법별 L0 통과 지표 수 (같은 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개 구조, 같은 노이즈 측정)</h2></div>
+    <div class="gx-chart" data-draw="pass-bars" data-source="gaa_methods" style="min-height:180px"></div>
+    <ul class="gx-legend">
+      <li><span class="gx-sw" data-sw="0"></span>A1 관측 (prior 불필요)</li>
+      <li><span class="gx-sw" data-sw="1"></span>A2 범위 prior 필요</li>
+      <li><span class="gx-sw" data-sw="2"></span>B 약관측</li>
+      <li><span class="gx-sw" data-sw="3"></span>기타 지표</li>
+    </ul>
+    <p class="gx-sub">막대 끝 숫자 = L0 통과 수 / 한계가 있는 지표 수. 통과 = 지표 3σ(= 3·RMSE, 편향 포함) ≤ 관리 한계. 오른쪽 χ²는 최종 구조의 스펙트럼 정합(노이즈 바닥 ≈ 1, 정답 구조 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_truth" data-fmt="2">—</b>). ML voxel 단독은 회귀가 없어 χ²를 이 집합에서 따로 재지 않았다.</p>
+    <p class="gx-fail" hidden>방법 비교 데이터를 불러오지 못했다.</p>
+  </div>
+
+  <ol class="gx-keys">
+    <li class="gx-key"><span class="gx-key-n">1</span><span><b>형상 모델 확장이 가장 큰 몫이다.</b> 같은 고전 결과에서 출발해 형상 모델만 11 → 15 파라미터(푸팅·내부 스페이서 기울기·곡률 추가)로 넓혀 다시 맞추면 L0 통과가 <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=classic11" data-fmt="0">—</b> → <b data-draw="v" data-source="gaa_methods" data-field="n_pass_L0" data-where="method=classic_to_15" data-fmt="0">—</b>개가 된다. 고전 모델은 χ² <b data-draw="v" data-source="gaa_methods" data-field="chi2_median" data-where="method=classic11" data-fmt="2">—</b>로 스펙트럼을 거의 맞추면서도 지표가 틀려, χ²만으로는 모델 오차를 알아채기 어렵다.</span></li>
+    <li class="gx-key"><span class="gx-key-n">2</span><span><b>B의 추가 이득은 학습 분포에서 온 사전정보이고, 낙관적 상한이다.</b> A와 B는 둘 다 노이즈 바닥까지 맞춘다(χ² 중앙값 A <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_A" data-fmt="2">—</b>, B <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_B" data-fmt="2">—</b>, 정답 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_truth" data-fmt="2">—</b>). 그런데도 지표가 다르다. 스펙트럼이 구별하지 못하는 방향에서는 최종값이 출발점에 남기 때문이다. B가 95 % CI로 유의하게 나은 지표는 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=ab_n_sig" data-fmt="0">—</b>/<b data-draw="v" data-source="gaa_headline" data-field="n" data-where="key=ab_n_sig" data-fmt="0">—</b>개다. 이 중 bootstrap 시드와 무관한 것은 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=ab_n_sig_firm" data-fmt="0">—</b>개이고, 경계(시드 의존) 지표는 <span data-draw="ab-border-list" data-source="gaa_ab">—</span>다. 평균 게이트 길이 Lg_gap_mean의 차이는 유의하지 않다. 테스트 구조가 학습과 같은 생성기 분포에서 나왔으므로, 실제 공정 분포가 다르면 이 이득은 줄어들 수 있다.</span></li>
+    <li class="gx-key"><span class="gx-key-n">3</span><span><b>약관측 B군은 모든 방법이 0/10이고, CRB에서 이미 한계를 넘는다.</b> B군 통과 수는 고전 <b data-draw="v" data-source="gaa_methods" data-field="pass_L0_B" data-where="method=classic11" data-fmt="0">—</b>, A <b data-draw="v" data-source="gaa_methods" data-field="pass_L0_B" data-where="method=classic_to_15" data-fmt="0">—</b>, ML <b data-draw="v" data-source="gaa_methods" data-field="pass_L0_B" data-where="method=ml_voxel" data-fmt="0">—</b>, B <b data-draw="v" data-source="gaa_methods" data-field="pass_L0_B" data-where="method=ml_to_15" data-fmt="0">—</b>개다. 현행 5채널 구성에서는 노이즈만으로 정해지는 하한(CRB)부터 초점 지표 12개 중 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_base_noprior" data-fmt="0">—</b>개만 한계 이하다(prior 없음). 따라서 추정기를 개선하는 것보다 측정 구성을 넓혀야 한다(<a href="#gx-crb-sec">④</a>).</span></li>
+  </ol>
+
+  <div class="gx-card" id="gx-pipeline" data-embeddable>
+    <h2 class="gx-h3">무엇을 했나: 채널 릴리스 직후(RMG 직전) GAA 3-시트 게이트</h2>
+    <ol class="gx-flow">
+      <li><b>형상 생성</b> <em>파라미터 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_params" data-fmt="0">—</b>개, 범위 안 균일 + 물리 제약</em></li>
+      <li><b>voxel</b> <em><b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=nz" data-fmt="0">—</b>×<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=ny" data-fmt="0">—</b>×<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=nx" data-fmt="0">—</b>×<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_mat" data-fmt="0">—</b> (z·y·x·물질 분율)</em></li>
+      <li><b>RCWA</b> <em>NV 인수분해, harmonics (<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=harm_x" data-fmt="0">—</b>,<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=harm_y" data-fmt="0">—</b>), 거울대칭 축소</em></li>
+      <li><b>스펙트럼</b> <em><b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_ch" data-fmt="0">—</b>채널 × <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_wl" data-fmt="0">—</b>파장(<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=wl_min" data-fmt="0">—</b>–<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=wl_max" data-fmt="0">—</b> nm) + 장비 노이즈</em></li>
+      <li><b>ML</b> <em>스펙트럼 → 물질별 voxel → profile → 지표</em></li>
+      <li><b>RCWA 회귀</b> <em>15 파라미터, 범위 prior, LM <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=max_nfev" data-fmt="0">—</b>회; A = 고전 결과 출발, B = ML 투영 출발</em></li>
+    </ol>
+    <p class="gx-sub">셀: x = 게이트 피치(CPP) <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=px" data-fmt="0">—</b> nm, y = 시트 스택 피치 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=py" data-fmt="0">—</b> nm, z = <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=z_bot" data-fmt="0">—</b>…<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=z_top" data-fmt="0">—</b> nm (z = 0은 서브핀 상면). voxel 크기 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=dxv" data-fmt="1">—</b> × <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=dyv" data-fmt="1">—</b> × <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=dz" data-fmt="1">—</b> nm. 게이트 캐비티(트렌치 + 시트 사이)는 air다. 모든 평가는 예측 voxel과 정답 voxel에 같은 <code>extract_profile</code>을 적용해 비교한다(주 기준).</p>
+    <ul class="gx-legend">
+      <li><span class="gx-sw gx-m0"></span>air (캐비티)</li><li><span class="gx-sw gx-m1"></span>Si (시트·서브핀·S/D)</li><li><span class="gx-sw gx-m2"></span>SiO2 (ILD·STI)</li><li><span class="gx-sw gx-m3"></span>Si3N4 (스페이서)</li><li><span class="gx-sw gx-m4"></span>SiGe (잔류물)</li>
+    </ul>
+  </div>
+  <nav class="gx-nav" aria-label="섹션">
+    <a href="#gx-struct">① 구조와 지표</a><a href="#gx-cases">② 예제 사례</a><a href="#gx-perf">③ 성능</a><a href="#gx-crb-sec">④ 감도·CRB</a><a href="#gx-ver">⑤ 물리 검증</a><a href="#gx-limits">⑥ 한계</a>
+  </nav>
+</header>
+
+<section class="gx-sec" id="gx-struct">
+  <h2 class="gx-h2"><span class="gx-no">①</span>구조와 지표</h2>
+  <p class="gx-p">고전 모델은 사다리꼴 트렌치에 모든 gap의 내부 스페이서(= 시트별 Lg)를 같게 두고 푸팅을 없앤 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_classic_free" data-fmt="0">—</b>-파라미터 모델이다. 실제 구조의 시트 간 Lg 차이와 푸팅은 이 모델에서 편향으로 남는다.</p>
+  <div class="gx-card" id="gx-params" data-embeddable>
+    <h3 class="gx-h3">생성 파라미터</h3>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_params" data-row-key="name">
+      <thead><tr><th data-field="name">이름</th><th data-field="meaning" class="gx-l">의미</th><th data-field="unit">단위</th><th data-field="lo">하한</th><th data-field="hi">상한</th><th data-field="nominal" class="gx-wide">NOMINAL</th><th data-field="classic" class="gx-l">고전 모델</th><th data-field="crb3_prior" class="gx-wide">CRB 3σ (범위 prior)</th></tr></thead>
+      <tbody data-draw="params-body"></tbody>
+    </table></div>
+    <p class="gx-sub">CRB 3σ는 NOMINAL 구조에서 15개를 모두 풀었을 때 노이즈만으로 정해지는 파라미터 정밀도 하한이다. cd_bot·swa·foot·foot_h는 서로 강하게 상관돼 개별로는 잘 정해지지 않는다.</p>
+    <p class="gx-fail" hidden>파라미터 표를 불러오지 못했다.</p>
+  </div>
+  <div class="gx-card" id="gx-metric-defs" data-embeddable>
+    <h3 class="gx-h3">지표와 관리 한계 (3σ, nm 또는 °)</h3>
+    <p class="gx-sub"><b>A1</b> prior 없이 관측 · <b>A2</b> 범위 prior가 있어야 관측 · <b>B</b> 약관측(범위 prior를 줘도 CRB가 L0 초과) · <b>기타</b> 시트별 세부 지표. <b>L0</b>는 원래 한계, <b>L1</b>은 정의가 어긋난 3개(swa, foot5, Lg_spread)만 보정한 한계다. 별도 표시가 없으면 판정은 L0 기준이다.</p>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_metric_defs" data-row-key="metric">
+      <thead><tr><th data-field="metric">지표</th><th data-field="group" class="gx-l">그룹</th><th data-field="meaning" class="gx-l">정의</th><th data-field="unit">단위</th><th data-field="limit_L0">L0</th><th data-field="limit_L1">L1</th></tr></thead>
+      <tbody data-draw="defs-body"></tbody>
+    </table></div>
+    <p class="gx-fail" hidden>지표 표를 불러오지 못했다.</p>
+  </div>
+</section>
+
+<section class="gx-sec" id="gx-cases">
+  <h2 class="gx-h2"><span class="gx-no">②</span>예제 사례: 측정 스펙트럼 → voxel → profile → 지표</h2>
+  <p class="gx-p">사례를 고르면 아래 카드가 모두 바뀐다. 단면은 각 voxel에서 분율이 가장 큰 물질이다.</p>
+  <div class="gx-card" id="gx-case-xsec" data-embeddable>
+    <div class="gx-chips" data-draw="case-chips" data-source="gaa_cases" role="group" aria-label="예제 사례"></div>
+    <p class="gx-sub">구조별 χ²: 정답 <b data-draw="cv" data-source="gaa_cases" data-field="chi2_truth" data-where="case=367" data-fmt="2">—</b> · ML voxel 폐루프 <b data-draw="cv" data-source="gaa_cases" data-field="chi2_ml" data-where="case=367" data-fmt="chi">—</b> · 고전 OCD <b data-draw="cv" data-source="gaa_cases" data-field="chi2_classic" data-where="case=367" data-fmt="2">—</b> · A <b data-draw="cv" data-source="gaa_cases" data-field="chi2_A" data-where="case=367" data-fmt="2">—</b> · B <b data-draw="cv" data-source="gaa_cases" data-field="chi2_B" data-where="case=367" data-fmt="2">—</b></p>
+    <div class="gx-ctl"><span>단면</span>
+      <div class="gx-seg" data-group="plane"><button type="button" data-value="xz" aria-pressed="true">x–z (시트 스택 중심)</button><button type="button" data-value="yz" aria-pressed="false">y–z (게이트 중심)</button></div>
+    </div>
+    <div class="gx-xs-grid">
+      <div><p class="gx-xs-cap">정답 voxel</p><div class="gx-chart" data-draw="xs" data-src="true" data-source="gaa_case_xsec"></div></div>
+      <div><p class="gx-xs-cap">ML 예측</p><div class="gx-chart" data-draw="xs" data-src="ml" data-source="gaa_case_xsec"></div></div>
+      <div><p class="gx-xs-cap">고전 OCD 결과</p><div class="gx-chart" data-draw="xs" data-src="classic" data-source="gaa_case_xsec"></div></div>
+      <div><p class="gx-xs-cap">ML ≠ 정답인 voxel</p><div class="gx-chart" data-draw="xs" data-src="err" data-source="gaa_case_xsec"></div></div>
+    </div>
+    <p class="gx-axis">가로 x 또는 y [nm], 세로 z [nm]</p>
+    <ul class="gx-legend">
+      <li><span class="gx-sw gx-m0"></span>air</li><li><span class="gx-sw gx-m1"></span>Si</li><li><span class="gx-sw gx-m2"></span>SiO2</li><li><span class="gx-sw gx-m3"></span>Si3N4</li><li><span class="gx-sw gx-m4"></span>SiGe</li><li><span class="gx-sw gx-mbad"></span>ML 불일치 (정답 물질은 흐리게)</li>
+    </ul>
+    <p class="gx-fail" hidden>단면 데이터를 불러오지 못했다.</p>
+  </div>
+
+  <div class="gx-grid-2">
+    <div class="gx-card" id="gx-case-spec" data-embeddable>
+      <div class="gx-card-head"><h3 class="gx-h3">측정 스펙트럼과 RCWA 폐루프</h3>
+        <div class="gx-seg" data-group="ch"><button type="button" data-value="Rxx_0" aria-pressed="true">Rxx 0°</button><button type="button" data-value="Ryy_0" aria-pressed="false">Ryy 0°</button><button type="button" data-value="N_65" aria-pressed="false">N 65°</button><button type="button" data-value="C_65" aria-pressed="false">C 65°</button><button type="button" data-value="S_65" aria-pressed="false">S 65°</button></div>
+      </div>
+      <div class="gx-chart" data-draw="spec" data-source="gaa_case_spectra"></div>
+      <p class="gx-axis">파장 [nm] · 세로: 반사율 또는 N/C/S (무차원)</p>
+      <div class="gx-chart" data-draw="spec-res" data-source="gaa_case_spectra" style="min-height:130px"></div>
+      <p class="gx-axis">잔차 (예측 구조 − 측정) / σ, 점선 = ±3σ</p>
+      <ul class="gx-legend">
+        <li><span class="gx-sw gx-dot gx-mfg"></span>측정 (노이즈 포함)</li><li><span class="gx-sw gx-dash gx-mmut"></span>정답 구조</li><li><span class="gx-sw gx-line" data-sw="0"></span>ML voxel → RCWA</li><li><span class="gx-sw gx-line" data-sw="2"></span>고전 OCD → RCWA</li>
+      </ul>
+      <p class="gx-fail" hidden>스펙트럼을 불러오지 못했다.</p>
+    </div>
+    <div class="gx-card" id="gx-case-prof" data-embeddable>
+      <div class="gx-card-head"><h3 class="gx-h3">z별 profile</h3>
+        <div class="gx-seg" data-group="pkey"><button type="button" data-value="lg_c" aria-pressed="true">게이트 길이 lg_c</button><button type="button" data-value="isp_c" aria-pressed="false">스페이서 isp_c</button><button type="button" data-value="w_c" aria-pressed="false">시트 폭 w_c</button></div>
+      </div>
+      <div class="gx-chart gx-tall" data-draw="prof" data-source="gaa_case_profile"></div>
+      <p class="gx-axis">가로: 폭 [nm] · 세로: z [nm]. 시트 높이에서 lg_c = 0(시트는 게이트가 아님)</p>
+      <ul class="gx-legend">
+        <li><span class="gx-sw gx-line gx-mfg"></span>정답</li><li><span class="gx-sw gx-line" data-sw="0"></span>ML voxel</li><li><span class="gx-sw gx-line" data-sw="2"></span>고전 OCD</li><li><span class="gx-sw gx-dash" data-sw="3"></span>A 고전 → 15</li><li><span class="gx-sw gx-dash" data-sw="4"></span>B ML → 15</li>
+      </ul>
+      <p class="gx-fail" hidden>profile을 불러오지 못했다.</p>
+    </div>
+  </div>
+
+  <div class="gx-card" id="gx-case-metrics" data-embeddable>
+    <h3 class="gx-h3">이 구조의 지표 오차 (예측 − 정답)</h3>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_case_metrics" data-row-key="case,metric">
+      <thead><tr><th data-field="metric">지표</th><th data-field="group" class="gx-l">그룹</th><th data-field="limit_L0">L0</th><th data-field="true">정답</th><th data-field="ml_err">ML voxel</th><th data-field="classic_err">고전</th><th data-field="A_err">A</th><th data-field="B_err">B</th></tr></thead>
+      <tbody data-draw="case-metrics-body"></tbody>
+    </table></div>
+    <p class="gx-sub">빨간색 = 이 한 구조의 오차가 3σ 한계(L0)보다 크다. 한 구조의 오차라 통계 판정이 아니고 경향만 보여 준다. A/B는 회귀 결과 파라미터로 같은 voxel → profile 경로를 다시 계산한 값이다.</p>
+    <p class="gx-fail" hidden>사례 지표를 불러오지 못했다.</p>
+  </div>
+</section>
+
+<section class="gx-sec" id="gx-perf">
+  <h2 class="gx-h2"><span class="gx-no">③</span>성능</h2>
+  <div class="gx-card" id="gx-test" data-embeddable>
+    <div class="gx-card-head"><h3 class="gx-h3">테스트셋 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_test" data-fmt="0">—</b>개: ML 지표 3σ (주 기준)</h3>
+      <div class="gx-seg" data-group="tset"><button type="button" data-value="key" aria-pressed="true">A1·A2·B 21개</button><button type="button" data-value="all" aria-pressed="false">31개 전체</button></div>
+    </div>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_test_metrics" data-row-key="metric">
+      <thead><tr><th data-field="metric">지표</th><th data-field="group" class="gx-l">그룹</th><th data-field="limit_L0">L0</th><th data-field="ml_3s">ML voxel</th><th data-field="mlr_3s">ML + 잠재 보정</th><th data-field="mlp_3s" class="gx-wide">ML 파라미터 회귀</th><th data-field="crb_prior" class="gx-wide">CRB (범위 prior)</th></tr></thead>
+      <tbody data-draw="test-body"></tbody>
+    </table></div>
+    <p class="gx-sub">3σ = 3·RMSE(편향 포함), 정답 = 정답 voxel에서 추출한 profile의 지표. 초록 = L0 통과, 빨강 = 초과. L0 통과 수: ML voxel <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=test_ml_pass_L0" data-fmt="0">—</b>/<b data-draw="v" data-source="gaa_headline" data-field="n" data-where="key=test_ml_pass_L0" data-fmt="0">—</b>, ML + 잠재 보정 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=test_mlr_pass_L0" data-fmt="0">—</b>/<b data-draw="v" data-source="gaa_headline" data-field="n" data-where="key=test_mlr_pass_L0" data-fmt="0">—</b>. CRB는 NOMINAL 한 구조의 노이즈 하한이라 참고용이다. ML 3σ가 CRB보다 작으면 학습 분포에서 온 사전정보가 기여한 것이다.</p>
+    <p class="gx-fail" hidden>테스트셋 지표를 불러오지 못했다.</p>
+  </div>
+
+  <div class="gx-card" id="gx-ab-chart" data-embeddable>
+    <h3 class="gx-h3">회귀 출발점 비교: A(고전 → 15) vs B(ML → 15), <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개 구조</h3>
+    <p class="gx-sub">지표 3σ ÷ L0 한계. 1 이하 = 통과. 선 = 짝 bootstrap 95 % CI(<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_boot_ab" data-fmt="0">—</b>회). 로그 축.</p>
+    <div class="gx-chart gx-tall" data-draw="ab-chart" data-source="gaa_ab"></div>
+    <p class="gx-axis">3σ / L0 한계 (로그)</p>
+    <ul class="gx-legend">
+      <li><span class="gx-sw gx-dot gx-mmut"></span>고전 11 (출발점)</li><li><span class="gx-sw gx-dot" data-sw="3"></span>A 고전 → 15</li><li><span class="gx-sw gx-dot" data-sw="4"></span>B ML → 15</li><li><span class="gx-sw gx-dash gx-mmut"></span>L0 한계</li>
+    </ul>
+    <p class="gx-fail" hidden>A/B 비교를 불러오지 못했다.</p>
+  </div>
+
+  <div class="gx-card" id="gx-ab-table" data-embeddable>
+    <h3 class="gx-h3">A/B 지표별 3σ, 95 % CI 상한, B − A 차이</h3>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_ab" data-row-key="metric">
+      <thead><tr><th data-field="metric">지표</th><th data-field="group" class="gx-l">그룹</th><th data-field="limit_L0">L0</th><th data-field="A_3s">A 3σ</th><th data-field="A_hi" class="gx-wide">A CI 상한</th><th data-field="B_3s">B 3σ</th><th data-field="B_hi" class="gx-wide">B CI 상한</th><th data-field="diff">B − A</th><th data-field="diff_lo" class="gx-wide">차이 CI 하한</th><th data-field="diff_hi" class="gx-wide">차이 CI 상한</th><th data-field="sig" class="gx-l">판정</th></tr></thead>
+      <tbody data-draw="ab-body"></tbody>
+    </table></div>
+    <p class="gx-sub">3σ 칸 초록 = 점추정이 L0 이하, 굵게 = CI 상한까지 L0 이하. 판정: 차이의 95 % CI 상한이 0보다 작으면 "B 우세", 0을 포함하면 "유의하지 않음". B가 유의하게 나은 지표: <span data-draw="ab-sig-list" data-source="gaa_ab">—</span>. 유의하지 않은 차이는 개선으로 보지 않는다. "경계, 시드 의존"은 bootstrap 시드를 바꾸면 판정이 바뀌는 지표다(물리 검증 Round 2 G2E3w; 괄호 = 시드 200개 중 "B 우세"가 나온 비율): <span data-draw="ab-border-list" data-source="gaa_ab">—</span>. 3σ는 4유효숫자로 저장된 회귀 파라미터에서 다시 계산해 회귀 요약표와 최대 약 2 % 다르다(G2E3p, 판정 불변). 지표 <b data-draw="v" data-source="gaa_headline" data-field="n" data-where="key=ab_n_sig" data-fmt="0">—</b>개를 동시에 비교했고 다중비교 보정 전이다.</p>
+    <p class="gx-caveat"><b>해석.</b> 컨택 홀에서는 A ≈ B였다(유의차 없음). GAA에서는 두 출발점 모두 χ² ≈ 1인데 약관측 방향의 최종값이 출발점에 남는다. 그래서 B의 추가 이득은 "더 맞는 물리"가 아니라 학습 분포(= 생성기 분포)의 사전정보이고, 같은 분포의 테스트에서 잰 낙관적 상한이다. Lg_gap_mean은 B − A <b data-draw="v" data-source="gaa_ab" data-field="diff" data-where="metric=Lg_gap_mean" data-fmt="+2">—</b> nm, CI [<b data-draw="v" data-source="gaa_ab" data-field="diff_lo" data-where="metric=Lg_gap_mean" data-fmt="+2">—</b>, <b data-draw="v" data-source="gaa_ab" data-field="diff_hi" data-where="metric=Lg_gap_mean" data-fmt="+2">—</b>]로 유의하지 않다. B의 Lg_gap_mean 3σ <b data-draw="v" data-source="gaa_ab" data-field="B_3s" data-where="metric=Lg_gap_mean" data-fmt="2">—</b>는 한계 바로 아래이고, CI 상한은 <b data-draw="v" data-source="gaa_ab" data-field="B_hi" data-where="metric=Lg_gap_mean" data-fmt="2">—</b>다.</p>
+    <p class="gx-fail" hidden>A/B 표를 불러오지 못했다.</p>
+  </div>
+
+  <div class="gx-card" id="gx-subset" data-embeddable>
+    <h3 class="gx-h3">고전 OCD vs ML (회귀 없음), <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개 구조</h3>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_subset_metrics" data-row-key="metric">
+      <thead><tr><th data-field="metric">지표</th><th data-field="limit_L0">L0</th><th data-field="classic_3s">고전 11</th><th data-field="classic_oracle_3s" class="gx-wide">고전, 정답 근처 출발</th><th data-field="ml_3s">ML voxel</th><th data-field="ml_refined_3s" class="gx-wide">ML + 보정</th><th data-field="ml_diff">ML − 고전</th><th data-field="ml_diff_hi" class="gx-wide">차이 CI 상한</th></tr></thead>
+      <tbody data-draw="subset-body"></tbody>
+    </table></div>
+    <p class="gx-sub">"정답 근처 출발"은 정답 파라미터를 고전 모델에 투영해 출발한 회귀로, 라이브러리 검색 실패를 배제한 고전 모델의 최선이다. 차이 칸 초록 = CI 상한 &lt; 0(ML이 유의하게 나음).</p>
+    <p class="gx-fail" hidden>부분집합 비교를 불러오지 못했다.</p>
+  </div>
+
+  <div class="gx-grid-2">
+    <div class="gx-card" id="gx-chi2" data-embeddable>
+      <h3 class="gx-h3">χ² 분포: 폐루프와 회귀</h3>
+      <div class="gx-chart gx-tall" data-draw="chi2" data-source="gaa_chi2"></div>
+      <p class="gx-axis">구조별 백색화 χ² (로그), 세로 막대 = 중앙값, 점선 = 1</p>
+      <p class="gx-sub">회귀가 없는 ML 예측은 χ² 중앙값 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=closure_ml" data-fmt="chi">—</b>로 노이즈 수준까지 맞지 않는다. 고전 OCD <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=closure_classic" data-fmt="2">—</b>, A <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_A" data-fmt="2">—</b>, B <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_B" data-fmt="2">—</b>, 정답 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_truth" data-fmt="2">—</b>. 출발 χ²는 고전 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_A_init" data-fmt="2">—</b>, ML 투영 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=chi2_B_init" data-fmt="chi">—</b>다.</p>
+      <p class="gx-fail" hidden>χ² 데이터를 불러오지 못했다.</p>
+    </div>
+    <div class="gx-card" id="gx-depth" data-embeddable>
+      <div class="gx-card-head"><h3 class="gx-h3">깊이별 게이트 길이 오차</h3>
+        <div class="gx-seg" data-group="dscope"><button type="button" data-value="refine" aria-pressed="true">24개: 고전·A·ML·B</button><button type="button" data-value="test" aria-pressed="false">테스트: ML 3종</button></div>
+      </div>
+      <div class="gx-chart gx-tall" data-draw="depth" data-source="gaa_depth"></div>
+      <p class="gx-axis">가로: lg_c RMSE [nm] · 세로: z [nm]</p>
+      <ul class="gx-legend" data-draw="depth-legend" data-source="gaa_depth"></ul>
+      <p class="gx-fail" hidden>깊이별 오차를 불러오지 못했다.</p>
+    </div>
+  </div>
+
+  <div class="gx-grid-2">
+    <div class="gx-card" id="gx-noise" data-embeddable>
+      <h3 class="gx-h3">노이즈 강건성 (ML, L0 통과 수)</h3>
+      <div class="gx-chart" data-draw="noise" data-source="gaa_noise"></div>
+      <p class="gx-axis">노이즈 배율 (1 = 장비 노이즈 모델)</p>
+      <ul class="gx-legend" data-draw="noise-legend" data-source="gaa_noise"></ul>
+      <p class="gx-sub">고전 OCD는 RCWA 비용 때문에 노이즈를 바꿔 재지 않았다. 고전 모델의 노이즈 한계 정밀도는 ④의 CRB로 본다.</p>
+      <p class="gx-fail" hidden>노이즈 데이터를 불러오지 못했다.</p>
+    </div>
+    <div class="gx-card" id="gx-detect" data-embeddable>
+      <h3 class="gx-h3">판정형 지표: 푸팅/노칭, 잔류 SiGe</h3>
+      <div class="gx-scroll"><table class="gx-table" data-source="gaa_detection" data-row-key="id">
+        <thead><tr><th data-field="label">방법</th><th data-field="scope" class="gx-l gx-wide">집합</th><th data-field="foot_accuracy">푸팅 정확도</th><th data-field="foot_miss">푸팅 미검출</th><th data-field="res_fp" class="gx-wide">SiGe 오검출</th><th data-field="res_fn">SiGe 미검출</th></tr></thead>
+        <tbody data-draw="detect-body"></tbody>
+      </table></div>
+      <p class="gx-sub">푸팅 판정 임계 |foot5| ≥ 0.75 nm, 잔류 SiGe 판정 임계 res_w ≥ 2 nm. 값은 % 단위다. 집합: 테스트 = <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_test" data-fmt="0">—</b>개, 부분/회귀 = <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개.</p>
+      <p class="gx-fail" hidden>판정 데이터를 불러오지 못했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gx-sec" id="gx-crb-sec">
+  <h2 class="gx-h2"><span class="gx-no">④</span>감도·CRB: 스펙트럼이 원리적으로 얼마나 정할 수 있나</h2>
+  <p class="gx-p">CRB는 노이즈만으로 정해지는 3σ 하한이다. 실제 추정기는 지금 이보다 2–3배 크다. 하한이 이미 한계를 넘는 지표는 추정기를 바꿔서는 통과시킬 수 없다.</p>
+  <div class="gx-card" id="gx-crb" data-embeddable>
+    <h3 class="gx-h3">지표 CRB 3σ ÷ L0 한계 (NOMINAL 구조, 현행 5채널)</h3>
+    <div class="gx-chart gx-tall" data-draw="crb" data-source="gaa_crb"></div>
+    <p class="gx-axis">CRB 3σ / L0 한계 (로그), 1 이하 = 원리적으로 통과 가능</p>
+    <ul class="gx-legend">
+      <li><span class="gx-sw gx-dot" data-sw="0"></span>15 파라미터, prior 없음</li><li><span class="gx-sw gx-dot" data-sw="1"></span>15 파라미터, 범위 prior</li><li><span class="gx-sw gx-dot gx-mbad"></span>고전 11: CRB + 모델 오차(편향)</li>
+    </ul>
+    <p class="gx-sub">고전 11 모델은 고정 파라미터가 많아 CRB 자체는 작다. 하지만 실제 구조의 푸팅·Lg 차이가 편향으로 더해져 총 3σ가 커진다(선형화 추정).</p>
+    <p class="gx-fail" hidden>CRB를 불러오지 못했다.</p>
+  </div>
+  <div class="gx-grid-2">
+    <div class="gx-card" id="gx-cfg-count" data-embeddable>
+      <h3 class="gx-h3">측정 구성별: 초점 12지표 중 CRB가 한계 이하인 개수</h3>
+      <div class="gx-chart" data-draw="cfg-count" data-source="gaa_crb_config_counts"></div>
+      <ul class="gx-legend"><li><span class="gx-sw" data-sw="0"></span>prior 없음</li><li><span class="gx-sw" data-sw="1"></span>범위 prior</li></ul>
+      <p class="gx-sub">구조 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_n_structures" data-fmt="0">—</b>개(NOMINAL + 무작위)의 CRB 3σ 중앙값, L1 한계 기준. Jacobian만으로 계산했다. a = 65° 입사, 방위 φ = 90°에서 N/C/S 추가. b = 수직입사 위상 추가(위상 노이즈 σφ). c = a + b. 가장 넓은 구성 c(1 mrad)도 구조별 최악으로 보면 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_worst_c1" data-fmt="0">—</b>/12개에 그친다.</p>
+      <p class="gx-fail" hidden>구성 비교를 불러오지 못했다.</p>
+    </div>
+    <div class="gx-card" id="gx-cfg-heat" data-embeddable>
+      <div class="gx-card-head"><h3 class="gx-h3">구성 × 지표: CRB 3σ ÷ L1 한계</h3>
+        <div class="gx-seg" data-group="cprior"><button type="button" data-value="noprior" aria-pressed="true">prior 없음</button><button type="button" data-value="prior" aria-pressed="false">범위 prior</button></div>
+      </div>
+      <div class="gx-chart" data-draw="cfg-heat" data-source="gaa_crb_configs" style="min-height:300px"></div>
+      <p class="gx-sub">칸 숫자 = 구조 중앙값 기준 비율. 1 이하(초록)면 한계 이하다. 열: 현행, a, b·c 뒤 숫자 = σφ [mrad].</p>
+      <p class="gx-fail" hidden>구성별 CRB를 불러오지 못했다.</p>
+    </div>
+  </div>
+  <p class="gx-caveat"><b>결론.</b> 현행 구성에서는 Lg 계열, Lg_top5, cd_mid가 CRB 하한부터 한계를 넘는다(<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_base_noprior" data-fmt="0">—</b>/12, 범위 prior <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_base_prior" data-fmt="0">—</b>/12). 가장 값싼 개선은 φ = 90° 방위 추가다(<b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_a_phi90_noprior" data-fmt="0">—</b>/12, prior <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_a_phi90_prior" data-fmt="0">—</b>/12). Lg_gap_mean CRB는 <b data-draw="v" data-source="gaa_crb_configs" data-field="noprior_median" data-where="config=base&amp;metric=Lg_gap_mean" data-fmt="2">—</b> → <b data-draw="v" data-source="gaa_crb_configs" data-field="noprior_median" data-where="config=a_phi90&amp;metric=Lg_gap_mean" data-fmt="2">—</b> nm로 준다. 위상은 σφ ≤ 1 mrad일 때만 효과가 크다. 둘을 합친 c(1 mrad)는 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_c_phi90%2Bphase_1mrad_noprior" data-fmt="0">—</b>/12(prior <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=crbc_c_phi90%2Bphase_1mrad_prior" data-fmt="0">—</b>/12)이다. 그래도 swa·foot5·Lg_top5·Lg_gap2·Lg_spread는 한계 밖에 남는다. 구조 4개의 중앙값이라 경향 판단용이다.</p>
+</section>
+
+<section class="gx-sec" id="gx-ver">
+  <h2 class="gx-h2"><span class="gx-no">⑤</span>물리 검증</h2>
+  <p class="gx-p">작성자 코드와 독립적인 기준으로 GAA 모듈을 검사했다. Round 1: PASS <b data-draw="v" data-source="gaa_verification_summary" data-field="PASS" data-where="set=r1" data-fmt="0">—</b> · FAIL <b data-draw="v" data-source="gaa_verification_summary" data-field="FAIL" data-where="set=r1" data-fmt="0">—</b> · WARN <b data-draw="v" data-source="gaa_verification_summary" data-field="WARN" data-where="set=r1" data-fmt="0">—</b> (전체 <b data-draw="v" data-source="gaa_verification_summary" data-field="total" data-where="set=r1" data-fmt="0">—</b>개). <span data-variant="r2:yes" hidden>Round 2(전체 DB, 학습 모델 폐루프, 결과 JSON 교차 일관성, A/B 재계산, Round 1 WARN 처리 확인): PASS <b data-draw="v" data-source="gaa_verification_summary" data-field="PASS" data-where="set=r2" data-fmt="0">—</b> · FAIL <b data-draw="v" data-source="gaa_verification_summary" data-field="FAIL" data-where="set=r2" data-fmt="0">—</b> · WARN <b data-draw="v" data-source="gaa_verification_summary" data-field="WARN" data-where="set=r2" data-fmt="0">—</b> · 미검사 <b data-draw="v" data-source="gaa_verification_summary" data-field="NOT_CHECKED" data-where="set=r2" data-fmt="0">—</b> (전체 <b data-draw="v" data-source="gaa_verification_summary" data-field="total" data-where="set=r2" data-fmt="0">—</b>개, 미검사는 이 대시보드 항목). Round 2에서 다시 돌린 Round 1 항목: PASS <b data-draw="v" data-source="gaa_verification_summary" data-field="PASS" data-where="set=r1re" data-fmt="0">—</b> · FAIL <b data-draw="v" data-source="gaa_verification_summary" data-field="FAIL" data-where="set=r1re" data-fmt="0">—</b> · WARN <b data-draw="v" data-source="gaa_verification_summary" data-field="WARN" data-where="set=r1re" data-fmt="0">—</b>. Round 1 결함 G-F1(optical_layers 음수 분율)의 수정 확인(G2O1): <b data-draw="v" data-source="gaa_verification" data-field="status" data-where="key=r2%3AG2O1" data-fmt="text">—</b>.</span><span data-variant="r2:no" hidden>Round 2(학습 모델·결과 JSON·전체 DB 검사)는 아직 결과 파일이 없다.</span><span data-draw="r2-pick" data-source="gaa_verification_summary"></span></p>
+  <div class="gx-card" id="gx-ver-table" data-embeddable>
+    <div class="gx-card-head"><h3 class="gx-h3">검증 항목</h3>
+      <div class="gx-seg" data-group="vset"><button type="button" data-value="issues" aria-pressed="true">WARN·FAIL</button><button type="button" data-value="all" aria-pressed="false">전체</button></div>
+    </div>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_verification" data-row-key="key">
+      <thead><tr><th data-field="id">항목</th><th data-field="round" class="gx-wide">Round</th><th data-field="status" class="gx-l">판정</th><th data-field="name" class="gx-l">내용</th><th data-field="owner" class="gx-l gx-wide">담당</th><th data-field="handling" class="gx-l">처리 상태</th></tr></thead>
+      <tbody data-draw="ver-body"></tbody>
+    </table></div>
+    <p class="gx-sub">처리 상태를 정하는 순서: ① Round 1 항목은 Round 2의 처리 확인 항목(G2W-…) 판정, ② 담당 보고서나 SPEC.md에서 항목 ID가 나오는 위치와 그 줄의 요지, ③ Round 2 이후 담당 보고서가 수정됐으면 "Round 3 확인 대기". "1 재검"은 Round 2에서 다시 돌린 Round 1 항목이다.</p>
+    <p class="gx-fail" hidden>검증 결과를 불러오지 못했다.</p>
+  </div>
+</section>
+
+<section class="gx-sec" id="gx-limits">
+  <h2 class="gx-h2"><span class="gx-no">⑥</span>한계</h2>
+  <ol class="gx-list">
+    <li><b>RCWA 절대 수렴.</b> 고대비 48 × 64 nm 셀은 harmonics (3,2)에서 (7,7) 기준 대비 λ ≥ 400 nm 약 28σ, 전체 약 117σ 차이가 난다(SPEC G5, 광학 전문가 수렴표). DB·측정·회귀가 같은 모델이라 이 합성 연구의 내부 일관성에는 영향이 없다. 하지만 실측에 적용하면 수십 σ의 모델 편향이 생긴다. 감도 방향은 보존된다(cos ≥ 0.986).</li>
+    <li><b>합성 측정.</b> "측정" 스펙트럼은 같은 RCWA 모델에 장비 노이즈 모델을 더한 것이다. 실측의 계통 오차(물성 n,k, 장비 교정, 조명 발산)는 없다.</li>
+    <li><b>표본과 반복 수.</b> A/B 비교는 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=n_subset" data-fmt="0">—</b>개 구조, LM <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=max_nfev" data-fmt="0">—</b>회 제한이다. 지표 <b data-draw="v" data-source="gaa_headline" data-field="n" data-where="key=ab_n_sig" data-fmt="0">—</b>개를 동시에 비교했고 개별 p는 다중비교 보정 전 값이다. 반복을 늘려도 관측 방향 밖의 값은 바뀌지 않을 것으로 보지만 확인하지 않았다.</li>
+    <li><b>ML 사전정보의 분포 의존.</b> ML과 B의 이득 일부는 학습 분포(= 테스트를 만든 생성기 분포)에서 온다. 실제 공정 분포가 다르면(예: 다른 푸팅 빈도, 범위 밖 Lg 차이) 이득이 줄어들 수 있다.</li>
+    <li><b>SiGe 굴절률 (GM4).</b> SiGe k가 630–840 nm에서 단조 감소하지 않는다(표 양자화). 처리 상태: <b data-draw="v" data-source="gaa_verification" data-field="handling" data-where="key=r1%3AGM4" data-fmt="text">—</b> — <span data-draw="v" data-source="gaa_verification" data-field="handling_note" data-where="key=r1%3AGM4" data-fmt="text">—</span></li>
+    <li><b>채점 기준 라벨 (GML5).</b> 이 페이지의 합격 판정과 표는 모두 주 기준(정답 voxel의 extract_profile → 지표)이다. ML 학습 로그의 수치는 해석 정답(0.05 nm) 기준이라 섞지 않는다. 아래 학습 로그 표에만 라벨을 붙여 따로 싣는다.</li>
+    <li><b>CRB는 구조 4개의 중앙값</b>이고 노이즈만의 하한이다. 위상 노이즈는 백색 + 채널별 오프셋·1/λ 방해모수를 가정했다. 실제 장비 위상 노이즈 값은 정해지지 않았다.</li>
+  </ol>
+  <details class="gx-details" id="gx-train">
+    <summary>ML 학습 로그 (보조 자료, 주 기준 아님)</summary>
+    <div class="gx-scroll"><table class="gx-table" data-source="gaa_train_stages" data-row-key="stage">
+      <thead><tr><th data-field="label">단계</th><th data-field="epochs_run">실행 epoch</th><th data-field="best_epoch">최적 epoch</th><th data-field="best_score">val 점수</th><th data-field="minutes">시간 [분]</th></tr></thead>
+      <tbody data-draw="train-body"></tbody>
+    </table></div>
+    <p class="gx-sub">라벨: 학습 로그(train_log.json), val 점수는 단계별 학습 손실 정의라 지표 3σ와 비교할 수 없다. 학습 구조 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=train_n" data-fmt="0">—</b>개, 총 <b data-draw="v" data-source="gaa_headline" data-field="value" data-where="key=train_min" data-fmt="0">—</b>분.</p>
+    <p class="gx-fail" hidden>학습 로그를 불러오지 못했다.</p>
+  </details>
+</section>
+
+</div>
+<script src="app.js"></script>
+<script src="app2.js"></script>

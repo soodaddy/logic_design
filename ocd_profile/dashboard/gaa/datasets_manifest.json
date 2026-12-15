@@ -1,0 +1,134 @@
+[
+ {
+  "id": "gaa_params",
+  "title": "GAA 생성 파라미터 15개",
+  "description": "생성 파라미터의 이름·의미·범위·NOMINAL, 고전 모델에서의 자유/고정 여부, NOMINAL 구조의 파라미터 CRB 3σ (sensitivity.json).",
+  "file": "datasets/gaa_params.json"
+ },
+ {
+  "id": "gaa_metric_defs",
+  "title": "GAA 지표와 관리 한계",
+  "description": "관리 한계가 있는 로직 지표 31개의 그룹(A1 관측, A2 범위 prior 필요, B 약관측, 기타), 정의, L0·L1 3σ 한계 (gaa_geometry.py).",
+  "file": "datasets/gaa_metric_defs.json"
+ },
+ {
+  "id": "gaa_methods",
+  "title": "방법별 L0 통과 수 (24 구조)",
+  "description": "고전 부분집합 24 구조에서 방법별 L0·L1 통과 지표 수(31개 중, 그룹별)와 회귀·폐루프 χ² 중앙값 (refine.json).",
+  "file": "datasets/gaa_methods.json"
+ },
+ {
+  "id": "gaa_test_metrics",
+  "title": "테스트셋 ML 지표 3σ (주 기준)",
+  "description": "테스트 400 구조에서 ML 방법별 지표 3σ(=3·RMSE, 편향 포함)·편향·L0/L1 판정, voxel 정답 extract_profile 기준 (metrics_test.json), NOMINAL CRB 참고.",
+  "file": "datasets/gaa_test_metrics.json"
+ },
+ {
+  "id": "gaa_subset_metrics",
+  "title": "고전 vs ML 지표 3σ (24 구조)",
+  "description": "고전 OCD 부분집합 24 구조에서 고전·oracle·ML 방법의 지표 3σ와 짝 bootstrap 95 % CI, ML − 고전 차이 (classic_vs_ml.json).",
+  "file": "datasets/gaa_subset_metrics.json"
+ },
+ {
+  "id": "gaa_ab",
+  "title": "회귀 출발점 A/B 비교",
+  "description": "지표 21개의 A(고전→15)·B(ML→15) 3σ와 95 % CI, B − A 차이의 짝 bootstrap CI(B=4000, 기준 classic_to_15), 유의 여부(경계 = 물리 검증 Round 2 G2E3w에서 bootstrap 시드에 따라 판정이 바뀐 지표)·L0 판정 (refine_compare_AB.json).",
+  "file": "datasets/gaa_ab.json"
+ },
+ {
+  "id": "gaa_chi2",
+  "title": "χ² 분포 (폐루프·회귀)",
+  "description": "구조별 백색화 χ²: 예측 구조의 RCWA 폐루프(closure.json)와 A/B 회귀 출발·최종·정답(refine.json per_sample); 노이즈 바닥 ≈ 1.",
+  "file": "datasets/gaa_chi2.json"
+ },
+ {
+  "id": "gaa_depth",
+  "title": "깊이별 profile RMSE",
+  "description": "슬라이스 z별 게이트 길이 lg_c·내부 스페이서 isp_c·시트 폭 w_c RMSE: 테스트 400(ML 3종)과 24 구조(고전·A·ML voxel·B) (metrics_test.json, refine.json).",
+  "file": "datasets/gaa_depth.json"
+ },
+ {
+  "id": "gaa_noise",
+  "title": "노이즈 강건성 (ML)",
+  "description": "노이즈 배율 0.0, 1.0, 2.0, 4.0에서 ML 방법별 L0 통과 수와 KEY 지표 3σ, 테스트 200 구조 (noise_robustness.json).",
+  "file": "datasets/gaa_noise.json"
+ },
+ {
+  "id": "gaa_detection",
+  "title": "푸팅·잔류 SiGe 판정률",
+  "description": "방법별 푸팅/노칭 판정(임계 0.75 nm) 정확도·미검출·오검출, 잔류 SiGe 판정(임계 2 nm) 오검출·미검출, voxel IoU (metrics_test·classic_vs_ml·refine).",
+  "file": "datasets/gaa_detection.json"
+ },
+ {
+  "id": "gaa_cases",
+  "title": "예제 사례 6개",
+  "description": "examples.json 예제 6 구조의 이름과 구조별 χ²(정답·ML·고전, A/B 회귀는 refine.json per_sample).",
+  "file": "datasets/gaa_cases.json"
+ },
+ {
+  "id": "gaa_case_xsec",
+  "title": "예제 단면 (물질 라벨)",
+  "description": "예제 구조의 x–z(시트 스택 중심)·y–z(게이트 중심) 단면 argmax 물질 라벨(0 air, 1 Si, 2 SiO2, 3 Si3N4, 4 SiGe), 정답·ML·고전, 행 = z 위→아래.",
+  "file": "datasets/gaa_case_xsec.json"
+ },
+ {
+  "id": "gaa_case_spectra",
+  "title": "예제 스펙트럼 (측정·폐루프)",
+  "description": "예제 구조의 5채널 × 49 파장 측정 스펙트럼, 노이즈 σ, 정답·ML voxel·ML 파라미터·고전 결과의 RCWA 재계산 (examples.json).",
+  "file": "datasets/gaa_case_spectra.json"
+ },
+ {
+  "id": "gaa_case_profile",
+  "title": "예제 profile (z별)",
+  "description": "예제 구조의 z별 게이트 길이 lg_c·시트 폭 w_c·스페이서 isp_c (정답·ML·고전: examples.json; A/B: refine.json 파라미터를 voxelize → extract_profile로 재계산).",
+  "file": "datasets/gaa_case_profile.json"
+ },
+ {
+  "id": "gaa_case_metrics",
+  "title": "예제 지표 오차",
+  "description": "예제 구조의 지표 21개 정답값과 방법별 오차(예측 − 정답), voxel 정답 기준; A/B는 refine.json 파라미터에서 같은 경로로 재계산.",
+  "file": "datasets/gaa_case_metrics.json"
+ },
+ {
+  "id": "gaa_crb",
+  "title": "지표 CRB 3σ (NOMINAL)",
+  "description": "NOMINAL 구조에서 15 파라미터 CRB 3σ(prior 없음/범위 prior)와 고전 11 모델의 CRB·모델 오차 포함 총 3σ, L0/L1 한계 (sensitivity.json).",
+  "file": "datasets/gaa_crb.json"
+ },
+ {
+  "id": "gaa_crb_configs",
+  "title": "측정 구성별 CRB (초점 12지표)",
+  "description": "측정 구성 8개 × 초점 지표 12개의 CRB 3σ, 구조 4개 중앙값·최댓값, prior 없음/범위 prior, L1 한계 대비 비 (crb_configs.json).",
+  "file": "datasets/gaa_crb_configs.json"
+ },
+ {
+  "id": "gaa_crb_config_counts",
+  "title": "측정 구성별 한계 이하 개수",
+  "description": "측정 구성별 초점 12지표 중 CRB 3σ(구조 중앙값·최악)가 L1 한계 이하인 개수, prior 없음/범위 prior (crb_configs.json에서 집계).",
+  "file": "datasets/gaa_crb_config_counts.json"
+ },
+ {
+  "id": "gaa_verification",
+  "title": "물리 검증 항목",
+  "description": "GAA 물리 검증 항목별 판정(PASS/FAIL/WARN/NOT_CHECKED)·기준·메모와 WARN 처리 상태(Round 2 확인 또는 담당 보고서·SPEC 언급 위치); Round 1, Round 2, Round 2에서 다시 돌린 Round 1 항목 (verification_round*.json).",
+  "file": "datasets/gaa_verification.json"
+ },
+ {
+  "id": "gaa_verification_summary",
+  "title": "물리 검증 요약",
+  "description": "검증 집합(r1 = Round 1, r2 = Round 2, r1re = Round 2에서 다시 돌린 Round 1 항목)별 판정 개수와 생성 시각; 파일이 없으면 present = false.",
+  "file": "datasets/gaa_verification_summary.json"
+ },
+ {
+  "id": "gaa_train_stages",
+  "title": "ML 학습 단계 (학습 로그, 보조)",
+  "description": "train_log.json의 학습 단계별 실행 epoch·최적 epoch·val 점수·시간; 학습 로그 수치이며 지표 판정(주 기준)과 섞지 않는다.",
+  "file": "datasets/gaa_train_stages.json"
+ },
+ {
+  "id": "gaa_headline",
+  "title": "GAA 요약 수치",
+  "description": "대시보드 문장에 쓰는 개별 수치(구조 수, 격자, χ² 중앙값, 통과 개수, 검증 개수)와 출처 파일; key로 찾는다.",
+  "file": "datasets/gaa_headline.json"
+ }
+]

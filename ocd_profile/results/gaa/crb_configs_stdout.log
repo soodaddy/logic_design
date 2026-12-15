@@ -1,0 +1,12 @@
+[gaa-eval 02:21:24] crb-configs NOMINAL: 37s
+[gaa-eval 02:22:11] crb-configs random1: 46s
+[gaa-eval 02:22:58] crb-configs random2: 47s
+[gaa-eval 02:23:43] crb-configs random3: 45s
+[gaa-eval 02:23:43] base                       Lg_gap1 2.18/1.71  Lg_gap2 3.52/2.09  Lg_gap3 1.73/0.99  dLg_tb 2.86/1.94  Lg_gap_mean 1.13/0.81  tisp_gap2 1.82/1.11  tisp_mean 0.58/0.41  swa 8.37/2.09  foot5 9.79/0.75  Lg_top5 5.04/0.57  cd_mid 1.78/0.28  Lg_spread 4.80/1.65
+[gaa-eval 02:23:43] a_phi90                    Lg_gap1 1.16/1.04  Lg_gap2 2.66/1.79  Lg_gap3 1.17/0.79  dLg_tb 1.60/1.24  Lg_gap_mean 0.56/0.46  tisp_gap2 1.37/0.92  tisp_mean 0.30/0.25  swa 4.40/1.70  foot5 4.31/0.69  Lg_top5 1.89/0.46  cd_mid 0.86/0.22  Lg_spread 1.86/1.11
+[gaa-eval 02:23:43] b_phase_1mrad              Lg_gap1 1.11/1.02  Lg_gap2 1.49/1.12  Lg_gap3 0.78/0.69  dLg_tb 1.15/1.05  Lg_gap_mean 0.42/0.39  tisp_gap2 0.74/0.58  tisp_mean 0.23/0.23  swa 3.53/1.31  foot5 4.48/0.55  Lg_top5 2.24/0.35  cd_mid 0.81/0.16  Lg_spread 1.97/0.69
+[gaa-eval 02:23:43] c_phi90+phase_1mrad        Lg_gap1 0.73/0.70  Lg_gap2 1.19/1.00  Lg_gap3 0.58/0.54  dLg_tb 0.79/0.77  Lg_gap_mean 0.29/0.26  tisp_gap2 0.58/0.50  tisp_mean 0.16/0.16  swa 2.69/1.22  foot5 3.10/0.51  Lg_top5 1.47/0.33  cd_mid 0.56/0.15  Lg_spread 1.53/0.63
+[gaa-eval 02:23:43] b_phase_3mrad              Lg_gap1 1.71/1.44  Lg_gap2 2.10/1.52  Lg_gap3 1.08/0.86  dLg_tb 1.82/1.51  Lg_gap_mean 0.63/0.56  tisp_gap2 1.09/0.83  tisp_mean 0.31/0.30  swa 5.08/1.77  foot5 6.02/0.67  Lg_top5 2.97/0.47  cd_mid 1.11/0.22  Lg_spread 2.56/0.98
+[gaa-eval 02:23:43] c_phi90+phase_3mrad        Lg_gap1 0.99/0.92  Lg_gap2 1.66/1.34  Lg_gap3 0.79/0.68  dLg_tb 1.13/1.05  Lg_gap_mean 0.39/0.37  tisp_gap2 0.83/0.69  tisp_mean 0.21/0.20  swa 3.47/1.55  foot5 3.83/0.63  Lg_top5 1.69/0.40  cd_mid 0.74/0.20  Lg_spread 1.76/0.85
+[gaa-eval 02:23:43] b_phase_10mrad             Lg_gap1 2.07/1.66  Lg_gap2 3.02/1.94  Lg_gap3 1.45/0.96  dLg_tb 2.50/1.84  Lg_gap_mean 0.91/0.73  tisp_gap2 1.55/1.04  tisp_mean 0.44/0.37  swa 6.48/1.99  foot5 8.68/0.73  Lg_top5 4.29/0.55  cd_mid 1.50/0.26  Lg_spread 3.77/1.35
+[gaa-eval 02:23:43] c_phi90+phase_10mrad       Lg_gap1 1.13/1.02  Lg_gap2 2.37/1.69  Lg_gap3 1.05/0.77  dLg_tb 1.47/1.21  Lg_gap_mean 0.52/0.44  tisp_gap2 1.21/0.87  tisp_mean 0.28/0.24  swa 4.25/1.68  foot5 4.22/0.68  Lg_top5 1.81/0.45  cd_mid 0.85/0.22  Lg_spread 1.84/1.05

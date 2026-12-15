@@ -61,6 +61,17 @@ Method
   reflection matrix is obtained at the end by one more change of basis.
 * Batched over wavelengths (and layers for the series), consecutive identical layers merged,
   layers identical to the superstrate (top) / substrate (bottom) dropped.
+* v2.0 (GAA), opt-in `symmetry=True`: for voxel maps that are mirror symmetric about the cell
+  centre (x and/or y, checked to 1e-12) and incidences that keep the mirror (kx0 = 0 for the
+  x mirror, ky0 = 0 for the y mirror), P', Q' and all reference-basis matrices are block
+  diagonal in the mirror-parity sectors (E polar vector: (Ex, Ey) parities (+,-) or (-,+) per
+  mirror).  Only the sectors excited by the zero-order x/y incident fields are solved
+  (normal incidence: 2 of 4 sectors of size ~N/2; 65 deg / phi = 0: 2 sectors of size N), with
+  the reduced P', Q' built directly from the N x N blocks (_reduced_PQ).  Agreement with the
+  full solve ~1e-14 in J.  The default (symmetry=False) path is unchanged bit for bit.
+* Metals (v2.0 check): nothing in the formulation assumes Re eps > 0; RCWA = TMM to 1e-15 for
+  W/TiN/HfO2/SiGe/poly-Si stacks, energy conservation 1e-13 with lossless Re eps = -10 / -40
+  gratings (scripts/check_gaa_optics.py).
 """
 from __future__ import annotations
 
@@ -276,43 +287,48 @@ def _n_terms(s):
     return n
 
 
-def _tw_patterned(E, Ei, kx, ky, k0d, Et=None):
+def _tw_patterned(E, Ei, kx, ky, k0d, Et=None, sector=None):
     """Reference-basis transfer blocks for a batch of patterned layers.
 
     E, Ei: (W, Lc, N, N); kx, ky: (W, N); k0d: (W, Lc) normalised thickness.
     Returns T1211 = [Tw12 | Tw11] (W, Lc, 2N, 4N), Tw21, Tw22 (W, Lc, 2N, 2N) and the
     repeat counts m (Lc,) (the layer is applied m times with thickness k0d/m).
+    sector (optional, mirror-symmetry reduction): P', Q' are projected onto the symmetry
+    sector before anything else, all outputs then have size Nr instead of 2N.
     """
     W, Lc, N, _ = E.shape
-    N2 = 2 * N
-    kxa, kya = kx[:, None, :], ky[:, None, :]
-    i = np.arange(N)
-    # P' = P Y0 = [[I - Kx Ei Kx, -Kx Ei Ky], [-Ky Ei Kx, I - Ky Ei Ky]]
-    Pp = np.empty((W, Lc, N2, N2), np.complex128)
-    Eix = Ei * kxa[..., None, :]
-    Eiy = Ei * kya[..., None, :]
-    np.multiply(kxa[..., :, None], Eix, out=Pp[..., :N, :N])
-    np.multiply(kxa[..., :, None], Eiy, out=Pp[..., :N, N:])
-    np.multiply(kya[..., :, None], Eix, out=Pp[..., N:, :N])
-    np.multiply(kya[..., :, None], Eiy, out=Pp[..., N:, N:])
-    np.negative(Pp, out=Pp)
-    Pp[..., i, i] += 1.0
-    Pp[..., N + i, N + i] += 1.0
-    # Q' = Y0^-1 Q = [[E - Ky^2, Kx Ky], [Kx Ky, E - Kx^2]]
-    #   (anisotropic NV tensor: [[Exx - Ky^2, Kx Ky + Exy], [Kx Ky + Eyx, Eyy - Kx^2]])
-    Qp = np.zeros((W, Lc, N2, N2), np.complex128)
-    if Et is None:
-        Qp[..., :N, :N] = E
-        Qp[..., N:, N:] = E
+    if sector is not None:
+        Pp, Qp = _reduced_PQ(E, Ei, Et, kx, ky, sector)
     else:
-        Qp[..., :N, :N] = Et[0]
-        Qp[..., :N, N:] = Et[1]
-        Qp[..., N:, :N] = Et[1]
-        Qp[..., N:, N:] = Et[2]
-    Qp[..., i, i] -= kya ** 2
-    Qp[..., N + i, N + i] -= kxa ** 2
-    Qp[..., i, N + i] += kxa * kya
-    Qp[..., N + i, i] += kxa * kya
+        kxa, kya = kx[:, None, :], ky[:, None, :]
+        i = np.arange(N)
+        # P' = P Y0 = [[I - Kx Ei Kx, -Kx Ei Ky], [-Ky Ei Kx, I - Ky Ei Ky]]
+        Pp = np.empty((W, Lc, 2 * N, 2 * N), np.complex128)
+        Eix = Ei * kxa[..., None, :]
+        Eiy = Ei * kya[..., None, :]
+        np.multiply(kxa[..., :, None], Eix, out=Pp[..., :N, :N])
+        np.multiply(kxa[..., :, None], Eiy, out=Pp[..., :N, N:])
+        np.multiply(kya[..., :, None], Eix, out=Pp[..., N:, :N])
+        np.multiply(kya[..., :, None], Eiy, out=Pp[..., N:, N:])
+        np.negative(Pp, out=Pp)
+        Pp[..., i, i] += 1.0
+        Pp[..., N + i, N + i] += 1.0
+        # Q' = Y0^-1 Q = [[E - Ky^2, Kx Ky], [Kx Ky, E - Kx^2]]
+        #   (anisotropic NV tensor: [[Exx - Ky^2, Kx Ky + Exy], [Kx Ky + Eyx, Eyy - Kx^2]])
+        Qp = np.zeros((W, Lc, 2 * N, 2 * N), np.complex128)
+        if Et is None:
+            Qp[..., :N, :N] = E
+            Qp[..., N:, N:] = E
+        else:
+            Qp[..., :N, :N] = Et[0]
+            Qp[..., :N, N:] = Et[1]
+            Qp[..., N:, :N] = Et[1]
+            Qp[..., N:, N:] = Et[2]
+        Qp[..., i, i] -= kya ** 2
+        Qp[..., N + i, N + i] -= kxa ** 2
+        Qp[..., i, N + i] += kxa * kya
+        Qp[..., N + i, i] += kxa * kya
+    N2 = Pp.shape[-1]
     A = Pp @ Qp
     # conservative inf-norm (|Re|+|Im| row sums)
     nrm = np.abs(A.view(np.float64)).sum(axis=-1).max(axis=-1)     # (W, Lc)
@@ -357,14 +373,171 @@ def _tw_patterned(E, Ei, kx, ky, k0d, Et=None):
 
 
 # ----------------------------------------------------------------------------------------
+# mirror-symmetry reduction (opt-in, symmetry=True)
+# ----------------------------------------------------------------------------------------
+def _sym_sectors(p, q, mirror_x, mirror_y):
+    """Orthonormal real bases of the mirror-symmetry sectors of the e-like (u, v) space
+    (Ex, Ey Fourier vectors, index c*N + n).
+
+    Mirror y (q -> -q, needs a y-symmetric structure and ky0 = 0): (S e)_x(n) = +e_x(pi n),
+    (S e)_y(n) = -e_y(pi n) (E is a polar vector);  mirror x analogously with p -> -p and the
+    sign on the x component.  P' = P Y0 and Q' = Y0^-1 Q (and therefore every reference-basis
+    transfer matrix, R, the substrate/superstrate matrices) commute with S, so they are block
+    diagonal in the joint eigen-sectors (lambda_x, lambda_y) = (+-1, +-1).  A sector basis vector
+    is the group projection of a unit vector; it has 1, 2 or 4 non-zeros (stored as gather
+    indices idx (Nr, K) and weights w (Nr, K), K = group order).
+    Returns a list of dicts(idx, w, size)."""
+    N = p.size
+    lut = {(int(a), int(b)): n for n, (a, b) in enumerate(zip(p, q))}
+    gens = [(0, 0)]
+    if mirror_x:
+        gens = gens + [(1, b) for _, b in gens]
+    if mirror_y:
+        gens = gens + [(a, 1) for a, _ in gens]
+    K = len(gens)
+    lams = [(lx, ly) for lx in ((1, -1) if mirror_x else (1,)) for ly in ((1, -1) if mirror_y else (1,))]
+    sectors = []
+    for lx, ly in lams:
+        idx, w = [], []
+        for c in (0, 1):
+            seen = set()
+            for n in range(N):
+                if n in seen:
+                    continue
+                vec = {}
+                orbit = set()
+                for gx, gy in gens:
+                    pp, qq = (-p[n] if gx else p[n]), (-q[n] if gy else q[n])
+                    m = lut[(int(pp), int(qq))]
+                    orbit.add(m)
+                    sgn = 1.0
+                    if gx:
+                        sgn *= -1.0 if c == 0 else 1.0
+                        sgn *= lx
+                    if gy:
+                        sgn *= -1.0 if c == 1 else 1.0
+                        sgn *= ly
+                    vec[c * N + m] = vec.get(c * N + m, 0.0) + sgn
+                seen |= orbit
+                vec = {k: v for k, v in vec.items() if abs(v) > 1e-12}
+                if not vec:
+                    continue
+                nrm = np.sqrt(sum(v * v for v in vec.values()))
+                ks = list(vec.keys())
+                idx.append(ks + [ks[0]] * (K - len(ks)))
+                w.append([vec[k] / nrm for k in ks] + [0.0] * (K - len(ks)))
+        if idx:
+            idx, w = np.array(idx), np.array(w)
+            Ud = np.zeros((2 * N, len(idx)))
+            for k_ in range(K):
+                np.add.at(Ud, (idx[:, k_], np.arange(len(idx))), w[:, k_])
+            sectors.append(dict(idx=idx, w=w, size=len(idx), lam=(lx, ly), oidx=idx % N,
+                                comp=(idx[:, 0] >= N).astype(int), Ud=Ud))
+    assert sum(sc["size"] for sc in sectors) == 2 * N
+    return sectors
+
+
+def _sym_project(Mx, sector):
+    """U^T M U for (..., 2N, 2N) -> (..., Nr, Nr) by gathers (U has <= K non-zeros per column):
+    first the rows (K gathers), then the columns (K gathers)."""
+    idx, w = sector["idx"], sector["w"]
+    K = idx.shape[1]
+    rows = Mx[..., idx[:, 0], :] * w[:, 0, None]
+    for a in range(1, K):
+        if np.any(w[:, a]):
+            rows += Mx[..., idx[:, a], :] * w[:, a, None]
+    out = rows[..., idx[:, 0]] * w[:, 0]
+    for b in range(1, K):
+        if np.any(w[:, b]):
+            out += rows[..., idx[:, b]] * w[:, b]
+    return out
+
+
+def _sym_vec(V, sector):
+    """U^T V for (..., 2N, k) -> (..., Nr, k)."""
+    idx, w = sector["idx"], sector["w"]
+    return sum(V[..., idx[:, a], :] * w[:, a, None] for a in range(idx.shape[1]))
+
+
+def _sym_rows(rows, sector, N2):
+    """Rows `rows` of U (len(rows), Nr)."""
+    U = np.zeros((N2, sector["size"]))
+    for a in range(sector["idx"].shape[1]):
+        np.add.at(U, (sector["idx"][:, a], np.arange(sector["size"])), sector["w"][:, a])
+    return U[rows]
+
+
+def _gproj(Mx, ia, wa, ib, wb):
+    """Ua^T M Ub for M (W, L, N, N) with sparse Ua, Ub given as gather indices i (R, K) and
+    weights w (W, R, K)  ->  (W, L, Ra, Rb)."""
+    rows = None
+    for s_ in range(ia.shape[1]):
+        t = Mx[..., ia[:, s_], :] * wa[:, None, :, s_, None]
+        rows = t if rows is None else rows + t
+    out = None
+    for t_ in range(ib.shape[1]):
+        t = rows[..., ib[:, t_]] * wb[:, None, None, :, t_]
+        out = t if out is None else out + t
+    return out
+
+
+def _reduced_PQ(E, Ei, Et, kx, ky, sector):
+    """Sector-reduced P' = U^T P Y0 U and Q' = U^T Y0^-1 Q U built directly from the N x N
+    blocks (no 2N x 2N intermediates).  Every sector column is a pure x or pure y field
+    combination of one mirror orbit (columns ordered x first).
+      P'_r = I - H^T Ei H,  H = [Kx Ux | Ky Uy]
+      Q'_r = [[Ux^T Exx Ux, Ux^T Exy Uy], [Uy^T Exy Ux, Uy^T Eyy Uy]]
+             + [[-Ux^T Ky^2 Ux, Ux^T KxKy Uy], [Uy^T KxKy Ux, -Uy^T Kx^2 Uy]]"""
+    W, Lc, N, _ = E.shape
+    oi, w, comp = sector["oidx"], sector["w"], sector["comp"]
+    nrx = int(np.sum(comp == 0))
+    Nr = oi.shape[0]
+    kfac = np.where(comp[None, :, None] == 0, kx[:, oi], ky[:, oi])       # (W, Nr, K)
+    Hw = w[None] * kfac
+    Pp = -_gproj(Ei, oi, Hw, oi, Hw)
+    j = np.arange(Nr)
+    Pp[..., j, j] += 1.0
+    xi, yi = oi[:nrx], oi[nrx:]
+    wx = np.broadcast_to(w[None, :nrx], (W, nrx, w.shape[1]))
+    wy = np.broadcast_to(w[None, nrx:], (W, Nr - nrx, w.shape[1]))
+    Exx, Exy, Eyy = (E, None, E) if Et is None else Et
+    Qp = np.empty((W, Lc, Nr, Nr), np.complex128)
+    Qp[..., :nrx, :nrx] = _gproj(Exx, xi, wx, xi, wx)
+    Qp[..., nrx:, nrx:] = _gproj(Eyy, yi, wy, yi, wy)
+    if Exy is None:
+        Qp[..., :nrx, nrx:] = 0.0
+        Qp[..., nrx:, :nrx] = 0.0
+    else:
+        Qp[..., :nrx, nrx:] = _gproj(Exy, xi, wx, yi, wy)
+        Qp[..., nrx:, :nrx] = _gproj(Exy, yi, wy, xi, wx)
+    # diagonal (per-order) k terms D = [[-Ky^2, KxKy], [KxKy, -Kx^2]]:  M = D U (elementwise on the
+    # dense U), then U^T M by row gathers
+    Ud = sector["Ud"]                                                      # (2N, Nr)
+    Ux, Uy = Ud[:N], Ud[N:]
+    kxy = (kx * ky)[..., None]
+    Mx = np.concatenate([-(ky ** 2)[..., None] * Ux + kxy * Uy, kxy * Ux - (kx ** 2)[..., None] * Uy], axis=1)
+    idx = sector["idx"]
+    D = Mx[:, idx[:, 0], :] * w[None, :, 0, None]
+    for k_ in range(1, idx.shape[1]):
+        D += Mx[:, idx[:, k_], :] * w[None, :, k_, None]
+    Qp += D[:, None]
+    return Pp, Qp
+
+
+# ----------------------------------------------------------------------------------------
 # core solver
 # ----------------------------------------------------------------------------------------
 class _Problem:
     """Wavelength-dependent, angle-independent preprocessing shared by several incidences."""
 
     def __init__(self, wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, px, py,
-                 harmonics, uniform_fast_path=True, factorization="nv"):
+                 harmonics, uniform_fast_path=True, factorization="nv", symmetry=False):
         self.wl = np.atleast_1d(np.asarray(wl_nm, dtype=np.float64))
+        self.mirror = (False, False)
+        if symmetry:
+            fl = np.asarray(frac_layers, dtype=np.float64)
+            self.mirror = (bool(np.allclose(fl, fl[:, :, ::-1], rtol=0, atol=1e-12)),
+                           bool(np.allclose(fl, fl[:, ::-1, :], rtol=0, atol=1e-12)))
         W = self.wl.size
         self.eps_mat = np.asarray(eps_mat, dtype=np.complex128).reshape(W, -1)
         self.eps_sup = np.broadcast_to(np.asarray(eps_sup, dtype=np.complex128), (W,)).copy()
@@ -433,7 +606,7 @@ class _Problem:
         ky = ky0[:, None] + self.q[None, :] * (self.wl / self.py)[:, None]
         return kx, ky
 
-    def _layer_steps(self, kx, ky):
+    def _layer_steps(self, kx, ky, sector=None):
         """Yield ([Tw12|Tw11], Tw21, Tw22, m) from the bottom layer to the top layer."""
         W, N = self.wl.size, self.N
         k0 = 2 * np.pi / self.wl
@@ -448,7 +621,13 @@ class _Problem:
                 kz = _kz(lay["eps"][:, None], kx, ky)
                 growth = np.max(np.abs(kz.imag) * h_full[:, None])
                 m = max(1, int(np.ceil(growth / 1.5)))
-                yield (*_tw_uniform(lay["eps"], kx, ky, h_full / m), m)
+                tw = _tw_uniform(lay["eps"], kx, ky, h_full / m)
+                if sector is not None:
+                    n2 = tw[1].shape[-1]
+                    tw = (np.concatenate([_sym_project(tw[0][..., :n2], sector),
+                                          _sym_project(tw[0][..., n2:], sector)], axis=-1),
+                          _sym_project(tw[1], sector), _sym_project(tw[2], sector))
+                yield (*tw, m)
             else:
                 j = lay["idx"]
                 if j not in cache:
@@ -457,7 +636,7 @@ class _Problem:
                     dvec = np.array([self.layers_d_by_idx[i] for i in ids])
                     Et = None if self.Et is None else tuple(e[:, ids] for e in self.Et)
                     res = _tw_patterned(self.E[:, ids], self.Ei[:, ids], kx, ky,
-                                        k0[:, None] * dvec[None, :], Et)
+                                        k0[:, None] * dvec[None, :], Et, sector)
                     for c_, i in enumerate(ids):
                         cache[i] = tuple(r[:, c_] for r in res[:3]) + (int(res[3][c_]),)
                 pos += 1
@@ -467,17 +646,20 @@ class _Problem:
     def layers_d_by_idx(self):
         return {lay["idx"]: lay["d"] for lay in self.layers if lay["kind"] == "p"}
 
-    def solve(self, theta_deg, phi_deg, keep=False):
+    def solve(self, theta_deg, phi_deg, keep=False, sector=None):
         """Returns dict with superstrate reflection data for one incidence."""
         W, N = self.wl.size, self.N
         kx, ky = self._k(theta_deg, phi_deg)
         R, kz_sub = _R_substrate(self.eps_sub, kx, ky)
+        if sector is not None:
+            R = _sym_project(R, sector)
+        n2 = R.shape[-1]
         R_sub = R
         steps = []
-        for T12_11, Tw21, Tw22, m in self._layer_steps(kx, ky):
+        for T12_11, Tw21, Tw22, m in self._layer_steps(kx, ky, sector):
             for _ in range(m):
                 RT = R @ T12_11
-                R = np.linalg.solve(Tw22 - RT[..., :2 * N], RT[..., 2 * N:] - Tw21)
+                R = np.linalg.solve(Tw22 - RT[..., :n2], RT[..., n2:] - Tw21)
                 if keep:
                     steps.append((T12_11, R))
         # superstrate: a = 0.5[(I+R) + Z(I-R)] u, b = 0.5[(I+R) - Z(I-R)] u, Z = V_s^-1 Y0 = P'_s/kz
@@ -487,7 +669,9 @@ class _Problem:
         z12 = (-kx * ky / es) / kz0
         z22 = (1 - ky ** 2 / es) / kz0
         Z = _blk(z11, z12, z12, z22)
-        I2 = np.eye(2 * N)
+        if sector is not None:
+            Z = _sym_project(Z, sector)
+        I2 = np.eye(n2)
         IpR, ImR = I2 + R, I2 - R
         ZImR = Z @ ImR
         a_mat = 0.5 * (IpR + ZImR)
@@ -495,15 +679,44 @@ class _Problem:
         return dict(kx=kx, ky=ky, kz0=kz0, kz_sub=kz_sub, a_mat=a_mat, b_mat=b_mat,
                     R_top=R, R_sub=R_sub, steps=steps)
 
+    def _sectors(self, theta_deg, phi_deg):
+        """Symmetry sectors usable for this incidence (None = full problem)."""
+        mx, my = self.mirror
+        if not (mx or my):
+            return None
+        th, ph = np.deg2rad(theta_deg), np.deg2rad(phi_deg)
+        mx = mx and abs(np.sin(th) * np.cos(ph)) < 1e-14     # kx0 = 0 needed for the x mirror
+        my = my and abs(np.sin(th) * np.sin(ph)) < 1e-14     # ky0 = 0 needed for the y mirror
+        if not (mx or my):
+            return None
+        key = (mx, my)
+        cache = self.__dict__.setdefault("_sector_cache", {})
+        if key not in cache:
+            cache[key] = _sym_sectors(self.p, self.q, mx, my)
+        return cache[key]
+
     def jones(self, theta_deg, phi_deg):
-        sol = self.solve(theta_deg, phi_deg)
         W, N, n0 = self.wl.size, self.N, self.n0
         E0 = np.zeros((W, 2 * N, 2), np.complex128)
         E0[:, n0, 0] = 1.0
         E0[:, N + n0, 1] = 1.0
-        x = np.linalg.solve(sol["a_mat"], E0)
-        refl = sol["b_mat"] @ x
-        Rt0 = refl[:, [n0, N + n0], :]                  # (W, 2, 2): tangential (Ex,Ey) map
+        sectors = self._sectors(theta_deg, phi_deg)
+        if sectors is None:
+            sol = self.solve(theta_deg, phi_deg)
+            x = np.linalg.solve(sol["a_mat"], E0)
+            refl = sol["b_mat"] @ x
+            Rt0 = refl[:, [n0, N + n0], :]              # (W, 2, 2): tangential (Ex,Ey) map
+        else:
+            # mirror-symmetric structure: solve only the sectors excited by the zero-order
+            # incident x/y fields (2 of 4 at normal incidence, 2 of 2 for phi = 0 oblique)
+            Rt0 = np.zeros((W, 2, 2), np.complex128)
+            for sc in sectors:
+                E0r = _sym_vec(E0, sc)
+                if not np.any(E0r):
+                    continue
+                sol = self.solve(theta_deg, phi_deg, sector=sc)
+                refl = sol["b_mat"] @ np.linalg.solve(sol["a_mat"], E0r)
+                Rt0 = Rt0 + _sym_rows([n0, N + n0], sc, 2 * N)[None] @ refl
         J = _tangential_to_jones(Rt0, theta_deg, phi_deg)
         kz00 = np.real(sol["kz0"][:, n0])
         if self.d_top_dropped:
@@ -538,7 +751,7 @@ def _flux(e, h):
 # ----------------------------------------------------------------------------------------
 def reflect_zero_order(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, px, py,
                        theta_deg, phi_deg, harmonics=(2, 2), uniform_fast_path=True,
-                       factorization="nv"):
+                       factorization="nv", symmetry=False):
     """Zero-order Jones reflection matrix (W, 2, 2) = [[r_ss, r_sp], [r_ps, r_pp]].
 
     wl_nm (W,), frac_layers (L, ny, nx, n_mat) top -> bottom, thick_nm (L,) or scalar,
@@ -548,19 +761,25 @@ def reflect_zero_order(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, 
     or "laurent" (plain convolution matrix).  uniform_fast_path=False forces the series engine on uniform layers (tests).
     For several incidences on the same structure use reflect_zero_order_multi (shares the
     FFT / convolution matrices / E^-1).
+    symmetry=True (opt-in, v2.0 GAA): if the voxel map is mirror symmetric about the cell centre
+    in x and/or y (checked to 1e-12) and the incidence keeps that mirror (kx0 = 0 / ky0 = 0),
+    the problem is solved in the mirror-symmetry sectors (block-diagonalisation, exact up to
+    round-off; ~4x faster at 65 deg / phi = 0, ~10-30x at normal incidence).  Default False
+    keeps the original code path bit for bit.
     """
     prob = _Problem(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, px, py,
-                    harmonics, uniform_fast_path, factorization)
+                    harmonics, uniform_fast_path, factorization, symmetry)
     return prob.jones(theta_deg, phi_deg)
 
 
 def reflect_zero_order_multi(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, px, py,
                              angles=((0.0, 0.0), (65.0, 0.0)), harmonics=(2, 2),
-                             uniform_fast_path=True, factorization="nv"):
+                             uniform_fast_path=True, factorization="nv", symmetry=False):
     """Same as reflect_zero_order for several (theta, phi) pairs sharing the
-    angle-independent preprocessing (FFT, convolution matrices, E^-1). -> (n_angles, W, 2, 2)."""
+    angle-independent preprocessing (FFT, convolution matrices, E^-1). -> (n_angles, W, 2, 2).
+    symmetry: see reflect_zero_order."""
     prob = _Problem(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, px, py,
-                    harmonics, uniform_fast_path, factorization)
+                    harmonics, uniform_fast_path, factorization, symmetry)
     return np.stack([prob.jones(t, f) for t, f in angles], axis=0)
 
 

@@ -1,0 +1,250 @@
+{
+ "diag": {
+  "None": {
+   "n_rises": 679,
+   "max_bump": 0.002203894614264389,
+   "max_dk_vs_orig": 0.0,
+   "k633": 0.038675310711030274,
+   "k800": 0.01265256992118473
+  },
+  "loglin": {
+   "n_rises": 0,
+   "max_bump": 0.0,
+   "max_dk_vs_orig": 0.005626377652595951,
+   "k633": 0.03548570663089774,
+   "k800": 0.01395005415166296
+  },
+  "logquad": {
+   "n_rises": 0,
+   "max_bump": 0.0,
+   "max_dk_vs_orig": 0.00596672393536354,
+   "k633": 0.03643633552655652,
+   "k800": 0.013910600700871098
+  },
+  "pav": {
+   "n_rises": 65,
+   "max_bump": 6.625936543877553e-05,
+   "max_dk_vs_orig": 0.0013052614045852562,
+   "k633": 0.03852916757017857,
+   "k800": 0.013899391553444869
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "kind": "loglin",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 0,
+   "kind": "logquad",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 0,
+   "kind": "pav",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "loglin",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "logquad",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 1,
+   "kind": "pav",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "loglin",
+   "max_sigma": 0.01230834315872644,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0004828475824944222,
+   "chi2_full": 0.0007945860951375063,
+   "argmax": [
+    "C_65",
+    650.0
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "logquad",
+   "max_sigma": 0.012659327291535695,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.00024295150715398462,
+   "chi2_full": 0.0007266037042428898,
+   "argmax": [
+    "C_65",
+    650.0
+   ]
+  },
+  {
+   "i": 2,
+   "kind": "pav",
+   "max_sigma": 0.0023008389705055764,
+   "med_sigma": 0.0,
+   "med_sigma_600": 1.575107045112355e-05,
+   "chi2_full": 2.1878670130772172e-05,
+   "argmax": [
+    "C_65",
+    712.5
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "loglin",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "logquad",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 3,
+   "kind": "pav",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "loglin",
+   "max_sigma": 0.062002428580800635,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0021362357000859773,
+   "chi2_full": 0.018033976996998394,
+   "argmax": [
+    "C_65",
+    650.0
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "logquad",
+   "max_sigma": 0.06377099190054408,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0016287048692983535,
+   "chi2_full": 0.016270025544358347,
+   "argmax": [
+    "C_65",
+    650.0
+   ]
+  },
+  {
+   "i": 4,
+   "kind": "pav",
+   "max_sigma": 0.011378391170772745,
+   "med_sigma": 0.0,
+   "med_sigma_600": 3.392990851199519e-05,
+   "chi2_full": 0.0005589298463237688,
+   "argmax": [
+    "C_65",
+    712.5
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "loglin",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "logquad",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  },
+  {
+   "i": 5,
+   "kind": "pav",
+   "max_sigma": 0.0,
+   "med_sigma": 0.0,
+   "med_sigma_600": 0.0,
+   "chi2_full": 0.0,
+   "argmax": [
+    "Rxx_0",
+    250.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "team": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "로직 전문가 추가, SPEC v2.0 틀"
+ },
+ "design": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "채널 릴리스 직후 GAA, 15 파라미터, 5 물질"
+ },
+ "impl": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "voxel·광학·스펙트럼·ML 구현 완료"
+ },
+ "check": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "voxel 연속성·광학층 0.39σ·소형 DB 통과"
+ },
+ "db": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "4000개, 36.8분, NaN 0, split 3200/400/400"
+ },
+ "train": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "22분, test: t_sh·t_gap·W·t_spc 통과, Lg계열 CRB의 2–3배"
+ },
+ "eval": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "회귀 A/B(L0 고전6→A11→B16) · CRB 구성: base 1/12 → φ90+위상1mrad 7/12"
+ },
+ "verify": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "Round1 PASS33/WARN4(수용) · Round2 PASS18/FAIL0/WARN3(처리) · pytest 49 통과"
+ },
+ "fix": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "G-F1 해소 확인 · WARN 전부 처리/수용(GM4 0.17σ, GML5, G2E3w/p)"
+ },
+ "dash": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "게시 완료, 페이지 검사 통과"
+ },
+ "_updated": "2026-12-16 04:35:55"
+}

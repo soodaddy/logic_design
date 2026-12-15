@@ -1,0 +1,818 @@
+[load_db] N=4000  splits=[3200, 400, 400]  max mirror asymmetry=0/255  quadrant uint8 246 MB  (2.7s)
+[ae] ep   0/600 loss 24.2169 ce 1.6047 prof 73.0019 F 1.0014 param 0.0859 zsup 0.4252 | val ae_kl 1.4911 ae_prof 56.5946 Ferr 1.0087 param_rmse_norm 0.2885 [3.07s]
+[ae] ep   1/600 loss 13.3193 ce 1.2901 prof 36.9243 F 1.0009 param 0.0729 zsup 0.6736 | val ae_kl 0.9475 ae_prof 21.3768 Ferr 1.0071 param_rmse_norm 0.2586 [2.92s]
+[budget:ae] 3.16s/epoch, stage budget 792s -> epochs 600 -> 250
+[ae] ep   2/250 loss 6.3183 ce 0.8596 prof 16.1288 F 0.9492 param 0.0618 zsup 0.3605 | val ae_kl 0.5109 ae_prof 6.0971 Ferr 0.9542 param_rmse_norm 0.2393 [2.89s]
+[ae] ep   3/250 loss 1.9989 ce 0.4282 prof 3.6590 F 0.5301 param 0.0536 zsup 0.3094 | val ae_kl 0.2557 ae_prof 2.4568 Ferr 0.6173 param_rmse_norm 0.2249 [2.94s]
+[ae] ep   4/250 loss 1.2218 ce 0.2780 prof 1.9729 F 0.2974 param 0.0477 zsup 0.2413 | val ae_kl 0.1515 ae_prof 1.5671 Ferr 0.4439 param_rmse_norm 0.2113 [2.92s]
+[ae] ep   5/250 loss 0.9377 ce 0.2163 prof 1.4677 F 0.1722 param 0.0440 zsup 0.1993 | val ae_kl 0.1179 ae_prof 1.0457 Ferr 0.3612 param_rmse_norm 0.2075 [2.88s]
+[ae] ep   6/250 loss 0.6772 ce 0.1833 prof 0.8968 F 0.1175 param 0.0414 zsup 0.1567 | val ae_kl 0.0885 ae_prof 0.6245 Ferr 0.3101 param_rmse_norm 0.1993 [2.84s]
+[ae] ep   7/250 loss 0.5418 ce 0.1602 prof 0.6573 F 0.0820 param 0.0390 zsup 0.1260 | val ae_kl 0.0781 ae_prof 0.5948 Ferr 0.3052 param_rmse_norm 0.1943 [2.86s]
+[ae] ep   8/250 loss 0.4526 ce 0.1481 prof 0.5011 F 0.0592 param 0.0372 zsup 0.1022 | val ae_kl 0.0609 ae_prof 0.3626 Ferr 0.2597 param_rmse_norm 0.1904 [2.86s]
+[ae] ep   9/250 loss 0.3697 ce 0.1346 prof 0.3357 F 0.0460 param 0.0356 zsup 0.0868 | val ae_kl 0.0496 ae_prof 0.2818 Ferr 0.1933 param_rmse_norm 0.1870 [2.88s]
+      monitor(64 val, rmse nm) Lg_gap2 0.975 Lg_top5 0.585 cd_mid 0.489 tisp_gap2 0.631 t_sh2 0.257 W_sh2 1.191 res_w 0.691 swa 1.393 ok 1.00
+[ae] ep  10/250 loss 0.3075 ce 0.1233 prof 0.2416 F 0.0322 param 0.0345 zsup 0.0681 | val ae_kl 0.0399 ae_prof 0.1775 Ferr 0.1694 param_rmse_norm 0.1859 [2.85s]
+[ae] ep  11/250 loss 0.2640 ce 0.1161 prof 0.1713 F 0.0227 param 0.0335 zsup 0.0558 | val ae_kl 0.0382 ae_prof 0.2098 Ferr 0.1431 param_rmse_norm 0.1820 [2.84s]
+[ae] ep  12/250 loss 0.2545 ce 0.1137 prof 0.1686 F 0.0201 param 0.0327 zsup 0.0510 | val ae_kl 0.0330 ae_prof 0.1704 Ferr 0.1444 param_rmse_norm 0.1803 [2.87s]
+[ae] ep  13/250 loss 0.2366 ce 0.1098 prof 0.1379 F 0.0157 param 0.0322 zsup 0.0476 | val ae_kl 0.0301 ae_prof 0.1095 Ferr 0.1242 param_rmse_norm 0.1804 [2.90s]
+[ae] ep  14/250 loss 0.2203 ce 0.1068 prof 0.1055 F 0.0128 param 0.0317 zsup 0.0452 | val ae_kl 0.0308 ae_prof 0.1221 Ferr 0.1162 param_rmse_norm 0.1822 [2.85s]
+[ae] ep  15/250 loss 0.2265 ce 0.1062 prof 0.1381 F 0.0142 param 0.0308 zsup 0.0428 | val ae_kl 0.0285 ae_prof 0.1514 Ferr 0.1255 param_rmse_norm 0.1785 [2.80s]
+[ae] ep  16/250 loss 0.2219 ce 0.1057 prof 0.1421 F 0.0149 param 0.0305 zsup 0.0377 | val ae_kl 0.0263 ae_prof 0.1030 Ferr 0.1244 param_rmse_norm 0.1784 [2.67s]
+[ae] ep  17/250 loss 0.1983 ce 0.1033 prof 0.0987 F 0.0114 param 0.0302 zsup 0.0306 | val ae_kl 0.0248 ae_prof 0.0980 Ferr 0.1040 param_rmse_norm 0.1777 [2.69s]
+[ae] ep  18/250 loss 0.1924 ce 0.1018 prof 0.0959 F 0.0110 param 0.0296 zsup 0.0277 | val ae_kl 0.0215 ae_prof 0.1165 Ferr 0.1037 param_rmse_norm 0.1748 [2.65s]
+[ae] ep  19/250 loss 0.1868 ce 0.0994 prof 0.0880 F 0.0101 param 0.0294 zsup 0.0273 | val ae_kl 0.0189 ae_prof 0.0574 Ferr 0.0907 param_rmse_norm 0.1782 [2.62s]
+      monitor(64 val, rmse nm) Lg_gap2 0.373 Lg_top5 0.410 cd_mid 0.249 tisp_gap2 0.240 t_sh2 0.146 W_sh2 0.707 res_w 0.276 swa 0.690 ok 1.00
+[ae] ep  20/250 loss 0.1749 ce 0.0974 prof 0.0656 F 0.0070 param 0.0290 zsup 0.0252 | val ae_kl 0.0187 ae_prof 0.1215 Ferr 0.1103 param_rmse_norm 0.1780 [2.61s]
+[ae] ep  21/250 loss 0.1917 ce 0.0989 prof 0.1103 F 0.0110 param 0.0290 zsup 0.0265 | val ae_kl 0.0195 ae_prof 0.0732 Ferr 0.1005 param_rmse_norm 0.1754 [2.62s]
+[ae] ep  22/250 loss 0.1724 ce 0.0971 prof 0.0604 F 0.0075 param 0.0280 zsup 0.0257 | val ae_kl 0.0175 ae_prof 0.0543 Ferr 0.0782 param_rmse_norm 0.1745 [2.63s]
+[ae] ep  23/250 loss 0.1655 ce 0.0957 prof 0.0494 F 0.0054 param 0.0277 zsup 0.0242 | val ae_kl 0.0168 ae_prof 0.0757 Ferr 0.0843 param_rmse_norm 0.1743 [2.62s]
+[ae] ep  24/250 loss 0.1767 ce 0.0970 prof 0.0805 F 0.0079 param 0.0276 zsup 0.0244 | val ae_kl 0.0172 ae_prof 0.0638 Ferr 0.0931 param_rmse_norm 0.1729 [2.62s]
+[ae] ep  25/250 loss 0.1652 ce 0.0954 prof 0.0528 F 0.0059 param 0.0271 zsup 0.0237 | val ae_kl 0.0161 ae_prof 0.0562 Ferr 0.0837 param_rmse_norm 0.1718 [2.64s]
+[ae] ep  26/250 loss 0.1641 ce 0.0950 prof 0.0536 F 0.0055 param 0.0268 zsup 0.0233 | val ae_kl 0.0155 ae_prof 0.0483 Ferr 0.0762 param_rmse_norm 0.1732 [2.66s]
+[ae] ep  27/250 loss 0.1616 ce 0.0947 prof 0.0505 F 0.0048 param 0.0260 zsup 0.0229 | val ae_kl 0.0163 ae_prof 0.0587 Ferr 0.0789 param_rmse_norm 0.1717 [2.66s]
+[ae] ep  28/250 loss 0.1652 ce 0.0951 prof 0.0601 F 0.0058 param 0.0261 zsup 0.0231 | val ae_kl 0.0175 ae_prof 0.0669 Ferr 0.0779 param_rmse_norm 0.1737 [2.65s]
+[ae] ep  29/250 loss 0.1648 ce 0.0949 prof 0.0621 F 0.0060 param 0.0257 zsup 0.0226 | val ae_kl 0.0162 ae_prof 0.0622 Ferr 0.0891 param_rmse_norm 0.1718 [2.67s]
+      monitor(64 val, rmse nm) Lg_gap2 0.434 Lg_top5 0.286 cd_mid 0.221 tisp_gap2 0.322 t_sh2 0.130 W_sh2 0.555 res_w 0.194 swa 0.505 ok 1.00
+[ae] ep  30/250 loss 0.1770 ce 0.0967 prof 0.0928 F 0.0090 param 0.0255 zsup 0.0234 | val ae_kl 0.0176 ae_prof 0.0728 Ferr 0.1314 param_rmse_norm 0.1739 [2.92s]
+[ae] ep  31/250 loss 0.1645 ce 0.0949 prof 0.0615 F 0.0072 param 0.0253 zsup 0.0226 | val ae_kl 0.0164 ae_prof 0.0813 Ferr 0.1040 param_rmse_norm 0.1761 [2.88s]
+[ae] ep  32/250 loss 0.1660 ce 0.0950 prof 0.0674 F 0.0085 param 0.0247 zsup 0.0226 | val ae_kl 0.0153 ae_prof 0.0524 Ferr 0.0947 param_rmse_norm 0.1744 [2.68s]
+[ae] ep  33/250 loss 0.1631 ce 0.0946 prof 0.0620 F 0.0080 param 0.0246 zsup 0.0219 | val ae_kl 0.0157 ae_prof 0.0644 Ferr 0.0870 param_rmse_norm 0.1742 [2.68s]
+[ae] ep  34/250 loss 0.1514 ce 0.0923 prof 0.0380 F 0.0046 param 0.0241 zsup 0.0210 | val ae_kl 0.0123 ae_prof 0.0379 Ferr 0.0721 param_rmse_norm 0.1740 [2.69s]
+[ae] ep  35/250 loss 0.1586 ce 0.0916 prof 0.0648 F 0.0060 param 0.0241 zsup 0.0206 | val ae_kl 0.0143 ae_prof 0.0675 Ferr 0.0985 param_rmse_norm 0.1752 [2.61s]
+[ae] ep  36/250 loss 0.1585 ce 0.0911 prof 0.0672 F 0.0080 param 0.0233 zsup 0.0207 | val ae_kl 0.0102 ae_prof 0.0431 Ferr 0.1052 param_rmse_norm 0.1730 [2.58s]
+[ae] ep  37/250 loss 0.1482 ce 0.0891 prof 0.0442 F 0.0057 param 0.0231 zsup 0.0200 | val ae_kl 0.0096 ae_prof 0.0393 Ferr 0.0894 param_rmse_norm 0.1746 [2.58s]
+[ae] ep  38/250 loss 0.1431 ce 0.0885 prof 0.0338 F 0.0046 param 0.0229 zsup 0.0191 | val ae_kl 0.0092 ae_prof 0.0349 Ferr 0.0722 param_rmse_norm 0.1748 [2.61s]
+[ae] ep  39/250 loss 0.1451 ce 0.0886 prof 0.0422 F 0.0055 param 0.0224 zsup 0.0187 | val ae_kl 0.0092 ae_prof 0.0425 Ferr 0.0717 param_rmse_norm 0.1778 [2.60s]
+      monitor(64 val, rmse nm) Lg_gap2 0.393 Lg_top5 0.195 cd_mid 0.132 tisp_gap2 0.135 t_sh2 0.226 W_sh2 0.774 res_w 0.263 swa 0.389 ok 1.00
+[ae] ep  40/250 loss 0.1428 ce 0.0881 prof 0.0399 F 0.0048 param 0.0220 zsup 0.0183 | val ae_kl 0.0091 ae_prof 0.0409 Ferr 0.0810 param_rmse_norm 0.1778 [2.62s]
+[ae] ep  41/250 loss 0.1423 ce 0.0880 prof 0.0439 F 0.0050 param 0.0215 zsup 0.0170 | val ae_kl 0.0095 ae_prof 0.0481 Ferr 0.0778 param_rmse_norm 0.1786 [2.59s]
+[ae] ep  42/250 loss 0.1515 ce 0.0887 prof 0.0722 F 0.0060 param 0.0214 zsup 0.0170 | val ae_kl 0.0114 ae_prof 0.1046 Ferr 0.1024 param_rmse_norm 0.1765 [2.59s]
+[ae] ep  43/250 loss 0.1494 ce 0.0893 prof 0.0654 F 0.0071 param 0.0206 zsup 0.0168 | val ae_kl 0.0085 ae_prof 0.0371 Ferr 0.0807 param_rmse_norm 0.1796 [2.62s]
+[ae] ep  44/250 loss 0.1372 ce 0.0876 prof 0.0350 F 0.0049 param 0.0205 zsup 0.0160 | val ae_kl 0.0086 ae_prof 0.0447 Ferr 0.0733 param_rmse_norm 0.1773 [2.60s]
+[ae] ep  45/250 loss 0.1346 ce 0.0872 prof 0.0341 F 0.0049 param 0.0200 zsup 0.0146 | val ae_kl 0.0080 ae_prof 0.0322 Ferr 0.0697 param_rmse_norm 0.1784 [2.60s]
+[ae] ep  46/250 loss 0.1382 ce 0.0879 prof 0.0432 F 0.0060 param 0.0199 zsup 0.0147 | val ae_kl 0.0088 ae_prof 0.0464 Ferr 0.0767 param_rmse_norm 0.1764 [2.60s]
+[ae] ep  47/250 loss 0.1337 ce 0.0873 prof 0.0363 F 0.0045 param 0.0194 zsup 0.0136 | val ae_kl 0.0078 ae_prof 0.0324 Ferr 0.0675 param_rmse_norm 0.1813 [2.61s]
+[ae] ep  48/250 loss 0.1323 ce 0.0871 prof 0.0352 F 0.0041 param 0.0193 zsup 0.0130 | val ae_kl 0.0076 ae_prof 0.0416 Ferr 0.0610 param_rmse_norm 0.1813 [2.59s]
+[ae] ep  49/250 loss 0.1347 ce 0.0876 prof 0.0414 F 0.0065 param 0.0190 zsup 0.0129 | val ae_kl 0.0102 ae_prof 0.0618 Ferr 0.1249 param_rmse_norm 0.1837 [2.60s]
+      monitor(64 val, rmse nm) Lg_gap2 0.323 Lg_top5 0.229 cd_mid 0.148 tisp_gap2 0.190 t_sh2 0.117 W_sh2 1.090 res_w 0.167 swa 0.309 ok 1.00
+[ae] ep  50/250 loss 0.1354 ce 0.0876 prof 0.0476 F 0.0062 param 0.0186 zsup 0.0122 | val ae_kl 0.0079 ae_prof 0.0593 Ferr 0.0843 param_rmse_norm 0.1806 [2.60s]
+[ae] ep  51/250 loss 0.1489 ce 0.0891 prof 0.0858 F 0.0086 param 0.0185 zsup 0.0125 | val ae_kl 0.0105 ae_prof 0.1092 Ferr 0.0973 param_rmse_norm 0.1828 [3.70s]
+[ae] ep  52/250 loss 0.1344 ce 0.0878 prof 0.0481 F 0.0066 param 0.0177 zsup 0.0116 | val ae_kl 0.0079 ae_prof 0.0372 Ferr 0.0728 param_rmse_norm 0.1801 [3.83s]
+[ae] ep  53/250 loss 0.1272 ce 0.0866 prof 0.0333 F 0.0041 param 0.0175 zsup 0.0107 | val ae_kl 0.0076 ae_prof 0.0422 Ferr 0.0683 param_rmse_norm 0.1859 [3.62s]
+[ae] ep  54/250 loss 0.1369 ce 0.0879 prof 0.0624 F 0.0056 param 0.0175 zsup 0.0103 | val ae_kl 0.0090 ae_prof 0.0776 Ferr 0.0810 param_rmse_norm 0.1846 [3.62s]
+[ae] ep  55/250 loss 0.1296 ce 0.0872 prof 0.0448 F 0.0049 param 0.0169 zsup 0.0096 | val ae_kl 0.0073 ae_prof 0.0308 Ferr 0.0693 param_rmse_norm 0.1861 [3.63s]
+[ae] ep  56/250 loss 0.1245 ce 0.0866 prof 0.0363 F 0.0051 param 0.0165 zsup 0.0081 | val ae_kl 0.0071 ae_prof 0.0379 Ferr 0.0689 param_rmse_norm 0.1879 [3.59s]
+[ae] ep  57/250 loss 0.1265 ce 0.0868 prof 0.0446 F 0.0047 param 0.0160 zsup 0.0079 | val ae_kl 0.0077 ae_prof 0.0529 Ferr 0.0863 param_rmse_norm 0.1855 [3.58s]
+[ae] ep  58/250 loss 0.1239 ce 0.0867 prof 0.0385 F 0.0046 param 0.0155 zsup 0.0078 | val ae_kl 0.0077 ae_prof 0.0524 Ferr 0.0679 param_rmse_norm 0.1826 [3.70s]
+[ae] ep  59/250 loss 0.1200 ce 0.0863 prof 0.0290 F 0.0039 param 0.0155 zsup 0.0074 | val ae_kl 0.0068 ae_prof 0.0315 Ferr 0.0653 param_rmse_norm 0.1855 [3.61s]
+      monitor(64 val, rmse nm) Lg_gap2 0.260 Lg_top5 0.211 cd_mid 0.163 tisp_gap2 0.132 t_sh2 0.093 W_sh2 0.363 res_w 0.219 swa 0.367 ok 1.00
+[ae] ep  60/250 loss 0.1203 ce 0.0862 prof 0.0348 F 0.0040 param 0.0152 zsup 0.0063 | val ae_kl 0.0073 ae_prof 0.0384 Ferr 0.0711 param_rmse_norm 0.1862 [2.98s]
+[ae] ep  61/250 loss 0.1202 ce 0.0863 prof 0.0355 F 0.0046 param 0.0148 zsup 0.0061 | val ae_kl 0.0083 ae_prof 0.0492 Ferr 0.0732 param_rmse_norm 0.1856 [3.04s]
+[ae] ep  62/250 loss 0.1224 ce 0.0866 prof 0.0415 F 0.0048 param 0.0147 zsup 0.0064 | val ae_kl 0.0072 ae_prof 0.0528 Ferr 0.0729 param_rmse_norm 0.1854 [2.99s]
+[ae] ep  63/250 loss 0.1208 ce 0.0864 prof 0.0401 F 0.0048 param 0.0142 zsup 0.0058 | val ae_kl 0.0067 ae_prof 0.0464 Ferr 0.0670 param_rmse_norm 0.1868 [2.91s]
+[ae] ep  64/250 loss 0.1172 ce 0.0860 prof 0.0334 F 0.0038 param 0.0138 zsup 0.0052 | val ae_kl 0.0065 ae_prof 0.0298 Ferr 0.0658 param_rmse_norm 0.1849 [2.70s]
+[ae] ep  65/250 loss 0.1155 ce 0.0858 prof 0.0302 F 0.0037 param 0.0135 zsup 0.0050 | val ae_kl 0.0067 ae_prof 0.0353 Ferr 0.0675 param_rmse_norm 0.1859 [2.71s]
+[ae] ep  66/250 loss 0.1175 ce 0.0864 prof 0.0358 F 0.0047 param 0.0130 zsup 0.0052 | val ae_kl 0.0071 ae_prof 0.0451 Ferr 0.0704 param_rmse_norm 0.1845 [2.70s]
+[ae] ep  67/250 loss 0.1179 ce 0.0860 prof 0.0396 F 0.0046 param 0.0129 zsup 0.0048 | val ae_kl 0.0073 ae_prof 0.0452 Ferr 0.0847 param_rmse_norm 0.1876 [2.69s]
+[ae] ep  68/250 loss 0.1149 ce 0.0860 prof 0.0307 F 0.0042 param 0.0129 zsup 0.0045 | val ae_kl 0.0063 ae_prof 0.0269 Ferr 0.0664 param_rmse_norm 0.1868 [2.69s]
+[ae] ep  69/250 loss 0.1130 ce 0.0857 prof 0.0286 F 0.0034 param 0.0128 zsup 0.0040 | val ae_kl 0.0063 ae_prof 0.0294 Ferr 0.0629 param_rmse_norm 0.1875 [2.68s]
+      monitor(64 val, rmse nm) Lg_gap2 0.223 Lg_top5 0.184 cd_mid 0.140 tisp_gap2 0.143 t_sh2 0.066 W_sh2 0.356 res_w 0.201 swa 0.293 ok 1.00
+[ae] ep  70/250 loss 0.1122 ce 0.0855 prof 0.0286 F 0.0037 param 0.0122 zsup 0.0039 | val ae_kl 0.0064 ae_prof 0.0427 Ferr 0.0672 param_rmse_norm 0.1889 [2.70s]
+[ae] ep  71/250 loss 0.1138 ce 0.0858 prof 0.0349 F 0.0038 param 0.0121 zsup 0.0035 | val ae_kl 0.0062 ae_prof 0.0306 Ferr 0.0660 param_rmse_norm 0.1882 [2.69s]
+[ae] ep  72/250 loss 0.1100 ce 0.0851 prof 0.0261 F 0.0036 param 0.0118 zsup 0.0033 | val ae_kl 0.0053 ae_prof 0.0282 Ferr 0.0649 param_rmse_norm 0.1890 [2.69s]
+[ae] ep  73/250 loss 0.1118 ce 0.0848 prof 0.0340 F 0.0039 param 0.0115 zsup 0.0032 | val ae_kl 0.0050 ae_prof 0.0289 Ferr 0.0609 param_rmse_norm 0.1916 [2.80s]
+[ae] ep  74/250 loss 0.1112 ce 0.0848 prof 0.0332 F 0.0034 param 0.0114 zsup 0.0031 | val ae_kl 0.0055 ae_prof 0.0445 Ferr 0.0666 param_rmse_norm 0.1885 [2.80s]
+[ae] ep  75/250 loss 0.1124 ce 0.0851 prof 0.0356 F 0.0048 param 0.0110 zsup 0.0034 | val ae_kl 0.0054 ae_prof 0.0346 Ferr 0.0683 param_rmse_norm 0.1905 [2.69s]
+[ae] ep  76/250 loss 0.1086 ce 0.0846 prof 0.0267 F 0.0034 param 0.0110 zsup 0.0031 | val ae_kl 0.0052 ae_prof 0.0274 Ferr 0.0610 param_rmse_norm 0.1894 [2.71s]
+[ae] ep  77/250 loss 0.1092 ce 0.0848 prof 0.0286 F 0.0036 param 0.0109 zsup 0.0030 | val ae_kl 0.0051 ae_prof 0.0303 Ferr 0.0634 param_rmse_norm 0.1886 [2.78s]
+[ae] ep  78/250 loss 0.1062 ce 0.0842 prof 0.0227 F 0.0028 param 0.0106 zsup 0.0027 | val ae_kl 0.0047 ae_prof 0.0223 Ferr 0.0530 param_rmse_norm 0.1890 [2.86s]
+[ae] ep  79/250 loss 0.1056 ce 0.0842 prof 0.0231 F 0.0027 param 0.0104 zsup 0.0024 | val ae_kl 0.0048 ae_prof 0.0212 Ferr 0.0627 param_rmse_norm 0.1887 [2.70s]
+      monitor(64 val, rmse nm) Lg_gap2 0.185 Lg_top5 0.166 cd_mid 0.129 tisp_gap2 0.124 t_sh2 0.075 W_sh2 0.343 res_w 0.195 swa 0.262 ok 1.00
+[ae] ep  80/250 loss 0.1061 ce 0.0844 prof 0.0236 F 0.0032 param 0.0103 zsup 0.0024 | val ae_kl 0.0052 ae_prof 0.0370 Ferr 0.0648 param_rmse_norm 0.1891 [2.68s]
+[ae] ep  81/250 loss 0.1079 ce 0.0846 prof 0.0292 F 0.0033 param 0.0101 zsup 0.0025 | val ae_kl 0.0052 ae_prof 0.0313 Ferr 0.0708 param_rmse_norm 0.1897 [2.69s]
+[ae] ep  82/250 loss 0.1118 ce 0.0851 prof 0.0395 F 0.0045 param 0.0100 zsup 0.0027 | val ae_kl 0.0055 ae_prof 0.0386 Ferr 0.0635 param_rmse_norm 0.1904 [2.68s]
+[ae] ep  83/250 loss 0.1120 ce 0.0851 prof 0.0395 F 0.0056 param 0.0098 zsup 0.0029 | val ae_kl 0.0060 ae_prof 0.0443 Ferr 0.0877 param_rmse_norm 0.1884 [2.68s]
+[ae] ep  84/250 loss 0.1080 ce 0.0847 prof 0.0298 F 0.0045 param 0.0096 zsup 0.0026 | val ae_kl 0.0048 ae_prof 0.0259 Ferr 0.0594 param_rmse_norm 0.1891 [2.70s]
+[ae] ep  85/250 loss 0.1049 ce 0.0842 prof 0.0239 F 0.0034 param 0.0095 zsup 0.0021 | val ae_kl 0.0058 ae_prof 0.0336 Ferr 0.0811 param_rmse_norm 0.1898 [2.70s]
+[ae] ep  86/250 loss 0.1052 ce 0.0844 prof 0.0248 F 0.0037 param 0.0094 zsup 0.0020 | val ae_kl 0.0047 ae_prof 0.0300 Ferr 0.0594 param_rmse_norm 0.1895 [2.70s]
+[ae] ep  87/250 loss 0.1055 ce 0.0842 prof 0.0279 F 0.0029 param 0.0093 zsup 0.0019 | val ae_kl 0.0050 ae_prof 0.0362 Ferr 0.0546 param_rmse_norm 0.1915 [2.70s]
+[ae] ep  88/250 loss 0.1049 ce 0.0843 prof 0.0254 F 0.0030 param 0.0093 zsup 0.0019 | val ae_kl 0.0047 ae_prof 0.0274 Ferr 0.0567 param_rmse_norm 0.1904 [2.71s]
+[ae] ep  89/250 loss 0.1048 ce 0.0842 prof 0.0256 F 0.0034 param 0.0091 zsup 0.0019 | val ae_kl 0.0053 ae_prof 0.0315 Ferr 0.0626 param_rmse_norm 0.1894 [2.72s]
+      monitor(64 val, rmse nm) Lg_gap2 0.329 Lg_top5 0.207 cd_mid 0.149 tisp_gap2 0.167 t_sh2 0.069 W_sh2 0.313 res_w 0.331 swa 0.272 ok 1.00
+[ae] ep  90/250 loss 0.1039 ce 0.0841 prof 0.0243 F 0.0029 param 0.0089 zsup 0.0018 | val ae_kl 0.0055 ae_prof 0.0439 Ferr 0.0695 param_rmse_norm 0.1906 [2.76s]
+[ae] ep  91/250 loss 0.1041 ce 0.0841 prof 0.0249 F 0.0034 param 0.0087 zsup 0.0020 | val ae_kl 0.0046 ae_prof 0.0218 Ferr 0.0650 param_rmse_norm 0.1903 [2.74s]
+[ae] ep  92/250 loss 0.1018 ce 0.0839 prof 0.0186 F 0.0024 param 0.0090 zsup 0.0017 | val ae_kl 0.0045 ae_prof 0.0261 Ferr 0.0555 param_rmse_norm 0.1909 [2.86s]
+[ae] ep  93/250 loss 0.1025 ce 0.0839 prof 0.0220 F 0.0030 param 0.0086 zsup 0.0016 | val ae_kl 0.0044 ae_prof 0.0218 Ferr 0.0586 param_rmse_norm 0.1901 [2.83s]
+[ae] ep  94/250 loss 0.1010 ce 0.0837 prof 0.0186 F 0.0022 param 0.0087 zsup 0.0014 | val ae_kl 0.0045 ae_prof 0.0223 Ferr 0.0501 param_rmse_norm 0.1893 [2.89s]
+[ae] ep  95/250 loss 0.1052 ce 0.0841 prof 0.0309 F 0.0029 param 0.0085 zsup 0.0017 | val ae_kl 0.0047 ae_prof 0.0279 Ferr 0.0597 param_rmse_norm 0.1883 [2.92s]
+[ae] ep  96/250 loss 0.1039 ce 0.0841 prof 0.0261 F 0.0032 param 0.0081 zsup 0.0020 | val ae_kl 0.0053 ae_prof 0.0365 Ferr 0.0644 param_rmse_norm 0.1888 [2.91s]
+[ae] ep  97/250 loss 0.1042 ce 0.0841 prof 0.0263 F 0.0035 param 0.0083 zsup 0.0020 | val ae_kl 0.0049 ae_prof 0.0342 Ferr 0.0644 param_rmse_norm 0.1906 [2.91s]
+[ae] ep  98/250 loss 0.1021 ce 0.0840 prof 0.0218 F 0.0031 param 0.0081 zsup 0.0018 | val ae_kl 0.0044 ae_prof 0.0252 Ferr 0.0570 param_rmse_norm 0.1892 [3.03s]
+[ae] ep  99/250 loss 0.1013 ce 0.0838 prof 0.0208 F 0.0026 param 0.0081 zsup 0.0015 | val ae_kl 0.0044 ae_prof 0.0218 Ferr 0.0572 param_rmse_norm 0.1910 [3.13s]
+      monitor(64 val, rmse nm) Lg_gap2 0.149 Lg_top5 0.167 cd_mid 0.109 tisp_gap2 0.137 t_sh2 0.081 W_sh2 0.368 res_w 0.233 swa 0.264 ok 1.00
+[ae] ep 100/250 loss 0.1032 ce 0.0840 prof 0.0262 F 0.0029 param 0.0080 zsup 0.0017 | val ae_kl 0.0044 ae_prof 0.0295 Ferr 0.0569 param_rmse_norm 0.1898 [3.22s]
+[ae] ep 101/250 loss 0.1040 ce 0.0840 prof 0.0288 F 0.0029 param 0.0079 zsup 0.0018 | val ae_kl 0.0048 ae_prof 0.0337 Ferr 0.0627 param_rmse_norm 0.1896 [3.24s]
+[ae] ep 102/250 loss 0.1029 ce 0.0839 prof 0.0259 F 0.0030 param 0.0077 zsup 0.0017 | val ae_kl 0.0047 ae_prof 0.0274 Ferr 0.0730 param_rmse_norm 0.1912 [3.23s]
+[ae] ep 103/250 loss 0.1011 ce 0.0838 prof 0.0208 F 0.0030 param 0.0078 zsup 0.0016 | val ae_kl 0.0045 ae_prof 0.0224 Ferr 0.0583 param_rmse_norm 0.1900 [3.40s]
+[ae] ep 104/250 loss 0.1004 ce 0.0838 prof 0.0197 F 0.0030 param 0.0077 zsup 0.0014 | val ae_kl 0.0042 ae_prof 0.0212 Ferr 0.0567 param_rmse_norm 0.1900 [3.43s]
+[ae] ep 105/250 loss 0.1035 ce 0.0840 prof 0.0286 F 0.0038 param 0.0075 zsup 0.0015 | val ae_kl 0.0048 ae_prof 0.0277 Ferr 0.0615 param_rmse_norm 0.1906 [3.08s]
+[ae] ep 106/250 loss 0.1009 ce 0.0838 prof 0.0224 F 0.0024 param 0.0073 zsup 0.0015 | val ae_kl 0.0044 ae_prof 0.0204 Ferr 0.0519 param_rmse_norm 0.1888 [3.02s]
+[ae] ep 107/250 loss 0.0991 ce 0.0835 prof 0.0182 F 0.0020 param 0.0073 zsup 0.0013 | val ae_kl 0.0040 ae_prof 0.0208 Ferr 0.0498 param_rmse_norm 0.1885 [2.98s]
+[ae] ep 108/250 loss 0.1007 ce 0.0838 prof 0.0228 F 0.0024 param 0.0072 zsup 0.0013 | val ae_kl 0.0044 ae_prof 0.0228 Ferr 0.0608 param_rmse_norm 0.1877 [3.02s]
+[ae] ep 109/250 loss 0.0990 ce 0.0835 prof 0.0176 F 0.0022 param 0.0073 zsup 0.0013 | val ae_kl 0.0040 ae_prof 0.0193 Ferr 0.0508 param_rmse_norm 0.1893 [2.95s]
+      monitor(64 val, rmse nm) Lg_gap2 0.188 Lg_top5 0.144 cd_mid 0.102 tisp_gap2 0.146 t_sh2 0.059 W_sh2 0.298 res_w 0.241 swa 0.224 ok 1.00
+[ae] ep 110/250 loss 0.0984 ce 0.0835 prof 0.0170 F 0.0019 param 0.0072 zsup 0.0012 | val ae_kl 0.0040 ae_prof 0.0194 Ferr 0.0535 param_rmse_norm 0.1910 [3.01s]
+[ae] ep 111/250 loss 0.0983 ce 0.0834 prof 0.0171 F 0.0019 param 0.0072 zsup 0.0012 | val ae_kl 0.0040 ae_prof 0.0210 Ferr 0.0511 param_rmse_norm 0.1897 [3.02s]
+[ae] ep 112/250 loss 0.0978 ce 0.0833 prof 0.0156 F 0.0019 param 0.0071 zsup 0.0012 | val ae_kl 0.0041 ae_prof 0.0182 Ferr 0.0456 param_rmse_norm 0.1894 [2.97s]
+[ae] ep 113/250 loss 0.0979 ce 0.0835 prof 0.0153 F 0.0021 param 0.0072 zsup 0.0011 | val ae_kl 0.0040 ae_prof 0.0175 Ferr 0.0559 param_rmse_norm 0.1891 [3.00s]
+[ae] ep 114/250 loss 0.0981 ce 0.0834 prof 0.0174 F 0.0020 param 0.0070 zsup 0.0011 | val ae_kl 0.0041 ae_prof 0.0264 Ferr 0.0527 param_rmse_norm 0.1895 [3.01s]
+[ae] ep 115/250 loss 0.0987 ce 0.0834 prof 0.0185 F 0.0024 param 0.0070 zsup 0.0012 | val ae_kl 0.0041 ae_prof 0.0216 Ferr 0.0494 param_rmse_norm 0.1888 [2.96s]
+[ae] ep 116/250 loss 0.0974 ce 0.0833 prof 0.0165 F 0.0020 param 0.0067 zsup 0.0010 | val ae_kl 0.0040 ae_prof 0.0232 Ferr 0.0587 param_rmse_norm 0.1899 [3.03s]
+[ae] ep 117/250 loss 0.0990 ce 0.0834 prof 0.0202 F 0.0024 param 0.0069 zsup 0.0011 | val ae_kl 0.0041 ae_prof 0.0240 Ferr 0.0576 param_rmse_norm 0.1887 [3.00s]
+[ae] ep 118/250 loss 0.0996 ce 0.0835 prof 0.0220 F 0.0023 param 0.0068 zsup 0.0012 | val ae_kl 0.0041 ae_prof 0.0216 Ferr 0.0593 param_rmse_norm 0.1888 [2.99s]
+[ae] ep 119/250 loss 0.0977 ce 0.0834 prof 0.0171 F 0.0025 param 0.0066 zsup 0.0011 | val ae_kl 0.0041 ae_prof 0.0209 Ferr 0.0542 param_rmse_norm 0.1897 [2.98s]
+      monitor(64 val, rmse nm) Lg_gap2 0.166 Lg_top5 0.153 cd_mid 0.091 tisp_gap2 0.121 t_sh2 0.074 W_sh2 0.342 res_w 0.167 swa 0.237 ok 1.00
+[ae] ep 120/250 loss 0.0997 ce 0.0836 prof 0.0230 F 0.0032 param 0.0064 zsup 0.0012 | val ae_kl 0.0043 ae_prof 0.0304 Ferr 0.0652 param_rmse_norm 0.1888 [2.96s]
+[ae] ep 121/250 loss 0.0979 ce 0.0834 prof 0.0176 F 0.0023 param 0.0065 zsup 0.0013 | val ae_kl 0.0040 ae_prof 0.0211 Ferr 0.0480 param_rmse_norm 0.1883 [2.97s]
+[ae] ep 122/250 loss 0.0966 ce 0.0832 prof 0.0139 F 0.0020 param 0.0066 zsup 0.0012 | val ae_kl 0.0037 ae_prof 0.0163 Ferr 0.0541 param_rmse_norm 0.1887 [2.98s]
+[ae] ep 123/250 loss 0.0958 ce 0.0830 prof 0.0128 F 0.0017 param 0.0065 zsup 0.0010 | val ae_kl 0.0039 ae_prof 0.0198 Ferr 0.0459 param_rmse_norm 0.1888 [3.00s]
+[ae] ep 124/250 loss 0.0960 ce 0.0831 prof 0.0138 F 0.0017 param 0.0065 zsup 0.0009 | val ae_kl 0.0039 ae_prof 0.0202 Ferr 0.0447 param_rmse_norm 0.1905 [3.00s]
+[ae] ep 125/250 loss 0.0963 ce 0.0831 prof 0.0154 F 0.0017 param 0.0064 zsup 0.0008 | val ae_kl 0.0039 ae_prof 0.0173 Ferr 0.0475 param_rmse_norm 0.1902 [2.95s]
+[ae] ep 126/250 loss 0.0957 ce 0.0831 prof 0.0130 F 0.0018 param 0.0065 zsup 0.0008 | val ae_kl 0.0036 ae_prof 0.0170 Ferr 0.0434 param_rmse_norm 0.1901 [3.00s]
+[ae] ep 127/250 loss 0.0950 ce 0.0830 prof 0.0119 F 0.0016 param 0.0063 zsup 0.0008 | val ae_kl 0.0035 ae_prof 0.0147 Ferr 0.0420 param_rmse_norm 0.1884 [2.98s]
+[ae] ep 128/250 loss 0.0948 ce 0.0829 prof 0.0121 F 0.0014 param 0.0062 zsup 0.0008 | val ae_kl 0.0035 ae_prof 0.0161 Ferr 0.0432 param_rmse_norm 0.1887 [3.01s]
+[ae] ep 129/250 loss 0.0952 ce 0.0830 prof 0.0130 F 0.0015 param 0.0063 zsup 0.0007 | val ae_kl 0.0039 ae_prof 0.0188 Ferr 0.0481 param_rmse_norm 0.1905 [2.98s]
+      monitor(64 val, rmse nm) Lg_gap2 0.177 Lg_top5 0.150 cd_mid 0.100 tisp_gap2 0.131 t_sh2 0.063 W_sh2 0.269 res_w 0.202 swa 0.248 ok 1.00
+[ae] ep 130/250 loss 0.0948 ce 0.0830 prof 0.0124 F 0.0016 param 0.0061 zsup 0.0007 | val ae_kl 0.0037 ae_prof 0.0165 Ferr 0.0452 param_rmse_norm 0.1879 [2.97s]
+[ae] ep 131/250 loss 0.0944 ce 0.0828 prof 0.0114 F 0.0015 param 0.0062 zsup 0.0006 | val ae_kl 0.0035 ae_prof 0.0167 Ferr 0.0437 param_rmse_norm 0.1878 [3.01s]
+[ae] ep 132/250 loss 0.0940 ce 0.0828 prof 0.0108 F 0.0014 param 0.0061 zsup 0.0006 | val ae_kl 0.0037 ae_prof 0.0171 Ferr 0.0482 param_rmse_norm 0.1884 [2.99s]
+[ae] ep 133/250 loss 0.0949 ce 0.0829 prof 0.0135 F 0.0016 param 0.0060 zsup 0.0007 | val ae_kl 0.0036 ae_prof 0.0184 Ferr 0.0459 param_rmse_norm 0.1889 [2.99s]
+[ae] ep 134/250 loss 0.0957 ce 0.0830 prof 0.0161 F 0.0015 param 0.0058 zsup 0.0007 | val ae_kl 0.0037 ae_prof 0.0164 Ferr 0.0498 param_rmse_norm 0.1904 [2.98s]
+[ae] ep 135/250 loss 0.0962 ce 0.0831 prof 0.0166 F 0.0020 param 0.0058 zsup 0.0009 | val ae_kl 0.0039 ae_prof 0.0249 Ferr 0.0541 param_rmse_norm 0.1895 [2.97s]
+[ae] ep 136/250 loss 0.0959 ce 0.0830 prof 0.0154 F 0.0019 param 0.0059 zsup 0.0010 | val ae_kl 0.0034 ae_prof 0.0149 Ferr 0.0434 param_rmse_norm 0.1889 [3.00s]
+[ae] ep 137/250 loss 0.0937 ce 0.0827 prof 0.0102 F 0.0014 param 0.0059 zsup 0.0007 | val ae_kl 0.0034 ae_prof 0.0140 Ferr 0.0433 param_rmse_norm 0.1889 [2.99s]
+[ae] ep 138/250 loss 0.0946 ce 0.0829 prof 0.0128 F 0.0017 param 0.0058 zsup 0.0008 | val ae_kl 0.0037 ae_prof 0.0158 Ferr 0.0457 param_rmse_norm 0.1896 [2.96s]
+[ae] ep 139/250 loss 0.0952 ce 0.0829 prof 0.0149 F 0.0016 param 0.0057 zsup 0.0008 | val ae_kl 0.0035 ae_prof 0.0160 Ferr 0.0475 param_rmse_norm 0.1891 [3.00s]
+      monitor(64 val, rmse nm) Lg_gap2 0.175 Lg_top5 0.172 cd_mid 0.105 tisp_gap2 0.133 t_sh2 0.051 W_sh2 0.285 res_w 0.156 swa 0.250 ok 1.00
+[ae] ep 140/250 loss 0.0950 ce 0.0829 prof 0.0148 F 0.0015 param 0.0056 zsup 0.0007 | val ae_kl 0.0036 ae_prof 0.0224 Ferr 0.0483 param_rmse_norm 0.1887 [3.41s]
+[ae] ep 141/250 loss 0.0945 ce 0.0828 prof 0.0131 F 0.0016 param 0.0056 zsup 0.0008 | val ae_kl 0.0036 ae_prof 0.0164 Ferr 0.0440 param_rmse_norm 0.1885 [3.15s]
+[ae] ep 142/250 loss 0.0939 ce 0.0828 prof 0.0113 F 0.0015 param 0.0057 zsup 0.0007 | val ae_kl 0.0033 ae_prof 0.0136 Ferr 0.0447 param_rmse_norm 0.1882 [3.03s]
+[ae] ep 143/250 loss 0.0938 ce 0.0827 prof 0.0118 F 0.0017 param 0.0056 zsup 0.0006 | val ae_kl 0.0033 ae_prof 0.0169 Ferr 0.0418 param_rmse_norm 0.1878 [2.96s]
+[ae] ep 144/250 loss 0.0934 ce 0.0827 prof 0.0110 F 0.0012 param 0.0055 zsup 0.0006 | val ae_kl 0.0034 ae_prof 0.0145 Ferr 0.0421 param_rmse_norm 0.1876 [2.99s]
+[ae] ep 145/250 loss 0.0933 ce 0.0827 prof 0.0109 F 0.0012 param 0.0056 zsup 0.0006 | val ae_kl 0.0035 ae_prof 0.0180 Ferr 0.0434 param_rmse_norm 0.1879 [2.99s]
+[ae] ep 146/250 loss 0.0933 ce 0.0826 prof 0.0113 F 0.0012 param 0.0055 zsup 0.0005 | val ae_kl 0.0035 ae_prof 0.0147 Ferr 0.0438 param_rmse_norm 0.1883 [2.98s]
+[ae] ep 147/250 loss 0.0932 ce 0.0827 prof 0.0111 F 0.0014 param 0.0055 zsup 0.0005 | val ae_kl 0.0038 ae_prof 0.0201 Ferr 0.0438 param_rmse_norm 0.1879 [2.99s]
+[ae] ep 148/250 loss 0.0934 ce 0.0827 prof 0.0115 F 0.0014 param 0.0054 zsup 0.0006 | val ae_kl 0.0032 ae_prof 0.0117 Ferr 0.0402 param_rmse_norm 0.1873 [3.00s]
+[ae] ep 149/250 loss 0.0926 ce 0.0826 prof 0.0100 F 0.0012 param 0.0053 zsup 0.0005 | val ae_kl 0.0033 ae_prof 0.0135 Ferr 0.0412 param_rmse_norm 0.1877 [3.16s]
+      monitor(64 val, rmse nm) Lg_gap2 0.205 Lg_top5 0.157 cd_mid 0.088 tisp_gap2 0.085 t_sh2 0.063 W_sh2 0.252 res_w 0.160 swa 0.190 ok 1.00
+[ae] ep 150/250 loss 0.0927 ce 0.0826 prof 0.0102 F 0.0012 param 0.0054 zsup 0.0005 | val ae_kl 0.0033 ae_prof 0.0154 Ferr 0.0437 param_rmse_norm 0.1874 [2.96s]
+[ae] ep 151/250 loss 0.0919 ce 0.0825 prof 0.0084 F 0.0011 param 0.0053 zsup 0.0004 | val ae_kl 0.0031 ae_prof 0.0121 Ferr 0.0388 param_rmse_norm 0.1868 [2.98s]
+[ae] ep 152/250 loss 0.0917 ce 0.0824 prof 0.0079 F 0.0011 param 0.0053 zsup 0.0004 | val ae_kl 0.0032 ae_prof 0.0117 Ferr 0.0395 param_rmse_norm 0.1868 [3.29s]
+[ae] ep 153/250 loss 0.0916 ce 0.0824 prof 0.0078 F 0.0011 param 0.0053 zsup 0.0004 | val ae_kl 0.0032 ae_prof 0.0126 Ferr 0.0392 param_rmse_norm 0.1876 [3.30s]
+[ae] ep 154/250 loss 0.0918 ce 0.0824 prof 0.0085 F 0.0010 param 0.0053 zsup 0.0004 | val ae_kl 0.0031 ae_prof 0.0130 Ferr 0.0427 param_rmse_norm 0.1872 [2.98s]
+[ae] ep 155/250 loss 0.0919 ce 0.0824 prof 0.0091 F 0.0010 param 0.0052 zsup 0.0004 | val ae_kl 0.0033 ae_prof 0.0148 Ferr 0.0427 param_rmse_norm 0.1873 [3.02s]
+[ae] ep 156/250 loss 0.0919 ce 0.0824 prof 0.0088 F 0.0011 param 0.0053 zsup 0.0004 | val ae_kl 0.0031 ae_prof 0.0125 Ferr 0.0430 param_rmse_norm 0.1871 [3.03s]
+[ae] ep 157/250 loss 0.0918 ce 0.0825 prof 0.0090 F 0.0012 param 0.0051 zsup 0.0004 | val ae_kl 0.0031 ae_prof 0.0119 Ferr 0.0402 param_rmse_norm 0.1864 [3.00s]
+[ae] ep 158/250 loss 0.0915 ce 0.0824 prof 0.0079 F 0.0011 param 0.0052 zsup 0.0004 | val ae_kl 0.0031 ae_prof 0.0117 Ferr 0.0393 param_rmse_norm 0.1875 [3.02s]
+[ae] ep 159/250 loss 0.0913 ce 0.0824 prof 0.0080 F 0.0010 param 0.0051 zsup 0.0003 | val ae_kl 0.0031 ae_prof 0.0116 Ferr 0.0377 param_rmse_norm 0.1873 [3.01s]
+      monitor(64 val, rmse nm) Lg_gap2 0.145 Lg_top5 0.159 cd_mid 0.088 tisp_gap2 0.088 t_sh2 0.051 W_sh2 0.241 res_w 0.144 swa 0.213 ok 1.00
+[ae] ep 160/250 loss 0.0909 ce 0.0823 prof 0.0069 F 0.0010 param 0.0051 zsup 0.0003 | val ae_kl 0.0030 ae_prof 0.0103 Ferr 0.0381 param_rmse_norm 0.1875 [3.01s]
+[ae] ep 161/250 loss 0.0913 ce 0.0823 prof 0.0083 F 0.0009 param 0.0051 zsup 0.0003 | val ae_kl 0.0030 ae_prof 0.0118 Ferr 0.0412 param_rmse_norm 0.1869 [3.02s]
+[ae] ep 162/250 loss 0.0908 ce 0.0822 prof 0.0071 F 0.0008 param 0.0050 zsup 0.0003 | val ae_kl 0.0031 ae_prof 0.0143 Ferr 0.0393 param_rmse_norm 0.1882 [2.99s]
+[ae] ep 163/250 loss 0.0912 ce 0.0824 prof 0.0083 F 0.0010 param 0.0049 zsup 0.0004 | val ae_kl 0.0030 ae_prof 0.0106 Ferr 0.0473 param_rmse_norm 0.1873 [3.02s]
+[ae] ep 164/250 loss 0.0908 ce 0.0823 prof 0.0070 F 0.0010 param 0.0049 zsup 0.0004 | val ae_kl 0.0030 ae_prof 0.0114 Ferr 0.0393 param_rmse_norm 0.1871 [3.01s]
+[ae] ep 165/250 loss 0.0905 ce 0.0822 prof 0.0065 F 0.0008 param 0.0049 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0105 Ferr 0.0372 param_rmse_norm 0.1859 [3.02s]
+[ae] ep 166/250 loss 0.0903 ce 0.0822 prof 0.0062 F 0.0008 param 0.0048 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0099 Ferr 0.0363 param_rmse_norm 0.1871 [3.06s]
+[ae] ep 167/250 loss 0.0904 ce 0.0822 prof 0.0067 F 0.0008 param 0.0048 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0111 Ferr 0.0367 param_rmse_norm 0.1867 [3.03s]
+[ae] ep 168/250 loss 0.0906 ce 0.0822 prof 0.0072 F 0.0009 param 0.0049 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0105 Ferr 0.0367 param_rmse_norm 0.1870 [3.02s]
+[ae] ep 169/250 loss 0.0904 ce 0.0822 prof 0.0066 F 0.0008 param 0.0049 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0111 Ferr 0.0392 param_rmse_norm 0.1871 [3.03s]
+      monitor(64 val, rmse nm) Lg_gap2 0.135 Lg_top5 0.154 cd_mid 0.080 tisp_gap2 0.084 t_sh2 0.053 W_sh2 0.241 res_w 0.194 swa 0.217 ok 1.00
+[ae] ep 170/250 loss 0.0905 ce 0.0822 prof 0.0070 F 0.0008 param 0.0049 zsup 0.0003 | val ae_kl 0.0029 ae_prof 0.0123 Ferr 0.0362 param_rmse_norm 0.1868 [3.03s]
+[ae] ep 171/250 loss 0.0904 ce 0.0822 prof 0.0070 F 0.0009 param 0.0048 zsup 0.0003 | val ae_kl 0.0030 ae_prof 0.0124 Ferr 0.0382 param_rmse_norm 0.1871 [3.05s]
+[ae] ep 172/250 loss 0.0905 ce 0.0822 prof 0.0072 F 0.0009 param 0.0047 zsup 0.0003 | val ae_kl 0.0028 ae_prof 0.0099 Ferr 0.0373 param_rmse_norm 0.1872 [3.04s]
+[ae] ep 173/250 loss 0.0901 ce 0.0821 prof 0.0066 F 0.0008 param 0.0047 zsup 0.0002 | val ae_kl 0.0029 ae_prof 0.0103 Ferr 0.0359 param_rmse_norm 0.1872 [3.04s]
+[ae] ep 174/250 loss 0.0901 ce 0.0821 prof 0.0067 F 0.0008 param 0.0046 zsup 0.0003 | val ae_kl 0.0030 ae_prof 0.0118 Ferr 0.0401 param_rmse_norm 0.1867 [3.06s]
+[ae] ep 175/250 loss 0.0901 ce 0.0821 prof 0.0066 F 0.0009 param 0.0047 zsup 0.0002 | val ae_kl 0.0029 ae_prof 0.0106 Ferr 0.0395 param_rmse_norm 0.1870 [3.02s]
+[ae] ep 176/250 loss 0.0897 ce 0.0821 prof 0.0056 F 0.0008 param 0.0046 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0090 Ferr 0.0351 param_rmse_norm 0.1872 [3.06s]
+[ae] ep 177/250 loss 0.0898 ce 0.0821 prof 0.0058 F 0.0008 param 0.0046 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0106 Ferr 0.0357 param_rmse_norm 0.1867 [3.04s]
+[ae] ep 178/250 loss 0.0898 ce 0.0821 prof 0.0061 F 0.0008 param 0.0046 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0096 Ferr 0.0393 param_rmse_norm 0.1874 [3.02s]
+[ae] ep 179/250 loss 0.0897 ce 0.0821 prof 0.0060 F 0.0008 param 0.0046 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0097 Ferr 0.0378 param_rmse_norm 0.1867 [3.03s]
+      monitor(64 val, rmse nm) Lg_gap2 0.125 Lg_top5 0.158 cd_mid 0.075 tisp_gap2 0.091 t_sh2 0.060 W_sh2 0.237 res_w 0.156 swa 0.198 ok 1.00
+[ae] ep 180/250 loss 0.0896 ce 0.0821 prof 0.0058 F 0.0007 param 0.0045 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0092 Ferr 0.0350 param_rmse_norm 0.1866 [3.03s]
+[ae] ep 181/250 loss 0.0893 ce 0.0820 prof 0.0052 F 0.0007 param 0.0045 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0094 Ferr 0.0373 param_rmse_norm 0.1869 [3.03s]
+[ae] ep 182/250 loss 0.0894 ce 0.0820 prof 0.0055 F 0.0007 param 0.0045 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0101 Ferr 0.0372 param_rmse_norm 0.1871 [3.05s]
+[ae] ep 183/250 loss 0.0898 ce 0.0821 prof 0.0065 F 0.0008 param 0.0045 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0105 Ferr 0.0360 param_rmse_norm 0.1868 [3.03s]
+[ae] ep 184/250 loss 0.0895 ce 0.0820 prof 0.0057 F 0.0007 param 0.0046 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0093 Ferr 0.0369 param_rmse_norm 0.1874 [3.04s]
+[ae] ep 185/250 loss 0.0894 ce 0.0820 prof 0.0055 F 0.0007 param 0.0045 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0090 Ferr 0.0353 param_rmse_norm 0.1863 [3.05s]
+[ae] ep 186/250 loss 0.0894 ce 0.0820 prof 0.0057 F 0.0007 param 0.0044 zsup 0.0002 | val ae_kl 0.0029 ae_prof 0.0102 Ferr 0.0367 param_rmse_norm 0.1861 [3.03s]
+[ae] ep 187/250 loss 0.0894 ce 0.0820 prof 0.0058 F 0.0007 param 0.0044 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0096 Ferr 0.0353 param_rmse_norm 0.1873 [3.03s]
+[ae] ep 188/250 loss 0.0891 ce 0.0820 prof 0.0051 F 0.0007 param 0.0044 zsup 0.0002 | val ae_kl 0.0028 ae_prof 0.0094 Ferr 0.0368 param_rmse_norm 0.1863 [3.02s]
+[ae] ep 189/250 loss 0.0891 ce 0.0820 prof 0.0050 F 0.0007 param 0.0044 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0085 Ferr 0.0349 param_rmse_norm 0.1869 [3.03s]
+      monitor(64 val, rmse nm) Lg_gap2 0.139 Lg_top5 0.165 cd_mid 0.087 tisp_gap2 0.067 t_sh2 0.048 W_sh2 0.218 res_w 0.142 swa 0.198 ok 1.00
+[ae] ep 190/250 loss 0.0889 ce 0.0819 prof 0.0048 F 0.0006 param 0.0044 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0091 Ferr 0.0339 param_rmse_norm 0.1863 [3.02s]
+[ae] ep 191/250 loss 0.0889 ce 0.0819 prof 0.0050 F 0.0007 param 0.0043 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0085 Ferr 0.0347 param_rmse_norm 0.1865 [3.02s]
+[ae] ep 192/250 loss 0.0888 ce 0.0819 prof 0.0046 F 0.0007 param 0.0043 zsup 0.0002 | val ae_kl 0.0027 ae_prof 0.0085 Ferr 0.0345 param_rmse_norm 0.1865 [3.03s]
+[ae] ep 193/250 loss 0.0889 ce 0.0819 prof 0.0049 F 0.0007 param 0.0044 zsup 0.0001 | val ae_kl 0.0027 ae_prof 0.0087 Ferr 0.0354 param_rmse_norm 0.1863 [3.05s]
+[ae] ep 194/250 loss 0.0890 ce 0.0819 prof 0.0052 F 0.0007 param 0.0043 zsup 0.0002 | val ae_kl 0.0026 ae_prof 0.0088 Ferr 0.0340 param_rmse_norm 0.1865 [3.09s]
+[ae] ep 195/250 loss 0.0889 ce 0.0819 prof 0.0048 F 0.0007 param 0.0043 zsup 0.0002 | val ae_kl 0.0026 ae_prof 0.0082 Ferr 0.0345 param_rmse_norm 0.1867 [3.06s]
+[ae] ep 196/250 loss 0.0887 ce 0.0819 prof 0.0045 F 0.0006 param 0.0043 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0083 Ferr 0.0334 param_rmse_norm 0.1867 [3.03s]
+[ae] ep 197/250 loss 0.0886 ce 0.0819 prof 0.0045 F 0.0006 param 0.0043 zsup 0.0001 | val ae_kl 0.0027 ae_prof 0.0097 Ferr 0.0340 param_rmse_norm 0.1861 [3.05s]
+[ae] ep 198/250 loss 0.0886 ce 0.0819 prof 0.0047 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0084 Ferr 0.0341 param_rmse_norm 0.1866 [3.05s]
+[ae] ep 199/250 loss 0.0885 ce 0.0819 prof 0.0043 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0084 Ferr 0.0360 param_rmse_norm 0.1864 [3.04s]
+      monitor(64 val, rmse nm) Lg_gap2 0.139 Lg_top5 0.163 cd_mid 0.081 tisp_gap2 0.068 t_sh2 0.043 W_sh2 0.227 res_w 0.153 swa 0.195 ok 1.00
+[ae] ep 200/250 loss 0.0885 ce 0.0819 prof 0.0045 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0079 Ferr 0.0336 param_rmse_norm 0.1859 [3.09s]
+[ae] ep 201/250 loss 0.0886 ce 0.0819 prof 0.0043 F 0.0006 param 0.0043 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0078 Ferr 0.0343 param_rmse_norm 0.1866 [3.04s]
+[ae] ep 202/250 loss 0.0884 ce 0.0819 prof 0.0041 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0077 Ferr 0.0337 param_rmse_norm 0.1862 [3.07s]
+[ae] ep 203/250 loss 0.0884 ce 0.0818 prof 0.0042 F 0.0006 param 0.0041 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0076 Ferr 0.0338 param_rmse_norm 0.1862 [3.07s]
+[ae] ep 204/250 loss 0.0884 ce 0.0818 prof 0.0044 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0084 Ferr 0.0333 param_rmse_norm 0.1859 [3.04s]
+[ae] ep 205/250 loss 0.0884 ce 0.0818 prof 0.0044 F 0.0006 param 0.0041 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0080 Ferr 0.0332 param_rmse_norm 0.1862 [3.02s]
+[ae] ep 206/250 loss 0.0884 ce 0.0818 prof 0.0041 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0026 ae_prof 0.0081 Ferr 0.0338 param_rmse_norm 0.1862 [3.07s]
+[ae] ep 207/250 loss 0.0883 ce 0.0818 prof 0.0041 F 0.0006 param 0.0042 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0077 Ferr 0.0334 param_rmse_norm 0.1861 [3.04s]
+[ae] ep 208/250 loss 0.0882 ce 0.0818 prof 0.0039 F 0.0006 param 0.0041 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0076 Ferr 0.0337 param_rmse_norm 0.1858 [3.06s]
+[ae] ep 209/250 loss 0.0883 ce 0.0818 prof 0.0041 F 0.0005 param 0.0041 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0078 Ferr 0.0341 param_rmse_norm 0.1857 [3.07s]
+      monitor(64 val, rmse nm) Lg_gap2 0.119 Lg_top5 0.165 cd_mid 0.083 tisp_gap2 0.073 t_sh2 0.044 W_sh2 0.202 res_w 0.142 swa 0.193 ok 1.00
+[ae] ep 210/250 loss 0.0881 ce 0.0818 prof 0.0039 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0076 Ferr 0.0337 param_rmse_norm 0.1860 [3.04s]
+[ae] ep 211/250 loss 0.0882 ce 0.0818 prof 0.0039 F 0.0005 param 0.0041 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0075 Ferr 0.0334 param_rmse_norm 0.1861 [3.06s]
+[ae] ep 212/250 loss 0.0881 ce 0.0818 prof 0.0038 F 0.0005 param 0.0041 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0076 Ferr 0.0332 param_rmse_norm 0.1858 [3.10s]
+[ae] ep 213/250 loss 0.0880 ce 0.0818 prof 0.0038 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0077 Ferr 0.0329 param_rmse_norm 0.1865 [3.06s]
+[ae] ep 214/250 loss 0.0881 ce 0.0818 prof 0.0039 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0076 Ferr 0.0331 param_rmse_norm 0.1862 [3.06s]
+[ae] ep 215/250 loss 0.0881 ce 0.0818 prof 0.0039 F 0.0005 param 0.0041 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0075 Ferr 0.0328 param_rmse_norm 0.1860 [3.03s]
+[ae] ep 216/250 loss 0.0879 ce 0.0818 prof 0.0037 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0073 Ferr 0.0332 param_rmse_norm 0.1865 [3.07s]
+[ae] ep 217/250 loss 0.0879 ce 0.0818 prof 0.0037 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0074 Ferr 0.0329 param_rmse_norm 0.1862 [3.08s]
+[ae] ep 218/250 loss 0.0879 ce 0.0818 prof 0.0037 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0074 Ferr 0.0329 param_rmse_norm 0.1864 [3.06s]
+[ae] ep 219/250 loss 0.0879 ce 0.0818 prof 0.0036 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0073 Ferr 0.0328 param_rmse_norm 0.1861 [3.09s]
+      monitor(64 val, rmse nm) Lg_gap2 0.113 Lg_top5 0.162 cd_mid 0.074 tisp_gap2 0.072 t_sh2 0.042 W_sh2 0.195 res_w 0.134 swa 0.193 ok 1.00
+[ae] ep 220/250 loss 0.0878 ce 0.0818 prof 0.0035 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0072 Ferr 0.0323 param_rmse_norm 0.1861 [3.03s]
+[ae] ep 221/250 loss 0.0879 ce 0.0818 prof 0.0036 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0073 Ferr 0.0325 param_rmse_norm 0.1864 [3.07s]
+[ae] ep 222/250 loss 0.0878 ce 0.0818 prof 0.0036 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0073 Ferr 0.0326 param_rmse_norm 0.1859 [3.06s]
+[ae] ep 223/250 loss 0.0879 ce 0.0818 prof 0.0036 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0072 Ferr 0.0326 param_rmse_norm 0.1862 [3.05s]
+[ae] ep 224/250 loss 0.0878 ce 0.0818 prof 0.0035 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0073 Ferr 0.0322 param_rmse_norm 0.1863 [3.07s]
+[ae] ep 225/250 loss 0.0878 ce 0.0817 prof 0.0034 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0325 param_rmse_norm 0.1858 [3.03s]
+[ae] ep 226/250 loss 0.0877 ce 0.0817 prof 0.0034 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0072 Ferr 0.0323 param_rmse_norm 0.1859 [3.07s]
+[ae] ep 227/250 loss 0.0877 ce 0.0817 prof 0.0034 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0071 Ferr 0.0322 param_rmse_norm 0.1861 [3.04s]
+[ae] ep 228/250 loss 0.0877 ce 0.0817 prof 0.0034 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0071 Ferr 0.0324 param_rmse_norm 0.1860 [3.09s]
+[ae] ep 229/250 loss 0.0877 ce 0.0817 prof 0.0035 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0025 ae_prof 0.0070 Ferr 0.0323 param_rmse_norm 0.1860 [3.05s]
+      monitor(64 val, rmse nm) Lg_gap2 0.118 Lg_top5 0.164 cd_mid 0.071 tisp_gap2 0.071 t_sh2 0.042 W_sh2 0.187 res_w 0.137 swa 0.195 ok 1.00
+[ae] ep 230/250 loss 0.0878 ce 0.0817 prof 0.0034 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0322 param_rmse_norm 0.1860 [3.04s]
+[ae] ep 231/250 loss 0.0877 ce 0.0817 prof 0.0034 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0324 param_rmse_norm 0.1859 [3.08s]
+[ae] ep 232/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0322 param_rmse_norm 0.1859 [3.06s]
+[ae] ep 233/250 loss 0.0877 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0070 Ferr 0.0320 param_rmse_norm 0.1860 [3.05s]
+[ae] ep 234/250 loss 0.0877 ce 0.0817 prof 0.0033 F 0.0005 param 0.0040 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0070 Ferr 0.0322 param_rmse_norm 0.1859 [3.08s]
+[ae] ep 235/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0038 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0322 param_rmse_norm 0.1859 [3.06s]
+[ae] ep 236/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0321 param_rmse_norm 0.1858 [3.09s]
+[ae] ep 237/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0038 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0318 param_rmse_norm 0.1859 [3.07s]
+[ae] ep 238/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0068 Ferr 0.0321 param_rmse_norm 0.1859 [3.07s]
+[ae] ep 239/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0068 Ferr 0.0319 param_rmse_norm 0.1859 [3.08s]
+      monitor(64 val, rmse nm) Lg_gap2 0.111 Lg_top5 0.163 cd_mid 0.069 tisp_gap2 0.074 t_sh2 0.042 W_sh2 0.192 res_w 0.133 swa 0.192 ok 1.00
+[ae] ep 240/250 loss 0.0876 ce 0.0817 prof 0.0033 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0070 Ferr 0.0322 param_rmse_norm 0.1859 [3.06s]
+[ae] ep 241/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0038 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0068 Ferr 0.0322 param_rmse_norm 0.1858 [3.08s]
+[ae] ep 242/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0322 param_rmse_norm 0.1856 [3.09s]
+[ae] ep 243/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0068 Ferr 0.0318 param_rmse_norm 0.1857 [3.09s]
+[ae] ep 244/250 loss 0.0875 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0067 Ferr 0.0322 param_rmse_norm 0.1857 [3.07s]
+[ae] ep 245/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0318 param_rmse_norm 0.1856 [3.08s]
+[ae] ep 246/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0318 param_rmse_norm 0.1856 [3.06s]
+[ae] ep 247/250 loss 0.0874 ce 0.0817 prof 0.0032 F 0.0005 param 0.0038 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0067 Ferr 0.0319 param_rmse_norm 0.1857 [3.12s]
+[ae] ep 248/250 loss 0.0875 ce 0.0817 prof 0.0031 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0069 Ferr 0.0318 param_rmse_norm 0.1860 [3.20s]
+[ae] ep 249/250 loss 0.0876 ce 0.0817 prof 0.0032 F 0.0005 param 0.0039 zsup 0.0001 | val ae_kl 0.0024 ae_prof 0.0068 Ferr 0.0317 param_rmse_norm 0.1858 [3.10s]
+      monitor(64 val, rmse nm) Lg_gap2 0.113 Lg_top5 0.165 cd_mid 0.070 tisp_gap2 0.074 t_sh2 0.040 W_sh2 0.187 res_w 0.134 swa 0.191 ok 1.00
+[ae] done: 250 epochs in 780s, best epoch 247 (score 0.0044)
+[budget:enc] 0.84s/epoch, stage budget 162s -> epochs 400 -> 192
+[enc] ep   4/192 loss 0.3160 match 0.3158 F 0.0013 | val zerr_white 0.5270 Ferr 0.0522 [0.74s]
+[enc] ep   9/191 loss 0.2304 match 0.2301 F 0.0013 | val zerr_white 0.4337 Ferr 0.0429 [0.96s]
+[enc] ep  14/189 loss 0.1909 match 0.1907 F 0.0011 | val zerr_white 0.4155 Ferr 0.0437 [0.79s]
+[enc] ep  19/189 loss 0.1680 match 0.1678 F 0.0012 | val zerr_white 0.3896 Ferr 0.0430 [0.90s]
+[enc] ep  24/189 loss 0.1558 match 0.1557 F 0.0009 | val zerr_white 0.3741 Ferr 0.0404 [0.76s]
+[enc] ep  29/189 loss 0.1498 match 0.1496 F 0.0011 | val zerr_white 0.3772 Ferr 0.0391 [0.82s]
+[enc] ep  34/189 loss 0.1437 match 0.1435 F 0.0012 | val zerr_white 0.3640 Ferr 0.0428 [0.85s]
+[enc] ep  39/189 loss 0.1375 match 0.1373 F 0.0010 | val zerr_white 0.3515 Ferr 0.0408 [0.75s]
+[enc] ep  44/189 loss 0.1325 match 0.1323 F 0.0010 | val zerr_white 0.3493 Ferr 0.0383 [0.83s]
+[enc] ep  49/189 loss 0.1289 match 0.1287 F 0.0011 | val zerr_white 0.3522 Ferr 0.0406 [0.95s]
+[enc] ep  54/189 loss 0.1238 match 0.1236 F 0.0009 | val zerr_white 0.3488 Ferr 0.0360 [0.83s]
+[enc] ep  59/189 loss 0.1192 match 0.1190 F 0.0009 | val zerr_white 0.3485 Ferr 0.0357 [0.77s]
+[enc] ep  64/189 loss 0.1155 match 0.1154 F 0.0008 | val zerr_white 0.3417 Ferr 0.0371 [0.93s]
+[enc] ep  69/189 loss 0.1109 match 0.1108 F 0.0007 | val zerr_white 0.3418 Ferr 0.0340 [0.93s]
+[enc] ep  74/189 loss 0.1072 match 0.1070 F 0.0008 | val zerr_white 0.3426 Ferr 0.0366 [0.94s]
+[enc] ep  79/189 loss 0.1043 match 0.1041 F 0.0008 | val zerr_white 0.3464 Ferr 0.0345 [0.73s]
+[enc] ep  84/189 loss 0.1025 match 0.1024 F 0.0006 | val zerr_white 0.3483 Ferr 0.0340 [0.88s]
+[enc] ep  89/189 loss 0.0954 match 0.0953 F 0.0006 | val zerr_white 0.3456 Ferr 0.0340 [0.78s]
+[enc] ep  94/189 loss 0.0907 match 0.0906 F 0.0006 | val zerr_white 0.3477 Ferr 0.0335 [0.72s]
+[enc] ep  99/189 loss 0.0864 match 0.0863 F 0.0006 | val zerr_white 0.3453 Ferr 0.0330 [0.91s]
+[enc] ep 104/189 loss 0.0826 match 0.0825 F 0.0006 | val zerr_white 0.3483 Ferr 0.0337 [0.81s]
+[enc] ep 109/189 loss 0.0789 match 0.0788 F 0.0005 | val zerr_white 0.3513 Ferr 0.0337 [0.78s]
+[enc] ep 114/189 loss 0.0751 match 0.0750 F 0.0005 | val zerr_white 0.3489 Ferr 0.0318 [0.88s]
+[enc] ep 119/189 loss 0.0717 match 0.0716 F 0.0005 | val zerr_white 0.3482 Ferr 0.0316 [0.83s]
+[enc] ep 124/189 loss 0.0687 match 0.0686 F 0.0005 | val zerr_white 0.3495 Ferr 0.0316 [0.82s]
+[enc] ep 129/189 loss 0.0659 match 0.0658 F 0.0004 | val zerr_white 0.3550 Ferr 0.0312 [0.93s]
+[enc] ep 134/189 loss 0.0631 match 0.0630 F 0.0004 | val zerr_white 0.3533 Ferr 0.0307 [0.92s]
+[enc] ep 139/189 loss 0.0605 match 0.0604 F 0.0004 | val zerr_white 0.3516 Ferr 0.0309 [0.78s]
+[enc] ep 144/189 loss 0.0591 match 0.0590 F 0.0004 | val zerr_white 0.3538 Ferr 0.0312 [0.94s]
+[enc] ep 149/189 loss 0.0567 match 0.0567 F 0.0004 | val zerr_white 0.3501 Ferr 0.0298 [0.77s]
+[enc] ep 154/189 loss 0.0558 match 0.0557 F 0.0004 | val zerr_white 0.3516 Ferr 0.0304 [0.80s]
+[enc] ep 159/189 loss 0.0544 match 0.0543 F 0.0004 | val zerr_white 0.3517 Ferr 0.0298 [0.74s]
+[enc] ep 164/189 loss 0.0532 match 0.0531 F 0.0004 | val zerr_white 0.3540 Ferr 0.0296 [0.72s]
+[enc] ep 169/189 loss 0.0525 match 0.0524 F 0.0004 | val zerr_white 0.3535 Ferr 0.0299 [0.74s]
+[enc] ep 174/189 loss 0.0517 match 0.0517 F 0.0003 | val zerr_white 0.3535 Ferr 0.0295 [0.98s]
+[enc] ep 179/189 loss 0.0513 match 0.0513 F 0.0003 | val zerr_white 0.3511 Ferr 0.0295 [0.86s]
+[enc] ep 184/189 loss 0.0511 match 0.0510 F 0.0003 | val zerr_white 0.3545 Ferr 0.0294 [0.89s]
+[enc] ep 188/189 loss 0.0504 match 0.0504 F 0.0003 | val zerr_white 0.3537 Ferr 0.0295 [0.95s]
+[enc] done: 189 epochs in 159s, best epoch 64 (score 0.3417)
+[e2e] ep   0/200 loss 0.2882 ce 0.1064 prof 0.3721 match 0.1046 ale -0.6897 | val kl 0.0187 prof 0.2687 ae_kl 0.0024 zerr 0.2752 iou_mean 0.9280 [3.12s]
+[e2e] ep   1/200 loss 0.2627 ce 0.1036 prof 0.3362 match 0.1001 ale -0.8368 | val kl 0.0179 prof 0.2628 ae_kl 0.0024 zerr 0.2733 iou_mean 0.9296 [2.95s]
+[budget:e2e] 3.68s/epoch, stage budget 379s -> epochs 200 -> 103
+[e2e] ep   2/103 loss 0.1894 ce 0.1059 prof 0.3727 match 0.1038 ale -2.6434 | val kl 0.0183 prof 0.2834 ae_kl 0.0024 zerr 0.2765 iou_mean 0.9273 [3.06s]
+[e2e] ep   3/103 loss 0.1649 ce 0.1084 prof 0.4292 match 0.1096 ale -3.6365 | val kl 0.0179 prof 0.2876 ae_kl 0.0024 zerr 0.2769 iou_mean 0.9262 [3.13s]
+[e2e] ep   4/103 loss 0.1404 ce 0.1084 prof 0.4121 match 0.1101 ale -4.0356 | val kl 0.0180 prof 0.2780 ae_kl 0.0024 zerr 0.2764 iou_mean 0.9276 [3.08s]
+[e2e] ep   5/103 loss 0.1286 ce 0.1078 prof 0.4088 match 0.1083 ale -4.2016 | val kl 0.0184 prof 0.2831 ae_kl 0.0024 zerr 0.2764 iou_mean 0.9275 [3.06s]
+[e2e] ep   6/103 loss 0.1078 ce 0.1067 prof 0.3822 match 0.1074 ale -4.4186 | val kl 0.0181 prof 0.2749 ae_kl 0.0024 zerr 0.2743 iou_mean 0.9277 [3.03s]
+[e2e] ep   7/103 loss 0.1021 ce 0.1074 prof 0.3891 match 0.1086 ale -4.6128 | val kl 0.0179 prof 0.2719 ae_kl 0.0024 zerr 0.2739 iou_mean 0.9275 [3.07s]
+[e2e] ep   8/103 loss 0.0978 ce 0.1073 prof 0.3907 match 0.1078 ale -4.6886 | val kl 0.0182 prof 0.2706 ae_kl 0.0024 zerr 0.2741 iou_mean 0.9280 [3.04s]
+[e2e] ep   9/103 loss 0.0881 ce 0.1064 prof 0.3821 match 0.1065 ale -4.7886 | val kl 0.0181 prof 0.2744 ae_kl 0.0024 zerr 0.2756 iou_mean 0.9275 [3.08s]
+      monitor(64 val, rmse nm) Lg_gap2 1.338 Lg_top5 0.440 cd_mid 0.290 tisp_gap2 0.680 t_sh2 0.104 W_sh2 0.367 res_w 0.566 swa 1.098 ok 1.00
+[e2e] ep  10/103 loss 0.0829 ce 0.1063 prof 0.3751 match 0.1075 ale -4.8685 | val kl 0.0182 prof 0.2771 ae_kl 0.0024 zerr 0.2759 iou_mean 0.9271 [3.06s]
+[e2e] ep  11/103 loss 0.0766 ce 0.1060 prof 0.3699 match 0.1060 ale -4.9277 | val kl 0.0171 prof 0.2621 ae_kl 0.0024 zerr 0.2726 iou_mean 0.9289 [3.05s]
+[e2e] ep  12/103 loss 0.0743 ce 0.1057 prof 0.3710 match 0.1064 ale -4.9808 | val kl 0.0174 prof 0.2684 ae_kl 0.0024 zerr 0.2730 iou_mean 0.9278 [3.05s]
+[e2e] ep  13/103 loss 0.0695 ce 0.1058 prof 0.3660 match 0.1060 ale -5.0416 | val kl 0.0173 prof 0.2597 ae_kl 0.0024 zerr 0.2725 iou_mean 0.9282 [3.08s]
+[e2e] ep  14/103 loss 0.0680 ce 0.1063 prof 0.3649 match 0.1063 ale -5.0820 | val kl 0.0184 prof 0.2795 ae_kl 0.0024 zerr 0.2741 iou_mean 0.9272 [3.09s]
+[e2e] ep  15/103 loss 0.0712 ce 0.1064 prof 0.3799 match 0.1065 ale -5.1138 | val kl 0.0175 prof 0.2651 ae_kl 0.0024 zerr 0.2721 iou_mean 0.9276 [3.02s]
+[e2e] ep  16/103 loss 0.0580 ce 0.1054 prof 0.3538 match 0.1052 ale -5.1733 | val kl 0.0175 prof 0.2652 ae_kl 0.0024 zerr 0.2740 iou_mean 0.9284 [3.02s]
+[e2e] ep  17/103 loss 0.0553 ce 0.1052 prof 0.3548 match 0.1045 ale -5.2160 | val kl 0.0174 prof 0.2589 ae_kl 0.0024 zerr 0.2716 iou_mean 0.9289 [3.02s]
+[e2e] ep  18/103 loss 0.0520 ce 0.1048 prof 0.3493 match 0.1042 ale -5.2372 | val kl 0.0175 prof 0.2674 ae_kl 0.0024 zerr 0.2727 iou_mean 0.9290 [3.03s]
+[e2e] ep  19/103 loss 0.0520 ce 0.1049 prof 0.3509 match 0.1059 ale -5.2818 | val kl 0.0173 prof 0.2589 ae_kl 0.0024 zerr 0.2719 iou_mean 0.9294 [3.03s]
+      monitor(64 val, rmse nm) Lg_gap2 1.339 Lg_top5 0.412 cd_mid 0.254 tisp_gap2 0.666 t_sh2 0.107 W_sh2 0.306 res_w 0.580 swa 1.094 ok 1.00
+[e2e] ep  20/103 loss 0.0497 ce 0.1049 prof 0.3516 match 0.1043 ale -5.2978 | val kl 0.0175 prof 0.2612 ae_kl 0.0024 zerr 0.2718 iou_mean 0.9281 [3.05s]
+[e2e] ep  21/103 loss 0.0486 ce 0.1048 prof 0.3531 match 0.1043 ale -5.3301 | val kl 0.0176 prof 0.2607 ae_kl 0.0024 zerr 0.2717 iou_mean 0.9283 [3.05s]
+[e2e] ep  22/103 loss 0.0457 ce 0.1051 prof 0.3527 match 0.1047 ale -5.3974 | val kl 0.0173 prof 0.2587 ae_kl 0.0024 zerr 0.2719 iou_mean 0.9288 [3.06s]
+[e2e] ep  23/103 loss 0.0363 ce 0.1040 prof 0.3377 match 0.1031 ale -5.4430 | val kl 0.0172 prof 0.2554 ae_kl 0.0024 zerr 0.2723 iou_mean 0.9283 [3.05s]
+[e2e] ep  24/103 loss 0.0358 ce 0.1039 prof 0.3375 match 0.1032 ale -5.4521 | val kl 0.0172 prof 0.2593 ae_kl 0.0024 zerr 0.2714 iou_mean 0.9296 [3.02s]
+[e2e] ep  25/103 loss 0.0380 ce 0.1045 prof 0.3441 match 0.1034 ale -5.4615 | val kl 0.0173 prof 0.2654 ae_kl 0.0024 zerr 0.2721 iou_mean 0.9285 [3.03s]
+[e2e] ep  26/103 loss 0.0359 ce 0.1037 prof 0.3374 match 0.1031 ale -5.4440 | val kl 0.0169 prof 0.2605 ae_kl 0.0024 zerr 0.2710 iou_mean 0.9290 [3.04s]
+[e2e] ep  27/103 loss 0.0376 ce 0.1041 prof 0.3488 match 0.1035 ale -5.4926 | val kl 0.0175 prof 0.2660 ae_kl 0.0024 zerr 0.2729 iou_mean 0.9285 [3.01s]
+[e2e] ep  28/103 loss 0.0355 ce 0.1041 prof 0.3436 match 0.1034 ale -5.5036 | val kl 0.0175 prof 0.2635 ae_kl 0.0024 zerr 0.2730 iou_mean 0.9291 [3.05s]
+[e2e] ep  29/103 loss 0.0304 ce 0.1041 prof 0.3351 match 0.1028 ale -5.5410 | val kl 0.0173 prof 0.2538 ae_kl 0.0024 zerr 0.2706 iou_mean 0.9300 [3.32s]
+      monitor(64 val, rmse nm) Lg_gap2 1.327 Lg_top5 0.416 cd_mid 0.246 tisp_gap2 0.676 t_sh2 0.105 W_sh2 0.352 res_w 0.521 swa 1.102 ok 1.00
+[e2e] ep  30/103 loss 0.0258 ce 0.1036 prof 0.3234 match 0.1028 ale -5.5536 | val kl 0.0165 prof 0.2537 ae_kl 0.0024 zerr 0.2707 iou_mean 0.9291 [2.98s]
+[e2e] ep  31/103 loss 0.0290 ce 0.1041 prof 0.3312 match 0.1028 ale -5.5445 | val kl 0.0168 prof 0.2559 ae_kl 0.0024 zerr 0.2717 iou_mean 0.9302 [3.24s]
+[e2e] ep  32/103 loss 0.0249 ce 0.1035 prof 0.3274 match 0.1013 ale -5.5621 | val kl 0.0169 prof 0.2491 ae_kl 0.0024 zerr 0.2696 iou_mean 0.9306 [3.07s]
+[e2e] ep  33/103 loss 0.0241 ce 0.1036 prof 0.3260 match 0.1017 ale -5.5809 | val kl 0.0167 prof 0.2574 ae_kl 0.0024 zerr 0.2706 iou_mean 0.9297 [3.09s]
+[e2e] ep  34/103 loss 0.0243 ce 0.1033 prof 0.3273 match 0.1017 ale -5.5785 | val kl 0.0169 prof 0.2540 ae_kl 0.0024 zerr 0.2705 iou_mean 0.9303 [3.07s]
+[e2e] ep  35/103 loss 0.0244 ce 0.1034 prof 0.3243 match 0.1013 ale -5.5500 | val kl 0.0164 prof 0.2506 ae_kl 0.0024 zerr 0.2694 iou_mean 0.9315 [3.05s]
+[e2e] ep  36/103 loss 0.0197 ce 0.1028 prof 0.3167 match 0.1004 ale -5.5716 | val kl 0.0168 prof 0.2528 ae_kl 0.0024 zerr 0.2701 iou_mean 0.9300 [3.06s]
+[e2e] ep  37/103 loss 0.0203 ce 0.1033 prof 0.3188 match 0.1007 ale -5.5868 | val kl 0.0164 prof 0.2485 ae_kl 0.0024 zerr 0.2687 iou_mean 0.9310 [3.02s]
+[e2e] ep  38/103 loss 0.0136 ce 0.1025 prof 0.3090 match 0.0995 ale -5.6221 | val kl 0.0164 prof 0.2528 ae_kl 0.0024 zerr 0.2704 iou_mean 0.9309 [3.10s]
+[e2e] ep  39/103 loss 0.0181 ce 0.1030 prof 0.3192 match 0.1001 ale -5.6157 | val kl 0.0168 prof 0.2478 ae_kl 0.0024 zerr 0.2697 iou_mean 0.9304 [3.32s]
+      monitor(64 val, rmse nm) Lg_gap2 1.367 Lg_top5 0.391 cd_mid 0.235 tisp_gap2 0.680 t_sh2 0.100 W_sh2 0.272 res_w 0.534 swa 1.094 ok 1.00
+[e2e] ep  40/103 loss 0.0165 ce 0.1026 prof 0.3174 match 0.0995 ale -5.6166 | val kl 0.0166 prof 0.2487 ae_kl 0.0024 zerr 0.2701 iou_mean 0.9309 [3.10s]
+[e2e] ep  41/103 loss 0.0126 ce 0.1028 prof 0.3122 match 0.0995 ale -5.6667 | val kl 0.0168 prof 0.2511 ae_kl 0.0024 zerr 0.2693 iou_mean 0.9309 [3.06s]
+[e2e] ep  42/103 loss 0.0071 ce 0.1018 prof 0.3024 match 0.0986 ale -5.6808 | val kl 0.0165 prof 0.2426 ae_kl 0.0024 zerr 0.2681 iou_mean 0.9316 [3.05s]
+[e2e] ep  43/103 loss 0.0078 ce 0.1021 prof 0.3034 match 0.0986 ale -5.6785 | val kl 0.0164 prof 0.2414 ae_kl 0.0024 zerr 0.2685 iou_mean 0.9309 [3.11s]
+[e2e] ep  44/103 loss 0.0088 ce 0.1019 prof 0.3036 match 0.0980 ale -5.6444 | val kl 0.0171 prof 0.2451 ae_kl 0.0024 zerr 0.2693 iou_mean 0.9309 [3.04s]
+[e2e] ep  45/103 loss 0.0046 ce 0.1018 prof 0.2987 match 0.0979 ale -5.6951 | val kl 0.0167 prof 0.2443 ae_kl 0.0024 zerr 0.2689 iou_mean 0.9306 [3.06s]
+[e2e] ep  46/103 loss 0.0023 ce 0.1019 prof 0.2973 match 0.0974 ale -5.7255 | val kl 0.0166 prof 0.2434 ae_kl 0.0024 zerr 0.2684 iou_mean 0.9314 [3.04s]
+[e2e] ep  47/103 loss 0.0025 ce 0.1016 prof 0.2981 match 0.0975 ale -5.7212 | val kl 0.0170 prof 0.2438 ae_kl 0.0024 zerr 0.2679 iou_mean 0.9306 [3.03s]
+[e2e] ep  48/103 loss -0.0011 ce 0.1015 prof 0.2927 match 0.0966 ale -5.7388 | val kl 0.0162 prof 0.2376 ae_kl 0.0024 zerr 0.2668 iou_mean 0.9316 [3.10s]
+[e2e] ep  49/103 loss -0.0013 ce 0.1011 prof 0.2899 match 0.0966 ale -5.7207 | val kl 0.0164 prof 0.2464 ae_kl 0.0024 zerr 0.2683 iou_mean 0.9316 [3.09s]
+      monitor(64 val, rmse nm) Lg_gap2 1.368 Lg_top5 0.400 cd_mid 0.225 tisp_gap2 0.678 t_sh2 0.099 W_sh2 0.299 res_w 0.560 swa 1.118 ok 1.00
+[e2e] ep  50/103 loss -0.0025 ce 0.1010 prof 0.2918 match 0.0962 ale -5.7460 | val kl 0.0164 prof 0.2399 ae_kl 0.0024 zerr 0.2674 iou_mean 0.9319 [3.05s]
+[e2e] ep  51/103 loss -0.0024 ce 0.1014 prof 0.2870 match 0.0957 ale -5.7106 | val kl 0.0166 prof 0.2435 ae_kl 0.0024 zerr 0.2677 iou_mean 0.9317 [3.04s]
+[e2e] ep  52/103 loss -0.0044 ce 0.1009 prof 0.2894 match 0.0956 ale -5.7545 | val kl 0.0161 prof 0.2376 ae_kl 0.0024 zerr 0.2674 iou_mean 0.9325 [3.16s]
+[e2e] ep  53/103 loss -0.0066 ce 0.1008 prof 0.2829 match 0.0956 ale -5.7565 | val kl 0.0162 prof 0.2365 ae_kl 0.0024 zerr 0.2674 iou_mean 0.9314 [3.09s]
+[e2e] ep  54/103 loss -0.0071 ce 0.1006 prof 0.2847 match 0.0946 ale -5.7559 | val kl 0.0164 prof 0.2394 ae_kl 0.0024 zerr 0.2671 iou_mean 0.9321 [3.24s]
+[e2e] ep  55/103 loss -0.0112 ce 0.1004 prof 0.2757 match 0.0944 ale -5.7738 | val kl 0.0162 prof 0.2372 ae_kl 0.0024 zerr 0.2670 iou_mean 0.9325 [3.09s]
+[e2e] ep  56/103 loss -0.0118 ce 0.1004 prof 0.2739 match 0.0940 ale -5.7664 | val kl 0.0165 prof 0.2377 ae_kl 0.0024 zerr 0.2666 iou_mean 0.9313 [3.03s]
+[e2e] ep  57/103 loss -0.0135 ce 0.0998 prof 0.2716 match 0.0940 ale -5.7772 | val kl 0.0164 prof 0.2350 ae_kl 0.0024 zerr 0.2659 iou_mean 0.9320 [3.06s]
+[e2e] ep  58/103 loss -0.0133 ce 0.0999 prof 0.2742 match 0.0934 ale -5.7769 | val kl 0.0167 prof 0.2366 ae_kl 0.0024 zerr 0.2662 iou_mean 0.9327 [3.06s]
+[e2e] ep  59/103 loss -0.0095 ce 0.1004 prof 0.2683 match 0.0933 ale -5.6743 | val kl 0.0164 prof 0.2383 ae_kl 0.0024 zerr 0.2666 iou_mean 0.9323 [3.07s]
+      monitor(64 val, rmse nm) Lg_gap2 1.365 Lg_top5 0.397 cd_mid 0.231 tisp_gap2 0.686 t_sh2 0.096 W_sh2 0.293 res_w 0.527 swa 1.099 ok 1.00
+[e2e] ep  60/103 loss -0.0128 ce 0.1000 prof 0.2703 match 0.0928 ale -5.7341 | val kl 0.0162 prof 0.2331 ae_kl 0.0024 zerr 0.2657 iou_mean 0.9323 [3.02s]
+[e2e] ep  61/103 loss -0.0173 ce 0.0996 prof 0.2649 match 0.0927 ale -5.7827 | val kl 0.0161 prof 0.2321 ae_kl 0.0024 zerr 0.2648 iou_mean 0.9328 [3.04s]
+[e2e] ep  62/103 loss -0.0181 ce 0.0997 prof 0.2643 match 0.0925 ale -5.7923 | val kl 0.0162 prof 0.2325 ae_kl 0.0024 zerr 0.2654 iou_mean 0.9331 [3.05s]
+[e2e] ep  63/103 loss -0.0182 ce 0.0997 prof 0.2629 match 0.0921 ale -5.7774 | val kl 0.0162 prof 0.2370 ae_kl 0.0024 zerr 0.2671 iou_mean 0.9327 [3.07s]
+[e2e] ep  64/103 loss -0.0183 ce 0.0994 prof 0.2650 match 0.0920 ale -5.7830 | val kl 0.0162 prof 0.2319 ae_kl 0.0024 zerr 0.2653 iou_mean 0.9329 [3.02s]
+[e2e] ep  65/103 loss -0.0199 ce 0.0994 prof 0.2613 match 0.0917 ale -5.7872 | val kl 0.0160 prof 0.2317 ae_kl 0.0024 zerr 0.2659 iou_mean 0.9326 [3.05s]
+[e2e] ep  66/103 loss -0.0191 ce 0.0994 prof 0.2647 match 0.0914 ale -5.7880 | val kl 0.0161 prof 0.2318 ae_kl 0.0024 zerr 0.2651 iou_mean 0.9335 [3.11s]
+[e2e] ep  67/103 loss -0.0199 ce 0.0995 prof 0.2641 match 0.0911 ale -5.7939 | val kl 0.0160 prof 0.2316 ae_kl 0.0024 zerr 0.2652 iou_mean 0.9334 [3.08s]
+[e2e] ep  68/103 loss -0.0225 ce 0.0991 prof 0.2569 match 0.0908 ale -5.7916 | val kl 0.0160 prof 0.2319 ae_kl 0.0024 zerr 0.2648 iou_mean 0.9331 [3.05s]
+[e2e] ep  69/103 loss -0.0232 ce 0.0990 prof 0.2573 match 0.0906 ale -5.8014 | val kl 0.0161 prof 0.2309 ae_kl 0.0024 zerr 0.2645 iou_mean 0.9329 [3.09s]
+      monitor(64 val, rmse nm) Lg_gap2 1.376 Lg_top5 0.394 cd_mid 0.228 tisp_gap2 0.686 t_sh2 0.096 W_sh2 0.299 res_w 0.531 swa 1.111 ok 1.00
+[e2e] ep  70/103 loss -0.0260 ce 0.0987 prof 0.2525 match 0.0903 ale -5.8141 | val kl 0.0163 prof 0.2323 ae_kl 0.0024 zerr 0.2647 iou_mean 0.9334 [3.05s]
+[e2e] ep  71/103 loss -0.0252 ce 0.0988 prof 0.2537 match 0.0903 ale -5.8079 | val kl 0.0161 prof 0.2308 ae_kl 0.0024 zerr 0.2648 iou_mean 0.9333 [3.08s]
+[e2e] ep  72/103 loss -0.0277 ce 0.0988 prof 0.2463 match 0.0901 ale -5.8100 | val kl 0.0161 prof 0.2336 ae_kl 0.0024 zerr 0.2656 iou_mean 0.9332 [3.10s]
+[e2e] ep  73/103 loss -0.0266 ce 0.0988 prof 0.2536 match 0.0895 ale -5.8199 | val kl 0.0160 prof 0.2292 ae_kl 0.0024 zerr 0.2639 iou_mean 0.9334 [3.52s]
+[e2e] ep  74/103 loss -0.0283 ce 0.0984 prof 0.2500 match 0.0895 ale -5.8235 | val kl 0.0161 prof 0.2335 ae_kl 0.0024 zerr 0.2652 iou_mean 0.9333 [3.03s]
+[e2e] ep  75/103 loss -0.0291 ce 0.0984 prof 0.2466 match 0.0893 ale -5.8138 | val kl 0.0160 prof 0.2296 ae_kl 0.0024 zerr 0.2643 iou_mean 0.9336 [3.09s]
+[e2e] ep  76/103 loss -0.0311 ce 0.0981 prof 0.2421 match 0.0893 ale -5.8236 | val kl 0.0161 prof 0.2308 ae_kl 0.0024 zerr 0.2648 iou_mean 0.9339 [3.12s]
+[e2e] ep  77/103 loss -0.0297 ce 0.0981 prof 0.2463 match 0.0891 ale -5.8168 | val kl 0.0161 prof 0.2308 ae_kl 0.0024 zerr 0.2647 iou_mean 0.9337 [3.11s]
+[e2e] ep  78/103 loss -0.0304 ce 0.0985 prof 0.2436 match 0.0887 ale -5.8132 | val kl 0.0161 prof 0.2306 ae_kl 0.0024 zerr 0.2646 iou_mean 0.9338 [3.28s]
+[e2e] ep  79/103 loss -0.0310 ce 0.0980 prof 0.2443 match 0.0889 ale -5.8233 | val kl 0.0161 prof 0.2313 ae_kl 0.0024 zerr 0.2648 iou_mean 0.9337 [3.23s]
+      monitor(64 val, rmse nm) Lg_gap2 1.341 Lg_top5 0.395 cd_mid 0.219 tisp_gap2 0.677 t_sh2 0.096 W_sh2 0.276 res_w 0.540 swa 1.103 ok 1.00
+[e2e] ep  80/103 loss -0.0316 ce 0.0984 prof 0.2436 match 0.0884 ale -5.8310 | val kl 0.0163 prof 0.2313 ae_kl 0.0024 zerr 0.2647 iou_mean 0.9336 [3.22s]
+[e2e] ep  81/103 loss -0.0337 ce 0.0979 prof 0.2400 match 0.0879 ale -5.8278 | val kl 0.0161 prof 0.2280 ae_kl 0.0024 zerr 0.2640 iou_mean 0.9339 [3.05s]
+[e2e] ep  82/103 loss -0.0335 ce 0.0981 prof 0.2383 match 0.0883 ale -5.8286 | val kl 0.0162 prof 0.2298 ae_kl 0.0024 zerr 0.2643 iou_mean 0.9339 [3.07s]
+[e2e] ep  83/103 loss -0.0336 ce 0.0980 prof 0.2408 match 0.0881 ale -5.8392 | val kl 0.0161 prof 0.2290 ae_kl 0.0024 zerr 0.2641 iou_mean 0.9337 [3.11s]
+[e2e] ep  84/103 loss -0.0328 ce 0.0980 prof 0.2427 match 0.0880 ale -5.8328 | val kl 0.0162 prof 0.2298 ae_kl 0.0024 zerr 0.2643 iou_mean 0.9340 [3.04s]
+[e2e] ep  85/103 loss -0.0326 ce 0.0981 prof 0.2416 match 0.0882 ale -5.8286 | val kl 0.0162 prof 0.2299 ae_kl 0.0024 zerr 0.2643 iou_mean 0.9335 [3.05s]
+[e2e] ep  86/103 loss -0.0375 ce 0.0975 prof 0.2325 match 0.0871 ale -5.8370 | val kl 0.0162 prof 0.2284 ae_kl 0.0024 zerr 0.2641 iou_mean 0.9338 [3.04s]
+[e2e] ep  87/103 loss -0.0347 ce 0.0980 prof 0.2384 match 0.0873 ale -5.8295 | val kl 0.0161 prof 0.2283 ae_kl 0.0024 zerr 0.2637 iou_mean 0.9341 [3.07s]
+[e2e] ep  88/103 loss -0.0351 ce 0.0979 prof 0.2377 match 0.0874 ale -5.8327 | val kl 0.0161 prof 0.2278 ae_kl 0.0024 zerr 0.2640 iou_mean 0.9341 [3.07s]
+[e2e] ep  89/103 loss -0.0362 ce 0.0976 prof 0.2341 match 0.0877 ale -5.8365 | val kl 0.0161 prof 0.2287 ae_kl 0.0024 zerr 0.2640 iou_mean 0.9341 [3.08s]
+      monitor(64 val, rmse nm) Lg_gap2 1.350 Lg_top5 0.395 cd_mid 0.222 tisp_gap2 0.679 t_sh2 0.095 W_sh2 0.277 res_w 0.534 swa 1.104 ok 1.00
+[e2e] ep  90/103 loss -0.0371 ce 0.0974 prof 0.2325 match 0.0875 ale -5.8345 | val kl 0.0161 prof 0.2281 ae_kl 0.0024 zerr 0.2640 iou_mean 0.9338 [3.05s]
+[e2e] ep  91/103 loss -0.0366 ce 0.0977 prof 0.2346 match 0.0869 ale -5.8315 | val kl 0.0161 prof 0.2274 ae_kl 0.0024 zerr 0.2637 iou_mean 0.9341 [3.04s]
+[e2e] ep  92/103 loss -0.0350 ce 0.0979 prof 0.2382 match 0.0872 ale -5.8308 | val kl 0.0161 prof 0.2278 ae_kl 0.0024 zerr 0.2638 iou_mean 0.9339 [3.03s]
+[e2e] ep  93/103 loss -0.0352 ce 0.0978 prof 0.2360 match 0.0877 ale -5.8296 | val kl 0.0161 prof 0.2284 ae_kl 0.0024 zerr 0.2641 iou_mean 0.9340 [3.07s]
+[e2e] ep  94/103 loss -0.0369 ce 0.0975 prof 0.2332 match 0.0875 ale -5.8376 | val kl 0.0161 prof 0.2281 ae_kl 0.0024 zerr 0.2641 iou_mean 0.9341 [3.06s]
+[e2e] ep  95/103 loss -0.0388 ce 0.0975 prof 0.2307 match 0.0865 ale -5.8399 | val kl 0.0161 prof 0.2280 ae_kl 0.0024 zerr 0.2639 iou_mean 0.9341 [3.07s]
+[e2e] ep  96/103 loss -0.0379 ce 0.0976 prof 0.2306 match 0.0872 ale -5.8374 | val kl 0.0161 prof 0.2274 ae_kl 0.0024 zerr 0.2638 iou_mean 0.9341 [3.06s]
+[e2e] ep  97/103 loss -0.0396 ce 0.0974 prof 0.2293 match 0.0867 ale -5.8503 | val kl 0.0162 prof 0.2278 ae_kl 0.0024 zerr 0.2638 iou_mean 0.9341 [3.04s]
+[e2e] ep  98/103 loss -0.0389 ce 0.0976 prof 0.2304 match 0.0866 ale -5.8453 | val kl 0.0161 prof 0.2273 ae_kl 0.0024 zerr 0.2637 iou_mean 0.9341 [3.06s]
+[e2e] ep  99/103 loss -0.0376 ce 0.0977 prof 0.2333 match 0.0865 ale -5.8372 | val kl 0.0161 prof 0.2275 ae_kl 0.0024 zerr 0.2637 iou_mean 0.9342 [3.07s]
+      monitor(64 val, rmse nm) Lg_gap2 1.349 Lg_top5 0.391 cd_mid 0.220 tisp_gap2 0.676 t_sh2 0.094 W_sh2 0.284 res_w 0.539 swa 1.106 ok 1.00
+[e2e] ep 100/103 loss -0.0385 ce 0.0973 prof 0.2330 match 0.0866 ale -5.8463 | val kl 0.0162 prof 0.2277 ae_kl 0.0024 zerr 0.2637 iou_mean 0.9341 [3.07s]
+[e2e] ep 101/103 loss -0.0371 ce 0.0976 prof 0.2340 match 0.0868 ale -5.8341 | val kl 0.0162 prof 0.2272 ae_kl 0.0024 zerr 0.2636 iou_mean 0.9341 [3.17s]
+[e2e] ep 102/103 loss -0.0391 ce 0.0973 prof 0.2304 match 0.0867 ale -5.8452 | val kl 0.0161 prof 0.2274 ae_kl 0.0024 zerr 0.2638 iou_mean 0.9341 [3.14s]
+      monitor(64 val, rmse nm) Lg_gap2 1.352 Lg_top5 0.392 cd_mid 0.220 tisp_gap2 0.677 t_sh2 0.094 W_sh2 0.283 res_w 0.541 swa 1.106 ok 1.00
+[e2e] done: 103 epochs in 369s, best epoch 101 (score 0.0843)
+[val/vox_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0002   0.0031   0.0094   0.0075   1.00  0.009
+Lg_gap2        400   0.0001   0.0028   0.0084   0.0082   1.00  0.008
+Lg_gap3        400  -0.0001   0.0029   0.0086   0.0081   1.00  0.009
+Lg_gap_mean    400   0.0000   0.0017   0.0050   0.0044   1.00  0.005
+Lg_top5        400  -0.0121   0.0199   0.0596   0.0639   0.80  0.075
+Lg_spread      400   0.0008   0.0172   0.0516   0.0602   1.00  0.052
+tisp_gap2      400   0.0001   0.0024   0.0072   0.0094   0.60  0.012
+tisp_mean      400   0.0000   0.0017   0.0051   0.0052   0.60  0.008
+t_spc          400   0.0000   0.0008   0.0023   0.0030   0.50  0.005
+cd_mid         400   0.0002   0.0030   0.0090   0.0155   0.60  0.015
+swa            400   0.0001   0.0085   0.0255   0.0287   0.50  0.051
+foot5          400  -0.0120   0.0207   0.0622   0.0695   0.60  0.104
+t_sh2          400   0.0001   0.0062   0.0185   0.0199   0.30  0.062
+t_gap2         400  -0.0005   0.0067   0.0200   0.0181   0.40  0.050
+W_sh2          400  -0.0010   0.0085   0.0254   0.0632   1.00  0.025
+res_w          400  -0.0001   0.0024   0.0073   0.0074   1.00  0.007
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/ae_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0211   0.1356   0.4068   0.7205   1.00  0.407
+Lg_gap2        400   0.0013   0.1171   0.3512   0.5252   1.00  0.351
+Lg_gap3        400   0.0048   0.1419   0.4256   0.7217   1.00  0.426
+Lg_gap_mean    400  -0.0050   0.0983   0.2948   0.4264   1.00  0.295
+Lg_top5        400  -0.0076   0.1568   0.4705   0.6037   0.80  0.588
+Lg_spread      400  -0.0523   0.2069   0.6207   0.8088   1.00  0.621
+tisp_gap2      400  -0.0160   0.0756   0.2268   0.2855   0.60  0.378
+tisp_mean      400  -0.0119   0.0694   0.2082   0.3133   0.60  0.347
+t_spc          400  -0.0024   0.0310   0.0929   0.1775   0.50  0.186
+cd_mid         400   0.0060   0.0534   0.1602   0.2306   0.60  0.267
+swa            400   0.0070   0.1778   0.5334   0.7043   0.50  1.067
+foot5          400  -0.0116   0.2119   0.6358   0.7601   0.60  1.060
+t_sh2          400  -0.0021   0.0379   0.1137   0.1563   0.30  0.379
+t_gap2         400   0.0018   0.0335   0.1005   0.1221   0.40  0.251
+W_sh2          400  -0.0135   0.1968   0.5903   0.8630   1.00  0.590
+res_w          400  -0.0199   0.1165   0.3494   0.7035   1.00  0.349
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/direct]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0276   1.4824   4.4471   4.8102   1.00  4.447
+Lg_gap2        400  -0.1023   1.1605   3.4816   3.7216   1.00  3.482
+Lg_gap3        400  -0.0497   0.9912   2.9737   3.6146   1.00  2.974
+Lg_gap_mean    400  -0.0599   0.8294   2.4883   3.0157   1.00  2.488
+Lg_top5        400  -0.0144   0.3283   0.9850   1.2717   0.80  1.231
+Lg_spread      400  -0.9897   1.3752   4.1257   4.8468   1.00  4.126
+tisp_gap2      400   0.0283   0.5863   1.7589   1.8454   0.60  2.931
+tisp_mean      400   0.0080   0.4188   1.2565   1.4263   0.60  2.094
+t_spc          400   0.0037   0.0860   0.2580   0.3540   0.50  0.516
+cd_mid         400   0.0293   0.2139   0.6416   0.8497   0.60  1.069
+swa            400  -0.0071   1.0429   3.1288   2.9129   0.50  6.258
+foot5          400  -0.0525   0.4470   1.3410   1.3378   0.60  2.235
+t_sh2          400  -0.0071   0.0870   0.2609   0.4466   0.30  0.870
+t_gap2         400   0.0078   0.0785   0.2355   0.3573   0.40  0.589
+W_sh2          400  -0.0477   0.2914   0.8743   1.3045   1.00  0.874
+res_w          400  -0.0268   0.4592   1.3777   2.3037   1.00  1.378
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/refined]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0070   1.4477   4.3431   4.8359   1.00  4.343
+Lg_gap2        400  -0.0590   1.1351   3.4053   3.7128   1.00  3.405
+Lg_gap3        400  -0.0173   0.9454   2.8363   3.7632   1.00  2.836
+Lg_gap_mean    400  -0.0231   0.7990   2.3969   3.0858   1.00  2.397
+Lg_top5        400  -0.0037   0.3216   0.9649   1.1454   0.80  1.206
+Lg_spread      400  -0.9398   1.3131   3.9394   4.7371   1.00  3.939
+tisp_gap2      400   0.0156   0.5780   1.7340   1.8962   0.60  2.890
+tisp_mean      400  -0.0015   0.4073   1.2220   1.5091   0.60  2.037
+t_spc          400   0.0068   0.0691   0.2072   0.2510   0.50  0.414
+cd_mid         400   0.0006   0.1942   0.5827   0.6219   0.60  0.971
+swa            400  -0.0406   1.0175   3.0524   2.9295   0.50  6.105
+foot5          400  -0.0263   0.4387   1.3162   1.2415   0.60  2.194
+t_sh2          400   0.0085   0.0822   0.2466   0.4279   0.30  0.822
+t_gap2         400  -0.0023   0.0771   0.2313   0.3340   0.40  0.578
+W_sh2          400  -0.0670   0.2371   0.7112   0.8051   1.00  0.711
+res_w          400   0.0257   0.4402   1.3205   2.1262   1.00  1.320
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/baseline]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.1512   1.8562   5.5686   5.2915   1.00  5.569
+Lg_gap2        400   0.0132   1.4719   4.4156   5.3546   1.00  4.416
+Lg_gap3        400   0.0018   1.4036   4.2109   5.2201   1.00  4.211
+Lg_gap_mean    400   0.0554   1.2524   3.7573   4.3416   1.00  3.757
+Lg_top5        400  -0.1301   0.5312   1.5936   1.5819   0.80  1.992
+Lg_spread      400  -1.1858   1.6413   4.9239   4.9757   1.00  4.924
+tisp_gap2      400  -0.0769   0.7217   2.1652   2.7409   0.60  3.609
+tisp_mean      400  -0.0980   0.6340   1.9019   2.4180   0.60  3.170
+t_spc          400   0.0183   0.1965   0.5895   0.6371   0.50  1.179
+cd_mid         400  -0.0654   0.3765   1.1294   1.4176   0.60  1.882
+swa            400  -0.0053   1.1117   3.3352   3.0756   0.50  6.670
+foot5          400  -0.0737   0.4961   1.4884   1.4910   0.60  2.481
+t_sh2          400   0.0239   0.1467   0.4401   0.4799   0.30  1.467
+t_gap2         400  -0.0425   0.1461   0.4382   0.4299   0.40  1.095
+W_sh2          400  -0.2450   0.8573   2.5719   3.7877   1.00  2.572
+res_w          400  -0.0068   0.8077   2.4230   4.3057   1.00  2.423
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/vox_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0001   0.0031   0.0093   0.0077   1.00  0.009
+Lg_gap2        400  -0.0000   0.0027   0.0080   0.0068   1.00  0.008
+Lg_gap3        400  -0.0001   0.0029   0.0087   0.0076   1.00  0.009
+Lg_gap_mean    400  -0.0001   0.0016   0.0049   0.0049   1.00  0.005
+Lg_top5        400  -0.0118   0.0203   0.0609   0.0731   0.80  0.076
+Lg_spread      400   0.0013   0.0170   0.0509   0.0694   1.00  0.051
+tisp_gap2      400  -0.0001   0.0024   0.0073   0.0114   0.60  0.012
+tisp_mean      400   0.0000   0.0017   0.0052   0.0051   0.60  0.009
+t_spc          400   0.0001   0.0007   0.0020   0.0022   0.50  0.004
+cd_mid         400   0.0003   0.0029   0.0088   0.0105   0.60  0.015
+swa            400  -0.0001   0.0088   0.0264   0.0309   0.50  0.053
+foot5          400  -0.0119   0.0211   0.0633   0.0807   0.60  0.106
+t_sh2          400  -0.0002   0.0068   0.0205   0.0187   0.30  0.068
+t_gap2         400   0.0005   0.0066   0.0199   0.0184   0.40  0.050
+W_sh2          400  -0.0005   0.0083   0.0248   0.0615   1.00  0.025
+res_w          400  -0.0002   0.0025   0.0075   0.0075   1.00  0.008
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/ae_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0211   0.1256   0.3769   0.6935   1.00  0.377
+Lg_gap2        400  -0.0073   0.1160   0.3481   0.4365   1.00  0.348
+Lg_gap3        400   0.0087   0.1325   0.3976   0.5366   1.00  0.398
+Lg_gap_mean    400  -0.0066   0.0917   0.2751   0.4219   1.00  0.275
+Lg_top5        400  -0.0121   0.1536   0.4607   0.5771   0.80  0.576
+Lg_spread      400  -0.0256   0.1914   0.5743   0.6698   1.00  0.574
+tisp_gap2      400  -0.0096   0.0755   0.2264   0.5698   0.60  0.377
+tisp_mean      400  -0.0063   0.0664   0.1991   0.5035   0.60  0.332
+t_spc          400  -0.0034   0.0252   0.0755   0.0965   0.50  0.151
+cd_mid         400   0.0047   0.0492   0.1477   0.1862   0.60  0.246
+swa            400  -0.0256   0.1863   0.5588   1.0538   0.50  1.118
+foot5          400  -0.0270   0.2177   0.6530   0.9841   0.60  1.088
+t_sh2          400  -0.0013   0.0356   0.1069   0.1811   0.30  0.356
+t_gap2         400   0.0024   0.0318   0.0953   0.1759   0.40  0.238
+W_sh2          400  -0.0062   0.1930   0.5791   0.7346   1.00  0.579
+res_w          400  -0.0129   0.1112   0.3336   0.4784   1.00  0.334
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/direct]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0168   1.4700   4.4099   4.6372   1.00  4.410
+Lg_gap2        400   0.0095   1.1157   3.3471   3.0761   1.00  3.347
+Lg_gap3        400   0.0361   0.9481   2.8442   2.9558   1.00  2.844
+Lg_gap_mean    400   0.0208   0.7513   2.2539   2.0503   1.00  2.254
+Lg_top5        400  -0.0216   0.3168   0.9503   1.2928   0.80  1.188
+Lg_spread      400  -0.8826   1.3045   3.9134   3.9918   1.00  3.913
+tisp_gap2      400  -0.0074   0.5796   1.7387   2.0070   0.60  2.898
+tisp_mean      400  -0.0115   0.3926   1.1777   1.2752   0.60  1.963
+t_spc          400   0.0133   0.0742   0.2227   0.2497   0.50  0.445
+cd_mid         400  -0.0019   0.2379   0.7138   0.7027   0.60  1.190
+swa            400  -0.0627   1.0419   3.1256   2.7702   0.50  6.251
+foot5          400  -0.0467   0.4868   1.4604   1.4157   0.60  2.434
+t_sh2          400   0.0050   0.0896   0.2688   0.3987   0.30  0.896
+t_gap2         400  -0.0013   0.0835   0.2504   0.4246   0.40  0.626
+W_sh2          400  -0.0538   0.2938   0.8815   0.9848   1.00  0.882
+res_w          400  -0.0251   0.4601   1.3802   2.3407   1.00  1.380
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/refined]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0259   1.4488   4.3463   4.9072   1.00  4.346
+Lg_gap2        400   0.0439   1.0761   3.2284   2.9016   1.00  3.228
+Lg_gap3        400   0.0607   0.9246   2.7738   2.8399   1.00  2.774
+Lg_gap_mean    400   0.0435   0.7217   2.1651   2.2527   1.00  2.165
+Lg_top5        400  -0.0008   0.3014   0.9041   1.1356   0.80  1.130
+Lg_spread      400  -0.8503   1.2721   3.8163   3.8357   1.00  3.816
+tisp_gap2      400  -0.0121   0.5548   1.6645   2.0503   0.60  2.774
+tisp_mean      400  -0.0106   0.3735   1.1205   1.3048   0.60  1.867
+t_spc          400   0.0165   0.0681   0.2043   0.2541   0.50  0.409
+cd_mid         400  -0.0013   0.2172   0.6517   0.5999   0.60  1.086
+swa            400  -0.0724   1.0315   3.0945   2.6978   0.50  6.189
+foot5          400  -0.0295   0.4777   1.4331   1.2810   0.60  2.389
+t_sh2          400   0.0157   0.0842   0.2526   0.3780   0.30  0.842
+t_gap2         400  -0.0069   0.0817   0.2452   0.4362   0.40  0.613
+W_sh2          400  -0.0608   0.2459   0.7377   0.7920   1.00  0.738
+res_w          400   0.0463   0.4136   1.2407   1.7569   1.00  1.241
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/baseline]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.2261   1.7603   5.2810   5.0431   1.00  5.281
+Lg_gap2        400   0.1031   1.3948   4.1844   4.7123   1.00  4.184
+Lg_gap3        400   0.0796   1.3285   3.9855   4.9718   1.00  3.986
+Lg_gap_mean    400   0.1363   1.1494   3.4481   3.8005   1.00  3.448
+Lg_top5        400  -0.1514   0.5071   1.5213   1.8032   0.80  1.902
+Lg_spread      400  -1.0454   1.5101   4.5304   4.2441   1.00  4.530
+tisp_gap2      400  -0.1030   0.7457   2.2370   2.9783   0.60  3.728
+tisp_mean      400  -0.1196   0.6151   1.8453   2.4864   0.60  3.075
+t_spc          400   0.0335   0.1944   0.5833   0.7644   0.50  1.167
+cd_mid         400  -0.1128   0.4455   1.3365   1.6126   0.60  2.227
+swa            400  -0.0702   1.1166   3.3499   3.0922   0.50  6.700
+foot5          400  -0.0694   0.5500   1.6501   1.7005   0.60  2.750
+t_sh2          400   0.0237   0.1513   0.4539   0.7053   0.30  1.513
+t_gap2         400  -0.0502   0.1549   0.4646   0.6494   0.40  1.162
+W_sh2          400  -0.2669   0.8200   2.4599   2.9818   1.00  2.460
+res_w          400   0.0300   0.8372   2.5115   3.6951   1.00  2.512
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[done] total 1328.9s (train 1309.7s)
+== val
+[val/vox_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0002   0.0031   0.0094   0.0075   1.00  0.009
+Lg_gap2        400   0.0001   0.0028   0.0084   0.0082   1.00  0.008
+Lg_gap3        400  -0.0001   0.0029   0.0086   0.0081   1.00  0.009
+Lg_gap_mean    400   0.0000   0.0017   0.0050   0.0044   1.00  0.005
+Lg_top5        400  -0.0121   0.0199   0.0596   0.0639   0.80  0.075
+Lg_spread      400   0.0008   0.0172   0.0516   0.0602   1.00  0.052
+tisp_gap2      400   0.0001   0.0024   0.0072   0.0094   0.60  0.012
+tisp_mean      400   0.0000   0.0017   0.0051   0.0052   0.60  0.008
+t_spc          400   0.0000   0.0008   0.0023   0.0030   0.50  0.005
+cd_mid         400   0.0002   0.0030   0.0090   0.0155   0.60  0.015
+swa            400   0.0001   0.0085   0.0255   0.0287   0.50  0.051
+foot5          400  -0.0120   0.0207   0.0622   0.0695   0.60  0.104
+t_sh2          400   0.0001   0.0062   0.0185   0.0199   0.30  0.062
+t_gap2         400  -0.0005   0.0067   0.0200   0.0181   0.40  0.050
+W_sh2          400  -0.0010   0.0085   0.0254   0.0632   1.00  0.025
+res_w          400  -0.0001   0.0024   0.0073   0.0074   1.00  0.007
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/ae_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0211   0.1356   0.4068   0.7205   1.00  0.407
+Lg_gap2        400   0.0013   0.1171   0.3512   0.5252   1.00  0.351
+Lg_gap3        400   0.0048   0.1419   0.4256   0.7217   1.00  0.426
+Lg_gap_mean    400  -0.0050   0.0983   0.2948   0.4264   1.00  0.295
+Lg_top5        400  -0.0076   0.1568   0.4705   0.6037   0.80  0.588
+Lg_spread      400  -0.0523   0.2069   0.6207   0.8088   1.00  0.621
+tisp_gap2      400  -0.0160   0.0756   0.2268   0.2855   0.60  0.378
+tisp_mean      400  -0.0119   0.0694   0.2082   0.3133   0.60  0.347
+t_spc          400  -0.0024   0.0310   0.0929   0.1775   0.50  0.186
+cd_mid         400   0.0060   0.0534   0.1602   0.2306   0.60  0.267
+swa            400   0.0070   0.1778   0.5334   0.7043   0.50  1.067
+foot5          400  -0.0116   0.2119   0.6358   0.7601   0.60  1.060
+t_sh2          400  -0.0021   0.0379   0.1137   0.1563   0.30  0.379
+t_gap2         400   0.0018   0.0335   0.1005   0.1221   0.40  0.251
+W_sh2          400  -0.0135   0.1968   0.5903   0.8630   1.00  0.590
+res_w          400  -0.0199   0.1165   0.3494   0.7035   1.00  0.349
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/direct]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0276   1.4824   4.4471   4.8102   1.00  4.447
+Lg_gap2        400  -0.1023   1.1605   3.4816   3.7216   1.00  3.482
+Lg_gap3        400  -0.0497   0.9912   2.9737   3.6146   1.00  2.974
+Lg_gap_mean    400  -0.0599   0.8294   2.4883   3.0157   1.00  2.488
+Lg_top5        400  -0.0144   0.3283   0.9850   1.2717   0.80  1.231
+Lg_spread      400  -0.9897   1.3752   4.1257   4.8468   1.00  4.126
+tisp_gap2      400   0.0283   0.5863   1.7589   1.8454   0.60  2.931
+tisp_mean      400   0.0080   0.4188   1.2565   1.4263   0.60  2.094
+t_spc          400   0.0037   0.0860   0.2580   0.3540   0.50  0.516
+cd_mid         400   0.0293   0.2139   0.6416   0.8497   0.60  1.069
+swa            400  -0.0071   1.0429   3.1288   2.9129   0.50  6.258
+foot5          400  -0.0525   0.4470   1.3410   1.3378   0.60  2.235
+t_sh2          400  -0.0071   0.0870   0.2609   0.4466   0.30  0.870
+t_gap2         400   0.0078   0.0785   0.2355   0.3573   0.40  0.589
+W_sh2          400  -0.0477   0.2914   0.8743   1.3045   1.00  0.874
+res_w          400  -0.0268   0.4592   1.3777   2.3037   1.00  1.378
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/refined]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0070   1.4477   4.3431   4.8359   1.00  4.343
+Lg_gap2        400  -0.0590   1.1351   3.4053   3.7128   1.00  3.405
+Lg_gap3        400  -0.0173   0.9454   2.8363   3.7632   1.00  2.836
+Lg_gap_mean    400  -0.0231   0.7990   2.3969   3.0858   1.00  2.397
+Lg_top5        400  -0.0037   0.3216   0.9649   1.1454   0.80  1.206
+Lg_spread      400  -0.9398   1.3131   3.9394   4.7371   1.00  3.939
+tisp_gap2      400   0.0156   0.5780   1.7340   1.8962   0.60  2.890
+tisp_mean      400  -0.0015   0.4073   1.2220   1.5091   0.60  2.037
+t_spc          400   0.0068   0.0691   0.2072   0.2510   0.50  0.414
+cd_mid         400   0.0006   0.1942   0.5827   0.6219   0.60  0.971
+swa            400  -0.0406   1.0175   3.0524   2.9295   0.50  6.105
+foot5          400  -0.0263   0.4387   1.3162   1.2415   0.60  2.194
+t_sh2          400   0.0085   0.0822   0.2466   0.4279   0.30  0.822
+t_gap2         400  -0.0023   0.0771   0.2313   0.3340   0.40  0.578
+W_sh2          400  -0.0670   0.2371   0.7112   0.8051   1.00  0.711
+res_w          400   0.0257   0.4402   1.3205   2.1262   1.00  1.320
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[val/baseline]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.1512   1.8562   5.5686   5.2915   1.00  5.569
+Lg_gap2        400   0.0132   1.4719   4.4156   5.3546   1.00  4.416
+Lg_gap3        400   0.0018   1.4036   4.2109   5.2201   1.00  4.211
+Lg_gap_mean    400   0.0554   1.2524   3.7573   4.3416   1.00  3.757
+Lg_top5        400  -0.1301   0.5312   1.5936   1.5819   0.80  1.992
+Lg_spread      400  -1.1858   1.6413   4.9239   4.9757   1.00  4.924
+tisp_gap2      400  -0.0769   0.7217   2.1652   2.7409   0.60  3.609
+tisp_mean      400  -0.0980   0.6340   1.9019   2.4180   0.60  3.170
+t_spc          400   0.0183   0.1965   0.5895   0.6371   0.50  1.179
+cd_mid         400  -0.0654   0.3765   1.1294   1.4176   0.60  1.882
+swa            400  -0.0053   1.1117   3.3352   3.0756   0.50  6.670
+foot5          400  -0.0737   0.4961   1.4884   1.4910   0.60  2.481
+t_sh2          400   0.0239   0.1467   0.4401   0.4799   0.30  1.467
+t_gap2         400  -0.0425   0.1461   0.4382   0.4299   0.40  1.095
+W_sh2          400  -0.2450   0.8573   2.5719   3.7877   1.00  2.572
+res_w          400  -0.0068   0.8077   2.4230   4.3057   1.00  2.423
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+== test
+[test/vox_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0001   0.0031   0.0093   0.0077   1.00  0.009
+Lg_gap2        400  -0.0000   0.0027   0.0080   0.0068   1.00  0.008
+Lg_gap3        400  -0.0001   0.0029   0.0087   0.0076   1.00  0.009
+Lg_gap_mean    400  -0.0001   0.0016   0.0049   0.0049   1.00  0.005
+Lg_top5        400  -0.0118   0.0203   0.0609   0.0731   0.80  0.076
+Lg_spread      400   0.0013   0.0170   0.0509   0.0694   1.00  0.051
+tisp_gap2      400  -0.0001   0.0024   0.0073   0.0114   0.60  0.012
+tisp_mean      400   0.0000   0.0017   0.0052   0.0051   0.60  0.009
+t_spc          400   0.0001   0.0007   0.0020   0.0022   0.50  0.004
+cd_mid         400   0.0003   0.0029   0.0088   0.0105   0.60  0.015
+swa            400  -0.0001   0.0088   0.0264   0.0309   0.50  0.053
+foot5          400  -0.0119   0.0211   0.0633   0.0807   0.60  0.106
+t_sh2          400  -0.0002   0.0068   0.0205   0.0187   0.30  0.068
+t_gap2         400   0.0005   0.0066   0.0199   0.0184   0.40  0.050
+W_sh2          400  -0.0005   0.0083   0.0248   0.0615   1.00  0.025
+res_w          400  -0.0002   0.0025   0.0075   0.0075   1.00  0.008
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/ae_floor]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400  -0.0211   0.1256   0.3769   0.6935   1.00  0.377
+Lg_gap2        400  -0.0073   0.1160   0.3481   0.4365   1.00  0.348
+Lg_gap3        400   0.0087   0.1325   0.3976   0.5366   1.00  0.398
+Lg_gap_mean    400  -0.0066   0.0917   0.2751   0.4219   1.00  0.275
+Lg_top5        400  -0.0121   0.1536   0.4607   0.5771   0.80  0.576
+Lg_spread      400  -0.0256   0.1914   0.5743   0.6698   1.00  0.574
+tisp_gap2      400  -0.0096   0.0755   0.2264   0.5698   0.60  0.377
+tisp_mean      400  -0.0063   0.0664   0.1991   0.5035   0.60  0.332
+t_spc          400  -0.0034   0.0252   0.0755   0.0965   0.50  0.151
+cd_mid         400   0.0047   0.0492   0.1477   0.1862   0.60  0.246
+swa            400  -0.0256   0.1863   0.5588   1.0538   0.50  1.118
+foot5          400  -0.0270   0.2177   0.6530   0.9841   0.60  1.088
+t_sh2          400  -0.0013   0.0356   0.1069   0.1811   0.30  0.356
+t_gap2         400   0.0024   0.0318   0.0953   0.1759   0.40  0.238
+W_sh2          400  -0.0062   0.1930   0.5791   0.7346   1.00  0.579
+res_w          400  -0.0129   0.1112   0.3336   0.4784   1.00  0.334
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/direct]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0168   1.4700   4.4099   4.6372   1.00  4.410
+Lg_gap2        400   0.0095   1.1157   3.3471   3.0761   1.00  3.347
+Lg_gap3        400   0.0361   0.9481   2.8442   2.9558   1.00  2.844
+Lg_gap_mean    400   0.0208   0.7513   2.2539   2.0503   1.00  2.254
+Lg_top5        400  -0.0216   0.3168   0.9503   1.2928   0.80  1.188
+Lg_spread      400  -0.8826   1.3045   3.9134   3.9918   1.00  3.913
+tisp_gap2      400  -0.0074   0.5796   1.7387   2.0070   0.60  2.898
+tisp_mean      400  -0.0115   0.3926   1.1777   1.2752   0.60  1.963
+t_spc          400   0.0133   0.0742   0.2227   0.2497   0.50  0.445
+cd_mid         400  -0.0019   0.2379   0.7138   0.7027   0.60  1.190
+swa            400  -0.0627   1.0419   3.1256   2.7702   0.50  6.251
+foot5          400  -0.0467   0.4868   1.4604   1.4157   0.60  2.434
+t_sh2          400   0.0050   0.0896   0.2688   0.3987   0.30  0.896
+t_gap2         400  -0.0013   0.0835   0.2504   0.4246   0.40  0.626
+W_sh2          400  -0.0538   0.2938   0.8815   0.9848   1.00  0.882
+res_w          400  -0.0251   0.4601   1.3802   2.3407   1.00  1.380
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/refined]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.0259   1.4488   4.3463   4.9072   1.00  4.346
+Lg_gap2        400   0.0439   1.0761   3.2284   2.9016   1.00  3.228
+Lg_gap3        400   0.0607   0.9246   2.7738   2.8399   1.00  2.774
+Lg_gap_mean    400   0.0435   0.7217   2.1651   2.2527   1.00  2.165
+Lg_top5        400  -0.0008   0.3014   0.9041   1.1356   0.80  1.130
+Lg_spread      400  -0.8503   1.2721   3.8163   3.8357   1.00  3.816
+tisp_gap2      400  -0.0121   0.5548   1.6645   2.0503   0.60  2.774
+tisp_mean      400  -0.0106   0.3735   1.1205   1.3048   0.60  1.867
+t_spc          400   0.0165   0.0681   0.2043   0.2541   0.50  0.409
+cd_mid         400  -0.0013   0.2172   0.6517   0.5999   0.60  1.086
+swa            400  -0.0724   1.0315   3.0945   2.6978   0.50  6.189
+foot5          400  -0.0295   0.4777   1.4331   1.2810   0.60  2.389
+t_sh2          400   0.0157   0.0842   0.2526   0.3780   0.30  0.842
+t_gap2         400  -0.0069   0.0817   0.2452   0.4362   0.40  0.613
+W_sh2          400  -0.0608   0.2459   0.7377   0.7920   1.00  0.738
+res_w          400   0.0463   0.4136   1.2407   1.7569   1.00  1.241
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+[test/baseline]
+metric           n     bias     rmse    3*rms      max  limit  ratio
+Lg_gap1        400   0.2261   1.7603   5.2810   5.0431   1.00  5.281
+Lg_gap2        400   0.1031   1.3948   4.1844   4.7123   1.00  4.184
+Lg_gap3        400   0.0796   1.3285   3.9855   4.9718   1.00  3.986
+Lg_gap_mean    400   0.1363   1.1494   3.4481   3.8005   1.00  3.448
+Lg_top5        400  -0.1514   0.5071   1.5213   1.8032   0.80  1.902
+Lg_spread      400  -1.0454   1.5101   4.5304   4.2441   1.00  4.530
+tisp_gap2      400  -0.1030   0.7457   2.2370   2.9783   0.60  3.728
+tisp_mean      400  -0.1196   0.6151   1.8453   2.4864   0.60  3.075
+t_spc          400   0.0335   0.1944   0.5833   0.7644   0.50  1.167
+cd_mid         400  -0.1128   0.4455   1.3365   1.6126   0.60  2.227
+swa            400  -0.0702   1.1166   3.3499   3.0922   0.50  6.700
+foot5          400  -0.0694   0.5500   1.6501   1.7005   0.60  2.750
+t_sh2          400   0.0237   0.1513   0.4539   0.7053   0.30  1.513
+t_gap2         400  -0.0502   0.1549   0.4646   0.6494   0.40  1.162
+W_sh2          400  -0.2669   0.8200   2.4599   2.9818   1.00  2.460
+res_w          400   0.0300   0.8372   2.5115   3.6951   1.00  2.512
+ok_rate(pred) 1.000  ok_rate(both) 1.000
+log -> results/gaa/train_log.json; model -> models/gaa/
