@@ -1,0 +1,137 @@
+[hfin 02:35:34 +  0.0m] start: workers 8, max_nfev 6, profile gn/1, wide gn, T profile gn, classic nfev 8 retries 0, seed 20261219
+[hfin 02:35:34 +  0.0m] cases: E1(h 18.00), E2(h 24.00), E3(h 28.00), E4(h 34.00), E5(h 40.00), T1(h 19.05), T2(h 26.15), T3(h 34.13), T4(h 40.89), S1(h 28.00), S3(h 44.00)
+[hfin 02:35:44 +  0.2m] measurements 9s
+[hfin 02:35:44 +  0.2m] ML predict 0.6s
+[hfin 02:40:21 +  4.8m] E4: projection h 34.98 (3s), classic h 35.38 chi2 12.77 nsim 52 (265s)
+[hfin 02:41:08 +  5.6m] T2: projection h 25.96 (5s), classic h 26.11 chi2 8.18 nsim 61 (320s)
+[hfin 02:41:48 +  6.2m] S1: projection h 28.83 (3s), classic h 27.28 chi2 12.58 nsim 70 (363s)
+[hfin 02:42:38 +  7.1m] S3: projection h 42.79 (3s), classic h 47.97 chi2 17.94 nsim 80 (414s)
+[hfin 02:42:46 +  7.2m] T3: projection h 34.67 (3s), classic h 34.13 chi2 1.99 nsim 80 (422s)
+[hfin 02:42:48 +  7.2m] T4: projection h 39.74 (3s), classic h 44.56 chi2 71.49 nsim 80 (424s)
+[hfin 02:42:51 +  7.3m] T1: projection h 19.79 (3s), classic h 22.04 chi2 17.69 nsim 80 (423s)
+[hfin 02:42:54 +  7.3m] E5: projection h 41.45 (3s), classic h 40.80 chi2 12.99 nsim 80 (422s)
+[hfin 02:46:41 + 11.1m] E3: projection h 28.74 (6s), classic h 27.00 chi2 13.54 nsim 70 (374s)
+[hfin 02:47:27 + 11.9m] E2: projection h 24.64 (5s), classic h 22.48 chi2 13.12 nsim 70 (374s)
+[hfin 02:48:13 + 12.7m] E1: projection h 18.51 (4s), classic h 16.68 chi2 12.62 nsim 71 (381s)
+[hfin 02:50:40 + 15.1m] E4/full13/base fits: ml h 34.067 chi2 23.72->0.900 nsim 71 409s; classic h 33.925 chi2 12.77->0.927 nsim 84 474s
+[hfin 02:51:30 + 15.9m] T2/full13/base fits: ml h 26.142 chi2 22.09->1.073 nsim 84 522s; classic h 26.284 chi2 8.18->1.169 nsim 84 500s
+[hfin 02:54:41 + 19.1m] S1/full13/base fits: ml h 28.429 chi2 17.77->1.177 nsim 84 494s; classic h 28.344 chi2 12.58->1.242 nsim 84 480s
+[hfin 02:55:44 + 20.2m] S3/full13/base fits: ml h 44.007 chi2 14.18->0.904 nsim 84 498s; classic h 44.327 chi2 17.94->1.340 nsim 71 395s
+[hfin 02:58:41 + 23.1m] T3/full13/base fits: ml h 34.017 chi2 6.14->0.800 nsim 84 480s; classic h 34.006 chi2 1.99->0.800 nsim 84 481s
+[hfin 02:59:15 + 23.7m] T4/full13/base fits: ml h 40.784 chi2 168.24->1.001 nsim 84 486s; classic h 40.870 chi2 71.49->1.184 nsim 84 484s
+[hfin 03:02:55 + 27.4m] T1/full13/base fits: ml h 19.218 chi2 14.72->1.182 nsim 84 499s; classic h 19.224 chi2 17.69->1.183 nsim 84 495s
+[hfin 03:03:03 + 27.5m] E3/classic9/base fits: classic h 26.998 chi2 13.54->13.541 nsim 11 62s; ml h 26.997 chi2 635.75->13.541 nsim 51 274s
+[hfin 03:03:39 + 28.1m] E5/full13/base fits: ml h 40.005 chi2 15.32->0.820 nsim 84 486s; classic h 39.920 chi2 12.99->0.853 nsim 84 475s
+[hfin 03:07:09 + 31.6m] E3/full13/base fits: ml h 28.373 chi2 22.55->0.937 nsim 70 415s; classic h 28.117 chi2 13.54->1.016 nsim 84 474s
+[hfin 03:07:43 + 32.1m] E2/full13/base fits: ml h 24.001 chi2 25.67->0.966 nsim 70 406s; classic h 23.920 chi2 13.12->0.987 nsim 84 474s
+[hfin 03:07:53 + 32.3m] E4/full13/ext fits: ml h 33.910 chi2 1.05->0.968 nsim 28 247s; classic h 33.896 chi2 1.14->0.984 nsim 28 253s
+[hfin 03:08:12 + 32.6m] T2/full13/base cert True h 26.142 ci997 [25.756, 26.528] crb3 0.387 chi2r 1.133 (1624s; profile 0+0 pts)
+[hfin 03:10:56 + 35.4m] E1/full13/base fits: ml h 18.074 chi2 20.59->0.892 nsim 71 420s; classic h 17.993 chi2 12.62->0.925 nsim 84 480s
+[hfin 03:11:31 + 36.0m] T2/full13/ext fits: ml h 26.140 chi2 1.13->1.052 nsim 28 265s; classic h 26.174 chi2 1.39->1.087 nsim 28 266s
+[hfin 03:12:22 + 36.8m] S1/full13/ext fits: ml h 27.960 chi2 3.04->1.718 nsim 28 252s; classic h 27.874 chi2 2.81->1.700 nsim 28 254s
+[hfin 03:12:38 + 37.1m] T3/full13/base cert True h 34.017 ci997 [33.726, 34.307] crb3 0.374 chi2r 0.845 (1792s; profile 0+0 pts)
+[hfin 03:13:46 + 38.2m] S3/full13/ext fits: ml h 43.983 chi2 1.03->0.906 nsim 28 260s; classic h 44.164 chi2 5.16->1.485 nsim 28 254s
+[hfin 03:13:52 + 38.3m] T4/full13/base cert True h 40.784 ci997 [40.547, 41.022] crb3 0.239 chi2r 1.058 (1864s; profile 0+0 pts)
+[hfin 03:15:13 + 39.6m] T1/full13/base cert False h 19.218 ci997 [18.853, 19.582] crb3 0.366 chi2r 1.249 (1942s; profile 0+0 pts)
+[hfin 03:15:49 + 40.2m] T3/full13/ext fits: ml h 34.081 chi2 0.95->0.887 nsim 28 255s; classic h 34.078 chi2 0.94->0.887 nsim 28 250s
+[hfin 03:16:55 + 41.3m] T4/full13/ext fits: ml h 40.787 chi2 1.46->1.040 nsim 28 256s; classic h 40.815 chi2 2.64->1.038 nsim 28 260s
+[hfin 03:18:11 + 42.6m] T1/full13/ext fits: ml h 19.052 chi2 1.37->1.109 nsim 28 264s; classic h 19.044 chi2 1.37->1.114 nsim 28 261s
+[hfin 03:18:12 + 42.6m] E4/full13/base cert True h 34.067 ci997 [33.625, 34.537] crb3 0.459 chi2r 0.950 (2271s; profile 6+5 pts)
+[hfin 03:19:34 + 44.0m] E5/full13/ext fits: ml h 40.018 chi2 0.99->0.976 nsim 28 262s; classic h 39.995 chi2 1.11->0.994 nsim 28 261s
+[hfin 03:20:44 + 45.2m] E3/classic9/ext fits: classic h 26.556 chi2 53.60->27.337 nsim 20 167s; ml h 26.557 chi2 53.52->27.330 nsim 20 169s
+[hfin 03:22:47 + 47.2m] E3/full13/ext fits: ml h 28.118 chi2 1.22->1.011 nsim 28 248s; classic h 28.003 chi2 1.38->1.074 nsim 28 257s
+[hfin 03:23:04 + 47.5m] S1/full13/base cert False h 28.429 ci997 [27.986, 28.843] crb3 0.438 chi2r 1.243 (2476s; profile 6+5 pts)
+[hfin 03:23:58 + 48.4m] E2/full13/ext fits: ml h 23.911 chi2 1.09->0.985 nsim 28 260s; classic h 23.866 chi2 1.20->1.008 nsim 28 256s
+[hfin 03:25:11 + 49.6m] S3/full13/base cert True h 44.007 ci997 [43.613, 44.391] crb3 0.391 chi2r 0.954 (2553s; profile 6+5 pts)
+[hfin 03:27:00 + 51.4m] E1/full13/ext fits: ml h 18.052 chi2 1.03->0.956 nsim 28 258s; classic h 17.957 chi2 1.17->0.985 nsim 28 259s
+[hfin 03:28:15 + 52.7m] E5/full13/base cert True h 40.005 ci997 [39.575, 40.448] crb3 0.437 chi2r 0.866 (2721s; profile 6+5 pts)
+[hfin 03:29:33 + 54.0m] E3/classic9/base cert False h 27.103 ci997 [26.679, 27.367] crb3 0.317 chi2r 14.057 (2326s; profile 6+5 pts)
+[hfin 03:31:16 + 55.7m] E3/full13/base cert False h 28.373 ci997 [27.949, 28.814] crb3 0.441 chi2r 0.990 (2675s; profile 6+5 pts)
+[hfin 03:32:21 + 56.8m] E2/full13/base cert True h 24.001 ci997 [23.613, 24.387] crb3 0.392 chi2r 1.020 (2695s; profile 6+5 pts)
+[hfin 03:33:13 + 57.6m] E4/full13/ext cert True h 33.969 ci997 [33.735, 34.102] crb3 0.175 chi2r 1.001 (2553s; profile 6+5 pts)
+[hfin 03:33:23 + 57.8m] DONE E4: truth 34.00 | M0 34.89 (+0.89) | M1 35.38 (+1.38) | M2 34.07 (+0.07) CERT [33.62,34.54] chi2r 0.95 | M3 33.97 (-0.03) CERT [33.73,34.10] chi2r 1.00
+[hfin 03:33:23 + 57.8m] progress 1/12
+[hfin 03:34:25 + 58.8m] E1/full13/base cert True h 18.074 ci997 [17.779, 18.379] crb3 0.300 chi2r 0.942 (2772s; profile 6+5 pts)
+[hfin 03:36:09 + 60.6m] T2/full13/ext cert False h 26.084 ci997 [25.954, 26.303] crb3 0.168 chi2r 1.084 (2679s; profile 6+5 pts)
+[hfin 03:36:18 + 60.7m] DONE T2: truth 26.15 | M0 25.94 (-0.21) | M1 26.11 (-0.04) | M2 26.14 (-0.01) CERT [25.76,26.53] chi2r 1.13 | M3 26.08 (-0.06) no-cert [25.95,26.30] chi2r 1.08
+[hfin 03:36:18 + 60.7m]      T2/M3 reasons: starts disagree: max |h_start - h_hat| 0.090 nm >= 1 sigma 0.075 nm
+[hfin 03:36:18 + 60.7m] progress 2/12
+[hfin 03:36:45 + 61.2m] S1/full13/ext cert False h 27.821 ci997 [27.687, 27.984] crb3 0.160 chi2r 1.719 (2524s; profile 6+5 pts)
+[hfin 03:36:53 + 61.3m] DONE S1: truth 28.00 | M0 28.60 (+0.60) | M1 27.28 (-0.72) | M2 28.43 (+0.43) no-cert [27.99,28.84] chi2r 1.24 | M3 27.82 (-0.18) no-cert [27.69,27.98] chi2r 1.72
+[hfin 03:36:53 + 61.3m]      S1/M2 reasons: chi2_red 1.243 > gate 1.229 (99 % of chi2/dof, dof 232): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 03:36:53 + 61.3m]      S1/M3 reasons: chi2_red 1.719 > gate 1.177 (99 % of chi2/dof, dof 379): model / measurement inconsistent ; profile likelihood not closed at Delta chi2 = 9 inside the local grid (lo closed False, hi closed True): interval wider than the grid ; no start reached the chi2 gate
+[hfin 03:36:53 + 61.3m] progress 3/12
+[hfin 03:37:45 + 62.2m] S3/full13/ext cert True h 43.983 ci997 [43.794, 44.178] crb3 0.191 chi2r 0.937 (2521s; profile 6+5 pts)
+[hfin 03:37:53 + 62.3m] DONE S3: truth 44.00 | M0 42.85 (-1.15) | M1 47.97 (+3.97) | M2 44.01 (+0.01) CERT [43.61,44.39] chi2r 0.95 | M3 43.98 (-0.02) CERT [43.79,44.18] chi2r 0.94
+[hfin 03:37:53 + 62.3m] progress 4/12
+[hfin 03:38:57 + 63.4m] T3/full13/ext cert True h 34.118 ci997 [33.963, 34.209] crb3 0.120 chi2r 0.916 (2416s; profile 6+5 pts)
+[hfin 03:39:05 + 63.5m] DONE T3: truth 34.13 | M0 34.66 (+0.53) | M1 34.13 (+0.00) | M2 34.02 (-0.11) CERT [33.73,34.31] chi2r 0.84 | M3 34.12 (-0.01) CERT [33.96,34.21] chi2r 0.92
+[hfin 03:39:05 + 63.5m] progress 5/12
+[hfin 03:39:50 + 64.3m] T4/full13/ext cert False h 40.869 ci997 [40.705, 41.003] crb3 0.160 chi2r 1.046 (2435s; profile 6+5 pts)
+[hfin 03:39:58 + 64.4m] DONE T4: truth 40.89 | M0 39.75 (-1.14) | M1 44.56 (+3.67) | M2 40.78 (-0.11) CERT [40.55,41.02] chi2r 1.06 | M3 40.87 (-0.02) no-cert [40.71,41.00] chi2r 1.05
+[hfin 03:39:58 + 64.4m]      T4/M3 reasons: profile likelihood not closed at Delta chi2 = 9 inside the local grid (lo closed True, hi closed False): interval wider than the grid ; starts disagree: max |h_start - h_hat| 0.082 nm >= 1 sigma 0.053 nm
+[hfin 03:39:58 + 64.4m] progress 6/12
+[hfin 03:40:40 + 65.1m] T1/full13/ext cert False h 18.998 ci997 [18.863, 19.166] crb3 0.162 chi2r 1.139 (2265s; profile 6+5 pts)
+[hfin 03:40:49 + 65.2m] DONE T1: truth 19.05 | M0 19.76 (+0.72) | M1 22.04 (+2.99) | M2 19.22 (+0.17) no-cert [18.85,19.58] chi2r 1.25 | M3 19.00 (-0.05) no-cert [18.86,19.17] chi2r 1.14
+[hfin 03:40:49 + 65.2m]      T1/M2 reasons: chi2_red 1.249 > gate 1.229 (99 % of chi2/dof, dof 232): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 03:40:49 + 65.2m]      T1/M3 reasons: profile likelihood not closed at Delta chi2 = 9 inside the local grid (lo closed False, hi closed True): interval wider than the grid ; starts disagree: max |h_start - h_hat| 0.054 nm >= 1 sigma 0.053 nm
+[hfin 03:40:49 + 65.2m] progress 7/12
+[hfin 03:41:25 + 65.9m] E5/full13/ext cert True h 40.018 ci997 [39.831, 40.199] crb3 0.183 chi2r 1.010 (2266s; profile 6+5 pts)
+[hfin 03:41:33 + 66.0m] DONE E5: truth 40.00 | M0 41.38 (+1.38) | M1 40.80 (+0.80) | M2 40.00 (+0.00) CERT [39.57,40.45] chi2r 0.87 | M3 40.02 (+0.02) CERT [39.83,40.20] chi2r 1.01
+[hfin 03:41:34 + 66.0m] progress 8/12
+[hfin 03:42:00 + 66.4m] E3/classic9/ext cert False h 26.723 ci997 [26.690, 26.723] crb3 0.142 chi2r 26.028 (2091s; profile 6+5 pts)
+[hfin 03:44:04 + 68.5m] E3/full13/ext cert False h 28.118 ci997 [27.940, 28.260] crb3 0.160 chi2r 1.046 (2216s; profile 6+5 pts)
+[hfin 03:44:13 + 68.7m] DONE E3: truth 28.00 | M0 28.51 (+0.51) | M1 27.00 (-1.00) | M2 28.37 (+0.37) no-cert [27.95,28.81] chi2r 0.99 | M3 28.12 (+0.12) no-cert [27.94,28.26] chi2r 1.05
+[hfin 03:44:13 + 68.7m]      E3/M2 reasons: starts disagree: max |h_start - h_hat| 0.256 nm >= 1 sigma 0.145 nm
+[hfin 03:44:13 + 68.7m]      E3/M3 reasons: starts disagree: max |h_start - h_hat| 0.114 nm >= 1 sigma 0.058 nm
+[hfin 03:44:13 + 68.7m] DONE S2: truth 28.00 | M1 27.00 (-1.00) | M2c 27.10 (-0.90) no-cert [26.68,27.37] chi2r 14.06 | M3c 26.72 (-1.28) no-cert [26.69,26.72] chi2r 26.03
+[hfin 03:44:13 + 68.7m]      S2/M2c reasons: chi2_red 14.057 > gate 1.227 (99 % of chi2/dof, dof 236): model / measurement inconsistent ; profile likelihood not closed at Delta chi2 = 9 inside the local grid (lo closed True, hi closed False): interval wider than the grid ; no start reached the chi2 gate
+[hfin 03:44:13 + 68.7m]      S2/M3c reasons: chi2_red 26.028 > gate 1.176 (99 % of chi2/dof, dof 383): model / measurement inconsistent ; profile likelihood not closed at Delta chi2 = 9 inside the local grid (lo closed True, hi closed False): interval wider than the grid ; no start reached the chi2 gate
+[hfin 03:44:13 + 68.7m] progress 10/12
+[hfin 03:45:06 + 69.5m] E2/full13/ext cert True h 23.911 ci997 [23.762, 24.073] crb3 0.151 chi2r 1.019 (2243s; profile 6+5 pts)
+[hfin 03:45:12 + 69.6m] DONE E2: truth 24.00 | M0 24.58 (+0.58) | M1 22.48 (-1.52) | M2 24.00 (+0.00) CERT [23.61,24.39] chi2r 1.02 | M3 23.91 (-0.09) CERT [23.76,24.07] chi2r 1.02
+[hfin 03:45:12 + 69.6m] progress 11/12
+[hfin 03:45:29 + 69.9m] E1/full13/ext cert False h 18.052 ci997 [17.894, 18.189] crb3 0.144 chi2r 0.988 (2073s; profile 6+5 pts)
+[hfin 03:45:31 + 69.9m] DONE E1: truth 18.00 | M0 18.38 (+0.38) | M1 16.68 (-1.32) | M2 18.07 (+0.07) CERT [17.78,18.38] chi2r 0.94 | M3 18.05 (+0.05) no-cert [17.89,18.19] chi2r 0.99
+[hfin 03:45:31 + 69.9m]      E1/M3 reasons: starts disagree: max |h_start - h_hat| 0.096 nm >= 1 sigma 0.059 nm
+[hfin 03:45:31 + 69.9m] progress 12/12
+[hfin 03:45:32 + 70.0m] summary [in_model, n=10]
+[hfin 03:45:32 + 70.0m]   M0: RMSE 0.831  3s 2.494  max 1.379
+[hfin 03:45:32 + 70.0m]   M0win: RMSE 0.843  3s 2.529  max 1.431
+[hfin 03:45:32 + 70.0m]   M1: RMSE 2.139  3s 6.417  max 3.967
+[hfin 03:45:32 + 70.0m]   M2: RMSE 0.143  3s 0.428  max 0.373  cert 0.80  cov997 1.00
+[hfin 03:45:32 + 70.0m]   M3: RMSE 0.058  3s 0.173  max 0.118  cert 0.50  cov997 1.00
+[hfin 03:45:32 + 70.0m]   bootstrap M3_vs_M1: dRMSE -2.081 CI [-2.834, -1.109]
+[hfin 03:45:32 + 70.0m]   bootstrap M2_vs_M1: dRMSE -1.996 CI [-2.758, -1.041]
+[hfin 03:45:32 + 70.0m]   bootstrap M3_vs_M2: dRMSE -0.085 CI [-0.148, -0.005]
+[hfin 03:45:32 + 70.0m]   bootstrap M2_vs_M0: dRMSE -0.689 CI [-0.945, -0.417]
+[hfin 03:45:32 + 70.0m] done in 70.0 min -> results/dram/hfin/solve.json
+[hfin 03:45:49 +  0.0m] polish: 9 pipelines: E1/M3, E3/M2, E3/M3, T1/M2, T1/M3, T2/M3, T4/M3, S1/M2, S1/M3
+[hfin 03:49:56 +  4.1m] polish S1/base fits: ml h 28.429 chi2 1.18->1.177 nsim 28 160s; classic h 28.425 chi2 1.24->1.178 nsim 42 241s
+[hfin 03:52:18 +  6.5m] polish S1/ext fits: ml h 27.837 chi2 1.72->1.662 nsim 42 374s; classic h 27.837 chi2 1.70->1.662 nsim 42 382s
+[hfin 03:52:20 +  6.5m] polish T4/ext fits: ml h 40.856 chi2 1.04->1.012 nsim 42 385s; classic h 40.859 chi2 1.04->1.012 nsim 42 380s
+[hfin 03:52:34 +  6.7m] polish T2/ext fits: ml h 26.127 chi2 1.05->1.047 nsim 42 397s; classic h 26.129 chi2 1.09->1.048 nsim 42 398s
+[hfin 03:56:21 + 10.5m] polish T1/ext fits: ml h 19.001 chi2 1.11->1.102 nsim 42 385s; classic h 19.000 chi2 1.11->1.102 nsim 42 385s
+[hfin 03:56:24 + 10.6m] polish T1/base fits: ml h 19.216 chi2 1.18->1.182 nsim 28 163s; classic h 19.215 chi2 1.18->1.182 nsim 42 248s
+[hfin 03:56:38 + 10.8m] polish E3/base fits: ml h 28.374 chi2 0.94->0.937 nsim 28 164s; classic h 28.315 chi2 1.02->0.943 nsim 42 244s
+[hfin 03:58:39 + 12.8m] polish E3/ext fits: ml h 28.099 chi2 1.01->1.009 nsim 42 376s; classic h 28.074 chi2 1.07->1.012 nsim 42 379s
+[hfin 04:00:34 + 14.7m] polish T1/base cert False h 19.215 ci997 [18.850, 19.579] crb3 0.366 chi2r 1.248 (879s; profile 0+0 pts)
+[hfin 04:01:23 + 15.6m] polish E1/ext fits: ml h 18.041 chi2 0.96->0.954 nsim 42 378s; classic h 18.032 chi2 0.98->0.955 nsim 42 382s
+[hfin 04:01:52 + 16.0m] polish S1/base cert False h 28.429 ci997 [27.986, 28.843] crb3 0.438 chi2r 1.243 (956s; profile 6+5 pts)
+[hfin 04:02:48 + 17.0m] polish S1/ext cert False h 27.837 ci997 [27.663, 27.985] crb3 0.159 chi2r 1.719 (1013s; profile 6+5 pts)
+[hfin 04:04:15 + 18.4m] polish T4/ext cert True h 40.859 ci997 [40.704, 41.030] crb3 0.162 chi2r 1.047 (1099s; profile 6+5 pts)
+[hfin 04:04:58 + 19.1m] polish T2/ext cert True h 26.127 ci997 [25.960, 26.298] crb3 0.169 chi2r 1.083 (1142s; profile 6+5 pts)
+[hfin 04:05:41 + 19.9m] polish T1/ext cert True h 19.001 ci997 [18.840, 19.166] crb3 0.164 chi2r 1.139 (1185s; profile 6+5 pts)
+[hfin 04:06:53 + 21.1m] polish E3/base cert True h 28.374 ci997 [27.949, 28.814] crb3 0.441 chi2r 0.990 (1258s; profile 6+5 pts)
+[hfin 04:09:16 + 23.4m] polish E3/ext cert True h 28.099 ci997 [27.940, 28.259] crb3 0.160 chi2r 1.044 (1400s; profile 6+5 pts)
+[hfin 04:09:56 + 24.1m] polish E1/ext cert True h 18.041 ci997 [17.897, 18.185] crb3 0.145 chi2r 0.987 (1441s; profile 6+5 pts)
+[hfin 04:09:56 + 24.1m] polish T1/M2: no-cert h 19.215 (truth 19.046, err +0.169) ci997 [18.850, 19.579] chi2_red 1.248 > gate 1.229 (99 % of chi2/dof, dof 232): model / measurement inconsistent; no start reached the chi2 gate
+[hfin 04:09:56 + 24.1m] polish S1/M2: no-cert h 28.429 (truth 28.000, err +0.429) ci997 [27.986, 28.843] chi2_red 1.243 > gate 1.229 (99 % of chi2/dof, dof 232): model / measurement inconsistent; no start reached the chi2 gate
+[hfin 04:09:56 + 24.1m] polish S1/M3: no-cert h 27.837 (truth 28.000, err -0.163) ci997 [27.663, 27.985] chi2_red 1.719 > gate 1.177 (99 % of chi2/dof, dof 379): model / measurement inconsistent; no start reached the chi2 gate
+[hfin 04:09:56 + 24.1m] polish T4/M3: CERT h 40.859 (truth 40.892, err -0.033) ci997 [40.704, 41.030] 
+[hfin 04:09:56 + 24.1m] polish T2/M3: CERT h 26.127 (truth 26.149, err -0.022) ci997 [25.960, 26.298] 
+[hfin 04:09:56 + 24.1m] polish T1/M3: CERT h 19.001 (truth 19.046, err -0.045) ci997 [18.840, 19.166] 
+[hfin 04:09:56 + 24.1m] polish E3/M2: CERT h 28.374 (truth 28.000, err +0.374) ci997 [27.949, 28.814] 
+[hfin 04:09:56 + 24.1m] polish E3/M3: CERT h 28.099 (truth 28.000, err +0.099) ci997 [27.940, 28.259] 
+[hfin 04:09:56 + 24.1m] polish E1/M3: CERT h 18.041 (truth 18.000, err +0.041) ci997 [17.897, 18.185] 
+[hfin 04:09:56 + 24.1m] polish done in 24.0 min

@@ -1,0 +1,540 @@
+{
+ "agent": "ocd-ml-expert",
+ "dimension_verdicts": [
+  {
+   "dim": 2,
+   "verdict": "QUESTIONABLE",
+   "one_line": "SDF의 '0.05 nm 서브voxel 미분가능성'은 SDF가 아니라 래스터화(면적 가중/해석적 FT·z 하위층 분할)의 성질이다. 문턱 래스터화면 C2가 비판한 ∂M/∂W=0이 그대로 재발한다.",
+   "key_numbers": [
+    "26.6° 벽, 1 nm 격자, 문턱 래스터화: 0.05 nm 스텝의 93%가 변화 0, 기울기 0–17.8배",
+    "정확 면적 가중: 변화 0인 스텝 0%, 기울기 0.98–0.99배, 등가 폭 오차 ≤0.02 nm",
+    "z 방향 선형 혼합 42σ (우리 SPEC v1.3 F2)"
+   ]
+  },
+  {
+   "dim": 3,
+   "verdict": "FLAWED",
+   "one_line": "8–12D SDF-Voxel이 파라메트릭 OCD보다 낫다는 근거(ablation)가 없다. z_res(STEM 20셀 PCA)는 통계적으로 추정 불가능하고, 대리모델 사양(RMSE 2e-4)도 χ²에 보이지 않는 ~1σ_CRB 편향을 허용한다.",
+   "key_numbers": [
+    "컨택 홀 이득의 86%는 형상 모델 확장(2.04→0.93 nm)에서 나옴, ML 출발 −0.17 nm n.s.",
+    "n=20 PCA: 모드 3·4 각도 오차 83°/85°, BBP 문턱 std 0.48 nm",
+    "대리모델 r=0.4: h_fin 편향 p95 0.82–1.35 σ_CRB, χ²_red 증가 0.09–0.19"
+   ]
+  },
+  {
+   "dim": 5,
+   "verdict": "FLAWED",
+   "one_line": "잠재 Mahalanobis는 range-aliasing 이상을 가장 늦게 잡는 층이다(편향이 TMU의 1.6–4.6배가 되어야 50% 검출). 같은 데이터에서 투영 잔차 matched filter가 2.8–17배 작은 편향에서 잡는다.",
+   "key_numbers": [
+    "SiO2 Δn 이상의 98.1%가 13-파라미터 열공간 안에 있음",
+    "50% 검출 시 h_fin 편향: matched filter 0.16 nm / χ² 0.44 nm / Mahalanobis(공정) 0.94 nm / Mahalanobis(학습 분포) 2.77 nm",
+    "rnd 미모델(9-파라미터): χ² 검출력 14.5%, d_si 편향 11.4σ_CRB"
+   ]
+  },
+  {
+   "dim": 6,
+   "verdict": "QUESTIONABLE",
+   "one_line": "신경 SDF + 대리모델 + AL + PCA 잔차는 검증 대상만 늘린다. 공정 지식으로 만든 ~10-파라미터 모델 + RCWA 회귀를 기준선으로 두고, ML은 출발점·진단·OOD 감지에만 쓰는 편이 싸고 강건하다.",
+   "key_numbers": [
+    "GAA L0 통과 수: 고전 6 → A(파라미터 확장, ML 없음) 11 → B(ML 출발) 16. B의 추가 이득은 생성기 분포에서 온 사전정보라 낙관적 상한",
+    "우리 대리모델 σ_F/σ_noise 2.4–3.55, ML 단독 폐루프 χ² 33–39 (R² 0.999)"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "ML-01",
+   "dim": 6,
+   "target": "dossier §5 Q4, §3 Step 3; review_data.json red_team_audit_matrix C3",
+   "claim": "8–12D 신경 SDF-Voxel(z_proc+z_res)이 고전 파라메트릭 OCD 라이브러리보다 정확하거나 강건하다는 전제",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "제안에는 SDF-Voxel과 같은 자유도의 파라메트릭 모델을 같은 데이터·같은 회귀로 비교한 ablation이 없다. 우리 프로젝트 세 구조에서 하나씩만 바꿔 본 결과, 정확도 향상은 표현(voxel/SDF)이 아니라 파라미터 집합 확장과 RCWA 회귀에서 나왔다. 컨택 홀 D_eq: 고전 7-파라미터 2.04 nm → ML 없이 13-파라미터 LM 0.93 nm(총 이득의 86%) → ML 출발 0.75 nm(A→B −0.17 nm, CI [−0.49, +0.17], n=24, 유의하지 않음). ML prior를 넣으면 0.83 nm로 오히려 나빠졌다(+0.09, CI [+0.03, +0.15]). GAA L0 통과 수(31개 중)는 고전 11-파라미터 6 → A(15-파라미터 회귀) 11 → B(ML 출발) 16이었다. 다만 B의 추가분은 학습(생성기) 분포에서 온 사전정보라 낙관적 상한이다(Lg_gap_mean B−A −0.60, CI [−1.37, +0.07]). DRAM에서는 ML 단독 h_fin 3σ가 3.88 nm로 L0 한계 1.5 nm와 CRB 0.43 nm의 9.0배였고, 폐루프 χ²는 39(정답 0.97)였다. 고전 9-파라미터 모델이 bow·rnd·dcd_sti를 0으로 고정하면 h_fin 편향 RMS가 1.84 nm로, 문제는 자유도 선택이다. 결국 '8–12D SDF-Voxel'은 8–12개 파라미터를 가진 형상 모델이다. 이득이 있다면 그 8–12개를 어떻게 골랐는지와 RCWA 회귀에서 나오며, 신경 SDF 디코더 자체에서 나온다는 증거는 없다.",
+   "quant": [
+    {
+     "label": "컨택 홀 D_eq RMSE: 고전 → A(13p, ML 없음) → B(ML 출발) → ML prior",
+     "claimed": "SDF-Voxel 우월(정량 없음)",
+     "ours": "2.04 → 0.93 → 0.75 (n.s.) → 0.83 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/ablation_*.json, README)"
+    },
+    {
+     "label": "GAA L0 통과 수 / 31",
+     "claimed": "-",
+     "ours": "고전 6 → A 11 → B 16 (B 추가분 = 생성기 사전, 상한)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/algorithm_selection.json, SPEC G7)"
+    },
+    {
+     "label": "DRAM h_fin 3σ (ML 단독, test 400)",
+     "claimed": "TMU 0.6 nm(1a)",
+     "ours": "3.88 nm (L0 1.5, CRB 0.43, 비 9.0)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/dram/summary.json, sensitivity.json)"
+    },
+    {
+     "label": "DRAM 고전 9p 모델 오차(3 파라미터 고정) h_fin 편향 RMS",
+     "claimed": "-",
+     "ours": "1.84 nm",
+     "source": "computed",
+     "ref": "results/dram/sensitivity.json classic9.model_error"
+    }
+   ],
+   "fix": "Q4에 답하려면 같은 RCWA·같은 노이즈·같은 행(≥24, 짝 bootstrap)으로 세 가지를 비교해야 한다. (i) 공정 지식으로 만든 ~10-파라미터 모델(둥근 사다리꼴 핀, R_top, t_dmg 껍질, SOD Δn 선형 경사) + RCWA 회귀, (ii) 같은 차원의 신경 SDF + RCWA 회귀, (iii) (ii)의 대리모델 MAP만. 같은 분포 테스트와 분포 밖(범위 가장자리, 다른 생성기) 테스트를 모두 보고한다.",
+   "better": "파라메트릭 + RCWA 회귀를 기준선(정답 판정 경로)으로 둔다. SDF/voxel은 렌더링·RCWA 입력·TEM 비교용 표현으로만 쓰고, ML은 라이브러리 없는 출발점·형상 모델 선택 진단·OOD 감지에 쓴다. 우리 결과(컨택 홀·GAA·DRAM)가 이 역할 분리를 지지한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ML-02",
+   "dim": 3,
+   "target": "dossier §2 #2, review_data.json red_team_audit_matrix C2 (10^5 vs 10–25 DOF, ~6,600×)",
+   "claim": "직접 역문제 voxel DL은 10^5 voxel 자유도 대 10–25 광학 자유도라 ~6,600배 과소결정이고, 1–1.5 nm voxel은 ∂M/∂W=0이라 실패한다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "결론('물리 검증 없는 직접 역문제 DL은 위험하다')은 대체로 맞지만 논리가 틀렸다. 10^5 voxel은 출력 차원일 뿐 자유도가 아니다. 디코더나 생성기 제약이 있으면 유효 자유도는 잠재 차원이다. 우리 voxel-ML은 50×32×32×4 = 204,800개 분율을 출력하지만 24-D 잠재 + 생성기 투영으로 IoU 0.97–0.98을 정상적으로 낸다. ∂M/∂W=0 비판은 회귀가 래스터화를 미분할 때의 문제이며, 피드포워드 역문제 망과는 무관하다(ML-03). 직접 역문제 DL이 실제로 실패하는 방식은 두 가지다. 첫째, 약관측 방향을 학습 분포로 채운다. GAA G7에서 두 출발점 모두 χ²≈1인데 지표가 출발점에 남았고, B군 약관측 지표는 모든 방법이 0/10이었다. DRAM ML 오차도 범위 가장자리가 중심보다 1.15–1.26배 컸다. 둘째, 물리 폐루프가 없다(χ² 33–39, R² 0.999). 이 메커니즘은 제안 자신의 MAP + R(z) prior + z_res PCA prior에도 똑같이 적용된다. 약관측 방향에서 MAP는 prior 평균을 내보낸다. 이것이 제안이 C2에서 비판한 'training-mean geometry'와 같은 현상이다.",
+   "quant": [
+    {
+     "label": "출력 차원 vs 유효 자유도",
+     "claimed": "10^5 DOF, 6,600× 과소결정",
+     "ours": "출력 204,800, 잠재 24 → 정상 동작(IoU 0.969–0.977)",
+     "source": "computed",
+     "ref": "results/dram/train_log.json, README"
+    },
+    {
+     "label": "약관측 방향 지표(GAA B군) 통과",
+     "claimed": "-",
+     "ours": "모든 방법 0/10 — 표현과 무관한 정보 한계",
+     "source": "computed",
+     "ref": "SPEC G7, results/gaa/refine.json"
+    },
+    {
+     "label": "DRAM ML 오차 가장자리/중심 비 (h_fin, d_sti, d_si, w_fin)",
+     "claimed": "-",
+     "ours": "1.18, 1.21, 1.23, 1.26",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "DRAM Fisher 고유값(범위 정규화) / 비관측 방향 수",
+     "claimed": "유효 광학 DOF 10–25",
+     "ours": "267–3.7e7, 비관측 0/13 (컨택 홀은 3/13) — 유효 DOF는 구성·요구 정밀도에 따라 달라짐",
+     "source": "computed",
+     "ref": "results/dram/sensitivity.json"
+    }
+   ],
+   "fix": "C2 근거를 다시 쓴다. '출력 차원 대 자유도'를 빼고 (a) prior가 약관측 방향을 채우는 문제(제안의 MAP에도 해당), (b) 물리 폐루프 χ² 부재, (c) 분포 밖에서 오차가 커지는 문제를 넣는다. 그리고 Schur-FIM에 prior가 기여한 정보 비율(prior-dominated 방향)을 같이 보고한다.",
+   "better": "직접 역문제 DL은 금지할 대상이 아니라 쓸 자리를 정할 대상이다. 출발점과 진단에 쓰고, 최종 판정은 RCWA 회귀로 한다. 각 파라미터마다 posterior/prior 분산비를 보고해 prior가 정한 결과를 표시한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ML-03",
+   "dim": 2,
+   "target": "dossier §3 Step 3 ('φ(x;z) … for 0.05 nm sub-voxel differentiability'), §2 #2 (∂M/∂W=0)",
+   "claim": "연속 SDF로 저장하면 0.05 nm 서브voxel 미분가능성이 생겨 voxel의 계단·영기울기 문제가 사라진다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "RCWA는 SDF가 아니라 슬라이스별 ε Fourier 계수를 입력으로 받는다. 미분가능성은 SDF→ε 래스터화의 성질이다. 26.6°(arctan ½) 핀을 같은 SDF로 래스터화해 보았다(셀 56×28 nm, W 10.8–12.3 nm를 0.01 nm 간격으로 스윕). 1 nm 격자 voxel 중심 문턱(φ<0)에서는 0.05 nm 스텝의 93%에서 계수 변화가 정확히 0이었고, 유한차분 기울기는 해석값의 0–17.8배로 흩어졌다. 원인은 arctan ½ 벽과 정렬 격자의 공약성이다. voxel 중심의 벽까지 거리가 h/√5 = 0.447 nm 간격으로만 존재한다. 1.5 nm 격자는 비공약이라 30%였다. 같은 SDF를 정확한 면적 가중으로 래스터화하면 변화 0인 스텝이 0%, 기울기 0.982–0.988배, 등가 폭 오차가 ≤0.02 nm였다(1.5 nm: ≤0.045 nm). 시그모이드 점유 ε=0.25 nm는 기울기는 연속이지만, ε=0.1 nm·h=1 nm에서는 기울기가 0.78–1.21배로 흔들리고 ε=0.5 nm는 1차 계수를 3% 줄인다(0.10 nm 편향). z 방향은 SDF로 해결되지 않는다. 우리 컨택 홀에서 슬라이스 안 계면을 선형 혼합하면 42σ 오차가 났고(v1.3 F2), 하위층 분할 후 DRAM 정확 분할 대비 중앙 0.54σ, 최악 1.40σ였다. NV 법선장도 임계 분기 때문에 1차차분 비가 5.8이었다가 수정 후 1.03이 되었다. 반대로 SDF의 ∇φ/|∇φ|가 NV 인수분해에 해석적 법선을 주는 점은 실제 장점이다.",
+   "quant": [
+    {
+     "label": "0.05 nm 스텝 중 계수 변화 0 비율 (h=1 nm, 문턱)",
+     "claimed": "0.05 nm 미분가능",
+     "ours": "93% (h=1.5 nm: 30%)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "FD 기울기/해석 기울기 (문턱 vs 면적 가중, h=1 nm)",
+     "claimed": "-",
+     "ours": "0–17.8 vs 0.982–0.988",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "voxel 중심-벽 거리 준위 간격 (26.6°, h=1 nm)",
+     "claimed": "-",
+     "ours": "0.447 nm (= h/√5)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "z 방향 슬라이스 내 선형 혼합 오차",
+     "claimed": "언급 없음",
+     "ours": "42σ (하위층 분할 후 DRAM 중앙 0.54σ / 최악 1.40σ)",
+     "source": "computed",
+     "ref": "SPEC v1.3 F2, SPEC D3"
+    },
+    {
+     "label": "NV 법선장 연속성 1차차분 max/median",
+     "claimed": "-",
+     "ours": "5.8 → 1.03 (임계 분기 제거)",
+     "source": "computed",
+     "ref": "reports/optics_expert.md R9"
+    }
+   ],
+   "fix": "Step 3 사양에 래스터화기를 명시한다. 정확 면적 피복(닫힌식 또는 해석적 다각형 FT), φ=0 높이에서의 z 하위층 분할, ∇φ 기반 NV 법선장. 수용 시험은 0.02 nm 스텝 1차차분 max/median ≤ 1.5, FD h 대 h/2 차이 ≤ 0.5%, 정확 분할 대비 최악 ≤ 1σ (우리 SPEC v1.3 F1·G4 기준)로 둔다. '0.05 nm 미분가능성'은 이 시험을 통과한 뒤에만 주장한다.",
+   "better": "C2의 계단 비판도 voxel 자체가 아니라 문턱 래스터화에 대한 비판으로 고친다. 면적 가중 voxel도 같은 연속성을 준다(우리 경로: 안티에일리어싱 분율 + 정확 계단 Fourier 계수).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ML-04",
+   "dim": 3,
+   "target": "dossier §3 Step 3 (z_res 2–4D PCA from ≥20-cell 3D STEM), review_data.json Step 3 exit 'reconstruction RMS < 0.15 nm'",
+   "claim": "STEM 20셀 이상으로 2–4개 PCA 잔차 모드를 학습해 잠재 z_res로 쓴다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "윤곽 120점, STEM 경계 추출 노이즈 0.3 nm, 체계 모드 std [1.0, 0.6, 0.35, 0.2] nm로 시뮬레이션했다(1000회). 노이즈만 있고 셀 20개(20 사이트)일 때 모드 각도 오차 중앙값은 41°/65°/83°/85°였고, 표본 고유값은 참값의 1.7/3.1/7.9/22배로 부풀었다. 체계 분산 포착률은 48%였다. 해석해(BBP)도 같다. 이 조건에서 std < 0.48 nm인 모드는 원리적으로 복원되지 않으므로 '2–4개 모드' 중 3·4번은 노이즈 방향이다. 셀 국소 LER(σ 0.5 nm, 상관 8 nm)을 넣으면 LER 저주파 모드 분산(4.9 nm²)이 체계 모드(≤1 nm²)를 덮는다. 그러면 각도 62–75°, 고유값 10–100배가 되고, 셀 200개로 늘려도 모드 2–4는 65°를 넘는다. 셀 20개를 한 사이트에서 뜨면 PCA는 LER과 노이즈만 학습한다. 그런데 30 µm 스폿에는 1a 6F² 셀이 6.0×10^5개 들어 있어, OCD 신호에서 LER은 6×10^-4 nm로 평균되어 사라진다. 즉 z_res가 묘사하는 변동은 OCD 신호에 없다. 또 라멜라 한 장은 3D가 아니라 투영이다. 26.6° 벽은 두께 t인 라멜라에서 t·tan26.6° = 0.5t(15 nm면 7.5 nm)만큼, 직교 방향 벽은 2t(30 nm)만큼 번진다. 이는 0.15 nm RMS 목표의 50–200배다.",
+   "quant": [
+    {
+     "label": "n=20 모드 각도 오차 중앙값 (노이즈만)",
+     "claimed": "2–4 모드 학습",
+     "ours": "41° / 65° / 83° / 85°",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "BBP 복원 문턱 std (D=120, n=20, σ=0.3 nm)",
+     "claimed": "-",
+     "ours": "0.48 nm (모드 3·4는 0.35/0.2 nm → 복원 불가)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "표본 고유값 / 참 분산 (n=20, 노이즈만 / +LER)",
+     "claimed": "-",
+     "ours": "1.7–22배 / 10–100배",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "30 µm 스폿 안 셀 수, LER 평균 후 σ",
+     "claimed": "-",
+     "ours": "6.0×10^5개, 6×10^-4 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "라멜라 투영 번짐 (t=15 nm, 벽 26.6° / 63.4°)",
+     "claimed": "STEM 재구성 RMS < 0.15 nm",
+     "ours": "7.5 nm / 30 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py (기하 t·tanθ)"
+    },
+    {
+     "label": "고친 경우: 매끈한 기저 D_eff=12, LER 평균 제거, n=20",
+     "claimed": "-",
+     "ours": "모드 각도 20°/35°/59°/75° (모드 1–2만 쓸 만함)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    }
+   ],
+   "fix": "(1) 표본 단위를 '셀'이 아니라 '사이트 평균 형상'으로 바꾼다. 사이트마다 여러 셀을 평균하고, 사이트 수 ≥50–200으로 모드 1–2만 쓴다. (2) PCA 전에 매끈한 기저(D_eff≈10–12)로 투영한다. (3) 라멜라 방향은 측정 대상 벽과 평행하게 자르거나 tilt-series 토모그래피를 쓰고, 투영 모델(두께 방향 적분)로 비교한다. (4) 모드 안정성을 bootstrap 각도로 보고하고, 각도가 30°를 넘는 모드는 버린다.",
+   "better": "z_res를 학습하지 않는다. 대신 이름 있는 물리 파라미터(t_dmg, R_top, 바닥 notch, Δn 경사)를 prior와 함께 η로 넣는다. STEM은 이 파라미터의 prior 평균·분산과 편향 앵커로만 쓴다. 잔차 모드는 RCWA 회귀 잔차의 구조(투영 잔차)를 모델 선택 진단으로 볼 때만 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ML-05",
+   "dim": 3,
+   "target": "dossier §3 Step 3 (z_proc 6–8D SEMulator3D)",
+   "claim": "공정 에뮬레이터의 6–8개 공정 노브를 잠재 좌표로 쓰면 공정과 일관된 형상만 표현된다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "공정 노브에서 형상으로 가는 사상은 다대일이다. 예를 들어 식각 시간×식각률이나 선택비×오버에치 조합이 같은 h_fin을 만든다. 그래서 광학으로 식별되는 것은 형상이고, 노브 좌표는 그 위에 비식별 방향을 하나 더 얹는다. 에뮬레이터 보정 오차(실제 형상 − 에뮬레이터 형상)는 잠재 공간 안으로 흡수되어 편향이 된다. 이는 ML-08의 range-aliasing과 같은 메커니즘이다. 우리 DRAM 9-파라미터 모델이 bow·rnd·dcd_sti를 고정했을 때 그 신호의 95–99%가 나머지 파라미터의 열공간에 들어갔다. 그 결과 h_fin 편향 0.23–0.93 nm, d_si 편향 7–13 σ_CRB가 생겼다. 생성기 제약이 틀리면 자유도를 줄인 만큼 편향으로 돌아온다. 정량 근거는 우리 모델에서 나온 것이고 SEMulator3D 자체를 평가한 것은 아니다(확인 필요).",
+   "quant": [
+    {
+     "label": "고정 파라미터 신호의 열공간 내 에너지 비 (DRAM 9p)",
+     "claimed": "공정 제약 = 안전",
+     "ours": "bow 95.0%, rnd 98.9%, dcd_sti 96.9%",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "유발 편향 (범위 1/4 이탈)",
+     "claimed": "-",
+     "ours": "h_fin +0.85 / −0.23 / +0.93 nm; d_si 12.6 / 11.4 / 7.2 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    }
+   ],
+   "fix": "회귀 좌표는 기하 파라미터로 두고, 공정 노브는 APC 모델(형상→노브)에서 따로 추정한다. 에뮬레이터는 prior 생성기로만 쓰고, 에뮬레이터 대 STEM 잔차를 사이트 평균 기준으로 정량화해 η 공분산에 넣는다.",
+   "better": "기하 ~10 파라미터 + 공정 상관을 prior 공분산으로 넣는 쪽이 같은 제약 효과를 내면서 에뮬레이터 오차를 편향이 아니라 불확도로 드러낸다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ML-06",
+   "dim": 3,
+   "target": "dossier §3 Step 4; review_data.json Step 4 exit 'Forward surrogate RMSE < 2e-4 (99%tile < 5e-4)'",
+   "claim": "신경 정방향 대리모델 RMSE < 2e-4(노이즈 바닥 5e-4의 0.4배), 99%ile < 5e-4면 MAP에 충분하다",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "점별 RMSE는 편향을 통제하지 못한다. 대리모델 오차는 파장에 대해 매끈하고 체계적이며, 열공간에 투영된 성분이 그대로 파라미터 편향이 된다. 우리 DRAM RCWA Jacobian(245점, 전체 노이즈 공분산 백색화)에서 오차를 노이즈 σ의 0.4배 RMS로 두었다. 백색 오차일 때 h_fin 편향은 중앙 0.27, p95 0.82 σ_CRB였다. 상관길이 30/100 nm의 매끈한 오차일 때는 중앙 0.41/0.48, p95 1.16/1.35 σ_CRB(≈0.17–0.19 nm)였고, 파라미터 최대 편향 중앙값은 ~1.1–1.2σ였다. 이때 χ²_red 증가는 0.09–0.15에 불과해 적합도로는 보이지 않는다. p95 1.35σ는 3σ_CRLB ≤ 0.7·TMU 예산의 여유(0.3·TMU)를 거의 다 쓴다. 우리 실제 대리모델은 σ_F/σ_noise = 2.4(GAA)–3.55(DRAM)였다. 같은 계산이면 h_fin 편향 p95가 7–12σ가 되는데, 이는 실제 ML 단독 h_fin 3σ/CRB = 9.0, 폐루프 χ² 33–39와 같은 크기다. 그래서 대리모델 MAP만으로는 노이즈 바닥에 닿지 못한다. RCWA 회귀를 추가하면 GAA에서 출발 χ² 11.6이 LM 4회 만에 0.97이 되었다.",
+   "quant": [
+    {
+     "label": "대리모델 오차 0.4σ → h_fin 편향 p95 (백색 / 매끈 30 / 100 nm)",
+     "claimed": "RMSE 2e-4면 충분",
+     "ours": "0.82 / 1.16 / 1.35 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "같은 조건 χ²_red 증가",
+     "claimed": "-",
+     "ours": "0.19 / 0.15 / 0.09 (검출 불가)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "매끈한 오차의 열공간 에너지 비",
+     "claimed": "-",
+     "ours": "17–26% (백색 4.8% ≈ p/N)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "우리 대리모델 σ_F/σ_noise, ML 단독 폐루프 χ²",
+     "claimed": "0.4",
+     "ours": "2.41 (GAA), 3.55 (DRAM); χ² 34.9 / 39.1, R² 0.9991–0.9996",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "대리모델 출발 → RCWA LM (GAA)",
+     "claimed": "-",
+     "ours": "χ² 11.6 → 0.97 (4 nfev), 정답 1.01",
+     "source": "computed",
+     "ref": "results/gaa/refine.json"
+    }
+   ],
+   "fix": "대리모델 사양을 Jacobian 투영 단위로 다시 쓴다. 학습 영역 99%에서 ‖(JᵀΣ⁻¹J)⁻¹JᵀΣ⁻¹e‖/σ_CRB ≤ 0.3을 요구한다. 대리모델 MAP 뒤에는 RCWA Gauss-Newton/LM 1–4회를 의무화하고, χ²와 UQ는 RCWA 기준으로만 보고한다. 대리모델 대 RCWA 차이는 사이트마다 기록해 대리모델 유효성 게이트로 쓴다.",
+   "better": "2단계: 대리모델(또는 voxel-ML) MAP를 출발점으로 쓰고, 최종값은 RCWA 회귀로 낸다(사이트당 (p+1)×반복 RCWA, GPU에서 수 초 수준, 추정).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "ML-07",
+   "dim": 5,
+   "target": "dossier §3 Step 4 (Active Learning)",
+   "claim": "Active Learning으로 학습한 대리모델이 운영 영역을 충분히 덮는다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "AL은 획득함수가 보는 영역, 곧 학습 prior의 지지집합 안에서만 표본을 늘린다. 모델에 없는 물리(Δn 점프, t_dmg 드리프트, notch)는 정의상 덮지 못한다. 필요한 데이터 양도 크다. 우리 DRAM 대리모델은 3,200개 13-D에서 σ_F/σ_noise 3.55였으므로 0.4까지 8.9배 줄여야 한다. 학습 곡선 지수 α=0.3–0.5를 가정하면 표본이 79–1,450배, 곧 2.5×10^5–4.6×10^6번의 RCWA가 필요하다. 제안의 4방위×2 AOI Mueller + 원뿔각 적분은 1회 비용이 우리(1.5 s)보다 훨씬 크다. α는 측정하지 않았다(확인 필요).",
+   "quant": [
+    {
+     "label": "필요 오차 감소 배수",
+     "claimed": "RMSE<2e-4",
+     "ours": "8.9× (σ_F/σ_noise 3.55 → 0.4)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "필요 RCWA 표본 수",
+     "claimed": "AL로 해결",
+     "ours": "2.5e5–4.6e6 (α=0.5–0.3 가정)",
+     "source": "estimate",
+     "ref": "N ∝ err^(−1/α), 기준 N=3,200"
+    }
+   ],
+   "fix": "AL 획득 영역 밖을 명시하는 OOD 게이트(대리모델 대 RCWA 차이, ML-08 matched filter)를 붙인다. 학습 곡선을 실측해 α를 보고한다.",
+   "better": "대리모델은 출발점 용도로만 쓰면 정확도 요구가 σ_F/σ_noise ~3 수준으로 낮아진다(우리 경험). 이때 정확도 부담은 RCWA 최종 회귀가 진다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "low"
+  },
+  {
+   "id": "ML-08",
+   "dim": 5,
+   "target": "dossier §3 Step 6 gate ② (Latent Mahalanobis & MAP-vs-FF), §2 #7 (range aliasing)",
+   "claim": "잠재 Mahalanobis 거리 > 3σ 게이트가 range-aliasing 이상을 잡는다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "이상 신호가 모델 열공간으로 투영되면 추정 잠재는 정상적인 다른 형상으로 옮겨진다. Mahalanobis는 그 이동이 정상 분포의 꼬리에 닿을 때만 반응한다. 게다가 실제 H_fin 드리프트(APC가 고쳐야 할 것)와 별칭(aliasing)을 원리적으로 구별하지 못한다. 우리 DRAM RCWA로 SiO2 굴절률 +0.015(SOD Δn 대용)를 계산했더니 신호 에너지의 98.1%가 13-파라미터 열공간 안에 있었고, h_fin 편향은 Δn 0.01당 −0.92 nm였다. 이상을 50% 검출하는 시점(오경보 1%)의 h_fin 편향은 투영 잔차 matched filter 0.16 nm, χ² 0.44 nm(모델 오차 바닥을 χ²_red 1.6으로 가정하면 0.53 nm), 공정 공분산 Mahalanobis 0.94 nm, 학습 분포 공분산 Mahalanobis 2.77 nm(1a TMU 0.6 nm의 4.6배)였다. 9-파라미터 모델에서 rnd가 빠진 경우에는 χ² 검출력 14.5%, Mahalanobis 1%에 그쳤는데 d_si 편향은 11.4σ_CRB였다. 반면 matched filter는 99.6%로 잡았다. 앙상블 불일치도 열공간 안 이상에서는 입력이 정상 스펙트럼과 같아 반응하지 않는다. conformal 예측은 교환가능성이 깨지는 상황에서 검출기가 아니다. 공정하게 말하면, 완전 모델 가정에서는 χ²가 제안이 말하는 것보다 유효하다. 다만 실측 모델 오차(우리 DRAM 절대 수렴 편향 94–125σ)가 문턱을 키우면 χ²의 이점은 크게 줄어든다.",
+   "quant": [
+    {
+     "label": "SiO2 Δn 이상의 열공간 에너지 비 (13p / 9p)",
+     "claimed": "Mahalanobis로 검출",
+     "ours": "98.1% / 96.3%",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "50% 검출 시 h_fin 편향: matched filter / χ² / Mahal(공정) / Mahal(학습)",
+     "claimed": "≥95% 검출, 오경보 <1%",
+     "ours": "0.16 / 0.44 / 0.94 / 2.77 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "rnd 미모델(9p): 검출력 χ² / Mahal / matched filter, d_si 편향",
+     "claimed": "-",
+     "ours": "14.5% / 1% / 99.6%, 11.4 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "공정 공분산 가정",
+     "claimed": "-",
+     "ours": "σ_proc = 범위/12",
+     "source": "estimate",
+     "ref": "±범위/2 = 6σ 가정"
+    }
+   ],
+   "fix": "게이트 ②를 다음으로 바꾼다. (a) 이름 있는 이상 신호(Δn, t_dmg, notch, pad-SiN pullback)마다 투영 잔차 (I−P_J)r에 대한 matched filter 뱅크를 둔다. (b) 그 이상들을 η 방해모수로 넣고 posterior 이동을 감시한다. (c) 대리모델 대 RCWA 불일치(대리모델 유효성)를 둔다. (d) 사이트 간 χ² 기준선을 학습해 문턱을 정한다. 잠재 Mahalanobis는 '학습 분포 밖 형상' 경고(낮은 우선순위)로만 남긴다.",
+   "better": "matched filter + η 감시 + FDC 교차 + 주기 STEM 앵커. 검출 지표는 '50% 검출 시점의 h_fin 편향 ≤ TMU/3'처럼 편향 단위로 정의한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ML-09",
+   "dim": 3,
+   "target": "review_data.json worked_example_cases_1a.demo_6d_map_inversion_sample_seed42",
+   "claim": "MAP 데모: spectrum R² 0.9987, χ²_red 1.62, 6 파라미터 오차 0.04–0.15 nm",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "R²는 OCD 적합도 지표가 아니다. 우리 DRAM ML 단독은 R² 0.9991인데 χ²가 39였고, 컨택 홀 ML은 R² 0.9996에 χ² 34.9였다. χ²_red 1.62도 자유도에 따라 의미가 다르다. N=245점이면 기대값에서 6.9σ 벗어난 값이고, Mueller 4방위×2 AOI×~300 파장처럼 N이 크면 훨씬 더 유의한 모델 결함이다. 시드 하나의 오차로는 정확도를 판정할 수 없다. 데모는 JS 해석 대리모델이라고 명시되어 있으므로 이 항목의 심각도는 낮다.",
+   "quant": [
+    {
+     "label": "R² 대 χ² (우리 DRAM / 컨택 홀 ML 단독)",
+     "claimed": "R² 0.9987 = 양호",
+     "ours": "R² 0.9991 / χ² 39.1; R² 0.9996 / χ² 34.9",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "χ²_red 1.62의 유의성 (N=245)",
+     "claimed": "양호",
+     "ours": "(0.62·N)/√(2N) = 6.9σ",
+     "source": "computed",
+     "ref": "해석식"
+    }
+   ],
+   "fix": "데모와 이후 검증에서는 R² 대신 χ²(전체 노이즈 공분산)와 그 기대분포를 보고한다. 정확도는 ≥24행(가능하면 400행) 테스트의 3σ(편향 포함)와 L0 한계 통과 수로 보고한다.",
+   "better": "",
+   "nodes": [
+    "1a"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "ML-10",
+   "dim": 6,
+   "target": "dossier §3 Steps 3–6 전체 (검증 오버헤드), §5 Q4",
+   "claim": "신경 SDF-Voxel + 대리모델 + AL + PCA 잔차 + 잠재 OOD 스택이 HVM에 정당화된다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "각 학습 요소는 별도로 검증해야 할 대상을 만든다. 디코더 충실도(잠재 전 영역), 래스터화 연속성, 대리모델 편향(투영 단위), AL 커버리지, PCA 모드 안정성, OOD 게이트 검출력이다. 공정 변경 때마다 DB 재생성과 재학습도 필요하다. 우리 기준으로 DB 4,000개 생성 25–45분×8코어, 학습 12–24분이 들었다. 파라메트릭 + RCWA 경로는 형상 모델 하나와 래스터화 하나만 검증하면 되고, 우리 세 구조에서 정확도의 대부분을 이 경로가 냈다. RCWA 회귀는 CPU에서 사이트당 533 s(GAA) 또는 85회 시뮬 6,239 s(DRAM 1행)로 느리다. 하지만 이는 GPU RCWA와 대리모델 출발점으로 줄일 수 있는 비용이며, 정확도 문제가 아니다.",
+   "quant": [
+    {
+     "label": "RCWA 회귀 비용 (CPU)",
+     "claimed": "<1 ms/site (대리모델)",
+     "ours": "533 s/사이트 (GAA, 4 nfev), 6,239 s (DRAM 1행, 85 sims)",
+     "source": "computed",
+     "ref": "results/gaa/refine.json, results/dram/refine_stdout.log"
+    },
+    {
+     "label": "검증 항목 수 (파라메트릭+RCWA vs 제안 스택)",
+     "claimed": "-",
+     "ours": "3 vs 8 (findings/ml.md 표)",
+     "source": "estimate",
+     "ref": "co-verify/findings/ml.md"
+    }
+   ],
+   "fix": "제안 스택을 쓰려면 각 학습 요소마다 수용 시험을 Step exit 기준에 넣고, 파라메트릭 + RCWA 기준선 대비 이득을 짝 bootstrap으로 보여야 한다.",
+   "better": "기준선: 공정 지식으로 만든 ~10 파라미터 + RCWA 회귀 + 범위 prior. ML: voxel/SDF 예측을 출발점·모델 선택 진단(잔차 구조, 보잉 같은 형상 신호)·OOD 감지에 쓴다. SDF/voxel: 렌더링, RCWA 입력(면적 가중), TEM 비교용 표현.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium"
+  }
+ ],
+ "top_blind_spots": [
+  {
+   "title": "SDF-Voxel 우월성 ablation 부재",
+   "why_fatal": "같은 자유도의 파라메트릭 모델과 비교하지 않으면 '신경 표현'의 이득과 '파라미터 선택' 효과를 구별할 수 없다. 우리 세 구조에서는 이득의 대부분(컨택 홀 86%)이 파라미터 확장 + RCWA 회귀에서 나왔다.",
+   "fix": "같은 데이터·같은 RCWA로 파라메트릭 vs SDF vs 대리모델-only를 짝 bootstrap으로 비교하고, 분포 밖 테스트를 포함한다."
+  },
+  {
+   "title": "z_res PCA(20셀)는 OCD 신호에 없는 변동을 학습",
+   "why_fatal": "n=20이면 모드 3·4는 BBP 문턱(0.48 nm) 아래라 노이즈 방향이다(83–85°). 셀 LER은 30 µm 스폿(6×10^5 셀)에서 6×10^-4 nm로 평균되어 사라진다.",
+   "fix": "사이트 평균 형상 ≥50–200 사이트 + 매끈한 기저로 모드 1–2만 쓰거나, 이름 있는 물리 파라미터로 대체한다."
+  },
+  {
+   "title": "대리모델 MAP만으로 최종값 산출",
+   "why_fatal": "RMSE 0.4σ 사양에서도 h_fin 편향 p95가 1.35 σ_CRB인데 χ²_red 증가는 0.1이라 보이지 않는다. 우리 실측 대리모델은 σ_F/σ_noise 2.4–3.55, 폐루프 χ² 33–39였다.",
+   "fix": "대리모델 MAP 다음에 RCWA LM 1–4회를 의무화한다(GAA: χ² 11.6 → 0.97). 사양은 투영 편향 단위로 정한다."
+  },
+  {
+   "title": "잠재 Mahalanobis OOD는 range-aliasing에 가장 둔함",
+   "why_fatal": "Δn 이상의 98%가 열공간 안에 있어, Mahalanobis는 h_fin 편향 0.94–2.77 nm(TMU의 1.6–4.6배)가 되어야 50% 검출한다. 실제 드리프트와 원리적으로 구별하지 못한다.",
+   "fix": "투영 잔차 matched filter 뱅크(0.16 nm에서 50% 검출) + η 감시 + 대리모델 대 RCWA 차이."
+  },
+  {
+   "title": "'0.05 nm 미분가능성'은 래스터화기에 달림",
+   "why_fatal": "26.6° 벽을 1 nm 격자에서 문턱 래스터화하면 0.05 nm 스텝의 93%가 기울기 0이다. 제안이 C2에서 voxel을 비판한 결함이 SDF에도 그대로 생긴다. z 방향 선형 혼합은 42σ.",
+   "fix": "정확 면적 피복/해석 FT + z 하위층 분할 + 0.02 nm 1차차분 수용 시험."
+  }
+ ],
+ "node_recommendations": {
+  "1a": "공정 지식으로 만든 ~10-파라미터 모델(W_Si, H_fin, D_act, D_sti, R_top, swa, t_dmg 껍질, SOD Δn 선형 경사, pad) + RCWA 회귀(범위 prior)를 기준선으로 둔다. ML voxel/SDF 예측은 라이브러리 없는 출발점과 형상 진단에만 쓴다. OOD는 χ²(사이트 간 기준선으로 문턱) + matched filter 뱅크 + FDC로 한다. 같은 데이터에서 ≥24행 짝 bootstrap으로 ML의 추가 이득을 확인하기 전에는 ML prior를 회귀에 넣지 않는다(우리 컨택 홀에서 +0.09 nm 손해).",
+  "1b": "1a와 같다. 처리량 때문에 대리모델을 쓴다면 대리모델 MAP → RCWA LM 1–4회의 2단계로 한다. z_res는 쓰지 않거나 사이트 평균 STEM(≥50 사이트) 모드 1–2로 제한한다. 모든 파라미터에 posterior/prior 분산비를 보고해, prior가 정한 값(약관측)과 측정값을 구분해 APC에 넘긴다.",
+  "1c": "표현(SDF/voxel/신경망)으로는 정보 한계를 넘지 못한다. 우리 GAA 약관측 B군은 모든 방법이 0/10이었다. 먼저 측정 구성별 CRB로 정보 유무를 판정한다(우리 G8: 방위·위상 추가로 1/12 → 7/12). 정보가 부족한 파라미터는 다른 참조 계측과의 하이브리드로 넘기고, ML prior로 메우지 않는다."
+ },
+ "computations": [
+  {
+   "name": "프로젝트 ablation 증거 추출",
+   "script": "co-verify/calc/ml_evidence.py",
+   "summary": "컨택 홀 2.04→0.93→0.75(n.s.)→0.83 nm, 형상 모델 확장 몫 86%. GAA L0 6→11→16. DRAM ML h_fin 3σ 3.88 nm(CRB의 9.0배), 폐루프 χ² 39, σ_F/σ_noise 3.55, 가장자리/중심 1.15–1.26 → ml_evidence.out.json"
+  },
+  {
+   "name": "SDF 래스터화 연속성 (26.6° 핀 Fourier 계수)",
+   "script": "co-verify/calc/ml_sdf_raster.py",
+   "summary": "문턱 h=1 nm: 0.05 nm 스텝 93% 기울기 0, 거리 준위 0.447 nm. 정확 면적 가중: 0%, 기울기 0.98–0.99배, 등가 폭 ≤0.02 nm. 시그모이드 ε 의존 → ml_sdf_raster.out.json"
+  },
+  {
+   "name": "STEM 20셀 PCA 안정성 + 스폿 평균 + 라멜라 투영",
+   "script": "co-verify/calc/ml_pca20.py",
+   "summary": "n=20 모드 각도 41/65/83/85°, BBP 문턱 0.48 nm. LER 포함 62–75°. 스폿 6×10^5 셀. 라멜라 번짐 0.5t / 2t → ml_pca20.out.json"
+  },
+  {
+   "name": "대리모델 편향 + range-aliasing OOD 검출력 (DRAM RCWA Jacobian + SiO2 Δn RCWA 2회)",
+   "script": "co-verify/calc/ml_surrogate_ood.py",
+   "summary": "r=0.4: h_fin 편향 p95 0.82–1.35 σ_CRB, χ²_red +0.09–0.19. Δn 이상 98.1% 열공간. 50% 검출 h_fin 편향: MF 0.16 / χ² 0.44 / Mahal 0.94–2.77 nm → ml_surrogate_ood.out.json"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "phi_90": {
+  "baseline_max_abs_offdiag": 5.57e-15,
+  "swa_max_abs_delta_offdiag": 0.065,
+  "ovl_max_abs_delta_offdiag": 0.00273,
+  "rot_max_abs_delta_offdiag": 0.219,
+  "pkt_max_abs_delta_offdiag": 3.43e-15,
+  "pairwise_cos_of_offdiag_signatures": {
+   "swa~ovl": -0.833,
+   "swa~rot": 0.0,
+   "swa~pkt": null,
+   "ovl~rot": 0.0,
+   "ovl~pkt": null,
+   "rot~pkt": null
+  }
+ },
+ "phi_0": {
+  "baseline_max_abs_offdiag": 3.7e-15,
+  "swa_max_abs_delta_offdiag": 3.55e-15,
+  "ovl_max_abs_delta_offdiag": 3.3e-15,
+  "rot_max_abs_delta_offdiag": 0.0451,
+  "pkt_max_abs_delta_offdiag": 0.000229,
+  "pairwise_cos_of_offdiag_signatures": {
+   "swa~ovl": null,
+   "swa~rot": null,
+   "swa~pkt": null,
+   "ovl~rot": null,
+   "ovl~pkt": null,
+   "rot~pkt": 0.0
+  }
+ },
+ "phi_26.6": {
+  "baseline_max_abs_offdiag": 0.842,
+  "swa_max_abs_delta_offdiag": 0.0437,
+  "ovl_max_abs_delta_offdiag": 0.00062,
+  "rot_max_abs_delta_offdiag": 0.0521,
+  "pkt_max_abs_delta_offdiag": 0.0046,
+  "pairwise_cos_of_offdiag_signatures": {
+   "swa~ovl": -0.092,
+   "swa~rot": -0.747,
+   "swa~pkt": 0.149,
+   "ovl~rot": -0.012,
+   "ovl~pkt": -0.056,
+   "rot~pkt": -0.108
+  }
+ },
+ "cpu_s": 31.4,
+ "note": "|cos| near 1 => two different asymmetry causes give the same off-diagonal signature (not separable from this channel without a model of every asymmetry). Thresholds: MMSE repeatability ~1e-3 (dossier floor 5e-4)."
+}

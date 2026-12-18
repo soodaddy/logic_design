@@ -1,0 +1,12 @@
+[dram-eval 05:54:13] crb-configs NOMINAL: 257s
+[dram-eval 05:58:24] crb-configs random1: 250s
+[dram-eval 06:02:19] crb-configs random2: 235s
+[dram-eval 06:05:41] crb-configs random3: 202s
+[dram-eval 06:05:41] base                       pass(no prior median) 18/18  d_si 0.23/0.23  h_fin 0.39/0.39  w_fin 0.03/0.03  cd_m 0.06/0.06  cd_b 0.06/0.06  cd_b10 0.50/0.49  swa 0.01/0.01  cd_max 0.08/0.08
+[dram-eval 06:05:41] a_phi90                    pass(no prior median) 18/18  d_si 0.15/0.15  h_fin 0.16/0.16  w_fin 0.01/0.01  cd_m 0.03/0.03  cd_b 0.03/0.03  cd_b10 0.34/0.34  swa 0.01/0.01  cd_max 0.04/0.04
+[dram-eval 06:05:41] b_phase_1mrad              pass(no prior median) 18/18  d_si 0.15/0.15  h_fin 0.11/0.11  w_fin 0.01/0.01  cd_m 0.02/0.02  cd_b 0.03/0.03  cd_b10 0.33/0.33  swa 0.01/0.01  cd_max 0.04/0.04
+[dram-eval 06:05:41] c_phi90+phase_1mrad        pass(no prior median) 18/18  d_si 0.12/0.12  h_fin 0.08/0.08  w_fin 0.01/0.01  cd_m 0.02/0.02  cd_b 0.02/0.02  cd_b10 0.27/0.27  swa 0.00/0.00  cd_max 0.03/0.03
+[dram-eval 06:05:41] b_phase_3mrad              pass(no prior median) 18/18  d_si 0.19/0.19  h_fin 0.20/0.19  w_fin 0.02/0.02  cd_m 0.03/0.03  cd_b 0.04/0.04  cd_b10 0.41/0.40  swa 0.01/0.01  cd_max 0.06/0.06
+[dram-eval 06:05:41] c_phi90+phase_3mrad        pass(no prior median) 18/18  d_si 0.15/0.14  h_fin 0.13/0.13  w_fin 0.01/0.01  cd_m 0.02/0.02  cd_b 0.03/0.03  cd_b10 0.32/0.32  swa 0.01/0.01  cd_max 0.03/0.03
+[dram-eval 06:05:41] b_phase_10mrad             pass(no prior median) 18/18  d_si 0.22/0.22  h_fin 0.32/0.32  w_fin 0.02/0.02  cd_m 0.05/0.05  cd_b 0.06/0.06  cd_b10 0.47/0.46  swa 0.01/0.01  cd_max 0.07/0.07
+[dram-eval 06:05:41] c_phi90+phase_10mrad       pass(no prior median) 18/18  d_si 0.15/0.15  h_fin 0.15/0.15  w_fin 0.01/0.01  cd_m 0.02/0.02  cd_b 0.03/0.03  cd_b10 0.34/0.33  swa 0.01/0.01  cd_max 0.04/0.04

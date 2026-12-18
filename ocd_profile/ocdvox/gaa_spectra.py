@@ -75,6 +75,9 @@ def gaa_voxel():
     return _GV
 
 
+voxel_module = gaa_voxel   # structure-generic name (gaa_database / voxel_ocd_recipe)
+
+
 def layering() -> str:
     """Identifier of the voxel -> optical-layer model (stored in the DB / classic library)."""
     sym = "+sym" if SYMMETRY else ""

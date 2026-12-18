@@ -1,0 +1,6 @@
+[dram-eval 21:37:33] measurement reproduction vs examples.json: max rel. diff 4.8e-04
+[dram-eval 21:37:33] 24 rows, seed 2024, inits ('classic', 'ml', 'mlprior'), prior range, max_nfev 8, harmonics (2, 2)
+[dram-eval 21:38:16] ML predict 2.7s, projection 40s
+[dram-eval 23:22:15]   classic #31: chi2 8.93 -> 1.03  prior 10.90  nsim 85  6239s  (1/72, 6239s)
+/Users/soodaddy/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

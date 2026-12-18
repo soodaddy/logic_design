@@ -72,6 +72,15 @@ Method
 * Metals (v2.0 check): nothing in the formulation assumes Re eps > 0; RCWA = TMM to 1e-15 for
   W/TiN/HfO2/SiGe/poly-Si stacks, energy conservation 1e-13 with lossless Re eps = -10 / -40
   gratings (scripts/check_gaa_optics.py).
+* v3.0 (DRAM, scripts/check_dram_optics.py, reports/dram_optics_expert.md):
+  - memory: the NV tensor ([[1/eps]], Delta, E_ij) is assembled in blocks of layers
+    (NV_BLOCK_BYTES); peak memory of deep stacks roughly halved, results bit for bit unchanged
+    (contact hole, GAA and DRAM prototypes checked with array_equal).
+  - opt-in factorization="nv2": the NV normal field is sampled on the half-cell shifted grid with
+    a negligible soft-normalisation floor (NV2_ETA).  For lamellar (1D) layers this is Li's
+    inverse rule; a deep 1D air trench in Si converges at Mx = 4 to ~2 sigma (default "nv": ~90
+    sigma, the unshifted grid puts N = 0 on the mirror lines).  For 2D (trench x AA/STI) layers
+    the gain is small; "nv" stays the default everywhere.
 """
 from __future__ import annotations
 
@@ -146,6 +155,8 @@ NV_SIGMAS_NM = (4.0, 12.0, 30.0)   # Gaussian blur scales of the fraction maps
 NV_WEIGHTS = (1.0, 1.0, 1.0)       # weights of the per-scale normalised structure tensors
 NV_ETA = 0.02                      # soft-normalisation floor: N = T / (tr T + eta)
 NV_GRID = 64                       # real-space evaluation grid of the smooth tensor field
+NV_BLOCK_BYTES = 1.6e7             # layer-block size of the NV tensor assembly (memory only, v3.0)
+NV2_ETA = 1e-6                     # factorization "nv2" (v3.0, opt-in): floor << tr T on the offset grid
 
 
 def _exact_staircase_coeffs(frac, kx, ky):
@@ -160,7 +171,7 @@ def _exact_staircase_coeffs(frac, kx, ky):
     return F * fy[None, :, None, None] * fx[None, None, :, None]
 
 
-def _normal_tensor_coeffs(frac, px, py, dq, dp):
+def _normal_tensor_coeffs(frac, px, py, dq, dp, eta=None, offset=False):
     """Fourier coefficients (Lp, N, N, 3) of the smooth normal-projector field
     (Nxx, Nxy, Nyy) used by the normal-vector (NV) factorisation.
 
@@ -174,10 +185,23 @@ def _normal_tensor_coeffs(frac, px, py, dq, dp):
       4. N evaluated on a fixed NV_GRID x NV_GRID real-space grid and Fourier transformed.
     Fine scales give the sharp normal at the interfaces, coarse scales extend the field
     smoothly into the interior, so the projector is continuous and differentiable in the
-    geometry (fixes the threshold-switching jumps of the earlier implementation)."""
+    geometry (fixes the threshold-switching jumps of the earlier implementation).
+
+    v3.0 (DRAM), used by factorization="nv2" only (defaults keep "nv" bit for bit):
+      offset=True  evaluates the field on the half-cell shifted grid x_j = (j + 1/2) P / G.  The
+                   unshifted grid samples the mirror lines of a centred structure, where every
+                   blurred gradient vanishes by symmetry, so N = 0 (pure Laurent) on whole lines;
+                   in deep high-contrast trenches this costs 50-600 sigma (1D air trench in Si,
+                   scripts/check_dram_optics.py).  The shifted grid is mirror symmetric as well.
+      eta          soft-normalisation floor (default NV_ETA = 0.02, which keeps N well below the
+                   projector n n^T inside lines/trenches; nv2 uses NV2_ETA << tr T so that N is
+                   the normalised structure tensor, i.e. exactly Li's rule for lamellar layers)."""
     G = NV_GRID
     k = np.fft.fftfreq(G, 1.0 / G).astype(int)              # integer orders on the G grid
     C = _exact_staircase_coeffs(frac, k, k)                 # (Lp, G, G, M), [ky, kx]
+    if offset:                                              # sample at (j + 1/2) P / G
+        sh = np.exp(1j * np.pi * k / G)
+        C = C * sh[None, :, None, None] * sh[None, None, :, None]
     kxp = (k / px)[None, None, :, None]                     # cycles per nm
     kyp = (k / py)[None, :, None, None]
     Lp = frac.shape[0]
@@ -192,11 +216,14 @@ def _normal_tensor_coeffs(frac, px, py, dq, dp):
         T[2] += 0.5 * w * (gy * gy).sum(-1)
         wsum += w
     T /= wsum
-    Nf = T / (T[0] + T[2] + NV_ETA)[None]                   # (3, Lp, G, G)
+    Nf = T / (T[0] + T[2] + (NV_ETA if eta is None else eta))[None]   # (3, Lp, G, G)
     Fn = np.fft.fft2(Nf, axes=(2, 3)) / (G * G)
     if np.abs(dp).max() > G // 2 - 1 or np.abs(dq).max() > G // 2 - 1:
         raise ValueError("harmonics too high for NV_GRID")
-    return np.moveaxis(Fn[:, :, dq % G, dp % G], 0, -1)     # (Lp, N, N, 3)
+    out = Fn[:, :, dq % G, dp % G]
+    if offset:                                              # back to the cell origin
+        out = out * np.exp(-1j * np.pi * (dp + dq) / G)[None, None]
+    return np.moveaxis(out, 0, -1)                          # (Lp, N, N, 3)
 
 
 # ----------------------------------------------------------------------------------------
@@ -576,25 +603,46 @@ class _Problem:
             self.E = self.Ei = None
         self.Lp = len(used)
         self.Et = None
-        if factorization == "nv" and self.Lp:
+        if factorization in ("nv", "nv2") and self.Lp:
             # normal-vector method (Schuster et al., JOSA A 24, 2880 (2007)):
             #   eps_par = [[eps]] (Laurent, parallel/Wiener-arithmetic mixing of partial voxels)
             #   eps_perp = [[1/eps]]^-1 with [[1/eps]] = sum_m eps_m^-1 [[f_m]] (series mixing)
             #   E_ij = [[eps]] - sym(Delta [[n_i n_j]]),  Delta = [[eps]] - [[1/eps]]^-1
             dp = self.p[:, None] - self.p[None, :]
             dq = self.q[:, None] - self.q[None, :]
-            Nc = _normal_tensor_coeffs(aux["frac"][used], self.px, self.py, dq, dp)  # (Lp,N,N,3)
-            Einv = np.einsum("wm,lmij->wlij", 1.0 / self.eps_mat, conv, optimize=True)
-            Delta = self.E - np.linalg.inv(Einv)
+            if factorization == "nv":
+                Nc = _normal_tensor_coeffs(aux["frac"][used], self.px, self.py, dq, dp)  # (Lp,N,N,3)
+            else:   # "nv2" (v3.0, opt-in): offset-grid normal field, eta = NV2_ETA
+                Nc = _normal_tensor_coeffs(aux["frac"][used], self.px, self.py, dq, dp,
+                                           eta=NV2_ETA, offset=True)
+            inv_eps = 1.0 / self.eps_mat
             # symmetrised product keeps the tensor Hermitian for lossless media (energy
-            # conservation); the plain Delta @ N product violates it at the 1e-3 level
-            Dn = []
-            for k in range(3):
-                DN = Delta @ Nc[None, ..., k]
-                Dn.append(0.5 * (DN + Nc[None, ..., k] @ Delta))
-            self.Et = (self.E - Dn[0], -Dn[1], self.E - Dn[2])        # Exx, Exy(=Eyx), Eyy
-        elif factorization not in ("laurent", "nv"):
-            raise ValueError("factorization must be 'laurent' or 'nv'")
+            # conservation); the plain Delta @ N product violates it at the 1e-3 level.
+            # v3.0 (DRAM): [[1/eps]], Delta and the tensor are evaluated in blocks of layers
+            # (peak memory ~9 -> ~5 (W, Lp, N, N) arrays; deep stacks at N >= 49 otherwise need
+            # ~1 GB per process).  Every operation is per matrix / per layer (einsum over the
+            # material axis, inv, matmul, elementwise); verified bit for bit identical to the
+            # former all-layer evaluation (contact hole, GAA, DRAM prototypes).
+            Exx, Exy, Eyy = (np.empty_like(self.E) for _ in range(3))
+            W_, N_ = self.E.shape[0], self.E.shape[-1]
+            blk = max(1, int(NV_BLOCK_BYTES // (W_ * N_ * N_ * 16)))
+            for l0 in range(0, self.Lp, blk):
+                sl = slice(l0, l0 + blk)
+                Eb = self.E[:, sl]
+                Einv = np.einsum("wm,lmij->wlij", inv_eps, conv[sl], optimize=True)
+                Delta = Eb - np.linalg.inv(Einv)
+                for k, dst in enumerate((Exx, Exy, Eyy)):
+                    Nk = Nc[None, sl, ..., k]
+                    DN = Delta @ Nk
+                    Dk = 0.5 * (DN + Nk @ Delta)
+                    if k == 1:
+                        np.negative(Dk, out=dst[:, sl])
+                    else:
+                        np.subtract(Eb, Dk, out=dst[:, sl])
+                del Einv, Delta, DN, Dk
+            self.Et = (Exx, Exy, Eyy)                                 # Exx, Exy(=Eyx), Eyy
+        elif factorization not in ("laurent", "nv", "nv2"):
+            raise ValueError("factorization must be 'laurent', 'nv' or 'nv2'")
 
     # ------------------------------------------------------------------------------------
     def _k(self, theta_deg, phi_deg):
@@ -757,8 +805,9 @@ def reflect_zero_order(wl_nm, frac_layers, thick_nm, eps_mat, eps_sup, eps_sub, 
     wl_nm (W,), frac_layers (L, ny, nx, n_mat) top -> bottom, thick_nm (L,) or scalar,
     eps_mat (W, n_mat), eps_sup / eps_sub (W,) or scalar, px, py periods [nm],
     theta_deg / phi_deg incidence (superstrate), harmonics (Mx, My) with nx >= 4Mx+1,
-    ny >= 4My+1.  factorization: "nv" (default, normal-vector method, fast convergence)
-    or "laurent" (plain convolution matrix).  uniform_fast_path=False forces the series engine on uniform layers (tests).
+    ny >= 4My+1.  factorization: "nv" (default, normal-vector method, fast convergence),
+    "nv2" (opt-in v3.0: offset-grid normal field, = Li's rule for lamellar layers) or
+    "laurent" (plain convolution matrix).  uniform_fast_path=False forces the series engine on uniform layers (tests).
     For several incidences on the same structure use reflect_zero_order_multi (shares the
     FFT / convolution matrices / E^-1).
     symmetry=True (opt-in, v2.0 GAA): if the voxel map is mirror symmetric about the cell centre

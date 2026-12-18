@@ -1,0 +1,523 @@
+{
+ "rho_e_Si": 0.6994,
+ "hard_xray_contrast": {
+  "thermal_SiO2_2.20": {
+   "rho_e": 0.6615,
+   "d_rho": 0.0379,
+   "rel_contrast_vs_Si_air": 0.002941,
+   "one_over": 340.0
+  },
+  "SOD_SiO2_2.10": {
+   "rho_e": 0.6314,
+   "d_rho": 0.068,
+   "rel_contrast_vs_Si_air": 0.009451,
+   "one_over": 106.0
+  },
+  "SOD_SiO2_2.00": {
+   "rho_e": 0.6014,
+   "d_rho": 0.0981,
+   "rel_contrast_vs_Si_air": 0.01966,
+   "one_over": 51.0
+  }
+ },
+ "claimed": "Si 0.70 vs SiO2 0.66 e/A3 -> ~1/200",
+ "henke_table": [
+  {
+   "E_eV": 90.0,
+   "lam_nm": 13.776,
+   "Si_delta": 0.002472,
+   "Si_beta": 0.001854,
+   "SiO2_delta": 0.02336,
+   "SiO2_beta": 0.01135,
+   "att_len_Si_nm": 591.2,
+   "att_len_SiO2_nm": 96.6,
+   "abs_dn_Si_SiO2": 0.02295,
+   "rel_contrast_SiSiO2_vs_Si_air": 55.17,
+   "R_normal_Si": 2.39e-06,
+   "R_graz5_Si": 0.0745,
+   "R_graz15_Si": 0.000572,
+   "R_graz45_Si": 9.62e-06,
+   "crit_angle_deg_Si": 4.03,
+   "abs_dn_gain_vs_hardxray": 262676.0,
+   "rel_contrast_gain_vs_hardxray": 17316.4
+  },
+  {
+   "E_eV": 95.0,
+   "lam_nm": 13.051,
+   "Si_delta": -0.001963,
+   "Si_beta": 0.001802,
+   "SiO2_delta": 0.01947,
+   "SiO2_beta": 0.009881,
+   "att_len_Si_nm": 576.3,
+   "att_len_SiO2_nm": 105.1,
+   "abs_dn_Si_SiO2": 0.02291,
+   "rel_contrast_SiSiO2_vs_Si_air": 73.91,
+   "R_normal_Si": 1.77e-06,
+   "R_graz5_Si": 0.0191,
+   "R_graz15_Si": 0.000374,
+   "R_graz45_Si": 7.06e-06,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 262218.2,
+   "rel_contrast_gain_vs_hardxray": 23198.4
+  },
+  {
+   "E_eV": 99.0,
+   "lam_nm": 12.5237,
+   "Si_delta": -0.009565,
+   "Si_beta": 0.00181,
+   "SiO2_delta": 0.01481,
+   "SiO2_beta": 0.008899,
+   "att_len_Si_nm": 550.7,
+   "att_len_SiO2_nm": 112.0,
+   "abs_dn_Si_SiO2": 0.02538,
+   "rel_contrast_SiSiO2_vs_Si_air": 6.798,
+   "R_normal_Si": 2.35e-05,
+   "R_graz5_Si": 0.0956,
+   "R_graz15_Si": 0.00411,
+   "R_graz45_Si": 9.21e-05,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 290488.7,
+   "rel_contrast_gain_vs_hardxray": 2133.7
+  },
+  {
+   "E_eV": 100.5,
+   "lam_nm": 12.3367,
+   "Si_delta": -0.01661,
+   "Si_beta": 0.01244,
+   "SiO2_delta": 0.01124,
+   "SiO2_beta": 0.01322,
+   "att_len_Si_nm": 78.9,
+   "att_len_SiO2_nm": 74.3,
+   "abs_dn_Si_SiO2": 0.02786,
+   "rel_contrast_SiSiO2_vs_Si_air": 1.802,
+   "R_normal_Si": 0.000106,
+   "R_graz5_Si": 0.205,
+   "R_graz15_Si": 0.0155,
+   "R_graz45_Si": 0.00041,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 318873.8,
+   "rel_contrast_gain_vs_hardxray": 565.6
+  },
+  {
+   "E_eV": 102.0,
+   "lam_nm": 12.1553,
+   "Si_delta": -0.003965,
+   "Si_beta": 0.01316,
+   "SiO2_delta": 0.01636,
+   "SiO2_beta": 0.01318,
+   "att_len_Si_nm": 73.5,
+   "att_len_SiO2_nm": 73.4,
+   "abs_dn_Si_SiO2": 0.02033,
+   "rel_contrast_SiSiO2_vs_Si_air": 2.186,
+   "R_normal_Si": 4.71e-05,
+   "R_graz5_Si": 0.182,
+   "R_graz15_Si": 0.00903,
+   "R_graz45_Si": 0.000187,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 232688.6,
+   "rel_contrast_gain_vs_hardxray": 686.1
+  },
+  {
+   "E_eV": 105.0,
+   "lam_nm": 11.808,
+   "Si_delta": -0.00634,
+   "Si_beta": 0.01049,
+   "SiO2_delta": 0.01442,
+   "SiO2_beta": 0.01135,
+   "att_len_Si_nm": 89.6,
+   "att_len_SiO2_nm": 82.8,
+   "abs_dn_Si_SiO2": 0.02078,
+   "rel_contrast_SiSiO2_vs_Si_air": 2.874,
+   "R_normal_Si": 3.73e-05,
+   "R_graz5_Si": 0.147,
+   "R_graz15_Si": 0.00687,
+   "R_graz45_Si": 0.000147,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 237839.1,
+   "rel_contrast_gain_vs_hardxray": 902.1
+  },
+  {
+   "E_eV": 110.0,
+   "lam_nm": 11.2713,
+   "Si_delta": -0.005934,
+   "Si_beta": 0.01463,
+   "SiO2_delta": 0.01322,
+   "SiO2_beta": 0.01225,
+   "att_len_Si_nm": 61.3,
+   "att_len_SiO2_nm": 73.2,
+   "abs_dn_Si_SiO2": 0.0193,
+   "rel_contrast_SiSiO2_vs_Si_air": 1.496,
+   "R_normal_Si": 6.19e-05,
+   "R_graz5_Si": 0.196,
+   "R_graz15_Si": 0.0112,
+   "R_graz45_Si": 0.000245,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 220899.6,
+   "rel_contrast_gain_vs_hardxray": 469.6
+  },
+  {
+   "E_eV": 120.0,
+   "lam_nm": 10.332,
+   "Si_delta": -0.002059,
+   "Si_beta": 0.0195,
+   "SiO2_delta": 0.01258,
+   "SiO2_beta": 0.01301,
+   "att_len_Si_nm": 42.2,
+   "att_len_SiO2_nm": 63.2,
+   "abs_dn_Si_SiO2": 0.01601,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.6668,
+   "R_normal_Si": 9.59e-05,
+   "R_graz5_Si": 0.264,
+   "R_graz15_Si": 0.0183,
+   "R_graz45_Si": 0.000382,
+   "crit_angle_deg_Si": 0.0,
+   "abs_dn_gain_vs_hardxray": 183243.7,
+   "rel_contrast_gain_vs_hardxray": 209.3
+  },
+  {
+   "E_eV": 525.0,
+   "lam_nm": 2.3616,
+   "Si_delta": 0.001671,
+   "Si_beta": 0.0003864,
+   "SiO2_delta": 0.001148,
+   "SiO2_beta": 0.0001969,
+   "att_len_Si_nm": 486.4,
+   "att_len_SiO2_nm": 954.2,
+   "abs_dn_Si_SiO2": 0.0005556,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.105,
+   "R_normal_Si": 7.36e-07,
+   "R_graz5_Si": 0.0216,
+   "R_graz15_Si": 0.000172,
+   "R_graz45_Si": 2.96e-06,
+   "crit_angle_deg_Si": 3.31,
+   "abs_dn_gain_vs_hardxray": 6359.2,
+   "rel_contrast_gain_vs_hardxray": 33.0
+  },
+  {
+   "E_eV": 535.0,
+   "lam_nm": 2.3175,
+   "Si_delta": 0.001609,
+   "Si_beta": 0.0003616,
+   "SiO2_delta": 0.0009865,
+   "SiO2_beta": 0.0001843,
+   "att_len_Si_nm": 510.0,
+   "att_len_SiO2_nm": 1000.6,
+   "abs_dn_Si_SiO2": 0.0006476,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.1541,
+   "R_normal_Si": 6.81e-07,
+   "R_graz5_Si": 0.0195,
+   "R_graz15_Si": 0.000159,
+   "R_graz45_Si": 2.73e-06,
+   "crit_angle_deg_Si": 3.25,
+   "abs_dn_gain_vs_hardxray": 7412.2,
+   "rel_contrast_gain_vs_hardxray": 48.4
+  },
+  {
+   "E_eV": 540.0,
+   "lam_nm": 2.296,
+   "Si_delta": 0.00158,
+   "Si_beta": 0.00035,
+   "SiO2_delta": 0.0006051,
+   "SiO2_beta": 0.0001784,
+   "att_len_Si_nm": 522.0,
+   "att_len_SiO2_nm": 1024.3,
+   "abs_dn_Si_SiO2": 0.0009897,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.3741,
+   "R_normal_Si": 6.56e-07,
+   "R_graz5_Si": 0.0186,
+   "R_graz15_Si": 0.000153,
+   "R_graz45_Si": 2.63e-06,
+   "crit_angle_deg_Si": 3.22,
+   "abs_dn_gain_vs_hardxray": 11327.7,
+   "rel_contrast_gain_vs_hardxray": 117.4
+  },
+  {
+   "E_eV": 545.0,
+   "lam_nm": 2.2749,
+   "Si_delta": 0.001551,
+   "Si_beta": 0.0003389,
+   "SiO2_delta": 0.0005987,
+   "SiO2_beta": 0.0005988,
+   "att_len_Si_nm": 534.2,
+   "att_len_SiO2_nm": 302.3,
+   "abs_dn_Si_SiO2": 0.0009873,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.3867,
+   "R_normal_Si": 6.31e-07,
+   "R_graz5_Si": 0.0177,
+   "R_graz15_Si": 0.000147,
+   "R_graz45_Si": 2.53e-06,
+   "crit_angle_deg_Si": 3.19,
+   "abs_dn_gain_vs_hardxray": 11300.2,
+   "rel_contrast_gain_vs_hardxray": 121.4
+  },
+  {
+   "E_eV": 560.0,
+   "lam_nm": 2.214,
+   "Si_delta": 0.001469,
+   "Si_beta": 0.0003081,
+   "SiO2_delta": 0.001038,
+   "SiO2_beta": 0.0005449,
+   "att_len_Si_nm": 571.9,
+   "att_len_SiO2_nm": 323.3,
+   "abs_dn_Si_SiO2": 0.000492,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.1074,
+   "R_normal_Si": 5.64e-07,
+   "R_graz5_Si": 0.0153,
+   "R_graz15_Si": 0.000131,
+   "R_graz45_Si": 2.26e-06,
+   "crit_angle_deg_Si": 3.11,
+   "abs_dn_gain_vs_hardxray": 5631.2,
+   "rel_contrast_gain_vs_hardxray": 33.7
+  },
+  {
+   "E_eV": 17700.0,
+   "lam_nm": 0.07,
+   "Si_delta": 1.548e-06,
+   "Si_beta": 7.535e-09,
+   "SiO2_delta": 1.461e-06,
+   "SiO2_beta": 3.9e-09,
+   "att_len_Si_nm": 739728.5,
+   "att_len_SiO2_nm": 1429263.1,
+   "abs_dn_Si_SiO2": 8.737e-08,
+   "rel_contrast_SiSiO2_vs_Si_air": 0.003186,
+   "R_normal_Si": 5.99e-13,
+   "R_graz5_Si": 1.04e-08,
+   "R_graz15_Si": 1.34e-10,
+   "R_graz45_Si": 2.4e-12,
+   "crit_angle_deg_Si": 0.1,
+   "abs_dn_gain_vs_hardxray": 1.0,
+   "rel_contrast_gain_vs_hardxray": 1.0
+  }
+ ],
+ "roundtrip_140nm_normal": {
+  "99.0": {
+   "Si_2x140": 0.601,
+   "SiO2_2x140": 0.0821,
+   "Si_2x140_graz15": 0.14
+  },
+  "100.5": {
+   "Si_2x140": 0.0288,
+   "SiO2_2x140": 0.0231,
+   "Si_2x140_graz15": 1.11e-06
+  },
+  "105.0": {
+   "Si_2x140": 0.0439,
+   "SiO2_2x140": 0.034,
+   "Si_2x140_graz15": 5.71e-06
+  },
+  "540.0": {
+   "Si_2x140": 0.585,
+   "SiO2_2x140": 0.761,
+   "Si_2x140_graz15": 0.126
+  },
+  "545.0": {
+   "Si_2x140": 0.592,
+   "SiO2_2x140": 0.396,
+   "Si_2x140_graz15": 0.132
+  }
+ },
+ "mat_size_um": {
+  "1a": {
+   "WL_dir_um": [
+    14.3,
+    28.7
+   ],
+   "BL_dir_um": [
+    21.5,
+    43.0
+   ]
+  },
+  "1b": {
+   "WL_dir_um": [
+    12.8,
+    25.6
+   ],
+   "BL_dir_um": [
+    19.2,
+    38.4
+   ]
+  },
+  "1c": {
+   "WL_dir_um": [
+    11.3,
+    22.5
+   ],
+   "BL_dir_um": [
+    16.9,
+    33.8
+   ]
+  }
+ },
+ "footprint_um_vs_grazing_angle": {
+  "beam_10um": {
+   "2deg": 286.5,
+   "5deg": 114.7,
+   "10deg": 57.6,
+   "15deg": 38.6,
+   "20deg": 29.2,
+   "30deg": 20.0,
+   "45deg": 14.1,
+   "60deg": 11.5,
+   "90deg": 10.0
+  },
+  "beam_20um": {
+   "2deg": 573.1,
+   "5deg": 229.5,
+   "10deg": 115.2,
+   "15deg": 77.3,
+   "20deg": 58.5,
+   "30deg": 40.0,
+   "45deg": 28.3,
+   "60deg": 23.1,
+   "90deg": 20.0
+  }
+ },
+ "diffraction_orders_1D": {
+  "P22_lam12.42_th0": {
+   "n_propagating": 3,
+   "m_range": [
+    -1,
+    1
+   ]
+  },
+  "P22_lam12.42_th75": {
+   "n_propagating": 4,
+   "m_range": [
+    -3,
+    0
+   ]
+  },
+  "P22_lam2.283_th0": {
+   "n_propagating": 19,
+   "m_range": [
+    -9,
+    9
+   ]
+  },
+  "P22_lam2.283_th75": {
+   "n_propagating": 19,
+   "m_range": [
+    -18,
+    0
+   ]
+  },
+  "P25_lam12.42_th0": {
+   "n_propagating": 5,
+   "m_range": [
+    -2,
+    2
+   ]
+  },
+  "P25_lam12.42_th75": {
+   "n_propagating": 4,
+   "m_range": [
+    -3,
+    0
+   ]
+  },
+  "P25_lam2.283_th0": {
+   "n_propagating": 21,
+   "m_range": [
+    -10,
+    10
+   ]
+  },
+  "P25_lam2.283_th75": {
+   "n_propagating": 22,
+   "m_range": [
+    -21,
+    0
+   ]
+  },
+  "P28_lam12.42_th0": {
+   "n_propagating": 5,
+   "m_range": [
+    -2,
+    2
+   ]
+  },
+  "P28_lam12.42_th75": {
+   "n_propagating": 5,
+   "m_range": [
+    -4,
+    0
+   ]
+  },
+  "P28_lam2.283_th0": {
+   "n_propagating": 25,
+   "m_range": [
+    -12,
+    12
+   ]
+  },
+  "P28_lam2.283_th75": {
+   "n_propagating": 25,
+   "m_range": [
+    -24,
+    0
+   ]
+  },
+  "P33_lam12.42_th0": {
+   "n_propagating": 5,
+   "m_range": [
+    -2,
+    2
+   ]
+  },
+  "P33_lam12.42_th75": {
+   "n_propagating": 6,
+   "m_range": [
+    -5,
+    0
+   ]
+  },
+  "P33_lam2.283_th0": {
+   "n_propagating": 29,
+   "m_range": [
+    -14,
+    14
+   ]
+  },
+  "P33_lam2.283_th75": {
+   "n_propagating": 29,
+   "m_range": [
+    -28,
+    0
+   ]
+  },
+  "P42_lam12.42_th0": {
+   "n_propagating": 7,
+   "m_range": [
+    -3,
+    3
+   ]
+  },
+  "P42_lam12.42_th75": {
+   "n_propagating": 7,
+   "m_range": [
+    -6,
+    0
+   ]
+  },
+  "P42_lam2.283_th0": {
+   "n_propagating": 37,
+   "m_range": [
+    -18,
+    18
+   ]
+  },
+  "P42_lam2.283_th75": {
+   "n_propagating": 37,
+   "m_range": [
+    -36,
+    0
+   ]
+  }
+ },
+ "diffraction_orders_2D_normal": {
+  "28x42_lam12.42": 27,
+  "28x42_lam2.283": 713,
+  "22x33_lam12.42": 15,
+  "22x33_lam2.283": 443
+ }
+}

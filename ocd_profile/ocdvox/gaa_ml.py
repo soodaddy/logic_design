@@ -67,6 +67,7 @@ NCH = 5
 MODEL_FILE = "gaa_ml.pt"
 STATS_FILE = "gaa_ml_stats.json"
 PROF_T_KEYS = ("lgA", "ispA", "wA", "resA", "lteA", "speA", "siA", "auA")  # torch area-form profile
+GAA_GRID = dict(nz=NZ, qy=QY, qx=QX, nmat=NMAT)   # default grid of the generalised networks
 
 
 def _gv():
@@ -221,11 +222,13 @@ def true_metrics_batch(P: np.ndarray) -> dict:
     return _add_derived({k: np.array([m.get(k, np.nan) for m in ms], dtype=np.float64) for k in keys})
 
 
-def metric_errors(pred: dict, true: dict, names=None) -> dict:
+def metric_errors(pred: dict, true: dict, names=None, limits0: dict | None = None, limits1: dict | None = None) -> dict:
     """Per metric: n, bias, rmse, max|e|, s3 = 3*RMS (bias included), limit / ratio = s3/limit (L0 control
     limits, SPEC G6) and limit_L1 / ratio_L1.  Samples where either side is not ok / not finite are
-    excluded and counted."""
+    excluded and counted.  limits0 / limits1 override the GAA L0 / L1 limits (other structures)."""
     names = names or [k for k in METRICS_ALL if k not in ("z_ts", "z_ild")]
+    L0 = LIMITS_L0 if limits0 is None else limits0
+    L1 = (LIMITS_L1 if limits0 is None else limits0) if limits1 is None else limits1
     okm = np.asarray(pred["ok"], bool) & np.asarray(true["ok"], bool)
     out = dict(n=int(len(okm)), ok_rate_pred=float(np.mean(np.asarray(pred["ok"], bool))),
                ok_rate_both=float(np.mean(okm)), metrics={})
@@ -237,8 +240,8 @@ def metric_errors(pred: dict, true: dict, names=None) -> dict:
             continue
         e = a[m] - b[m]
         rms = float(np.sqrt(np.mean(e ** 2)))
-        lim = LIMITS_L0.get(k, float("nan"))
-        l1 = LIMITS_L1.get(k, float("nan"))
+        lim = L0.get(k, float("nan"))
+        l1 = L1.get(k, float("nan"))
         out["metrics"][k] = dict(n=int(m.sum()), bias=float(e.mean()), rmse=rms, maxabs=float(np.abs(e).max()),
                                  p99=float(np.percentile(np.abs(e), 99)), s3=3 * rms, limit=lim,
                                  ratio=3 * rms / lim if lim == lim else float("nan"),
@@ -281,11 +284,15 @@ def project_params(p: np.ndarray) -> np.ndarray:
 
 # --------------------------------------------------------------------------- data
 def load_db(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", max_n: int | None = None,
-            chunk: int = 256, verbose: bool = True) -> dict:
+            chunk: int = 256, verbose: bool = True, grid: dict | None = None, n_params: int | None = None) -> dict:
     """Load the GAA DB.  voxels.npy (uint8 (N,48,32,32,5) = frac*255) is read as a memmap in chunks;
     only the corner quadrant is kept, still uint8: (N,48,16,16,5) = 61 kB/sample (4000 -> 246 MB,
     vs 0.98 GB full uint8 or 3.9 GB full float32).  Mirror asymmetry of the stored voxels is measured
-    (should be 0: voxelize is bit-exactly symmetric)."""
+    (should be 0: voxelize is bit-exactly symmetric).  grid = dict(nz, qy, qx, nmat), n_params: other
+    structures (default GAA)."""
+    g = grid or GAA_GRID
+    NZ_, QY_, QX_, NMAT_ = g["nz"], g["qy"], g["qx"], g["nmat"]
+    NP_ = N_PARAMS if n_params is None else int(n_params)
     d = np.load(db, allow_pickle=False)
     spectra = np.asarray(d["spectra"], np.float32)
     params = np.asarray(d["params"], np.float32)
@@ -293,20 +300,20 @@ def load_db(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", max_n
     wl = np.asarray(d["wavelengths"], np.float64) if "wavelengths" in d.files else None
     V = np.load(vox, mmap_mode="r")
     n = spectra.shape[0] if max_n is None else min(spectra.shape[0], int(max_n))
-    if V.shape[0] < n or tuple(V.shape[1:]) != (NZ, NY, NX, NMAT):
-        raise ValueError(f"voxels shape {V.shape} incompatible with N={n}, grid {(NZ, NY, NX, NMAT)}")
+    if V.shape[0] < n or tuple(V.shape[1:]) != (NZ_, 2 * QY_, 2 * QX_, NMAT_):
+        raise ValueError(f"voxels shape {V.shape} incompatible with N={n}, grid {(NZ_, 2 * QY_, 2 * QX_, NMAT_)}")
     if V.dtype != np.uint8:
         raise ValueError(f"voxels must be uint8, got {V.dtype}")
-    if params.shape[1] != N_PARAMS:
-        raise ValueError(f"params must be (N,{N_PARAMS}), got {params.shape}")
-    vq = np.empty((n, NZ, QY, QX, NMAT), np.uint8)
+    if params.shape[1] != NP_:
+        raise ValueError(f"params must be (N,{NP_}), got {params.shape}")
+    vq = np.empty((n, NZ_, QY_, QX_, NMAT_), np.uint8)
     asym = 0
     t0 = time.time()
     for i in range(0, n, chunk):
         f = np.asarray(V[i:min(i + chunk, n)])
         a = f.astype(np.int16)
         asym = max(asym, int(np.abs(a - a[..., ::-1, :]).max()), int(np.abs(a - a[..., ::-1, :, :]).max()))
-        vq[i:i + len(f)] = f[..., :QY, :QX, :]
+        vq[i:i + len(f)] = f[..., :QY_, :QX_, :]
     if verbose:
         print(f"[load_db] N={n}  splits={np.bincount(split[:n], minlength=3).tolist()}  "
               f"max mirror asymmetry={asym}/255  quadrant uint8 {vq.nbytes / 1e6:.0f} MB  ({time.time() - t0:.1f}s)",
@@ -335,22 +342,35 @@ class VoxEncoder(nn.Module):
     (cfg.w_zsup) brought the floor to ~0.15 nm."""
 
     def __init__(self, zdim: int, code: int = 64, hidden: int = 512, c_slice: int = 48, fc: int = 768,
-                 norm: bool = False):
+                 norm: bool = False, grid: dict | None = None, profile_fn=None, prof_keys=None,
+                 prof_scale: float = 5.0, edge_col: bool = False):
+        """grid = dict(nz, qy, qx, nmat) (default: GAA), profile_fn(q) -> {key: (B,nz)} differentiable profile
+        (default: GAA ``profile_torch`` / PROF_T_KEYS), prof_scale divides the profile inputs, edge_col adds
+        the x-edge column (ix = 0) to the centre-line inputs.  Defaults reproduce the GAA model exactly."""
         super().__init__()
+        g = grid or GAA_GRID
+        self.nz, self.qy, self.qx, self.nmat = g["nz"], g["qy"], g["qx"], g["nmat"]
+        self.profile_fn = profile_fn or profile_torch
+        self.prof_keys = tuple(prof_keys or PROF_T_KEYS)
+        self.prof_scale = float(prof_scale)
+        self.edge_col = bool(edge_col)
         # optional batch-normalised latent (tested: worse AE floor at equal steps -> off by default)
         self.norm = nn.BatchNorm1d(zdim, affine=False, momentum=0.01) if norm else nn.Identity()
-        self.slice = nn.Sequential(nn.Linear(NMAT * QY * QX, hidden), nn.GELU(), nn.Linear(hidden, code), nn.GELU())
-        n_lines = 2 * QX * NMAT + QY * NMAT + len(PROF_T_KEYS)
+        self.slice = nn.Sequential(nn.Linear(self.nmat * self.qy * self.qx, hidden), nn.GELU(), nn.Linear(hidden, code),
+                                   nn.GELU())
+        n_lines = 2 * self.qx * self.nmat + (2 if edge_col else 1) * self.qy * self.nmat + len(self.prof_keys)
         self.mix = nn.Sequential(nn.Linear(code + n_lines, c_slice), nn.GELU())
-        self.fc = nn.Sequential(nn.Linear(NZ * c_slice, fc), nn.GELU(), nn.Linear(fc, fc // 2), nn.GELU(),
+        self.fc = nn.Sequential(nn.Linear(self.nz * c_slice, fc), nn.GELU(), nn.Linear(fc, fc // 2), nn.GELU(),
                                 nn.Linear(fc // 2, zdim))
 
-    def forward(self, q):  # (B,NZ,QY,QX,5)
-        B = q.shape[0]
-        h = self.slice(q.reshape(B * NZ, -1)).view(B, NZ, -1)
-        pr = profile_torch(q)
-        lines = torch.cat([q[:, :, QY - 1].flatten(2), q[:, :, 0].flatten(2), q[:, :, :, QX - 1].flatten(2),
-                           torch.stack([pr[k] for k in PROF_T_KEYS], -1) / 5.0], -1)
+    def forward(self, q):  # (B,NZ,QY,QX,M)
+        B, nz, qy, qx = q.shape[0], self.nz, self.qy, self.qx
+        h = self.slice(q.reshape(B * nz, -1)).view(B, nz, -1)
+        pr = self.profile_fn(q)
+        cols = [q[:, :, qy - 1].flatten(2), q[:, :, 0].flatten(2), q[:, :, :, qx - 1].flatten(2)]
+        if self.edge_col:
+            cols.append(q[:, :, :, 0].flatten(2))
+        lines = torch.cat(cols + [torch.stack([pr[k] for k in self.prof_keys], -1) / self.prof_scale], -1)
         return self.norm(self.fc(self.mix(torch.cat([h, lines], -1)).flatten(1)))
 
 
@@ -378,10 +398,18 @@ class VoxDecoder(nn.Module):
     Aleatoric head on detached features -> log-variance (B,NZ,QY,QX,5)."""
 
     def __init__(self, zdim: int, code: int = 96, hidden: int = 512, ch: int = 96, pos: int = 16,
-                 mode: str = "band", rank: int = 5, strips: int = 4, bands: int = 4):
+                 mode: str = "band", rank: int = 5, strips: int = 4, bands: int = 4, grid: dict | None = None,
+                 px: float | None = None, py: float | None = None):
+        """grid = dict(nz, qy, qx, nmat) and cell pitches px, py (default: GAA).  nz not divisible by 4: the
+        transposed-conv stack produces 4*ceil(nz/4) slices and the first nz are kept."""
         super().__init__()
+        g = grid or GAA_GRID
+        self.nz, self.qy, self.qx, self.nmat = g["nz"], g["qy"], g["qx"], g["nmat"]
+        self.px = float(G.PX if px is None else px)
+        self.py = float(G.PY if py is None else py)
+        QY, QX, NMAT = self.qy, self.qx, self.nmat  # noqa: N806  (local grid)
         self.mode, self.rank, self.strips, self.bands = mode, int(rank), int(strips), int(bands)
-        self.nz0 = NZ // 4
+        self.nz0 = -(-self.nz // 4)
         self.ch = ch
         self.fc = nn.Sequential(nn.Linear(zdim, 512), nn.GELU(), nn.Linear(512, ch * self.nz0), nn.GELU())
         self.zup = nn.Sequential(
@@ -389,7 +417,7 @@ class VoxDecoder(nn.Module):
             nn.ConvTranspose1d(ch, ch, 4, stride=2, padding=1), nn.GELU(),
             nn.Conv1d(ch, code, 3, padding=1), nn.GELU(),
         )
-        self.pos = nn.Parameter(0.1 * torch.randn(NZ, pos))
+        self.pos = nn.Parameter(0.1 * torch.randn(self.nz, pos))
         self.sl = nn.Sequential(nn.Linear(code + pos + zdim, hidden), nn.GELU(), nn.Linear(hidden, hidden), nn.GELU(),
                                 nn.Linear(hidden, hidden), nn.GELU())
         if mode == "band":
@@ -399,8 +427,8 @@ class VoxDecoder(nn.Module):
             R, S, T = self.rank, self.strips, self.bands
             self.head_r = nn.Linear(hidden, R * S + R * S * NMAT + T + T * R)
             # voxel intervals measured from the centre lines (quadrant index 0 = cell edge)
-            xl = (QX - 1 - torch.arange(QX, dtype=torch.float32)) * DXV
-            yl = (QY - 1 - torch.arange(QY, dtype=torch.float32)) * DYV
+            xl = (QX - 1 - torch.arange(QX, dtype=torch.float32)) * (0.5 * self.px / QX)
+            yl = (QY - 1 - torch.arange(QY, dtype=torch.float32)) * (0.5 * self.py / QY)
             self.register_buffer("_xl", xl, persistent=False)
             self.register_buffer("_yl", yl, persistent=False)
         elif mode == "dense":
@@ -420,24 +448,27 @@ class VoxDecoder(nn.Module):
     def _raster(self, o):
         n = o.shape[0]
         R, S, T = self.rank, self.strips, self.bands
+        NMAT, px, py = self.nmat, self.px, self.py  # noqa: N806
+        DXV, DYV = 0.5 * px / self.qx, 0.5 * py / self.qy  # noqa: N806
         i = 0
         wl = o[:, i:i + R * S].view(n, R, S); i += R * S
         ml = o[:, i:i + R * S * NMAT].view(n, R, S, NMAT); i += R * S * NMAT
         bl = o[:, i:i + T].view(n, 1, T); i += T
         al = o[:, i:i + T * R].view(n, T, R)
-        xe = torch.cumsum(wl.softmax(-1), -1) * (0.5 * G.PX)                     # (n,R,S)
-        xe = torch.cat([xe[..., :-1], torch.full_like(xe[..., -1:], 0.5 * G.PX + 1.0)], -1)
+        xe = torch.cumsum(wl.softmax(-1), -1) * (0.5 * px)                       # (n,R,S)
+        xe = torch.cat([xe[..., :-1], torch.full_like(xe[..., -1:], 0.5 * px + 1.0)], -1)
         cx = self._coverage(xe, self._xl, DXV)                                   # (n,R,S,QX)
         X = torch.einsum("nrsx,nrsm->nrxm", cx, ml.softmax(-1))                  # (n,R,QX,5)
-        ye = torch.cumsum(bl.softmax(-1), -1) * (0.5 * G.PY)                     # (n,1,T)
-        ye = torch.cat([ye[..., :-1], torch.full_like(ye[..., -1:], 0.5 * G.PY + 1.0)], -1)
+        ye = torch.cumsum(bl.softmax(-1), -1) * (0.5 * py)                       # (n,1,T)
+        ye = torch.cat([ye[..., :-1], torch.full_like(ye[..., -1:], 0.5 * py + 1.0)], -1)
         cy = self._coverage(ye, self._yl, DYV)[:, 0]                             # (n,T,QY)
         Y = torch.einsum("nty,ntr->nyr", cy, al.softmax(-1))                     # (n,QY,R)
         return torch.einsum("nyr,nrxm->nyxm", Y, X)
 
     def forward(self, z, with_logvar: bool = False):
         B = z.shape[0]
-        h = self.zup(self.fc(z).view(B, self.ch, self.nz0)).transpose(1, 2)        # (B,NZ,code)
+        NZ, QY, QX, NMAT = self.nz, self.qy, self.qx, self.nmat  # noqa: N806
+        h = self.zup(self.fc(z).view(B, self.ch, self.nz0)).transpose(1, 2)[:, :NZ]  # (B,NZ,code)
         h = torch.cat([h, self.pos[None].expand(B, -1, -1), z[:, None, :].expand(-1, NZ, -1)], -1)
         h = self.sl(h.reshape(B * NZ, -1))
         if self.mode == "band":
@@ -552,31 +583,85 @@ class Config:
 
 
 class GAAModel(nn.Module):
-    """All sub-networks + normalisation statistics; ``predict`` is the public API."""
+    """All sub-networks + normalisation statistics; ``predict`` is the public API.
+
+    Structure hooks (class attributes / methods) so that other structures (ocdvox.dram_ml.DRAMModel)
+    re-use the networks, ``train_all``, calibration and evaluation: geom, config_cls, MODEL_FILE,
+    STATS_FILE, GRID, MATERIALS_, REPORT_METRICS, MONITOR_KEYS, METRIC_NAMES, _make_ev, _make_dec,
+    profile_loss, clean, metrics_from_quadrants, true_metrics_batch, metric_errors, tune_post,
+    project_params, voxelize_batch, load_db.  The defaults below are the GAA behaviour (unchanged)."""
+    geom = G
+    config_cls = Config
+    MODEL_FILE = MODEL_FILE
+    STATS_FILE = STATS_FILE
+    DEFAULT_DIR = "models/gaa/"
+    GRID = GAA_GRID
+    MATERIALS_ = MATERIALS
+    REPORT_METRICS = REPORT_METRICS
+    MONITOR_KEYS = ("Lg_gap2", "Lg_top5", "cd_mid", "tisp_gap2", "t_sh2", "W_sh2", "res_w", "swa")
+    METRIC_NAMES = tuple(G.METRIC_NAMES)
 
     def __init__(self, cfg: Config | None = None, n_wl: int = 49):
         super().__init__()
-        self.cfg = cfg or Config()
+        self.cfg = cfg or self.config_cls()
         c = self.cfg
         self.n_wl = n_wl
-        self.ev = VoxEncoder(c.zdim, 64, c.hidden)
-        self.dec = VoxDecoder(c.zdim, c.code, c.hidden, mode=c.decoder, rank=c.dec_rank, strips=c.dec_strips,
-                              bands=c.dec_bands)
+        npar = self.geom.N_PARAMS
+        self.ev = self._make_ev(c)
+        self.dec = self._make_dec(c)
         self.enc = EnsembleSpecEncoder(c.n_heads, c.zdim, n_wl, c.spec_width, c.spec_hidden, c.dropout)
         self.K = c.n_heads
         self.F = Surrogate(c.zdim, n_wl, c.spec_hidden)
-        self.zhead = nn.Linear(c.zdim, N_PARAMS)   # latent anchoring head (stage A), also params_z output
-        self.preg = SpecEncoder(N_PARAMS, n_wl, c.spec_width, c.spec_hidden, c.dropout)
+        self.zhead = nn.Linear(c.zdim, npar)   # latent anchoring head (stage A), also params_z output
+        self.preg = SpecEncoder(npar, n_wl, c.spec_width, c.spec_hidden, c.dropout)
         self.register_buffer("mu", torch.zeros(NCH, n_wl))
         self.register_buffer("sd", torch.ones(NCH, 1))
         self.register_buffer("sig_noise", torch.ones(NCH * n_wl))
         self.register_buffer("sig_F", torch.zeros(NCH * n_wl))
         self.register_buffer("sig_z", torch.ones(c.zdim))
         self.register_buffer("ale_scale", torch.ones(()))
-        self.register_buffer("plo", torch.tensor(G.PARAM_LO, dtype=torch.float32))
-        self.register_buffer("phi", torch.tensor(G.PARAM_HI, dtype=torch.float32))
+        self.register_buffer("plo", torch.tensor(self.geom.PARAM_LO, dtype=torch.float32))
+        self.register_buffer("phi", torch.tensor(self.geom.PARAM_HI, dtype=torch.float32))
         self.sige_min = float(c.sige_min)
         self.meta = {}
+
+    # ---- structure hooks (GAA defaults)
+    def _make_ev(self, c):
+        return VoxEncoder(c.zdim, 64, c.hidden)
+
+    def _make_dec(self, c):
+        return VoxDecoder(c.zdim, c.code, c.hidden, mode=c.decoder, rank=c.dec_rank, strips=c.dec_strips,
+                          bands=c.dec_bands)
+
+    def profile_loss(self, qp, qt):
+        return profile_loss(qp, qt)
+
+    def clean(self, q):
+        return clean_frac(q, self.sige_min)
+
+    def metrics_from_quadrants(self, q, official: bool = True):
+        return metrics_from_quadrants(q, official)
+
+    def true_metrics_batch(self, P):
+        return true_metrics_batch(P)
+
+    def metric_errors(self, pred, true, names=None):
+        return metric_errors(pred, true, names)
+
+    def tune_post(self, q, P):
+        """Validation tuning of the prediction post-processing (GAA: SiGe clean threshold)."""
+        return tune_sige(self, q, P)
+
+    def project_params(self, p):
+        return project_params(p)
+
+    def voxelize_batch(self, P):
+        gv = _gv()
+        return None if gv is None else np.asarray(gv.voxelize_batch(P))
+
+    @classmethod
+    def load_db(cls, db, vox, max_n=None, verbose=True):
+        return load_db(db, vox, max_n=max_n, verbose=verbose)
 
     @property
     def device(self):
@@ -643,7 +728,7 @@ class GAAModel(nn.Module):
                 return_quadrant: bool = False, with_metrics: bool = False, steps=None, lam=None) -> dict:
         """spectra (B,5,W) or (5,W), raw measured units.
 
-        Returns numpy dict:
+        Returns numpy dict (shapes for GAA; other structures: their grid / parameter count):
           frac (B,48,32,32,5)  ensemble-mean fractions, exactly mirror symmetric, sum 1; cleaned
                                (SiGe < sige_min -> air) if clean=True (use this for extract_profile)
           frac_raw             same before cleaning
@@ -698,13 +783,13 @@ class GAAModel(nn.Module):
                 out["heads"].append(fr.transpose(0, 1))
         res = {k: torch.cat(v).float().cpu().numpy() for k, v in out.items() if v}
         q = res["frac_raw"]
-        res["frac"] = clean_frac(q, self.sige_min) if clean else q
+        res["frac"] = self.clean(q) if clean else q
         if with_metrics:
             hq = res.pop("heads")  # (B,K,...)
-            m = metrics_from_quadrants(res["frac"])
-            mh = [metrics_from_quadrants(clean_frac(hq[:, k], self.sige_min) if clean else hq[:, k]) for k in range(K)]
+            m = self.metrics_from_quadrants(res["frac"])
+            mh = [self.metrics_from_quadrants(self.clean(hq[:, k]) if clean else hq[:, k]) for k in range(K)]
             res["metrics"] = m
-            res["metrics_std"] = {n: np.nanstd(np.stack([x[n] for x in mh]), 0) for n in G.METRIC_NAMES}
+            res["metrics_std"] = {n: np.nanstd(np.stack([x[n] for x in mh]), 0) for n in self.METRIC_NAMES}
         if not return_quadrant:
             for k in ("frac", "frac_raw", "frac_std", "frac_std_epi", "frac_std_ale"):
                 res[k] = np.ascontiguousarray(quadrant_to_full(res[k]))
@@ -714,8 +799,10 @@ class GAAModel(nn.Module):
 
     # ---- persistence
     def stats_dict(self) -> dict:
-        return dict(config=asdict(self.cfg), n_wl=self.n_wl, materials=MATERIALS, param_names=PARAM_NAMES,
-                    grid=dict(NZ=NZ, NY=NY, NX=NX, QY=QY, QX=QX), sige_min=self.sige_min,
+        g = self.GRID
+        return dict(config=asdict(self.cfg), n_wl=self.n_wl, materials=self.MATERIALS_,
+                    param_names=self.geom.PARAM_NAMES,
+                    grid=dict(NZ=g["nz"], NY=2 * g["qy"], NX=2 * g["qx"], QY=g["qy"], QX=g["qx"]), sige_min=self.sige_min,
                     mu=self.mu.cpu().tolist(), sd=self.sd.cpu().flatten().tolist(),
                     sig_noise=self.sig_noise.cpu().tolist(), sig_F=self.sig_F.cpu().tolist(),
                     sig_z=self.sig_z.cpu().tolist(), ale_scale=float(self.ale_scale), meta=self.meta)
@@ -724,17 +811,17 @@ class GAAModel(nn.Module):
         os.makedirs(out_dir, exist_ok=True)
         sd = {k: v.detach().cpu() for k, v in self.state_dict().items()}
         torch.save(dict(state_dict=sd, config=asdict(self.cfg), n_wl=self.n_wl, sige_min=self.sige_min),
-                   os.path.join(out_dir, MODEL_FILE))
-        with open(os.path.join(out_dir, STATS_FILE), "w") as f:
+                   os.path.join(out_dir, self.MODEL_FILE))
+        with open(os.path.join(out_dir, self.STATS_FILE), "w") as f:
             json.dump(_jsonable(self.stats_dict()), f, indent=1)
 
     @classmethod
     def load(cls, out_dir: str = "models/gaa/", device: str = "cpu") -> "GAAModel":
-        ck = torch.load(os.path.join(out_dir, MODEL_FILE), map_location="cpu", weights_only=True)
-        m = cls(Config.from_dict(ck["config"]), ck["n_wl"])
+        ck = torch.load(os.path.join(out_dir, cls.MODEL_FILE), map_location="cpu", weights_only=True)
+        m = cls(cls.config_cls.from_dict(ck["config"]), ck["n_wl"])
         m.load_state_dict(ck["state_dict"])
         m.sige_min = float(ck.get("sige_min", m.cfg.sige_min))
-        p = os.path.join(out_dir, STATS_FILE)
+        p = os.path.join(out_dir, cls.STATS_FILE)
         if os.path.exists(p):
             with open(p) as f:
                 m.meta = json.load(f).get("meta", {})
@@ -806,8 +893,9 @@ def _evaluate(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
     K = model.K
     tot = dict(vox=0.0, kl=0.0, prof=0.0, ae_kl=0.0, ae_prof=0.0, zerr=0.0, Ferr=0.0, perr=0.0)
     gen = torch.Generator().manual_seed(seed)
-    mn = torch.zeros(NMAT, device=dev)
-    mx = torch.zeros(NMAT, device=dev)
+    nm = model.GRID["nmat"]
+    mn = torch.zeros(nm, device=dev)
+    mx = torch.zeros(nm, device=dev)
     n = 0
     for i in range(0, len(idx), bs):
         b = torch.as_tensor(idx[i:i + bs], device=dev)
@@ -823,9 +911,9 @@ def _evaluate(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
         _, kla = soft_ce(torch.log(fa.clamp_min(1e-8)), t)
         tot["vox"] += float(ce) * nb
         tot["kl"] += float(kl) * nb
-        tot["prof"] += float(profile_loss(fr, t)) * nb
+        tot["prof"] += float(model.profile_loss(fr, t)) * nb
         tot["ae_kl"] += float(kla) * nb
-        tot["ae_prof"] += float(profile_loss(fa, t)) * nb
+        tot["ae_prof"] += float(model.profile_loss(fa, t)) * nb
         tot["zerr"] += float(((zs.mean(0) - zv) ** 2).mean(1).sum())
         tot["Ferr"] += float(((model.F(zv) - model.standardize(s).flatten(1)) ** 2).mean(1).sum())
         p = torch.sigmoid(model.preg(s_n))
@@ -838,7 +926,7 @@ def _evaluate(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
         res[k] = math.sqrt(res[k])
     res["param_rmse_norm"] = res.pop("perr")
     iou = (mn / mx.clamp_min(1e-12)).cpu().numpy()
-    res["iou"] = {m: float(x) for m, x in zip(MATERIALS, iou)}
+    res["iou"] = {m: float(x) for m, x in zip(model.MATERIALS_, iou)}
     res["iou"]["mean"] = float(iou.mean())
     res["score"] = res["kl"] + cfg.w_prof * res["prof"]
     return res
@@ -847,7 +935,7 @@ def _evaluate(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
 @torch.no_grad()
 def predict_quadrants(model, S_dev: torch.Tensor, idx, noise, noise_seed: int, cfg, dev, refine=False, bs=128):
     """Noisy spectra of idx (fixed noise seed) -> dict(q ensemble-mean quadrants (n,NZ,QY,QX,5),
-    params_hat (n,15) [, chi2_before, chi2_after])."""
+    params_hat (n,n_params) [, chi2_before, chi2_after])."""
     gen = torch.Generator().manual_seed(noise_seed)
     K = model.K
     outs, c0s, c1s, phat = [], [], [], []
@@ -859,7 +947,8 @@ def predict_quadrants(model, S_dev: torch.Tensor, idx, noise, noise_seed: int, c
             z, c0, c1 = model.refine_latent(s_n.flatten(1), z)
             c0s.append(c0.mean(0).cpu())
             c1s.append(c1.mean(0).cpu())
-        fr = model.decode(z.reshape(K * len(b), -1)).reshape(K, len(b), NZ, QY, QX, NMAT).mean(0)
+        fr = model.decode(z.reshape(K * len(b), -1))
+        fr = fr.reshape(K, len(b), *fr.shape[1:]).mean(0)
         outs.append(fr.cpu())
         p = torch.sigmoid(model.preg(s_n))
         phat.append((model.plo + p * (model.phi - model.plo)).cpu())
@@ -873,7 +962,7 @@ def predict_quadrants(model, S_dev: torch.Tensor, idx, noise, noise_seed: int, c
 def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out: str = "models/gaa/",
               epochs: int | None = None, device: str = "auto", time_budget: float | None = None,
               log_path: str | None = "results/gaa/train_log.json", max_n: int | None = None,
-              verbose: bool = True, progress=None, final_eval: bool = True, **overrides):
+              verbose: bool = True, progress=None, final_eval: bool = True, model_cls=None, **overrides):
     """Staged training (one time budget, split by ``cfg.stage_frac``; unused time rolls over):
 
       A "ae"  : voxel auto-encoder (Ev, D: CE + w_prof*profile loss, latent noise) + surrogate F(zv)
@@ -888,25 +977,28 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
     threshold), save, and the final logic-metric evaluation on val/test (voxel floor, AE floor, direct,
     refined, parameter baseline).  Normalisation statistics: train split only.
     ``epochs`` = max epochs of stage A (B, C: cfg.epochs_enc, cfg.epochs_e2e).
-    progress(frac_total, note) is called after every epoch.  Returns (model, log)."""
+    progress(frac_total, note) is called after every epoch.  Returns (model, log).
+    model_cls: GAAModel subclass with the structure hooks (default GAAModel; e.g. dram_ml.DRAMModel)."""
+    model_cls = model_cls or GAAModel
     if epochs is not None:
         overrides["epochs"] = int(epochs)
     if time_budget is not None:
         overrides["time_budget_s"] = float(time_budget)
-    cfg = Config(**overrides)
+    cfg = model_cls.config_cls(**overrides)
     set_seed(cfg.seed)
     if cfg.torch_threads:
         torch.set_num_threads(int(cfg.torch_threads))   # shared machine: MPS does the work, keep CPU light
     dev = pick_device(device)
     T0 = time.time()
-    data = load_db(db, vox, max_n=max_n, verbose=verbose)
+    data = model_cls.load_db(db, vox, max_n=max_n, verbose=verbose)
     t_load = time.time() - T0
     split = data["split"]
     itr, iva, ite = (np.where(split == k)[0] for k in (0, 1, 2))
     if len(itr) == 0 or len(iva) == 0:
         raise ValueError("need non-empty train and val splits")
     n_wl = data["spectra"].shape[-1]
-    model = GAAModel(cfg, n_wl).to(dev)
+    model = model_cls(cfg, n_wl).to(dev)
+    Gs = model.geom
     noise = SpecNoise(data["spectra"], cfg.noise_level, dev)
 
     # normalisation statistics: TRAIN only
@@ -919,7 +1011,7 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
     sub = torch.as_tensor(itr[:1024], device=dev)
     sig_n = torch.stack([noise(sub, S_dev[sub]) - S_dev[sub] for _ in range(8)]).pow(2).mean((0, 1)).sqrt()
     model.sig_noise.copy_((sig_n / model.sd).reshape(-1))
-    Pn_dev = torch.tensor(np.clip((data["params"] - G.PARAM_LO) / (G.PARAM_HI - G.PARAM_LO), 0, 1),
+    Pn_dev = torch.tensor(np.clip((data["params"] - Gs.PARAM_LO) / (Gs.PARAM_HI - Gs.PARAM_LO), 0, 1),
                           dtype=torch.float32, device=dev)
     model._pn = lambda b: Pn_dev[b]  # noqa: E731  (used by _evaluate)
     VQ = torch.from_numpy(data["vq"]).to(dev)   # uint8 quadrants on the device (61 kB/sample)
@@ -931,7 +1023,7 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
                vq_bytes=int(data["vq"].nbytes), stages={}, epochs=[], monitor=[])
     val_seed = 12345
     mon_idx = iva[:64]
-    mon_true = true_metrics_batch(data["params"][mon_idx]) if cfg.monitor_every else None
+    mon_true = model.true_metrics_batch(data["params"][mon_idx]) if cfg.monitor_every else None
     budget = float(cfg.time_budget_s or 0.0)
     T_train = time.time()
     fr_cum = np.cumsum((0.0,) + tuple(cfg.stage_frac))
@@ -941,8 +1033,8 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
             with torch.no_grad():
                 q = _decode_quadrants(model, model.ev(u8_to_frac(VQ[torch.as_tensor(mon_idx, device=dev)]))).cpu().numpy()
         else:
-            q = clean_frac(predict_quadrants(model, S_dev, mon_idx, noise, val_seed, cfg, dev)["q"], model.sige_min)
-        er = metric_errors(metrics_from_quadrants(q, official=False), mon_true, names=list(REPORT_METRICS))
+            q = model.clean(predict_quadrants(model, S_dev, mon_idx, noise, val_seed, cfg, dev)["q"])
+        er = model.metric_errors(model.metrics_from_quadrants(q, official=False), mon_true, names=list(model.REPORT_METRICS))
         mm = {k: v.get("rmse") for k, v in er["metrics"].items()}
         mm["ok_rate"] = er["ok_rate_pred"]
         return mm
@@ -1006,8 +1098,7 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
                 if "monitor" in rec:
                     mm = rec["monitor"]
                     msg += ("\n      monitor(64 val, rmse nm) " + " ".join(
-                        f"{k} {mm[k]:.3f}" for k in ("Lg_gap2", "Lg_top5", "cd_mid", "tisp_gap2", "t_sh2", "W_sh2", "res_w", "swa")
-                        if mm.get(k) is not None) + f" ok {mm['ok_rate']:.2f}")
+                        f"{k} {mm[k]:.3f}" for k in model.MONITOR_KEYS if mm.get(k) is not None) + f" ok {mm['ok_rate']:.2f}")
                 print(msg, flush=True)
             ep += 1
             if progress is not None:
@@ -1046,7 +1137,7 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
         zvn = zv + cfg.z_noise * torch.randn_like(zv)
         lg = model.dec(zvn)
         l_ce, _ = soft_ce(lg, t)
-        l_pr = profile_loss(lg.softmax(-1), t)
+        l_pr = model.profile_loss(lg.softmax(-1), t)
         l_F = ((model.F(zvn) - model.standardize(s).flatten(1)) ** 2).mean()
         l_p = ((torch.sigmoid(model.preg(model.standardize(noise(b, s)))) - Pn_dev[b]) ** 2).mean()
         l_zs = ((model.zhead(zv) - (2.0 * Pn_dev[b] - 1.0)) ** 2).mean()
@@ -1114,7 +1205,7 @@ def train_all(db: str = "data/gaa/db.npz", vox: str = "data/gaa/voxels.npy", out
         lg, lv = model.dec(zs[kidx, torch.arange(B, device=dev)], with_logvar=True)
         l_ce, _ = soft_ce(lg, t)
         pv = lg.softmax(-1)
-        l_pr = profile_loss(pv, t)
+        l_pr = model.profile_loss(pv, t)
         l_ale = 0.5 * (((pv.detach() - t) ** 2) * torch.exp(-lv) + lv).mean()
         loss = l_ce + cfg.w_prof * l_pr + cfg.w_match * l_m + cfg.w_ale * l_ale
         return loss, dict(ce=l_ce, prof=l_pr, match=l_m, ale=l_ale)
@@ -1167,7 +1258,7 @@ def _evaluate_ae(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
         _, kl = soft_ce(torch.log(fa.clamp_min(1e-10)), t)
         nb = len(b)
         tot["ae_kl"] += float(kl) * nb
-        tot["ae_prof"] += float(profile_loss(fa, t)) * nb
+        tot["ae_prof"] += float(model.profile_loss(fa, t)) * nb
         tot["Ferr"] += float(((model.F(zv) - model.standardize(s).flatten(1)) ** 2).mean(1).sum())
         p = torch.sigmoid(model.preg(model.standardize(noise(b, s, gen))))
         tot["perr"] += float(((p - model._pn(b)) ** 2).mean(1).sum())
@@ -1181,7 +1272,8 @@ def _evaluate_ae(model, S_dev, VQ, idx, noise, seed, cfg, dev, bs=128):
 @torch.no_grad()
 def calibrate(model, S_dev, VQ, iva, noise, cfg, dev, log, params):
     """Validation-split calibration: sig_z (encoder latent error), sig_F (surrogate error), aleatoric
-    variance scale, and the SiGe clean threshold (``tune_sige`` on the first 300 val samples)."""
+    variance scale, and the post-processing tuning ``model.tune_post`` (GAA: SiGe clean threshold,
+    ``tune_sige``) on the first 300 val samples."""
     model.eval()
     K = model.K
     gen = torch.Generator().manual_seed(999)
@@ -1213,7 +1305,7 @@ def calibrate(model, S_dev, VQ, iva, noise, cfg, dev, log, params):
     nsel = min(len(iva), 300)
     log["calibration"] = dict(sig_z=model.sig_z.cpu().tolist(), sig_F_mean=float(model.sig_F.mean()),
                               sig_noise_mean=float(model.sig_noise.mean()), ale_scale=float(model.ale_scale),
-                              sige_tuning=tune_sige(model, q[:nsel], params[iva[:nsel]]))
+                              sige_tuning=model.tune_post(q[:nsel], params[iva[:nsel]]))
 
 
 def tune_sige(model, q, P, grid=(0.0, 0.02, 0.05, 0.1, 0.2, 0.3)) -> dict:
@@ -1241,14 +1333,16 @@ def final_evaluation(model, data, S_dev, VQ, iva, ite, noise, cfg, dev, verbose=
       refined    same with surrogate latent refinement
       baseline   noisy spectrum -> 15 params -> project -> gaa_voxel.voxelize -> extract_profile
     """
-    gv = _gv()
     fin = {}
+    mfq = model.metrics_from_quadrants
+    merr = model.metric_errors
+    rep_m = list(model.REPORT_METRICS)
     for name, idx in (("val", iva), ("test", ite)):
         if len(idx) == 0:
             continue
         idx = idx[:cfg.eval_n]
         P = data["params"][idx]
-        tm = true_metrics_batch(P)
+        tm = model.true_metrics_batch(P)
         r = {"references": {"fine": "true_metrics(params), analytic 0.05 nm profile",
                             "voxel": "logic_metrics(gaa_voxel.extract_profile(true uint8 voxels)) (SPEC G1)"},
              "vs_voxel": {}}
@@ -1256,44 +1350,45 @@ def final_evaluation(model, data, S_dev, VQ, iva, ite, noise, cfg, dev, verbose=
             t = torch.cat([u8_to_frac(VQ[torch.as_tensor(idx[i:i + 128], device=dev)]) for i in range(0, len(idx), 128)])
             aq = _decode_quadrants(model, torch.cat([model.ev(t[i:i + 128]) for i in range(0, len(t), 128)])).cpu().numpy()
             tq = t.cpu().numpy()
-        vm = metrics_from_quadrants(tq)
-        r["vox_floor"] = metric_errors(vm, tm)
+        vm = model.metrics_from_quadrants(tq)
+        r["vox_floor"] = merr(vm, tm)
 
         def score(mode, pred):
-            r[mode] = metric_errors(pred, tm)
-            r["vs_voxel"][mode] = metric_errors(pred, vm)
+            r[mode] = merr(pred, tm)
+            r["vs_voxel"][mode] = merr(pred, vm)
 
-        score("ae_floor", metrics_from_quadrants(aq))
+        score("ae_floor", mfq(aq))
         d = predict_quadrants(model, S_dev, idx, noise, 777, cfg, dev)
-        score("direct", metrics_from_quadrants(clean_frac(d["q"], model.sige_min)))
-        r["direct_iou"] = _iou_np(d["q"], tq)
+        score("direct", mfq(model.clean(d["q"])))
+        r["direct_iou"] = _iou_np(d["q"], tq, model.MATERIALS_)
         d2 = predict_quadrants(model, S_dev, idx, noise, 777, cfg, dev, refine=True)
-        score("refined", metrics_from_quadrants(clean_frac(d2["q"], model.sige_min)))
+        score("refined", mfq(model.clean(d2["q"])))
         r["refined_chi2_surrogate"] = dict(before=float(np.median(d2["chi2_before"])), after=float(np.median(d2["chi2_after"])))
         ph = d["params_hat"]
-        r["baseline_param_rmse"] = {n: float(np.sqrt(np.mean((ph[:, j] - P[:, j]) ** 2))) for j, n in enumerate(PARAM_NAMES)}
-        if gv is not None:
-            pp = np.stack([project_params(p) for p in ph])
-            fq = full_to_quadrant(np.asarray(gv.voxelize_batch(pp)))
-            score("baseline", metrics_from_quadrants(fq))
-            r["baseline_iou"] = _iou_np(fq, tq)
+        r["baseline_param_rmse"] = {n: float(np.sqrt(np.mean((ph[:, j] - P[:, j]) ** 2)))
+                                    for j, n in enumerate(model.geom.PARAM_NAMES)}
+        pp = np.stack([model.project_params(p) for p in ph])
+        fv = model.voxelize_batch(pp)
+        if fv is not None:
+            fq = np.asarray(fv)[..., :tq.shape[-3], :tq.shape[-2], :]
+            score("baseline", mfq(fq))
+            r["baseline_iou"] = _iou_np(fq, tq, model.MATERIALS_)
         fin[name] = r
         if verbose:
             for mode in ("vox_floor", "ae_floor", "direct", "refined", "baseline"):
                 if mode in r:
-                    print(f"[{name}/{mode} vs fine true_metrics]\n" + format_metric_table(r[mode], list(REPORT_METRICS)),
-                          flush=True)
+                    print(f"[{name}/{mode} vs fine true_metrics]\n" + format_metric_table(r[mode], rep_m), flush=True)
             for mode, e in r["vs_voxel"].items():
-                print(f"[{name}/{mode} vs voxel truth (SPEC G1)]\n" + format_metric_table(e, list(REPORT_METRICS)), flush=True)
+                print(f"[{name}/{mode} vs voxel truth (SPEC G1)]\n" + format_metric_table(e, rep_m), flush=True)
     return fin
 
 
-def _iou_np(qp, qt) -> dict:
+def _iou_np(qp, qt, materials=MATERIALS) -> dict:
     qp, qt = np.asarray(qp, np.float64), np.asarray(qt, np.float64)
     red = tuple(range(qp.ndim - 1))
     mn = np.minimum(qp, qt).sum(red)
     mx = np.maximum(qp, qt).sum(red)
     iou = np.where(mx > 0, mn / np.maximum(mx, 1e-12), 1.0)
-    d = {m: float(x) for m, x in zip(MATERIALS, iou)}
+    d = {m: float(x) for m, x in zip(materials, iou)}
     d["mean"] = float(iou.mean())
     return d

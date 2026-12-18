@@ -263,3 +263,76 @@ A/B 짝 bootstrap(B=4000, 기준 A) → `results/gaa/refine_compare_AB.json`.
 - 결론: 현행 구성으로는 Lg 계열·Lg_top5·cd_mid가 **원리적으로**(CRB 하한부터) 한계를 넘는다. φ=90° 방위 추가가 가장 값싼 개선(Lg_gap_mean 1.13→0.56),
   위상은 σφ ≤ ~1 mrad일 때만 의미가 크고 3 mrad 이상이면 φ=90°만큼도 못 준다. 둘을 합쳐도 swa·foot5·Lg_top5·Lg_gap2·Lg_spread는 한계 밖(구조 최악 기준 3/12).
 - CRB는 노이즈만의 하한(실제 추정기는 지금 2–3배), 구조 4개 중앙값이라 경향 판단용. 위상 노이즈는 백색 + 채널별 오프셋·1/λ 방해모수(비사전) 가정.
+
+---
+
+# v3.0 — DRAM BCAT 셀 어레이 확장 + 구조 공통 알고리즘 선별 (매니저, 2026-12-16)
+
+목표: 같은 방법(3D voxel → RCWA 스펙트럼 DB → 스펙트럼에서 물질별 voxel 복원 → profile 추출 → RCWA 회귀)을
+**DRAM BCAT(매립 채널 어레이 트랜지스터) 셀 어레이**에 적용해 평가하고, GAA·DRAM 두 구조에서 **정답과의 정합성이 가장 높은 알고리즘**을 선별해
+구조 공통 Python 레서피(`ocdvox/voxel_ocd_recipe.py`)로 작성한다. 컨택 홀·GAA 코드·데이터·결과는 그대로 둔다.
+
+## D1. 고정 틀 (변경 시 매니저 승인)
+- 단위 셀: 2D 직사각 주기, 셀 중앙 정규화, **x·y 거울 대칭 유지**(RCWA `symmetry=True` 사용). x = WL 피치 방향(WL 트렌치는 y로 뻗음), y = WL을 따라가는 방향(AA/STI 교번).
+  실제 6F²의 기울어진 AA는 대칭을 깬다 → 대칭 근사 배치를 쓰고 그 차이를 한계로 명시.
+- voxel: `frac[k, iy, ix, m]`, k=0 최상단, 물질 분율 합=1. NX, NY ≤ 32(짝수), NZ ≤ 64. 물질 수(air 포함) ≤ 7.
+- 광학 채널·파장·노이즈 모델은 컨택 홀·GAA와 동일 (`spectra.WAVELENGTHS`, `CHANNELS`, `add_noise`). 수직입사 p≡x, s≡y.
+- 계산 예산: RCWA 1 샘플(두 입사조건, W=49) ≤ ~3 s 단일 스레드, DB 4000개를 8코어로 ≤ ~45분.
+- 평가는 항상 `extract_profile(frac_pred)` vs `extract_profile(frac_true)` 및 `true_metrics(params)` 기준 (GAA와 같은 체계: A1/A2/B 관측성 군, L0 관리 한계 통과 수, 3σ, 짝 bootstrap).
+
+## D2. 파일 소유권 (DRAM)
+| 파일 | 소유자 |
+|---|---|
+| ocdvox/dram_geometry.py, reports/dram_expert.md | ocd-dram-expert |
+| ocdvox/dram_voxel.py, scripts/check_dram_voxel.py, reports/dram_voxel_expert.md | ocd-voxel-expert |
+| ocdvox/materials.py (필요 시 물질 추가), ocdvox/rcwa.py, scripts/check_dram_optics.py, reports/dram_optics_expert.md | ocd-optics-expert |
+| ocdvox/dram_spectra.py, dram_database.py, dram_recipe.py, scripts/dram_01_*, dram_03_*, dram_04_*, dram_05_*, reports/dram_metrology_expert.md | ocd-metrology-expert |
+| **ocdvox/voxel_ocd_recipe.py, scripts/select_algorithm.py, results/algorithm_selection.json** | ocd-metrology-expert (ML 전문가 협의) |
+| ocdvox/dram_ml.py, scripts/dram_02_*, reports/dram_ml_expert.md | ocd-ml-expert |
+| tests/test_dram_*.py, tests/test_recipe_*.py, reports/verification_dram_*.md | ocd-physics-verifier |
+| dashboard/dram/, dashboard/dram_dashboard.html | ocd-dashboard-expert |
+| SPEC.md, README.md, scripts/progress.py, progress/ | ocd-manager |
+- 데이터·모델·결과 폴더: `data/dram/`, `models/dram/`, `results/dram/`.
+- 기존 모듈은 **수정하지 않고 import해서 재사용**. 일반화가 꼭 필요하면 소유자에게 요청(하위 호환 유지, 기존 테스트 통과 필수).
+
+## D3. v3.1 결정 — DRAM 구조·RCWA 설정 (매니저, 2026-12-17)
+- 구조(DRAM 전문가, `reports/dram_expert.md`): **WL 트렌치 식각 직후**(금속 없음), 셀 PX=40(WL 피치, x)×PY=32(AA 선 간격, y), NX=NY=32, NZ=50, DZ=5, z∈[−200,50], 물질 air/Si/SiO2/Si3N4.
+  파라미터 13(`CLASSIC_FREE` 9: bow=rnd=dcd_sti=0 사다리꼴), 지표 18, L0 관리 한계(추정 근거). 6F² 기울어진 AA는 x 방향 연속 선으로 대칭 근사(한계).
+- voxel→광학층(`dram_voxel.optical_layers`): 정확 분할 대비 44 구조 중앙 0.54σ, 최악 1.40σ(1/44, AA 바닥 모서리) → **WARN 수용**(DB·측정·회귀가 같은 경로라 내부 일관성 영향 없음). ML 예측 voxel은 `ref_eps=0.04`.
+- RCWA: **`factorization="nv2"`, harmonics (2,2), symmetry=True** (1 샘플 ≈ 1.5 s). 기존 NV는 거울선 위 법선장 0 결함으로 깊은 트렌치에서 감도 방향 cos 0.84–0.91((3,2)도 0.85–0.96) → nv2 (2,2) 0.92–0.99(nv (6,6) 기준).
+  절대 수렴 편향 94–125σ(λ≥400)는 실측 적용 한계로 명시. nv2는 opt-in, 컨택 홀·GAA 기본 nv는 비트 단위 불변(106 tests pass). DB 생성 전 물리 검증 에이전트가 nv2 독립 확인.
+
+## D4. v3.2 결정 — H_fin 인증형 레서피 + SDF-Voxel (매니저, 2026-12-19)
+배경: co-verify 레드팀 리뷰(co-verify/claude_review.json) 후 사용자 요청 — "BCAT 핀 높이 H_fin을 OCD 스펙트럼에서 반드시 얻는 방법". 기존 상태: 국소 CRB 3σ(h_fin) 기본 0.32–0.78 nm, φ=90° 추가 0.15–0.37 nm(results/dram/crb_configs.json)인데 ML 단독 3σ 3.88 nm, 고전 9-파라미터 4.3 nm, 13-파라미터 RCWA 회귀는 1/72만 완료. → 정보는 있으나 풀이·검증이 없다.
+- **방법(인증형 H_fin 레서피)**: ① 측정 구성 선택(CRB) ② SDF-Voxel 순방향(면적 가중 래스터화, H_fin = 레벨셋 깊이 차 D_sti − D_act) ③ 다중 출발(ML 투영 + 고전 라이브러리) 13-파라미터 RCWA LM(범위 prior) ④ 인증서: χ²_red 게이트, H_fin profile likelihood(단봉·Δχ² 구간), posterior/prior 분산비(데이터 지배), 출발점 간 일치 — 하나라도 실패하면 값 대신 "인증 불가 + 구간"을 낸다.
+- 측정 구성: `base`(기존 5채널) vs `ext`(base + 65° φ=90° N/C/S). 위상 채널은 선택(비표준 장비)으로 CRB만 보고.
+- 파일 소유권: `ocdvox/dram_sdf.py`, `scripts/check_dram_sdf.py`, `reports/dram_sdf_voxel.md` → ocd-voxel-expert / `ocdvox/hfin_recipe.py`, `scripts/hfin_01_solve.py`, `reports/hfin_metrology.md`, `results/dram/hfin/` → ocd-metrology-expert / `tests/test_hfin_*.py`, `reports/verification_hfin.md` → ocd-physics-verifier / co-verify 페이지 추가(`co-verify/report_template.html`, `build_report.py`) → ocd-dashboard-expert. 기존 모듈은 import만(수정 금지).
+- **D4.1 (2026-12-19, 검증 반영)**:
+  - ⑤ 정밀화 재시도(`scripts/hfin_02_polish.py`): 거부된 full13 파이프라인을 재적합하고 재인증한다. 이 단계를 레서피의 정식 단계로 편입한다. 인증률은 1차와 최종을 함께 보고한다(M3 5/10 → 10/10, M2 8/10 → 9/10).
+  - 표시 데이터: `scripts/hfin_03_page_data.py` → `results/dram/hfin/final_cases.json`. 재시도 9건에 대해 이 파일이 `cases/*.json`을 대체한다.
+  - 검증 결과(`reports/verification_hfin.md`)
+    - 모델 내 헤드라인은 전부 재현됐다.
+    - 모델 밖 반례가 하나 있다: AOI가 +0.04° 어긋나면 ext가 틀린 값을 인증한다. P(인증 ∧ 오답)은 0.16이다.
+    - 이 반례 때문에 "반드시"의 범위를 "AOI·광학상수·RCWA 수렴이 정확할 때"로 한정한다.
+  - 후속 조치(ocd-metrology-expert)
+    - AOI를 방해모수로 둔 M4(ext + AOI prior)를 만들고, 결과는 `results/dram/hfin/aoi.json`과 `aoi_cases/`에 둔다.
+    - χ² 게이트에서 실패하면 구간을 무효(`interval_valid: false`)로 표시한다.
+    - 단일 출발로 수렴한 경우 플래그를 단다.
+- **D4.2 (2026-12-19) 레서피 v2 — 최종 권고**
+  - 구성: `full13a`
+    - ext + AOI 방해모수(13+1 파라미터). AOI prior는 N(65°, 0.05°)로, 실제 보정 정확도보다 좁게 잡지 않는다.
+    - 인증서 ⑤: |AOI−65°| ≤ 0.15°.
+    - min_starts = 2.
+    - 정밀화 단계를 `pipeline()`에 내장한다.
+  - φ별 AOI 차이가 0.02°를 넘을 수 있으면 `full13a2`(13+2)를 쓴다. 이 모델은 아직 선형 분석만 했다.
+  - v1 M3(AOI 고정)는 |ΔAOI| ≤ 0.01°가 필요하다. 생산 라인에서 보장하기 어려우므로 쓰지 않는다.
+  - 결과 파일: `scripts/hfin_04_aoi.py` → `results/dram/hfin/aoi.json`, `aoi_cases/`.
+- **D4.3 (2026-12-19) 레서피 v2.1 — 최종 권고 갱신**
+  - 기본 레서피: `full13a2`(M5)
+    - ext 구성에서 φ0와 φ90 AOI를 각각 방해모수로 맞추는 13+2 회귀.
+    - 인증서 5기준과 정밀화 단계를 그대로 쓴다.
+  - D-V2-1 수정: `geom_ops(model)`.
+  - 직접 실행: B1–B4 4건 모두 1차에 인증되고, 3σ 구간이 참값을 포함했다. 다만 노이즈 실현이 1개뿐이다.
+  - M4(13+1)는 φ0와 φ90의 AOI 차이가 0.01° 이하로 보장될 때만 쓴다.
+  - v1 M3(AOI 고정)는 보장 범위에서 뺀다.
+  - 최종 보장 문구는 `reports/hfin_metrology.md` §7.8을 따른다.

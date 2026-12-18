@@ -1,0 +1,254 @@
+{
+ "150": {
+  "eps_Si": [
+   -3.03,
+   2.11
+  ],
+  "w12": {
+   "TM_neff": [
+    1.88,
+    0.431
+   ],
+   "TM_Lint_nm": 27.7,
+   "TM_roundtrip_115nm": 0.00025,
+   "TE_Lint_nm": 7.5,
+   "TE_roundtrip_115nm": 4e-14
+  },
+  "w14": {
+   "TM_neff": [
+    1.78,
+    0.372
+   ],
+   "TM_Lint_nm": 32.1,
+   "TM_roundtrip_115nm": 0.00078,
+   "TE_Lint_nm": 7.8,
+   "TE_roundtrip_115nm": 1.5e-13
+  },
+  "w16": {
+   "TM_neff": [
+    1.7,
+    0.328
+   ],
+   "TM_Lint_nm": 36.4,
+   "TM_roundtrip_115nm": 0.0018,
+   "TE_Lint_nm": 8.2,
+   "TE_roundtrip_115nm": 5.8e-13
+  }
+ },
+ "170": {
+  "eps_Si": [
+   -4.24,
+   2.85
+  ],
+  "w12": {
+   "TM_neff": [
+    1.82,
+    0.334
+   ],
+   "TM_Lint_nm": 40.5,
+   "TM_roundtrip_115nm": 0.0034,
+   "TE_Lint_nm": 7.1,
+   "TE_roundtrip_115nm": 8.5e-15
+  },
+  "w14": {
+   "TM_neff": [
+    1.73,
+    0.29
+   ],
+   "TM_Lint_nm": 46.7,
+   "TM_roundtrip_115nm": 0.0072,
+   "TE_Lint_nm": 7.4,
+   "TE_roundtrip_115nm": 3e-14
+  },
+  "w16": {
+   "TM_neff": [
+    1.65,
+    0.257
+   ],
+   "TM_Lint_nm": 52.6,
+   "TM_roundtrip_115nm": 0.013,
+   "TE_Lint_nm": 7.7,
+   "TE_roundtrip_115nm": 1.1e-13
+  }
+ },
+ "190": {
+  "eps_Si": [
+   -5.88,
+   4.49
+  ],
+  "w12": {
+   "TM_neff": [
+    1.73,
+    0.284
+   ],
+   "TM_Lint_nm": 53.3,
+   "TM_roundtrip_115nm": 0.013,
+   "TE_Lint_nm": 6.6,
+   "TE_roundtrip_115nm": 8.2e-16
+  },
+  "w14": {
+   "TM_neff": [
+    1.64,
+    0.249
+   ],
+   "TM_Lint_nm": 60.8,
+   "TM_roundtrip_115nm": 0.023,
+   "TE_Lint_nm": 6.9,
+   "TE_roundtrip_115nm": 3.1e-15
+  },
+  "w16": {
+   "TM_neff": [
+    1.58,
+    0.222
+   ],
+   "TM_Lint_nm": 68.1,
+   "TM_roundtrip_115nm": 0.034,
+   "TE_Lint_nm": 7.2,
+   "TE_roundtrip_115nm": 1.2e-14
+  }
+ },
+ "220": {
+  "eps_Si": [
+   -8.28,
+   8.06
+  ],
+  "w12": {
+   "TM_neff": [
+    1.65,
+    0.265
+   ],
+   "TM_Lint_nm": 66.1,
+   "TM_roundtrip_115nm": 0.031,
+   "TE_Lint_nm": 6.2,
+   "TE_roundtrip_115nm": 7.6e-17
+  },
+  "w14": {
+   "TM_neff": [
+    1.57,
+    0.234
+   ],
+   "TM_Lint_nm": 74.8,
+   "TM_roundtrip_115nm": 0.046,
+   "TE_Lint_nm": 6.4,
+   "TE_roundtrip_115nm": 2.9e-16
+  },
+  "w16": {
+   "TM_neff": [
+    1.51,
+    0.21
+   ],
+   "TM_Lint_nm": 83.3,
+   "TM_roundtrip_115nm": 0.063,
+   "TE_Lint_nm": 6.7,
+   "TE_roundtrip_115nm": 1.2e-15
+  }
+ },
+ "250": {
+  "eps_Si": [
+   -10.27,
+   11.85
+  ],
+  "w12": {
+   "TM_neff": [
+    1.61,
+    0.265
+   ],
+   "TM_Lint_nm": 75.1,
+   "TM_roundtrip_115nm": 0.047,
+   "TE_Lint_nm": 6.1,
+   "TE_roundtrip_115nm": 3.5e-17
+  },
+  "w14": {
+   "TM_neff": [
+    1.54,
+    0.235
+   ],
+   "TM_Lint_nm": 84.6,
+   "TM_roundtrip_115nm": 0.066,
+   "TE_Lint_nm": 6.3,
+   "TE_roundtrip_115nm": 1.3e-16
+  },
+  "w16": {
+   "TM_neff": [
+    1.48,
+    0.212
+   ],
+   "TM_Lint_nm": 93.9,
+   "TM_roundtrip_115nm": 0.086,
+   "TE_Lint_nm": 6.5,
+   "TE_roundtrip_115nm": 4.9e-16
+  }
+ },
+ "280": {
+  "eps_Si": [
+   -18.22,
+   30.64
+  ],
+  "w12": {
+   "TM_neff": [
+    1.46,
+    0.226
+   ],
+   "TM_Lint_nm": 98.5,
+   "TM_roundtrip_115nm": 0.097,
+   "TE_Lint_nm": 4.8,
+   "TE_roundtrip_115nm": 1.6e-21
+  },
+  "w14": {
+   "TM_neff": [
+    1.4,
+    0.201
+   ],
+   "TM_Lint_nm": 110.6,
+   "TM_roundtrip_115nm": 0.13,
+   "TE_Lint_nm": 5.0,
+   "TE_roundtrip_115nm": 1.4e-20
+  },
+  "w16": {
+   "TM_neff": [
+    1.36,
+    0.182
+   ],
+   "TM_Lint_nm": 122.6,
+   "TM_roundtrip_115nm": 0.15,
+   "TE_Lint_nm": 5.3,
+   "TE_roundtrip_115nm": 1.2e-19
+  }
+ },
+ "400": {
+  "eps_Si": [
+   31.33,
+   3.76
+  ],
+  "w12": {
+   "TM_neff": [
+    1.29,
+    0.715
+   ],
+   "TM_Lint_nm": 44.5,
+   "TM_roundtrip_115nm": 0.0057,
+   "TE_Lint_nm": null,
+   "TE_roundtrip_115nm": null
+  },
+  "w14": {
+   "TM_neff": [
+    1.24,
+    0.639
+   ],
+   "TM_Lint_nm": 49.8,
+   "TM_roundtrip_115nm": 0.0099,
+   "TE_Lint_nm": null,
+   "TE_roundtrip_115nm": null
+  },
+  "w16": {
+   "TM_neff": [
+    1.2,
+    0.578
+   ],
+   "TM_Lint_nm": 55.0,
+   "TM_roundtrip_115nm": 0.015,
+   "TE_Lint_nm": null,
+   "TE_roundtrip_115nm": null
+  }
+ }
+}

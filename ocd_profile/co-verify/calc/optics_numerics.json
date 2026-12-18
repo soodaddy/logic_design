@@ -1,0 +1,153 @@
+{
+ "eig_seconds_single_thread": {
+  "M4_2N162": 0.0239,
+  "M6_2N338": 0.105,
+  "M8_2N578": 0.4954,
+  "M10_2N882": 1.029
+ },
+ "eig_cost_coeff_s_per_n3": 2.643e-09,
+ "cost_model": {
+  "assumptions": "L=30 slices, W=200 wavelengths, 9 incidence configs, zgeev ~ c (2N)^3 (uniform layers and symmetry ignored; a skewed 26.6 deg cell has no mirror symmetry)",
+  "table": {
+   "(4,6)": {
+    "N": 117,
+    "matrix": 234,
+    "t_eig_s": 0.034,
+    "core_hours_per_sample": {
+     "cone1": 0.51,
+     "cone9": 4.57
+    },
+    "core_years_for_1e4_samples_cone1": 0.58
+   },
+   "(6,9)": {
+    "N": 247,
+    "matrix": 494,
+    "t_eig_s": 0.319,
+    "core_hours_per_sample": {
+     "cone1": 4.78,
+     "cone9": 43.01
+    },
+    "core_years_for_1e4_samples_cone1": 5.45
+   },
+   "(8,12)": {
+    "N": 425,
+    "matrix": 850,
+    "t_eig_s": 1.623,
+    "core_hours_per_sample": {
+     "cone1": 24.34,
+     "cone9": 219.09
+    },
+    "core_years_for_1e4_samples_cone1": 27.77
+   },
+   "(10,15)": {
+    "N": 651,
+    "matrix": 1302,
+    "t_eig_s": 5.833,
+    "core_hours_per_sample": {
+     "cone1": 87.49,
+     "cone9": 787.4
+    },
+    "core_years_for_1e4_samples_cone1": 99.81
+   }
+  }
+ },
+ "tolerance_to_bias_DRAM_jacobians": {
+  "h_fin": {
+   "rms_abs_dNCS_per_nm": 0.00469,
+   "bias_nm_for_3e4_collinear": 0.064,
+   "bias_nm_with_corr_r094": 0.188,
+   "bias_nm_with_corr_r075": 0.097
+  },
+  "w_aa": {
+   "rms_abs_dNCS_per_nm": 0.0738,
+   "bias_nm_for_3e4_collinear": 0.004,
+   "bias_nm_with_corr_r094": 0.012,
+   "bias_nm_with_corr_r075": 0.006
+  },
+  "cd_top": {
+   "rms_abs_dNCS_per_nm": 0.0781,
+   "bias_nm_for_3e4_collinear": 0.004,
+   "bias_nm_with_corr_r094": 0.011,
+   "bias_nm_with_corr_r075": 0.006
+  },
+  "d_si": {
+   "rms_abs_dNCS_per_nm": 0.0185,
+   "bias_nm_for_3e4_collinear": 0.016,
+   "bias_nm_with_corr_r094": 0.048,
+   "bias_nm_with_corr_r075": 0.025
+  }
+ },
+ "our_truncation_errors_abs_NCS": {
+  "sigma_NCS": 0.00173,
+  "nv2_(2,2)_vs_(7,7)_94_125sigma": [
+   0.162,
+   0.216
+  ],
+  "nv_(6,6)_vs_(7,7)_29_66sigma": [
+   0.05,
+   0.114
+  ],
+  "nv_vs_nv2_at_(7,7)_31sigma": 0.053,
+  "ratio_to_3e-4": [
+   167,
+   719
+  ],
+  "sensitivity_direction_cos_nv_(2,2)": [
+   0.84,
+   0.91
+  ],
+  "nv2_(2,2)": [
+   0.92,
+   0.99
+  ],
+  "source": "SPEC.md D3; reports/dram_optics_expert.md sections 1.2-1.3"
+ },
+ "corner_critical_interval": {
+  "alpha_90": {
+   "interval": [
+    -3.0,
+    -0.333
+   ],
+   "wl_inside_nm": null,
+   "n_inside": 0
+  },
+  "alpha_26.6": {
+   "interval": [
+    -12.534,
+    -0.08
+   ],
+   "wl_inside_nm": [
+    150.0,
+    292.0
+   ],
+   "n_inside": 58
+  },
+  "alpha_153.4": {
+   "interval": [
+    -1.347,
+    -0.742
+   ],
+   "wl_inside_nm": null,
+   "n_inside": 0
+  },
+  "alpha_63.4": {
+   "interval": [
+    -4.678,
+    -0.214
+   ],
+   "wl_inside_nm": [
+    150.0,
+    292.0
+   ],
+   "n_inside": 14
+  }
+ },
+ "si_eps_150_294": {
+  "re_min": -18.76,
+  "re_at_150": -3.03,
+  "im_range": [
+   2.11,
+   45.89
+  ]
+ }
+}

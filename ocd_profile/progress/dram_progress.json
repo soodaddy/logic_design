@@ -1,0 +1,58 @@
+{
+ "team": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "8개 에이전트 업데이트·ocd-dram-expert 추가·SPEC v3.0 D1–D2"
+ },
+ "design": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "트렌치 식각 직후, PX40×PY32, 13 파라미터·18 지표 (광학 확인 대기)"
+ },
+ "impl": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "voxel·스펙트럼·DB·레서피·ML 완료 (gaa_recipe/ml 공통화, 하위호환 확인 중)"
+ },
+ "check": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "nv2 (2,2)+대칭 1.5 s 확정 (cos 0.92–0.99) · 기존 테스트 106 통과"
+ },
+ "db": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "4000개, 66분(검증과 CPU 공유), NaN 0, 3200/400/400, nv2 (2,2)"
+ },
+ "train": {
+  "status": "done",
+  "frac": 1.0,
+  "note": "test: d_si·CD·w_fin·swa 한계 내, h_fin 2.4×·cd_b10 2.7×·d_sti 1.5× 한계 (ML 단독)"
+ },
+ "eval": {
+  "status": "run",
+  "frac": 0.6003,
+  "note": "회귀 1/72"
+ },
+ "select": {
+  "status": "todo",
+  "frac": 0.0,
+  "note": ""
+ },
+ "verify": {
+  "status": "run",
+  "frac": 0.1,
+  "note": "Round0 nv2: FAIL 0 · WARN 4 (d_si FD 0.62 %, 수렴 비단조, 재개조건, 문서→수정)"
+ },
+ "fix": {
+  "status": "todo",
+  "frac": 0.0,
+  "note": ""
+ },
+ "dash": {
+  "status": "todo",
+  "frac": 0.0,
+  "note": ""
+ },
+ "_updated": "2026-12-17 23:22:15"
+}

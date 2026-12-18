@@ -1,0 +1,4260 @@
+{
+ "meta": {
+  "title": "BCAT Saddle-Fin OCD + SDF-Voxel 제안 — Claude 레드팀 리뷰",
+  "date": "2026-12-19",
+  "inputs": [
+   "co-verify/review_dossier.md",
+   "co-verify/review_data.json"
+  ],
+  "team": [
+   "ocd-optics-expert",
+   "ocd-metrology-expert",
+   "ocd-dram-expert",
+   "ocd-ml-expert",
+   "ocd-physics-verifier",
+   "ocd-manager (통합)",
+   "ocd-dashboard-expert (페이지)"
+  ],
+  "protocol": "co-verify/REVIEW_PROTOCOL.md"
+ },
+ "overall": {
+  "their_verdict": "CONDITIONAL GO (4-agent 내부 리뷰)",
+  "our_verdict": "NO-GO (현 형태) — Window A 핵심만 1a 조건부 GO",
+  "one_line": "Window A(게이트 산화 전, 열린 트렌치)의 광대역 MMSE+SR + 공정 지식 기반 파라메트릭 모델이라는 뼈대는 타당하다. 그러나 정확도 주장은 사전정보와 검증할 수 없는 사양에서 나왔다. 대안을 기각한 물리 근거 3건(CD-SAXS, 금속 후 OCD, IPE)이 틀려 Window B와 SXR이라는 비싼 보완책이 정당성을 잃었다. GIDL·행 해머의 1차 레버(WL 리세스 깊이, WL–AA 오버레이)는 계측 계획에서 빠졌다.",
+  "counts_note": "5개 전문 에이전트 · 결함 72건(fatal 3 · high 35 · medium 24 · low 10; 판정 FLAWED 32 · QUESTIONABLE 39 · SOUND 1) · 숫자 233개 독립 재계산(PASS 150 / WARN 38 / FAIL 34 / N/A 11)",
+  "what_is_right": [
+   "직접 역문제 DL(스펙트럼→voxel)을 HVM 출력으로 쓰지 않는다는 결론 (논리는 틀렸지만 결론은 맞음, ML-02)",
+   "FF 값을 고정(hard-fix)하면 편향이 그대로 전달된다는 지적 (C5)",
+   "χ² 단독 게이트는 range-aliasing을 못 잡는다는 지적 — 우리 계산에서 미모형 rnd 서명의 98%가 열공간에 흡수됨 (C7, MET-12)",
+   "OCD는 스폿 평균이라 ppm급 꼬리 비트를 볼 수 없다는 역할 분담 (Step 7)",
+   "z 슬라이스: 곧은 벽 5 nm 슬라이스는 편향 0.014 nm로 충분 — 우리 가설(계단 근사가 문제)은 계산으로 기각됨 (OPT-12)",
+   "IPE 장벽 4.25 eV(가전자대 기준), Si L 99.8 eV·O K 543 eV, Si/SiO2 전자밀도 0.70/0.66 e/Å³, 노드 표 항등식(피치·AR·D_sti=D_act+H_fin)은 숫자 자체가 맞음"
+  ]
+ },
+ "dimensions": [
+  {
+   "dim": 1,
+   "name": "전자기·광학·X선 물리",
+   "verdict": "FLAWED",
+   "one_line": "기본 상수는 맞다. 하지만 이를 근거로 대안을 기각한 3건(금속 후 OCD, CD-SAXS, 외부 post-ISSG 측정)은 전제가 틀렸다. 26.6° 비대각 Mueller는 새들 전용 채널이 아니다.",
+   "key_numbers": [
+    "CD-SAXS: Window A 핀 측벽은 Si/air (대비 1), Si/SiO2 비율도 1/200이 아니라 1/340",
+    "금속 후: 와이어 그리드 RCWA에서 ∂S/∂H_fin 30–62% 잔존 (토이 셀)",
+    "IPE 주입 전하 5e-6–5e-3 C/cm², 산화막 내 전자 에너지 0.2–1.4 eV < 트랩 생성 ~2 eV",
+    "Window B 320 nm(3.875 eV) > Si 전도대 기준 장벽 3.15 eV",
+    "Re ε_Si<0: 150–294 nm 전체 (제안: 200–290)",
+    "비대각 새들 신호 2.3e-4–4.6e-3 ≪ 측벽 비대칭 0.04–0.07"
+   ],
+   "agents": [
+    "ocd-optics-expert",
+    "ocd-physics-verifier"
+   ]
+  },
+  {
+   "dim": 2,
+   "name": "수치 전자기 (RCWA vs FEM/DGTD)",
+   "verdict": "FLAWED",
+   "one_line": "형상 10–20개를 한 번 비교해 max|ΔM|<3e-4이면 된다는 방식으로는 수렴을 보증할 수 없다. 감도 방향 결함은 절대값 비교로 드러나지 않는다. SDF의 0.05 nm 미분가능성은 래스터화 방식에 달렸다. 슬라이스 계단 근사는 문제가 작다(제안 쪽이 맞음).",
+   "key_numbers": [
+    "우리 대칭 DRAM 셀 절단 차이 0.05–0.22 = 3e-4의 170–720배",
+    "NV 인수분해 거울선 결함: 감도 방향 cos 0.84–0.91 (절대 비교로는 안 보임)",
+    "Re ε_Si 표본 75개 중 58개가 26.6° 쐐기 음유전율 임계 구간",
+    "기울어진 격자 (6,9) 차수: 1 샘플 4.8 코어·시간, 1e4 샘플 5–28 코어·년",
+    "26.6° 벽 1 nm 격자 문턱 래스터화: 0.05 nm 스텝의 93%에서 기울기 0"
+   ],
+   "agents": [
+    "ocd-optics-expert",
+    "ocd-ml-expert"
+   ]
+  },
+  {
+   "dim": 3,
+   "name": "역문제·파라미터화·UQ",
+   "verdict": "FLAWED",
+   "one_line": "|r| 0.94→0.58과 W_Si 3σ는 대부분 사전정보에서 나온다. CRLB를 TMU로 바꿔 썼다. W_Si TMU 0.15–0.30 nm는 20셀 STEM 기준 계측으로 검증할 수 없고, 제안 자신의 exit 기준으로도 PASS 5개가 탈락한다.",
+   "key_numbers": [
+    "데이터만의 W_Si 3σ 0.57–0.93 nm (주장 0.24의 2.4–3.9배)",
+    "사전 평균 1 nm 오류 → W_Si 편향 0.56–0.92 nm",
+    "20셀 STEM 평균 3σ 0.34–0.67 nm (0.05 nm까지 줄이려면 900–3600셀)",
+    "자체 기준 3σ≤0.7×사양: Track A 1a W 0.80, H 0.77 → 탈락",
+    "대리모델 RMSE 2e-4 → h_fin 편향 0.55–0.93σ인데 χ²_red 증가는 0.1–0.2",
+    "공유 z: 불확도 2.1–4.7배 과소보고"
+   ],
+   "agents": [
+    "ocd-metrology-expert",
+    "ocd-ml-expert",
+    "ocd-physics-verifier"
+   ]
+  },
+  {
+   "dim": 4,
+   "name": "300mm 팹 양산성",
+   "verdict": "FLAWED",
+   "one_line": "가정 A(Window B), B(1D split target), D(SXR 기준선)와 '30 µm 스폿 ±15 µm, 유출 0%'는 기하·처리량·정보 이득 계산으로 성립하지 않는다. 노드 표도 산화 소모·게이트 매립·피치가 서로 모순된다.",
+   "key_numbers": [
+    "ISSG 소모 3값 모순: 2·0.44·5.8=5.1 vs 표 2.2 vs 주장 3.8 nm (1a)",
+    "게이트 매립 공간(high-k+TiN 후) −0.3/−0.8/−1.2 nm",
+    "매트 짧은 변 14–39 µm < 필요 60 µm, +15 µm에서 유출 31–85%",
+    "1D target TDO의 50–98%가 H_fin으로 새는데 CRLB는 오히려 줄어듦",
+    "SXR 15° footprint 39–77 µm, 140 nm 왕복 투과 1e-6, O K 0.02–2 WPH",
+    "Window B 분산 감소 29%뿐, 10.8–42.3 WPH(추정)"
+   ],
+   "agents": [
+    "ocd-dram-expert",
+    "ocd-optics-expert",
+    "ocd-physics-verifier"
+   ]
+  },
+  {
+   "dim": 5,
+   "name": "OOD·조용한 APC 오염",
+   "verdict": "FLAWED",
+   "one_line": "4중 인터록의 방향은 맞다. 하지만 서브 nm 편향을 잡을 검정력이 없고, 결합 오경보율이 목표를 넘는다. 잠재 Mahalanobis가 range-aliasing에 가장 둔하다. 네 게이트를 모두 우회하는 현실적 시나리오가 최소 5개다.",
+   "key_numbers": [
+    "결합 오경보 1−0.99⁴ = 3.9% > 1% (사이트 9개 웨이퍼 판정 30%)",
+    "χ² 게이트 바로 아래에서 h_fin 편향 0.53 nm 가능",
+    "50% 검출 시 h_fin 편향: matched filter 0.16 / χ² 0.44 / 학습분포 Mahalanobis 2.77 nm",
+    "STEM 감사 0.15 nm 검출 확률 0.09–0.61, 검출까지 1.7–10.8주·70–860 lot",
+    "EWMA는 4–11 lot 안에 편향의 90%를 공정으로 옮김"
+   ],
+   "agents": [
+    "ocd-metrology-expert",
+    "ocd-ml-expert",
+    "ocd-physics-verifier"
+   ]
+  },
+  {
+   "dim": 6,
+   "name": "대안 아키텍처",
+   "verdict": "QUESTIONABLE",
+   "one_line": "핵심(Window A MMSE+SR + 공정 제약 형상 모델)은 타당하다. 그러나 덧붙인 Window B·SXR·1D prior·3단 결합 MAP·신경 SDF는 표준 흐름보다 이득이 작다. 표준 흐름은 2D 셀 모사 타깃, GOX 모니터 FF, WL 리세스 OCD, Window A CD-SAXS·TEM 기준, 전기적 VM이다.",
+   "key_numbers": [
+    "우리 ablation: 이득의 86%는 형상 모델 확장(컨택 홀 2.04→0.93 nm, ML 없음)",
+    "GOX 평면 SE FF: ΔW_Si 3σ 0.08–0.15 nm",
+    "CD-SAXS 열린 트렌치 SiO2/air 대비 = Si/air의 0.90–0.95배, 상용 장비 있음",
+    "IRSE(중적외선): Si–O 포논으로 STI 산화막 부피 분리 (DRAM 적용은 미검증)"
+   ],
+   "agents": [
+    "ocd-dram-expert",
+    "ocd-ml-expert",
+    "ocd-metrology-expert"
+   ]
+  }
+ ],
+ "agent_dimension_verdicts": {
+  "optics": [
+   {
+    "dim": 1,
+    "verdict": "FLAWED",
+    "one_line": "IPE 장벽값·흡수단 위치·Si/SiO2 X선 대비 크기는 맞지만, 레드팀 FAIL 판정 3건(금속 후 OCD, CD-SAXS, 외부 post-ISSG VUV–DUV)의 물리 전제가 틀렸다. 근거는 블랭킷 표피 깊이 계산, Window A 새들 측벽을 Si/SiO2로 잘못 본 점, 선량이 아닌 장벽 산수다. 26.6° Mueller 비대각 '배경 없이 분리'는 계산으로 반박된다.",
+    "key_numbers": [
+     "Re(ε_Si)<0: 76–294 nm 연속 (장비 대역 150–294 nm 전부, 제안 '~200–290')",
+     "ε_Si(260 nm) = −13.0+14.0i (제안 −20+24i; 최저 −18.8+26.0i @276 nm)",
+     "금속 매립 후 |∂S/∂H_fin| = Window A의 30% (W) / 62% (TiN), RCWA (3,3)=(5,5)",
+     "Window A 새들 핀 측벽(H_fin 구간)은 Si/air 경계 → X선 대비 1 (제안 전제 1/200)",
+     "(Δρe)² 비: 열산화막 1/340, SOD 2.1 g/cc 1/106, 2.0 g/cc 1/51",
+     "IPE 주입 전하(30 µm, 100 µW, 5 s): 5e-6–5e-3 C/cm²; DUV 전자 운동에너지 0.2–1.4 eV < 트랩 생성 문턱 ~2 eV",
+     "26.6° 방위 대칭 구조의 비대각 기저값 0.84, 새들 편측 +2 nm 신호 2.3e-4–4.6e-3, SWA·오버레이 서명 cos −0.83"
+    ]
+   },
+   {
+    "dim": 2,
+    "verdict": "FLAWED",
+    "one_line": "형상 10–20개를 한 번 비교해 max|ΔM|<3e-4를 통과시키는 것으로는 수렴을 보증할 수 없다. 우리 DRAM 기록의 절단 오차는 이 기준의 170–720배이고, 감도 방향 오차는 절대 비교에 드러나지 않는다. 150–292 nm에서는 26.6° 쐐기가 음의 유전율 임계 구간에 든다. 비대칭 사방 셀의 학습 데이터 비용은 1e4 샘플에 5–28 코어·년이다. z 슬라이스 계단 근사 자체는 문제가 작다(정직하게 인정).",
+    "key_numbers": [
+     "우리 DRAM 절단 차이 (절대 NCS): nv2 (2,2) vs (7,7) 0.16–0.22, nv (6,6) vs (7,7) 0.05–0.11, (7,7)의 nv vs nv2 0.053 → 3e-4의 170–720배",
+     "감도 방향 cos: nv (2,2) 0.84–0.91 / nv2 (2,2) 0.92–0.99 (절대 비교로는 드러나지 않음)",
+     "26.6° 쐐기 임계 구간 Re κ ∈ [−12.5, −0.08]: 150–292 nm 표본 75개 중 58개가 이 구간",
+     "zgeev 단일 스레드 2N=494: 0.32 s → (6,9) 1 샘플 4.8 코어·시간(원뿔 1점), 43 코어·시간(원뿔 9점)",
+     "z 계단 근사(1a 트렌치): 5 nm 슬라이스 1.3σ / CD 편향 0.014 nm, 10 nm 슬라이스 3.1σ / 0.037 nm, cos ≥ 0.9999"
+    ]
+   }
+  ],
+  "metrology": [
+   {
+    "dim": 3,
+    "verdict": "FLAWED",
+    "one_line": "상관 감소(0.94→0.58)와 3σ 대부분이 측정이 아니라 사전정보에서 나온 것으로 계산되고, CRLB를 TMU로 바꿔 쓰며, W_Si 0.15–0.30 nm TMU는 20셀 STEM 기준 계측으로 검증할 수 없다.",
+    "key_numbers": [
+     "대각 prior로 r 0.94→0.58을 만들려면 W_Si prior 3σ 0.25–0.32 nm(1a 사양 0.30과 같음), 데이터만의 3σ 0.57–0.93 nm(주장의 2.4–3.9배)",
+     "prior 평균 1 nm 오류 → W_Si MAP 편향 0.58–0.93 nm",
+     "데모 CRLB가 자체 exit 게이트(3σ ≤ 0.7×사양)를 W_Si 0.24>0.21, H_fin 0.44>0.42에서 통과하지 못함",
+     "20셀 평균의 표본 3σ 0.34–0.67 nm(σ_cell 0.5–1 nm) ≫ 1c 사양 0.15 nm",
+     "우리 DRAM 폐루프: R² 0.9991인데 χ² 39(중앙값)"
+    ]
+   },
+   {
+    "dim": 5,
+    "verdict": "FLAWED",
+    "one_line": "4중 인터록은 방향은 맞지만, 서브 nm 편향에 대한 검정력이 거의 없다(χ² 게이트 아래 0.53 nm 무음 편향, FF 게이트 임계 2.4–4.5 nm, STEM 감사 검정력 9–61 %). 결합 오경보율은 1 % 목표를 넘고 exit 기준은 검증할 수 없다.",
+    "key_numbers": [
+     "결합 FAR 1–3.9 %(독립이면 3.9 %), lot당 9–45 사이트 판정 시 hold 확률 30–84 %",
+     "게이트② 3σ 임계 = 2.4–4.5 nm(σ_FF 0.8–1.5 nm)",
+     "주간 20셀 STEM 감사의 0.15 nm 편향 검출력 0.09–0.61, 80 % 검출 최소 편향 0.19–0.74 nm",
+     "평균 검출 1.7–10.8주 → 70–860 lot 노출, EWMA λ 0.2–0.5면 4–11 lot 안에 편향 90 %가 공정으로 넘어감",
+     "'무음 오염 0건' 50 lot 관찰의 95 % 상한 5.8 %/lot"
+    ]
+   }
+  ],
+  "dram": [
+   {
+    "dim": 4,
+    "verdict": "FLAWED",
+    "one_line": "가정 A(Window B)·B(1D split target)·D(SXR 기준선)와 '30 µm 스폿 ±15 µm, 유출 0%'는 기하·처리량·정보 이득 계산으로 성립하지 않는다. 가정 C는 측정할 가치가 거의 없는 변수(t_dmg)를 출력으로 삼고 있다. 노드 표는 피치·산화·게이트 매립에서 서로 모순된다.",
+    "key_numbers": [
+     "매트 짧은 변 14–39 µm < 필요 ≥60 µm(30 µm 스폿 + ±15 µm). +15 µm 위치에서 매트 밖 유출 31–85 %, AOI 72° footprint 97 µm",
+     "1a ISSG 소모 2·0.44·5.8 = 5.1 nm vs 표 2.2 nm vs 주장 3.8 nm(세 값 상호 모순)",
+     "1a 표 WL 피치 28 nm vs teardown 셀 1672 nm² 기반 ≈38 nm(−27 %). 산화 후 WL 사이 S/D Si 6.4 nm",
+     "게이트 매립 공간 CD_bot − 1.12·t_ox = 5.7/5.2/4.8 nm(1a/1b/1c) → TiN 2×1.5 + high-k 2×1.5를 빼면 −0.3/−0.8/−1.2 nm",
+     "Window B 정보 이득: 공정 산포 3σ 0.2 nm에 TMU 0.2 nm 측정 → 분산 감소 29 %. 평면 모니터 FF는 3σ 0.08–0.15 nm",
+     "1D 슬롯 vs 2D STI 포켓 중성종 투과비 ≈2.4(Clausing 근사). 식각률 5 % 차이 → D_sti 6.3–7.1 nm",
+     "TDO가 있는 soft prior: 편향의 50–98 %가 H_fin으로 전달되는데 CRLB는 오히려 줄어든다",
+     "SXR: Si L-edge는 시료 도달 1e9–1e10 ph/s, 회절효율 1e−3–1e−2에서 2–75 WPH(광자 예산만으로는 배제 못 함). O K-edge는 0.02–2 WPH. 사입사 5–10°에서 footprint 58–344 µm"
+    ]
+   },
+   {
+    "dim": 6,
+    "verdict": "QUESTIONABLE",
+    "one_line": "핵심인 Window A MMSE OCD + 공정 제약 형상 모델은 타당하다. 그러나 Window B·SXR·1D split target·3단 joint MAP은 더 싸고 강건한 표준 흐름(2D 셀 모사 타깃 + GOX 모니터 FF + WL 리세스 OCD + TEM/CD-SAXS 기준 + 전기적 VM)보다 이득이 작다. 1a/1b에는 대안이 더 낫고, 1c는 어느 쪽도 절대 TMU 0.15 nm를 입증하지 못했다.",
+    "key_numbers": [
+     "Window A 단독 2방위×1AOI MMSE+SR, 9점: 처리량 ≥30 WPH 가능(추정). 4방위×2AOI는 전형값 19.6 WPH",
+     "GOX 평면 SE 정밀도 0.01 nm → ΔW_Si FF 3σ 0.08 nm(+3D 인자 k 1σ 1 %이면 0.155 nm)",
+     "Window A(열린 트렌치)의 CD-SAXS 대비: SiO2/air = Si/air의 0.90–0.95배. 제안이 근거로 든 1/200은 매립 Si/SiO2 계면에만 해당한다",
+     "우리 DRAM 합성 연구: h_fin CRB 3σ 0.33 nm vs ML 실제 3.88 nm(11.8×), 고전 9-파라미터 총 3σ 4.3 nm"
+    ]
+   }
+  ],
+  "ml": [
+   {
+    "dim": 2,
+    "verdict": "QUESTIONABLE",
+    "one_line": "SDF의 '0.05 nm 서브voxel 미분가능성'은 SDF가 아니라 래스터화(면적 가중/해석적 FT·z 하위층 분할)의 성질이다. 문턱 래스터화면 C2가 비판한 ∂M/∂W=0이 그대로 재발한다.",
+    "key_numbers": [
+     "26.6° 벽, 1 nm 격자, 문턱 래스터화: 0.05 nm 스텝의 93%가 변화 0, 기울기 0–17.8배",
+     "정확 면적 가중: 변화 0인 스텝 0%, 기울기 0.98–0.99배, 등가 폭 오차 ≤0.02 nm",
+     "z 방향 선형 혼합 42σ (우리 SPEC v1.3 F2)"
+    ]
+   },
+   {
+    "dim": 3,
+    "verdict": "FLAWED",
+    "one_line": "8–12D SDF-Voxel이 파라메트릭 OCD보다 낫다는 근거(ablation)가 없다. z_res(STEM 20셀 PCA)는 통계적으로 추정 불가능하고, 대리모델 사양(RMSE 2e-4)도 χ²에 보이지 않는 ~1σ_CRB 편향을 허용한다.",
+    "key_numbers": [
+     "컨택 홀 이득의 86%는 형상 모델 확장(2.04→0.93 nm)에서 나옴, ML 출발 −0.17 nm n.s.",
+     "n=20 PCA: 모드 3·4 각도 오차 83°/85°, BBP 문턱 std 0.48 nm",
+     "대리모델 r=0.4: h_fin 편향 p95 0.82–1.35 σ_CRB, χ²_red 증가 0.09–0.19"
+    ]
+   },
+   {
+    "dim": 5,
+    "verdict": "FLAWED",
+    "one_line": "잠재 Mahalanobis는 range-aliasing 이상을 가장 늦게 잡는 층이다(편향이 TMU의 1.6–4.6배가 되어야 50% 검출). 같은 데이터에서 투영 잔차 matched filter가 2.8–17배 작은 편향에서 잡는다.",
+    "key_numbers": [
+     "SiO2 Δn 이상의 98.1%가 13-파라미터 열공간 안에 있음",
+     "50% 검출 시 h_fin 편향: matched filter 0.16 nm / χ² 0.44 nm / Mahalanobis(공정) 0.94 nm / Mahalanobis(학습 분포) 2.77 nm",
+     "rnd 미모델(9-파라미터): χ² 검출력 14.5%, d_si 편향 11.4σ_CRB"
+    ]
+   },
+   {
+    "dim": 6,
+    "verdict": "QUESTIONABLE",
+    "one_line": "신경 SDF + 대리모델 + AL + PCA 잔차는 검증 대상만 늘린다. 공정 지식으로 만든 ~10-파라미터 모델 + RCWA 회귀를 기준선으로 두고, ML은 출발점·진단·OOD 감지에만 쓰는 편이 싸고 강건하다.",
+    "key_numbers": [
+     "GAA L0 통과 수: 고전 6 → A(파라미터 확장, ML 없음) 11 → B(ML 출발) 16. B의 추가 이득은 생성기 분포에서 온 사전정보라 낙관적 상한",
+     "우리 대리모델 σ_F/σ_noise 2.4–3.55, ML 단독 폐루프 χ² 33–39 (R² 0.999)"
+    ]
+   }
+  ],
+  "verifier": [
+   {
+    "dim": 1,
+    "verdict": "QUESTIONABLE",
+    "one_line": "광자 에너지↔파장 환산 16개는 모두 맞다. 그러나 금속 투과(<0.01%), X선 대비(1/200), Si·TiN 침투깊이, EMT '벽' 같은 물리 근거 수치는 1.5배에서 3자릿수까지 틀렸다.",
+    "key_numbers": [
+     "T_rt(W,40nm,lit) 3.3 %",
+     "(Δρ)² 1/340 (SOD 1/51–1/106)",
+     "λ_EMT 400/357/314 nm",
+     "Si CB barrier ~3.15 eV ↔ 394 nm"
+    ]
+   },
+   {
+    "dim": 2,
+    "verdict": "QUESTIONABLE",
+    "one_line": "Re(ε_Si)<0 구간은 VUV 150 nm부터 ~295 nm까지라 벤치마크 범위가 좁다. 모델 오차 예산(3e-4⊕2e-4 = 노이즈의 0.72)과 슬라이스 수는 내부적으로 맞는다.",
+    "key_numbers": [
+     "Re ε<0: ≤150–295 nm",
+     "ε(260)=−13+14i (doc −20+24i)",
+     "model/noise 0.72"
+    ]
+   },
+   {
+    "dim": 3,
+    "verdict": "FLAWED",
+    "one_line": "제안의 PASS 판정 5개와 데모 파라미터 3개가 자체 Step 5 기준(3σ_CRLB ≤ 0.7·TMU)을 어긴다. χ²_red 1.62를 seed 1개로 보고했고, Track B의 r은 0.52로 고정되어 있다.",
+    "key_numbers": [
+     "A 1a W 0.80, H 0.77",
+     "B 1c W 0.80",
+     "χ²_red 1.62 p=6.6e-8 (N=200)",
+     "W_Si 3σ×√1.62 = 0.305"
+    ]
+   },
+   {
+    "dim": 4,
+    "verdict": "QUESTIONABLE",
+    "one_line": "ΔW_Si 사전정보가 출처마다 2.0–5.1 nm로 엇갈린다. TTTM(0.25)과 기준 불확도(0.15)가 1b/1c TMU와 같거나 더 크다.",
+    "key_numbers": [
+     "ΔW_Si 2.2 vs 5.10 vs 3.8 (1a)",
+     "TTTM/TMU 1.25 (1b), 1.67 (1c)",
+     "TUR 1:1 at 1c"
+    ]
+   },
+   {
+    "dim": 5,
+    "verdict": "QUESTIONABLE",
+    "one_line": "1% 게이트 4개를 OR로 묶으면 오경보는 3.94%다. 9개 사이트 웨이퍼 단위로는 30%여서 기준 <1%를 산술적으로 못 맞춘다.",
+    "key_numbers": [
+     "union 3.94 %",
+     "per-gate needed 0.251 %",
+     "per-wafer 30.4 %"
+    ]
+   }
+  ]
+ },
+ "top5": [
+  {
+   "rank": 1,
+   "title": "사양을 검증할 수 없고, CRLB가 TMU 자리에 들어가 있다",
+   "why": "W_Si TMU 0.15–0.30 nm는 Si(100) 원자면 1–2개 수준이다. 기준인 ≥20셀 STEM 평균 자체의 3σ가 0.34–0.67 nm이고, 1c에서는 TTTM 0.25 nm와 기준 RMS 0.15 nm가 사양 이상이다(TUR 1:1). Track A 1a의 'TMU 0.24'는 데모 CRLB 값과 같다. 제안 자신의 exit 기준(3σ≤0.7×사양)을 대면 PASS 5개가 탈락한다.",
+   "numbers": [
+    "20셀 STEM 3σ 0.34–0.67 nm",
+    "0.05 nm까지 900–3600셀",
+    "1a W 0.24/0.30=0.80 > 0.7",
+    "χ²_red 보정 시 W 3σ 0.305 > 사양 0.30"
+   ],
+   "fix": "TMU를 '정밀도 3σ + TTTM + 기준 대비 편향'으로 나눠 정의하고, 1b/1c 절대 사양은 '상대 정밀도 + 주기적 편향 보정'으로 다시 쓴다. W_Si를 '정의 높이(예: 핀 정상 아래 5 nm)의 폭'으로 못박는다. 기준은 ≥300셀 다중 라멜라 STEM + 전기 V_th 교차로 둔다.",
+   "ids": [
+    "MET-05",
+    "MET-06",
+    "MET-02",
+    "VER-01",
+    "VER-10"
+   ]
+  },
+  {
+   "rank": 2,
+   "title": "정확도 이득이 측정이 아니라 사전정보·연결 가정에서 나온다",
+   "why": "r 0.94→0.58을 만들려면 W_Si 사전 3σ가 0.25–0.32 nm여야 하는데, 이는 사양과 같은 값이다. 즉 사양만큼 정확한 사전정보를 넣어야 사양을 맞춘다. 1D split target의 TDO는 50–98%가 H_fin으로 새는데 CRLB는 오히려 줄어든다. 공유 z 연결은 불확도를 2.1–4.7배 과소보고한다. 제안은 DBO의 TDO를 비판하면서 자기 split target의 TDO는 다루지 않는다(이중 잣대).",
+   "numbers": [
+    "데이터만 3σ 0.57–0.93 nm",
+    "사전 1 nm 오류 → 편향 0.56–0.92 nm",
+    "TDO 누설 50–98%",
+    "결합 추정치의 86%가 상류에서 옴"
+   ],
+   "fix": "모든 파라미터에 posterior/prior 분산비를 보고하고, 사전이 정한 값(약관측)은 APC에 넘기지 않는다. 1D target 대신 2D 6F² 셀 모사 더미 매트(≥60×100 µm)와 TDO 보정 곡선을 쓴다. 공유 z 대신 단계 간 전이 분산 Q_k를 실측한 상태공간 모델로 바꾼다.",
+   "ids": [
+    "MET-01",
+    "DRAM-07",
+    "MET-11",
+    "ML-05"
+   ]
+  },
+  {
+   "rank": 3,
+   "title": "모델 오차 예산이 없다 — 1b/1c에서는 이것만으로 TMU를 다 쓴다",
+   "why": "RCWA를 한 번 3e-4로 비교하는 것은 실제 절단 차이(3e-4의 170–720배)와 감도 방향 결함(cos 0.84–0.91)을 잡지 못한다. 대리모델 RMSE 2e-4는 χ²에 드러나지 않는 편향(최악 6.3σ)을 허용한다. 자연산화막 0.3 nm(W_Si 0.14 nm), LER σ 1 nm(W_Si −0.14 / H_fin +0.18 nm), 응력(W_Si +0.11 nm)이 모델에 없는데 잔차는 1–3σ뿐이다. 매트가 스폿보다 작아 SWD/SA 유출이 31–85%다.",
+   "numbers": [
+    "절단 0.05–0.22 = 3e-4×170–720",
+    "숨은 층 합 ~0.2–0.3 nm",
+    "매트 14–39 µm vs 필요 60 µm"
+   ],
+   "fix": "수렴은 1회 벤치마크가 아니라 운영 영역 전체에서 harmonics 배증 + Jacobian 방향 cos≥0.99를 지속적으로 검사한다. 대리모델 MAP 뒤에 RCWA LM 1–4회를 반드시 붙인다. 자연산화막 t_nat, LER 경사층, 오버레이를 모델 파라미터로 넣는다. 측정은 셀 모사 대형 타깃에서 한다.",
+   "ids": [
+    "OPT-09",
+    "OPT-10",
+    "MET-04",
+    "ML-06",
+    "OPT-14",
+    "OPT-16",
+    "DRAM-08"
+   ]
+  },
+  {
+   "rank": 4,
+   "title": "조용한 APC 오염을 막지 못한다",
+   "why": "χ² 게이트 바로 아래에서 h_fin 0.53 nm 편향이 가능하다. 잠재 Mahalanobis는 50% 검출 시점에 이미 편향 2.77 nm(1a 사양의 4.6배)다. 주간 20셀 STEM이 0.15 nm 편향을 잡을 확률은 0.09–0.61이고, 검출까지 70–860 lot이 지나가는 동안 EWMA는 4–11 lot 안에 편향의 90%를 공정으로 옮긴다. 결합 오경보 3.9%(웨이퍼 판정 30%)는 경보 피로로 임계값 완화를 부른다.",
+   "numbers": [
+    "FAR 3.9% / 웨이퍼 30%",
+    "STEM 검출 확률 0.09–0.61",
+    "70–860 lot 노출"
+   ],
+   "fix": "이름 있는 이상(Δn 점프, t_dmg, 노칭, 오버레이)별 투영 잔차 matched filter 뱅크, lot 단위 결합 통계 + CUSUM, APC 조치량 상한·누적 감시, 타깃–소자(TDO) 상관 모니터, WAT V_th 지연 게이트를 둔다. 게이트당 FAR을 0.25%로 배분한다.",
+   "ids": [
+    "MET-12",
+    "MET-13",
+    "MET-14",
+    "MET-15",
+    "ML-08",
+    "VER-04"
+   ]
+  },
+  {
+   "rank": 5,
+   "title": "잘못된 기각 근거가 비싼 보완책을 낳았고, 소자 1차 레버와 노드 표는 빠지거나 틀렸다",
+   "why": "CD-SAXS를 기각한 근거(Si/SiO2 1/200)는 Window A의 Si/air 경계에 맞지 않는다. 금속 후 OCD 기각 근거(투과 <0.01%)는 제안 자신의 δ로도 0.13–1.8%다. IPE 기각은 선량을 보지 않았고, 대신 고른 Window B(3.875 eV)도 전도대 장벽 3.15 eV보다 높아 논리가 자기모순이다. 반면 WL 리세스 깊이와 WL–AA 오버레이(2–3 nm, W_Si TMU의 7–10배)는 계획에 없다. GIDL 위치(WL 상부 게이트–SN 겹침)도 잘못 잡았다. 노드 표는 ISSG 소모가 세 값으로 갈리고 게이트 매립 공간이 음수다.",
+   "numbers": [
+    "Si/SiO2 (Δρ)² 1/340, SOD 1/51–1/106",
+    "금속 투과 0.13%(W)/1.83%(TiN)",
+    "게이트 매립 −0.3/−0.8/−1.2 nm",
+    "피치 28 nm vs 공개 셀 면적 기반 ~38 nm(추정)"
+   ],
+   "fix": "Window B·SXR 기준선을 빼고, Window A CD-SAXS(오프라인 기준) + GOX 평면 SE FF + post-WL-recess OCD + in-cell 오버레이를 넣는다. 노드 표는 공개 셀 면적·BL/WL 비와 게이트 스택 두께 예산을 함께 닫은 식으로 다시 세운다.",
+   "ids": [
+    "OPT-05",
+    "OPT-03",
+    "OPT-04",
+    "VER-13",
+    "DRAM-11",
+    "DRAM-12",
+    "DRAM-01",
+    "DRAM-03"
+   ]
+  }
+ ],
+ "claim_rejudgement": [
+  {
+   "id": "C1",
+   "claim": "금속(TiN/W) 후 OCD로는 매립 새들 핀을 볼 수 없다",
+   "their": "PASS (불가능)",
+   "ours": "QUESTIONABLE",
+   "why": "근거 수치가 틀렸다(투과 0.13–1.83%, 블랭킷 표피 깊이를 와이어 그리드에 적용). 토이 RCWA에서는 ∂S/∂H_fin이 30–62% 남는다. 다만 리세스 깊이와의 상관은 아직 평가하지 않았다. post-recess OCD는 교차 검증 창으로 가치가 있다.",
+   "ids": [
+    "OPT-03",
+    "VER-03"
+   ]
+  },
+  {
+   "id": "C2",
+   "claim": "제약 없는 3D voxel 직접 역문제 DL은 실패한다",
+   "their": "PASS",
+   "ours": "QUESTIONABLE (결론 SOUND · 논리 FLAWED)",
+   "why": "10^5 voxel은 출력 차원이지 자유도가 아니다(우리 모델: 204,800 출력, 24차원 잠재). 실제 실패 방식은 '사전정보가 약관측 방향을 채움'이고, 이는 제안 자신의 MAP+R(z)에도 똑같이 적용된다.",
+   "ids": [
+    "ML-02",
+    "VER-16"
+   ]
+  },
+  {
+   "id": "C3",
+   "claim": "26.6° 4방위 MMSE + 8–12D SDF-Voxel은 1x–1a Pre-GOX에서 된다",
+   "their": "CONDITIONAL_PASS",
+   "ours": "QUESTIONABLE",
+   "why": "자체 exit 기준에서 탈락한다(W 0.80, H 0.77 > 0.7). 비대각 원소는 새들 전용이 아니다. 매트가 스폿보다 작다. SDF가 파라메트릭보다 낫다는 ablation이 없다.",
+   "ids": [
+    "VER-01",
+    "OPT-08",
+    "DRAM-08",
+    "ML-01"
+   ]
+  },
+  {
+   "id": "C4",
+   "claim": "외부 post-ISSG VUV–DUV OCD는 IPE·Q-time 때문에 불가 → in-vacuo Window B",
+   "their": "FAIL",
+   "ours": "FLAWED (기각 근거)",
+   "why": "주입 전하는 5e-6–5e-3 C/cm²이고 전자 에너지 0.2–1.4 eV는 트랩 생성 문턱보다 낮다. 업계는 게이트 유전막을 150 nm BBSE로 인라인 측정한다. Window B의 3.875 eV도 전도대 장벽 3.15 eV를 넘는다. 대안: GOX 평면 SE FF 또는 분할 로트 WAT/TDDB로 자격 확인한 외부 측정.",
+   "ids": [
+    "OPT-04",
+    "VER-13",
+    "DRAM-05"
+   ]
+  },
+  {
+   "id": "C5",
+   "claim": "상류 FF(Active/STI OCD, DBO, HV-SEM)를 고정하면 편향이 전달된다",
+   "their": "FAIL",
+   "ours": "SOUND (지적) / QUESTIONABLE (대안)",
+   "why": "고정 FF의 편향 전달은 맞다. 그러나 대안인 soft prior + 3단 MAP도 사전 편향의 56–92%를 그대로 전달하고, 정밀도는 사전에서 빌려온다.",
+   "ids": [
+    "MET-01",
+    "MET-11"
+   ]
+  },
+  {
+   "id": "C6",
+   "claim": "경 X선 CD-SAXS는 Si/SiO2 대비가 1/200이라 W_Si 기준으로 못 쓴다",
+   "their": "FAIL",
+   "ours": "FLAWED (기각 근거)",
+   "why": "Window A에서 H_fin 구간 핀 측벽은 Si/air다. Si/SiO2 비율 자체도 1/340이다(SOD면 1/51–1/106). 메모리용 상용 CD-SAXS가 있다. 진짜 약점은 처리량이므로 오프라인 기준으로는 유력하다.",
+   "ids": [
+    "OPT-05",
+    "VER-08",
+    "DRAM-10"
+   ]
+  },
+  {
+   "id": "C7",
+   "claim": "χ² 단독 게이트로는 APC 오염을 막을 수 없다",
+   "their": "FAIL",
+   "ours": "SOUND (지적) / FLAWED (4중 보완책)",
+   "why": "맞다. 미모형 rnd 서명의 98%가 열공간에 흡수된다. 그러나 4중 보완책도 서브 nm 편향 검출력이 없고, 결합 FAR이 3.9%다.",
+   "ids": [
+    "MET-12",
+    "MET-13",
+    "ML-08"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "node": "1a",
+   "spec": {
+    "wSi": 0.3,
+    "hFin": 0.6,
+    "dAct": 0.8
+   },
+   "trackA": {
+    "wSi": 0.24,
+    "hFin": 0.46,
+    "verdict": "PASS (제안)"
+   },
+   "trackB": {
+    "wSi": 0.18,
+    "hFin": 0.36,
+    "verdict": "PASS (제안)"
+   },
+   "ours": {
+    "verdict": "조건부 GO — 상대(R2R) 관리",
+    "wSi_data_only_3sigma": "0.57–0.93 nm (사전 제외, 역산 추정)",
+    "note": "자체 기준(0.7×사양) 탈락, 절대 TMU 미입증"
+   },
+   "architecture": [
+    "Window A 단일 측정: 2D 6F² 셀 모사 더미 타깃(≥60×100 µm)에서 광대역 SE/MMSE(φ 0°/90° + 1–2 AOI) + 수직 SR",
+    "형상 모델: 공정 지식 기반 ~10 파라미터(W_Si 정의 높이 고정, H_fin, D_act, D_sti, R_top, SWA, 손상 셸, SOD Δn 선형 경사, 자연산화막 t_nat, 오버레이) + RCWA LM 회귀(범위 prior)",
+    "ΔW_Si: GOX 평면/스크라이브 SE 두께 × k로 FF (k는 PM 후 TEM 보정, 3σ 0.08–0.15 nm), Window B 없음",
+    "post-WL-recess OCD로 리세스 깊이(GIDL 1차 레버) 측정 + 금속 후 H_fin 교차 검증",
+    "기준: Window A 타깃 오프라인 CD-SAXS + ≥300셀 다중 라멜라 STEM + WAT V_th",
+    "OOD: χ²(사이트 간 기준선) + matched filter 뱅크 + lot CUSUM + APC 조치량 상한 + FDC"
+   ],
+   "drop": [
+    "Window B in-vacuo",
+    "SXR",
+    "1D split prior",
+    "신경 SDF/z_res PCA",
+    "잠재 Mahalanobis 단독 게이트"
+   ]
+  },
+  {
+   "node": "1b",
+   "spec": {
+    "wSi": 0.2,
+    "hFin": 0.45,
+    "dAct": 0.7
+   },
+   "trackA": {
+    "wSi": 0.28,
+    "hFin": 0.56,
+    "verdict": "MARGINAL (제안)"
+   },
+   "trackB": {
+    "wSi": 0.15,
+    "hFin": 0.31,
+    "verdict": "PASS (제안)"
+   },
+   "ours": {
+    "verdict": "절대 TMU 미입증 — 상대 관리로 재정의",
+    "wSi_data_only_3sigma": "미입증 (모델 오차 ~0.2–0.3 nm ≈ 사양)",
+    "note": "TTTM 0.25 > TMU 0.20, Track B 숫자는 사양 역산 흔적"
+   },
+   "architecture": [
+    "1a 구성 + 비대각 Mueller는 비대칭·오버레이 모니터로 사용(모든 비대칭을 모델 파라미터로)",
+    "중적외선 타원계(IRSE): Si–O 포논으로 STI 산화막 부피(=H_fin)를 Si 폭과 분리 (3D NAND HVM 선례, DRAM 새들 적용은 미검증 → 평가 과제)",
+    "in-cell 오버레이(HV-SEM)·AA LWR(e-beam) 하이브리드",
+    "사양 재정의: 상대 정밀도 3σ ≤ 0.25 nm + TTTM + 주기적 편향 보정",
+    "단계 결합은 실측 Q_k 상태공간 모델로"
+   ],
+   "drop": [
+    "Window B",
+    "SXR 기준선",
+    "공유 z 결합"
+   ]
+  },
+  {
+   "node": "1c",
+   "spec": {
+    "wSi": 0.15,
+    "hFin": 0.35,
+    "dAct": 0.6
+   },
+   "trackA": {
+    "wSi": 0.36,
+    "hFin": 0.72,
+    "verdict": "FAIL (제안)"
+   },
+   "trackB": {
+    "wSi": 0.12,
+    "hFin": 0.26,
+    "verdict": "PASS (제안)"
+   },
+   "ours": {
+    "verdict": "어느 경로로도 절대 0.15 nm 입증 안 됨",
+    "wSi_data_only_3sigma": "정의 불가 (R_top 3.7 ≈ W/2 3.75)",
+    "note": "SXR: 광자 예산·footprint 미해결, 노드 표부터 재작성"
+   },
+   "architecture": [
+    "1b 구성 + 전기적 VM 폐루프(어레이 Vth/Ion/GIDL WAT → 식각·리세스 레시피)",
+    "오프라인 3D 기준: TEM 토모그래피, CD-SAXS",
+    "SXR은 싱크로트론/HHG 공동연구 R&D 기준으로 강등 (매트 footprint ≤ 빔 10 µm @≥45°, 광자 예산 실증 후 재검토)",
+    "계측 목표 분리: OCD = 드리프트·이상 검출, 절대값 = 하이브리드, 국부 변동 = e-beam",
+    "노드 표(피치 ~31–32 nm 추정)와 게이트 스택 두께 예산부터 다시 세움"
+   ],
+   "drop": [
+    "SXR Track B 숫자",
+    "절대 0.15 nm 사양"
+   ]
+  }
+ ],
+ "calculators": [
+  {
+   "id": "photon",
+   "title": "광자 에너지와 IPE 장벽",
+   "formula": "E[eV] = 1239.84 / λ[nm]; 장벽: Si 가전자대→SiO2 전도대 4.25 eV, Si 전도대→SiO2 전도대 3.15 eV",
+   "inputs": {
+    "lambda_nm": 320
+   },
+   "ref": "co-verify/calc/optics_ipe_dose.py"
+  },
+  {
+   "id": "ipe_dose",
+   "title": "IPE 주입 전하 (선량)",
+   "formula": "Q[C/cm²] = (P·t / (hc/λ)) / A_spot × Y × q,  A_spot = π(d/2)²",
+   "inputs": {
+    "P_uW": 100,
+    "t_s": 5,
+    "spot_um": 30,
+    "lambda_nm": 250,
+    "yield": 0.0001
+   },
+   "ref": "co-verify/calc/optics_ipe_dose.py (결과 5e-6–5e-3 C/cm²)"
+  },
+  {
+   "id": "xray",
+   "title": "경 X선 대비 (Δρe)²",
+   "formula": "ρe = ρ·N_A·Z/M; Si 14/28.086, SiO2 30/60.08; 비율 = (ρSi−ρox)²/(ρSi−0)²",
+   "inputs": {
+    "rho_Si": 2.33,
+    "rho_ox": 2.2
+   },
+   "ref": "co-verify/calc/optics_xray.py, verifier_numbers.py"
+  },
+  {
+   "id": "far",
+   "title": "OOD 결합 오경보",
+   "formula": "FAR = 1 − (1 − p)^(게이트 수 × 독립 판정 사이트 수)",
+   "inputs": {
+    "p": 0.01,
+    "gates": 4,
+    "sites": 1
+   },
+   "ref": "co-verify/calc/metrology_stats_ood.py"
+  },
+  {
+   "id": "stem_power",
+   "title": "STEM 감사 검정력",
+   "formula": "SE = σ_cell/√n; power = Φ(b/SE − z_{1−α/2}) + Φ(−b/SE − z_{1−α/2})",
+   "inputs": {
+    "n": 20,
+    "sigma_cell": 0.5,
+    "bias": 0.15,
+    "alpha": 0.05
+   },
+   "ref": "co-verify/calc/metrology_stats_ood.py"
+  },
+  {
+   "id": "prior",
+   "title": "사전정보가 만드는 상관 감소와 편향 (2 파라미터)",
+   "formula": "C_post = (C_data⁻¹ + diag(1/σ_pW², 1/σ_pH²))⁻¹; 사전 평균 오류 δ → 편향 b = C_post·diag(1/σ_p²)·δ",
+   "inputs": {
+    "sW_data_3s": 0.69,
+    "sH_data_3s": 1.33,
+    "r_data": 0.94,
+    "sW_prior_3s": 0.32,
+    "sH_prior_3s": 0.62,
+    "delta_W": 1.0
+   },
+   "ref": "co-verify/calc/metrology_prior_toy.py (claim_trackA_1a, equal)"
+  },
+  {
+   "id": "gate_fill",
+   "title": "ISSG 소모와 게이트 매립 공간",
+   "formula": "Si 소모(양측) = 2·0.44·t_ox; 바닥 남은 공간 = CD_bot − 2·0.56·t_ox − 2·t_TiN − 2·t_hk",
+   "inputs": {
+    "cd_bot": 12.2,
+    "t_ox": 5.8,
+    "t_tin": 1.5,
+    "t_hk": 1.5
+   },
+   "ref": "co-verify/calc/dram_geometry_consistency.py"
+  },
+  {
+   "id": "mat_spot",
+   "title": "매트 크기 vs 스폿",
+   "formula": "매트 변 = N × 피치; 스폿 장축 = d / cos(AOI); 필요한 매트 변 ≥ 장축 + 2×스캔",
+   "inputs": {
+    "n_lines": 1024,
+    "pitch_nm": 28,
+    "spot_um": 30,
+    "aoi_deg": 0,
+    "scan_um": 15
+   },
+   "ref": "co-verify/calc/dram_mat_spot.py"
+  },
+  {
+   "id": "grazing",
+   "title": "SXR 사입사 footprint",
+   "formula": "footprint = 빔 / sin(θ_grazing)",
+   "inputs": {
+    "beam_um": 10,
+    "theta_deg": 15
+   },
+   "ref": "co-verify/calc/optics_xray.py"
+  }
+ ],
+ "findings": [
+  {
+   "id": "OPT-09",
+   "dim": 2,
+   "target": "dossier §3 Step 4 'One-time Golden Benchmark (10–20 shapes) max|ΔM_ij|<3e-4' / review_data.json architecture step 4 exit_criteria",
+   "claim": "기울어진 격자 적응 RCWA를 대표 형상 10–20개에서 3D FEM 또는 DGTD와 한 번 비교해 max|ΔM_ij|<3e-4이면 수렴이 보증된다.",
+   "verdict": "FLAWED",
+   "severity": "fatal",
+   "argument": "우리 DRAM BCAT 기록은 대칭 직사각 셀, 금속 없음, 250–850 nm만 다룬 더 쉬운 문제였다. 그런데도 절단 차이가 컸다. nv2 (2,2)와 (7,7)의 차는 94–125σ, 절대 NCS로 0.16–0.22다. nv (6,6)과 (7,7)의 차는 29–66σ(0.05–0.11)이고, (7,7)에서 nv와 nv2가 31σ(0.053) 어긋나 기준 자체도 수렴하지 않았다. 이는 3e-4의 170–720배다. 절대 비교를 통과해도 안전하지 않다. NV 법선장이 거울선 위에서 0이 되는 결함은 감도 방향 cos를 0.84–0.91로 떨어뜨렸는데, 이 결함은 깊은 트렌치에서만 드러났다(1D 깊은 트렌치 Mx 4에서 nv 89σ → nv2 1.7σ). 즉 결함은 형상에 따라 달라지고, 형상 10–20개의 절대 일치 여부로는 파라미터 공간 전체의 Jacobian 방향을 보증하지 못한다. 3e-4를 편향으로 환산하면 우리 DRAM Jacobian 기준 h_fin 0.064 nm(공선형)이고, 상관 r=0.94에서는 0.19 nm로 1c H_fin TMU 0.35 nm의 절반이다. 반대로 실제로 쓸 수 있는 harmonics에서는 3e-4를 아예 통과하지 못할 가능성이 크다.",
+   "quant": [
+    {
+     "label": "우리 DRAM 절단 차이 (절대 NCS)",
+     "claimed": "<3e-4 달성",
+     "ours": "0.05–0.22 (29–125σ); 3e-4의 170–720배",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_numerics.py; SPEC.md D3; reports/dram_optics_expert.md §1.2"
+    },
+    {
+     "label": "감도 방향 cos (6,6) 기준",
+     "claimed": "절대 일치로 충분",
+     "ours": "nv (2,2) 0.84–0.91, nv2 (2,2) 0.92–0.99",
+     "source": "computed",
+     "ref": "SPEC.md D3; reports/dram_optics_expert.md §1.3"
+    },
+    {
+     "label": "3e-4 → h_fin 편향 (공선형 / r=0.94)",
+     "claimed": "—",
+     "ours": "0.064 / 0.188 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_numerics.py (results/dram/sensitivity.json)"
+    }
+   ],
+   "fix": "합격 기준을 '형상 10–20개의 max|ΔM|'에서 다음 세 가지로 바꾼다. (a) 파라미터 공간 전체(활성학습 표본)에서 RCWA 자기 수렴(차수 2단계 상향)으로 잰 Jacobian 방향 cos≥0.99와 |J| 오차≤5%. (b) 절대 편향을 파라미터 공간으로 투영한 값 ≤0.2×TMU. (c) FEM과의 비교는 FEM 자체의 h/p 수렴표와 함께 제시.",
+   "better": "참값 대비 절대 정확도를 요구하는 용도(1c 절대 TMU)와 내부 일관성만 필요한 용도(R2R 드리프트)를 나눈다. 드리프트 제어에는 감도 방향 보존만 보증하면 된다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "MET-05",
+   "dim": 3,
+   "target": "generation_scaling_6f2_bcat tmu_target_nm.wSi (0.30/0.20/0.15); step 3 exit 'Multi-cell (≥20 cells) 3D STEM RMS < 0.15 nm'; step 6 'Model-to-reference bias < 0.15 nm'",
+   "claim": "≥20셀 3D STEM이 W_Si TMU 0.15 nm(1c)를 고정하고 검증하는 기준 계측이 된다.",
+   "verdict": "FLAWED",
+   "severity": "fatal",
+   "argument": "TMU는 기준 계측 불확도를 뺀 순잔차다. 기준 쪽 불확도가 사양보다 크면 TMU는 추정 자체가 안 된다. (a) 셀 표본: 30 µm 스폿은 1c에서 약 1.2×10⁶ 셀을 평균한다. 20셀 평균의 표본 오차 3σ는 셀 간 σ 0.5–1.0 nm일 때 0.34–0.67 nm로 사양 0.15 nm의 2–4배다. 3σ 0.05 nm까지 줄이려면 900–3600셀이 필요하다. (b) 계면 정의: Si(100) 면간격 0.136 nm에서 가장자리마다 한 원자면의 정의 차이가 폭 0.27 nm가 된다. 아산화물 전이층(0.5–1 nm)의 어디를 계면으로 둘지가 이보다 크다. (c) 라멜라 투영: 액티브가 WL 절단면과 63.4°를 이루면 두께 t의 라멜라에서 가장자리가 0.5t만큼 번진다(15 nm → 7.5 nm, 1c 핀 폭과 같다). 26.6°면 2t다. 2D 단면은 쓸 수 없고 토모그래피가 필요하지만, 그 3D 분해능은 공개 자료 기준으로 대략 0.5–1 nm 수준이다(확인 필요). (d) TMU 추정 가능성: U_RMS 3σ 0.30 nm이면 TMU²를 ±50 %로 추정하는 데 사이트 771개, 0.60 nm이면 8884개가 필요하다.",
+   "quant": [
+    {
+     "label": "20셀 평균 표본 3σ (σ_cell 0.5 / 1.0 nm)",
+     "claimed": "STEM RMS < 0.15 nm",
+     "ours": "0.34 / 0.67 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "표본 3σ 0.05 nm에 필요한 셀 수",
+     "claimed": "≥20",
+     "ours": "900 (σ_cell 0.5) – 3600 (1.0)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "Si(100) 원자면 하나의 정의 차이 → 폭",
+     "claimed": "-",
+     "ours": "0.27 nm",
+     "source": "literature",
+     "ref": "a_Si/4 = 0.1358 nm"
+    },
+    {
+     "label": "라멜라 가장자리 번짐 (t=15 nm, 63.4° / 26.6°)",
+     "claimed": "-",
+     "ours": "7.5 / 30 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "TMU² ±50 % 추정에 필요한 사이트 (U_RMS 3σ 0.15/0.30/0.60)",
+     "claimed": "-",
+     "ours": "125 / 771 / 8884",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "셀 간 W_Si σ",
+     "claimed": "LWR 0.5–1 nm 함의",
+     "ours": "0.3–1.0 nm 범위로 계산",
+     "source": "estimate",
+     "ref": "1a–1c LER/LWR 공개 범위 추정"
+    }
+   ],
+   "fix": "1b/1c의 W_Si 사양을 '절대 TMU 0.20/0.15 nm'에서 '상대(R2R) 정밀도 + TTTM'으로 바꾸고, 절대 정확도는 검증 가능한 수준(기준 불확도 포함 ≥0.3–0.5 nm)으로 명시한다. 기준 계측은 셀 수(≥300–900), 라멜라 방향(액티브 축에 수직), 계면 정의(HAADF 강도 50 % 등), 토모 분해능 검증(알려진 구조)을 포함한 불확도 예산을 먼저 낸다.",
+   "better": "절대값 고정은 (i) 여러 라멜라·여러 다이의 대표본 STEM 평균, (ii) 전기적 기준(같은 사이트 WAT V_th 중앙값, ΔV_th/ΔW_Si −15~−35 mV/nm)을 함께 쓰는 다중 기준 교차로 하고, 사이트별 감사는 상대 드리프트 감시로 한정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "DRAM-07",
+   "dim": 4,
+   "target": "dossier §3 Step 2 (1D Active / 1D WL split target soft prior), §2 #6 (DBO TDO 비판), §5 Q2",
+   "claim": "1D Active·1D WL 매크로 박스를 soft prior로 써서 W_Si, t_dmg, STI Δn(z)를 분리한다. DBO는 TDO 1–2.5 nm 때문에 hard-FF로 쓰지 않는다.",
+   "verdict": "FLAWED",
+   "severity": "fatal",
+   "argument": "새들 핀은 WL 트렌치가 AA/STI 교번 바닥을 지나는 교차부에서만 생긴다. 1D 박스(Si 블랭킷 위 WL 선 또는 산화막 블랭킷 위 WL 선)는 H_fin을 원리적으로 재현하지 못하고, 차이 D_ox,box − D_si,box는 다른 물리량이다. 식각 운송도 다르다. 같은 깊이에서 1D 슬롯 대비 2D로 갇힌 STI 포켓의 중성종 투과비는 ≈2.4다(Clausing/Dushman 근사, 추정). 식각률이 5 %만 달라도 D_sti는 6.3–7.1 nm 차이 난다. 혼합 바닥의 Si/SiO2 선택비(공개 0.8–1.5)는 패턴 밀도·부산물에 따라 달라 블랭킷 박스로 옮겨지지 않는다. 그런데 제안은 DBO의 TDO는 이유로 들어 배척하면서 자기 split target의 TDO는 정량하지 않는다(이중 잣대). soft prior에 TDO b가 있으면 약관측 방향에서 b의 50–98 %가 H_fin으로 전달된다. 동시에 Schur-complement CRLB는 prior 덕분에 줄어들어, 편향이 커지는데 불확도는 낙관적으로 보고된다.",
+   "quant": [
+    {
+     "label": "중성종 투과비 슬롯/포켓",
+     "claimed": "1D↔2D 등가",
+     "ours": "2.38–2.41",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py B1"
+    },
+    {
+     "label": "식각률 5 % 차이 → D_sti",
+     "claimed": "-",
+     "ours": "7.1 / 6.7 / 6.3 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_fab_budget.py B1"
+    },
+    {
+     "label": "TDO 2 nm prior의 H_fin 편향",
+     "claimed": "soft prior로 해결",
+     "ours": "1.0–1.96 nm (50–98 %), 보고 3σ 0.77–1.46",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_fab_budget.py B2"
+    },
+    {
+     "label": "Si/SiO2 선택비",
+     "claimed": "-",
+     "ours": "0.8–1.5 (최적 1.0–1.2)",
+     "source": "literature",
+     "ref": "T. Oh, Semiconductor Engineering 2023, https://semiengineering.com/improving-dram-device-performance-through-saddle-fin-process-optimization"
+    }
+   ],
+   "fix": "split target을 prior에서 빼거나, 쓰려면 TDO(평균·로트 간 σ)를 TEM으로 정량해 prior 평균을 보정하고 TDO σ를 Σ_η에 더한다. Schur 보고에 prior 편향 민감도 ∂θ̂/∂η_FF·b를 같이 낸다.",
+   "better": "셀과 같은 6F² 배치·밀도의 2D 더미 매트 OCD 타깃을 둔다(AOI 72°이면 ≥60×100 µm, AOI ≤65°이면 ≥50×75 µm). 실제 매트 대비 TDO 보정 곡선은 TEM으로 만들고 PM마다 확인한다. 1D 박스는 Si 식각률·산화막 식각률 모니터 용도로만 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "OPT-02",
+   "dim": 1,
+   "target": "review_data.json bands[VUV].cSi_skin_depth_nm_approx, bands[VUV].role, bands[DUV].cSi_skin_depth_nm_approx; dossier §1 'Bloch-mode slot attenuation'",
+   "claim": "c-Si 표피 깊이는 VUV 4.0–5.5 nm, DUV 4.7–15 nm이다. VUV는 상부 핀의 W_Si, R_top, 1–3 nm 손상층을 본다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "세기 투과 깊이 λ/(4πk)는 VUV 150–190 nm에서 5.9–6.5 nm, 장 표피 깊이 λ/(2πk)는 11.7–13 nm다. 따라서 제안값은 어느 정의로 보아도 20–60% 작다. DUV 190–380 nm의 세기 깊이는 4.25–32 nm다(380 nm에서 k=0.95). 결정적인 점은 따로 있다. 새들 핀 상부는 웨이퍼 표면에서 D_act=105–115 nm 아래, 폭 12–16 nm 슬롯의 바닥에 있다. Si 벽 슬롯(Re ε<0)의 정확한 모드 해를 구하면 TM(갭 플라스몬형) 세기 감쇠 길이는 150 nm에서 28–36 nm, 190 nm에서 53–68 nm다. 이때 115 nm 왕복 투과는 150 nm에서 2.5e-4–1.8e-3, 190 nm에서 1.3–3.4%다. TE는 차단되어 1e-13 수준이다. 그러므로 'VUV가 핀 상부를 본다'는 주장은 증명되지 않았다. 빛은 주로 STI 산화막 기둥과 TM 슬롯 모드를 통해 핀에 닿는다. VUV 감도의 대부분은 표면과 상부 트렌치(패드·자연산화막·잔류물)에서 나올 가능성이 크다.",
+   "quant": [
+    {
+     "label": "VUV 투과 깊이 (세기/장)",
+     "claimed": "4.0–5.5 nm",
+     "ours": "5.9–6.5 nm / 11.7–13.0 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.py"
+    },
+    {
+     "label": "DUV 190–380 투과 깊이 (세기)",
+     "claimed": "4.7–15 nm",
+     "ours": "4.25–32 nm (190–300 nm: 4.25–5.9)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.py"
+    },
+    {
+     "label": "슬롯 TM 왕복 투과, 115 nm, w=12–16 nm",
+     "claimed": "VUV로 상부 핀 측정 가능",
+     "ours": "150 nm: 2.5e-4–1.8e-3; 190 nm: 1.3–3.4%; 250 nm: 4.7–8.6%",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_slot.py (1D Si/air/Si 모드 해, AA 벽 극한)"
+    },
+    {
+     "label": "슬롯 TE 왕복 투과",
+     "claimed": "—",
+     "ours": "≤1e-13 (차단)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_slot.py"
+    }
+   ],
+   "fix": "VUV의 역할 주장을 대역별 RCWA Jacobian(∂S/∂W_Si, ∂S/∂R_top, ∂S/∂t_dmg를 VUV만으로 계산)으로 입증하거나 철회한다. '표피 깊이'는 세기 또는 장 정의를 명시한다.",
+   "better": "VUV는 상부 표면 모니터(자연산화막·탄소 오염·패드 잔류)로 쓰는 것이 물리적으로 맞다. 매립 핀에는 DUV>294 nm–NIR와 2D 회절이 실제로 감도를 준다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-03",
+   "dim": 1,
+   "target": "dossier §2 #1 / review_data.json red_team_audit_matrix C1 ('Post-metal OCD impossible')",
+   "claim": "150–1000 nm에서 δ_p(W)≈6–12 nm, δ_p(TiN)≈12–20 nm이다. 40–80 nm 금속을 지나는 왕복 투과는 0.01% 미만이므로 ∂M/∂H_fin→0이다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "표피 깊이부터 맞지 않는다. W(Weaver 1975)의 세기 깊이는 150–1000 nm에서 5.2–23 nm, 장 깊이는 10–47 nm다. TiN(Pflüger)은 세기 7.9–30 nm다. 블랭킷 TMM으로 계산해도 40 nm W의 왕복 투과는 1000 nm에서 1.3%, 40 nm TiN은 0.5–6%다. '<0.01%'는 80 nm W의 DUV/VUV에만 맞는다. 더 근본적인 문제는 금속이 블랭킷 막이 아니라는 점이다. BCAT의 WL 금속은 피치 28 nm, 폭 14 nm의 선 격자이고 그 사이를 Si(AA)와 SiO2(STI)가 채운다. 즉 서브파장 와이어 그리드다. 같은 기하의 RCWA에서 W 매립·SiN 캡 후의 노이즈 정규화 |∂S/∂H_fin|는 8.2 σ/nm로, Window A(27.4 σ/nm)의 30%가 남는다. TiN은 62%다. 이 값은 (3,3)과 (5,5) 사이에서 0.1% 이내로 수렴한다. 감도는 주로 장파장(W 830 nm, TiN 610 nm)에서 나온다. 한계도 분명히 적는다. 토이 셀이고 26.6° 기울기와 금속 리세스 깊이 상관은 넣지 않았다. 그래도 '불가능(→0)' 판정은 성립하지 않는다.",
+   "quant": [
+    {
+     "label": "W 투과 깊이 150–1000 nm (세기/장)",
+     "claimed": "6–12 nm",
+     "ours": "5.2–23 nm / 10–47 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.py (Weaver 1975; Rakic LD 일치)"
+    },
+    {
+     "label": "TiN 투과 깊이 (세기)",
+     "claimed": "12–20 nm",
+     "ours": "7.9–30 nm (Pflüger), 12–41 nm (ALD Shkondin)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.py"
+    },
+    {
+     "label": "40 nm W 왕복 T (TMM, 1000 nm)",
+     "claimed": "<1e-4",
+     "ours": "1.3e-2 (80 nm: 5.2e-4)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.json metal_roundtrip"
+    },
+    {
+     "label": "|∂S/∂H_fin| 금속 후 / Window A",
+     "claimed": "→0",
+     "ours": "W 0.30, TiN 0.62 (8.2 / 16.9 / 27.4 σ/nm)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_postmetal.py"
+    }
+   ],
+   "fix": "C1 판정을 'FAIL(불가능)'에서 '감도 30–60% 잔존, 상관·모델 검증 필요'로 바꾼다. 블랭킷 표피 깊이 논증을 지운다.",
+   "better": "W 리세스 후 OCD를 H_fin/D_act/L_ov의 독립 검증 창(교차 확인)으로 쓴다. 매립 직후 금속 리세스 측정은 이미 양산에서 쓰는 단계이므로 추가 장비 없이 Window A 결과를 검증할 수 있다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-04",
+   "dim": 1,
+   "target": "dossier §2 #3 / review_data.json red_team_audit_matrix C4, optical_and_xray_physics.si_sio2_ipe_barrier_eV, window_b_safe_wavelength_min_nm",
+   "claim": "λ<292 nm(E>4.25 eV) 광자는 Si→SiO2 IPE 장벽을 넘어 4–5 nm ISSG 게이트 산화막에 핫 전자를 주입하고 E' 트랩·Q_ox·TDDB 열화를 일으킨다. 따라서 외부 post-ISSG VUV–DUV OCD를 기각하고 λ>320 nm 인-배큠 Window B로 바꾼다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "장벽값 4.25 eV는 Si 가전자대→SiO2 전도대 기준으로 맞다(Williams 1965). 3.1–3.25 eV는 Si 전도대 기준이고, 정공 장벽은 4.5–4.7 eV다. 그런데 Window B의 3.875 eV(320 nm)도 전도대 기준 장벽 3.15 eV보다 높다. 그러므로 '장벽 아래라 안전'이라는 논리는 Window B에도 똑같이 성립하지 않는다. 결론은 장벽이 아니라 선량이 정한다. 30 µm 스폿에 100 µW를 5 s 쬐면 광자 플루언스는 8.8e19 /cm²이고, 흡수율 0.35와 IPE 수율 1e-6–1e-3을 곱하면 주입 전하는 5e-6–5e-3 C/cm²다. DUV 광자가 만드는 전자는 산화막 전도대에서 운동에너지가 0.2–1.4 eV(280–220 nm)로, 수소 방출과 트랩 생성 문턱(~2 eV, DiMaria 1989)보다 낮다. 운동에너지가 문턱을 넘는 것은 VUV 150–190 nm(2.3–4.0 eV)이다. 또한 노출되는 곳은 측정 스폿(스크라이브·더미 타깃 또는 측정 셀)뿐이다. 업계는 150 nm급 광대역 SE(예: KLA Aleris 8510, HKMG/DPN 막)로 제품 웨이퍼의 게이트 스택을 일상적으로 잰다.",
+   "quant": [
+    {
+     "label": "Si VB→SiO2 CB 장벽",
+     "claimed": "4.25 eV",
+     "ours": "4.2–4.3 eV (확인); Si CB→SiO2 CB 3.1–3.25 eV; 정공 4.5–4.7 eV",
+     "source": "literature",
+     "ref": "Williams, Phys. Rev. 140, A569 (1965); Afanas'ev, Internal Photoemission Spectroscopy (2008)"
+    },
+    {
+     "label": "Window B 320 nm 광자",
+     "claimed": "IPE-safe (3.875<4.25)",
+     "ours": "3.875 eV > CB 기준 장벽 3.15 eV → 장벽 논리로는 안전하지 않음",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_ipe_dose.py"
+    },
+    {
+     "label": "주입 전하 (30 µm, 100 µW, 5 s)",
+     "claimed": "열화 발생",
+     "ours": "5e-6 (Y=1e-6) – 5e-3 (Y=1e-3) C/cm²",
+     "source": "estimate",
+     "ref": "co-verify/calc/optics_ipe_dose.py (수율 범위: Powell JAP 41, 2424 (1970))"
+    },
+    {
+     "label": "산화막 내 전자 운동에너지",
+     "claimed": "핫 전자",
+     "ours": "280/250/220 nm: 0.18/0.71/1.39 eV; 190/150 nm: 2.28/4.02 eV",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_ipe_dose.py; DiMaria & Stasiak JAP 65, 2342 (1989) 문턱 ~2 eV"
+    },
+    {
+     "label": "양산 VUV/DUV SE 게이트 스택 측정",
+     "claimed": "금지",
+     "ours": "150 nm급 BBSE로 HKMG/DPN 측정 (공개 제품 자료)",
+     "source": "literature",
+     "ref": "KLA Aleris 8510 제품 자료 (directindustry.com KLA film metrology)"
+    }
+   ],
+   "fix": "C4의 FAIL 근거를 '장벽'에서 '선량'으로 바꾼다. 측정한 셀과 측정하지 않은 셀을 비교하는 분할 로트 시험(WAT V_th/D_it·CV·TDDB, FGA 전후)으로 판정한다. Window B에도 같은 시험을 요구한다(제안의 exit 기준을 외부 측정에도 똑같이 적용).",
+   "better": "Window B 인-배큠 포트 대신 외부 post-ISSG DUV–NIR SE(λ≥220 nm, 전자 운동에너지 <1.4 eV)를 스크라이브·더미 타깃에서 쓰고 분할 로트로 자격을 확인한다. VUV(150–190 nm)는 post-ISSG에서 끈다. 이렇게 하면 같은 정보를 얻으면서 진공 클러스터 개조와 Q-time 위험을 없앤다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-05",
+   "dim": 1,
+   "target": "dossier §2 #5 / review_data.json red_team_audit_matrix C6, bands[Hard X-ray CD-SAXS].si_vs_sio2_contrast_note",
+   "claim": "Si(0.70)와 SiO2(0.66 e/Å³)의 대비는 Si/air 대비의 ~1/200이므로 CD-SAXS는 W_Si 측정에 무력하다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "대비 크기 자체는 맞다. ρe(Si 2.33)=0.699 e/Å³이고 (Δρe/ρe)²는 열산화막(2.20) 1/340, SOD 2.1 g/cc 1/106, 2.0 g/cc 1/51이다(Henke 17.7 keV 계산 1/314). 하지만 전제가 기하적으로 틀렸다. Window A(게이트 산화 전, 트렌치가 비어 있음)에서 D_act~D_sti 깊이(H_fin 구간)의 WL 트렌치 안은 AA 위치에서 Si 핀, STI 위치에서 비어 있는 포켓이다. 그래서 핀 측벽은 Si/air 경계이고 대비는 1이다. Si/SiO2 경계는 D_sti 아래의 AA–STI 경계와 post-ISSG(Window B) 이후에만 생긴다. 즉 제안이 CD-SAXS를 기각한 바로 그 창(Window A의 W_Si,pre)에서 CD-SAXS의 대비는 충분하다. CD-SAXS의 실제 약점은 다른 데 있다. 첫째, 775 µm 웨이퍼 투과 T≈0.35(17.7 keV)이고 실험실 광원 밝기가 3–4자릿수 모자란다. 둘째, 빔이 50–300 µm로 셀 매트(11–45 µm)보다 크다. 셋째, 20–60개 틸트가 필요해 사이트당 수십 분~수 시간이 걸린다.",
+   "quant": [
+    {
+     "label": "(Δρe/ρe)² 열산화막 2.20",
+     "claimed": "~1/200",
+     "ours": "1/340 (Henke 17.7 keV: 1/314)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.py"
+    },
+    {
+     "label": "(Δρe/ρe)² SOD 2.1 / 2.0 g/cc",
+     "claimed": "—",
+     "ours": "1/106 / 1/51",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.py"
+    },
+    {
+     "label": "Window A H_fin 구간 핀 측벽 경계",
+     "claimed": "Si/SiO2",
+     "ours": "Si/air (대비 1)",
+     "source": "computed",
+     "ref": "단면 기하: D_act<z<D_sti에서 WL∩STI = 빈 포켓 (co-verify/calc/optics_postmetal.py build()의 air 경우와 같은 기하)"
+    },
+    {
+     "label": "Si 웨이퍼 투과 17.7 keV, 775 µm",
+     "claimed": "—",
+     "ours": "감쇠 길이 0.74 mm → T≈0.35",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json (Henke)"
+    },
+    {
+     "label": "실험실 CD-SAXS 밝기·빔",
+     "claimed": "—",
+     "ours": "HVM에 3–4자릿수 부족, 빔 ~300 µm (NIST 실험실 장비)",
+     "source": "literature",
+     "ref": "Kline et al., JM3 16(1) 014001 (2017); NIST CD-SAXS 자료"
+    }
+   ],
+   "fix": "C6을 'Window A에서는 W_Si,pre·D_act·H_fin 모두 Si/air 대비로 측정 가능하다. 한계는 처리량·타깃 크기·사이트당 시간이다'로 고친다. post-ISSG의 W_Si(Si/열산화막)만 약한 대비 범주에 둔다.",
+   "better": "Window A에서 ≥50–100 µm 전용 어레이 타깃에 CD-SAXS(또는 싱크로트론)를 오프라인 기준 계측으로 쓰고, OCD 모델 보정과 정기 앵커에 활용한다. 이것이 연X선 OCD보다 훨씬 성숙하고 싸다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-06",
+   "dim": 1,
+   "target": "dossier §2 #5, §3 Step 2 '1b/1c Extension', §5 Q3 / review_data.json bands[Resonant SXR], track_B_with_resonant_sxr_12p4nm",
+   "claim": "Si L 흡수단(12.4 nm, ~100 eV)과 O K 흡수단(2.3 nm)의 공진 SXR은 EMT를 깬다(m=±1,±2 전파). Si/SiO2 대비를 경X선보다 ~100× 이상 키운다. 1b/1c W_Si TMU 0.12–0.15 nm를 달성한다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "물리 원리는 맞다. Henke 표에서 β는 99→100.5 eV(Si L2,3 99.8 eV)와 540→545 eV(O K 543 eV)에서 뛴다. Si/SiO2 상대 대비(Si/air 대비와의 비)는 경X선 대비 O K에서 117–121배, Si L 부근에서 566–2134배다. Henke는 원자 모델이라 SiO2의 Si-L 화학 이동(+~5 eV)이 빠져 있으므로, 100–106 eV의 실제 대비는 이보다 크다. 하지만 1b/1c PASS를 뒷받침할 광자 예산이 없다. (1) 흡수단 위(100.5–105 eV)에서는 Si와 SiO2의 감쇠 길이가 74–90 nm다. 140 nm 왕복 투과는 수직입사에서 2–4%, 15° 사입사에서 1e-6이다. (2) 반사율은 수직입사 2e-6–1e-4(Si L), 6e-7(O K)이므로 사입사가 필요하다. 15°에서도 4e-3–1.5e-2(L), 1.5e-4(O K)에 그친다. (3) 10 µm 빔의 footprint는 15°에서 39 µm, 5°에서 115 µm이고 20 µm 빔은 15°에서 77 µm다. 1c 매트는 WL 방향 11–23 µm, BL 방향 17–34 µm다. (4) 회절 차수: 'm=±1,±2'는 12.4 nm에서만 맞다(P=22: ±1, P=25–28: ±2). 2.28 nm에서는 1D ±9..±12, 2D 443–713개 차수가 전파한다.",
+   "quant": [
+    {
+     "label": "Si/SiO2 상대 대비 상승 (경X선 대비)",
+     "claimed": "~100×+",
+     "ours": "O K 540–545 eV: 117–121×; Si L 99–105 eV: 566–2134× (Henke 원자, 화학 이동 제외)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.py (CXRO/Henke si.nff, o.nff)"
+    },
+    {
+     "label": "감쇠 길이 Si/SiO2 @99, 100.5, 545 eV",
+     "claimed": "트렌치 바닥까지 침투",
+     "ours": "551/112, 79/74, 534/302 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json"
+    },
+    {
+     "label": "140 nm 왕복, 15° 사입사, 100.5 eV (Si)",
+     "claimed": "—",
+     "ours": "1.1e-6",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json roundtrip_140nm_normal"
+    },
+    {
+     "label": "Si 반사율 수직/45°/15°/5° @100.5 eV",
+     "claimed": "—",
+     "ours": "1.1e-4 / 4.1e-4 / 1.6e-2 / 0.21",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json"
+    },
+    {
+     "label": "Footprint 10/20 µm 빔 @15°",
+     "claimed": "≤100 µm 기대",
+     "ours": "39 / 77 µm (1c 매트 WL 11–23 µm)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json"
+    },
+    {
+     "label": "전파 차수 @2.28 nm",
+     "claimed": "m=±1,±2",
+     "ours": "1D 19–25개, 2D 443–713개",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_xray.json"
+    }
+   ],
+   "fix": "Track B의 TMU 0.12–0.15 nm는 광원 플럭스, 회절 효율(~1e-4–1e-2), footprint, 노출 시간으로 만든 광자 예산과 순방향 모델(DWBA/RCWA)을 제시하기 전까지 '근거 없음'으로 표시한다. O K는 사입사 5° 이하가 필요하므로 매트 내 측정에서 제외한다.",
+   "better": "1b/1c 절대 앵커는 CD-SAXS(Window A, 전용 타깃) + TEM/STEM 샘플링 + 전기 측정(WAT V_th)의 하이브리드로 잡는다. SXR은 R&D 기준 계측으로 둔다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-08",
+   "dim": 1,
+   "target": "dossier §2 #4 ('isolates the 26.6° Saddle intersection background-free'), §3 Step 2 (4-azimuth 0/90/26.6/116.6 × 2 AOI MMSE)",
+   "claim": "26.6° 기울어진 AA가 만드는 p↔s 변환을 비대각 M13–M24로 측정하면 새들 교차부 정보를 배경 없이 분리할 수 있다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "비대각 블록이 0이 되는 조건은 r_sp=r_ps=0, 즉 입사면에 대한 거울 대칭뿐이다. 이 블록은 새들 전용 채널이 아니라 모든 비대칭이 합쳐지는 채널이다. 토이 DRAM 셀(RCWA, 대칭 끔, (3,3))로 계산했다. (1) 방위 26.6°에서는 완전 대칭 구조도 비대각 값이 최대 0.84다. 주기 배열 전체의 형상 이방성이 만드는 '배경'이다. (2) 1 nm 측벽 비대칭은 0.044–0.065, 1 nm WL–AA 층간 오버레이는 6e-4–2.7e-3, 2° 회전은 0.05–0.22를 만든다. 반면 새들 포켓 편측 +2 nm는 2.3e-4(φ=0)–4.6e-3(φ=26.6)에 그친다. φ=0 값은 제안의 반복도 하한 5e-4보다도 작다. (3) φ=90°에서 측벽 비대칭과 오버레이의 비대각 서명은 cos −0.83으로 거의 같은 방향이라 이 채널만으로는 분리할 수 없다. 회전형(C2 보존) 섭동은 cos 0.00으로 직교한다. 이는 대칭 비대각(M13+M31)과 반대칭 비대각(M13−M31)이 원인의 종류는 구분해 줘도 같은 종류 안의 원인들은 구분하지 못한다는 뜻이다. 실제 6F²는 기울어진 AA 때문에 어느 방위에도 거울면이 없으므로 네 방위 모두에서 기저값이 0이 아니다.",
+   "quant": [
+    {
+     "label": "대칭 구조 비대각 기저값 @φ=26.6°",
+     "claimed": "배경 없음",
+     "ours": "최대 0.84",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_mueller_asym.py"
+    },
+    {
+     "label": "새들 포켓 편측 +2 nm 비대각 신호",
+     "claimed": "주 신호",
+     "ours": "2.3e-4 (φ=0), 4.6e-3 (φ=26.6)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_mueller_asym.json"
+    },
+    {
+     "label": "1 nm SWA 비대칭 / 1 nm 오버레이 / 2° 회전",
+     "claimed": "—",
+     "ours": "0.044–0.065 / 6e-4–2.7e-3 / 0.05–0.22",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_mueller_asym.json"
+    },
+    {
+     "label": "SWA 비대칭 vs 오버레이 서명 cos (φ=90)",
+     "claimed": "분리 가능",
+     "ours": "−0.83",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_mueller_asym.json"
+    }
+   ],
+   "fix": "'배경 없이 분리' 문구를 지운다. 비대각 채널을 쓰려면 기저값을 정확히 모델링해야 한다(26.6° 사방 셀, 대칭 없음). WL–AA 오버레이, 측벽 비대칭, 회전 오차, 포켓 비대칭을 모두 파라미터로 넣고 상관을 CRB로 보고한다.",
+   "better": "비대각 블록은 새들 측정보다 비대칭·오버레이 모니터(이상 검출)로 쓰는 것이 강건하다. 대칭/반대칭 조합(M13±M31)으로 원인의 종류를 나누고, 대칭(φ=0/90) 방위에서 측정해 기저값을 없앤다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-14",
+   "dim": 1,
+   "target": "dossier §5 Q5 (native oxide regrowth), review_data.json architecture step 1 exit 'native oxide/carbon growth <0.1 nm'",
+   "claim": "Window A(HM 제거 후 맨 Si)를 N2 퍼지 VUV로 측정할 때 자연산화막/탄소 성장을 0.1 nm 미만으로 관리한다(모델에는 자연산화막 층 없음).",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "자연산화막을 모델에 넣지 않은 상태로 1D 핀(P 28, W 10.8, H 27, nv2)을 계산했다. 등각 0.3 nm 산화막(Si 소비 0.44t)이 생기면 실제 Si 코어는 0.26 nm 줄어든다. 그런데 (W,H) 재적합 W_Si는 −0.12 nm만 움직여 오차가 0.14 nm다. 잔차는 rms 1.5σ(최대 6σ)라 χ² 게이트에서 잘 드러나지 않는다. 0.6 nm에서는 W 변화 −0.24 nm, 잔차 rms 2.8σ다. 0.14 nm는 1b W_Si TMU 0.20 nm의 70%, 1c 0.15 nm의 93%다. 맨 Si 표면은 클린룸 공기에서 수 분~수 시간 안에 0.2–0.5 nm 자연산화막이 생긴다(Morita et al., JAP 68, 1272 (1990)). VUV는 탄화수소의 광분해·증착도 가속한다. 0.1 nm 관리 목표는 측정으로 검증할 방법(어떤 기준 계측?)이 제시되지 않았다.",
+   "quant": [
+    {
+     "label": "미모델 0.3 nm 자연산화막 → W_Si 오차",
+     "claimed": "<0.1 nm 성장으로 무시",
+     "ours": "적합 −0.12 nm vs 실제 코어 −0.26 nm → 0.14 nm, 잔차 rms 1.5σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.py Part C"
+    },
+    {
+     "label": "0.6 nm",
+     "claimed": "—",
+     "ours": "적합 −0.24 nm, 잔차 rms 2.8σ, 최대 11σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.json"
+    },
+    {
+     "label": "자연산화막 성장 (공기)",
+     "claimed": "<0.1 nm",
+     "ours": "수 분~수 시간 0.2–0.5 nm",
+     "source": "literature",
+     "ref": "Morita et al., J. Appl. Phys. 68, 1272 (1990)"
+    }
+   ],
+   "fix": "모델에 자연산화막(및 탄소) 층 t_nat를 자유 파라미터 또는 사전분포로 넣는다. Q-time별 동일 사이트 반복 측정으로 dt_nat/dt를 보정한다.",
+   "better": "같은 웨이퍼의 블랭킷 Si 패드에서 t_nat를 SE로 따로 재서 피드포워드한다(VUV는 이 박막 측정에 가장 적합하다).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-16",
+   "dim": 1,
+   "target": "dossier §5 Q5 (26.6° sidewall roughness/LER depolarization), §3 Step 7 (Fourier-averaging boundary)",
+   "claim": "(제안에는 없음) LER은 꼬리 비트 문제로만 다루고, 평균 스펙트럼에 주는 영향은 모델링하지 않는다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "LER은 정반사(0차) 빔에 대해 평균장으로 '경사 경계'처럼 작용한다(Germer, JOSA A 24, 696 (2007)). 1D 핀에서 날카로운 경계 대신 가우스 경사 경계(같은 면적)를 쓰고 날카로운 모델로 다시 맞췄다. σ=1 nm에서 W_Si −0.14 nm, H_fin +0.18 nm, σ=1.5 nm에서 −0.27/+0.35 nm 편향이 나왔다. 잔차는 rms 1.8–3.2σ다. 1b/1c W_Si TMU(0.20/0.15)와 같은 크기다. 비간섭 산란(탈편광)의 상한은 TIS×광원뿔 분율로 추정했다(σ 1–1.5 nm, 상관 길이 20–50 nm). VUV 150–190 nm에서 4.5e-4–1.1e-2, 250 nm에서 1.5e-4–1.9e-3, 400 nm 이상에서 <3.2e-4다. 따라서 VUV–DUV에서는 MMSE 반복도 하한 5e-4와 같거나 크다.",
+   "quant": [
+    {
+     "label": "LER σ=1 / 1.5 nm → (W_Si, H_fin) 편향",
+     "claimed": "미고려",
+     "ours": "(−0.14, +0.18) / (−0.27, +0.35) nm, 잔차 rms 1.8 / 3.2σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_ler.py"
+    },
+    {
+     "label": "탈편광 상한 VUV 150–190 nm",
+     "claimed": "—",
+     "ours": "4.5e-4–1.1e-2",
+     "source": "estimate",
+     "ref": "co-verify/calc/optics_ler.json (TIS×광원뿔 분율)"
+    },
+    {
+     "label": "탈편광 상한 ≥400 nm",
+     "claimed": "—",
+     "ours": "<3.2e-4",
+     "source": "estimate",
+     "ref": "co-verify/calc/optics_ler.json"
+    }
+   ],
+   "fix": "측벽에 LER 등가 경사층(폭~2σ_LER)을 모델에 넣고, σ_LER은 e-beam 측정으로 사전분포를 준다. MMSE 탈편광 지수를 모델 출력에 포함한다.",
+   "better": "MMSE 탈편광 지수(VUV–DUV)를 LER/국소 변동 모니터와 OOD 게이트로 쓴다. 이는 OCD로 꼬리 문제를 일부 감지하는 몇 안 되는 경로다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "ML-03",
+   "dim": 2,
+   "target": "dossier §3 Step 3 ('φ(x;z) … for 0.05 nm sub-voxel differentiability'), §2 #2 (∂M/∂W=0)",
+   "claim": "연속 SDF로 저장하면 0.05 nm 서브voxel 미분가능성이 생겨 voxel의 계단·영기울기 문제가 사라진다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "RCWA는 SDF가 아니라 슬라이스별 ε Fourier 계수를 입력으로 받는다. 미분가능성은 SDF→ε 래스터화의 성질이다. 26.6°(arctan ½) 핀을 같은 SDF로 래스터화해 보았다(셀 56×28 nm, W 10.8–12.3 nm를 0.01 nm 간격으로 스윕). 1 nm 격자 voxel 중심 문턱(φ<0)에서는 0.05 nm 스텝의 93%에서 계수 변화가 정확히 0이었고, 유한차분 기울기는 해석값의 0–17.8배로 흩어졌다. 원인은 arctan ½ 벽과 정렬 격자의 공약성이다. voxel 중심의 벽까지 거리가 h/√5 = 0.447 nm 간격으로만 존재한다. 1.5 nm 격자는 비공약이라 30%였다. 같은 SDF를 정확한 면적 가중으로 래스터화하면 변화 0인 스텝이 0%, 기울기 0.982–0.988배, 등가 폭 오차가 ≤0.02 nm였다(1.5 nm: ≤0.045 nm). 시그모이드 점유 ε=0.25 nm는 기울기는 연속이지만, ε=0.1 nm·h=1 nm에서는 기울기가 0.78–1.21배로 흔들리고 ε=0.5 nm는 1차 계수를 3% 줄인다(0.10 nm 편향). z 방향은 SDF로 해결되지 않는다. 우리 컨택 홀에서 슬라이스 안 계면을 선형 혼합하면 42σ 오차가 났고(v1.3 F2), 하위층 분할 후 DRAM 정확 분할 대비 중앙 0.54σ, 최악 1.40σ였다. NV 법선장도 임계 분기 때문에 1차차분 비가 5.8이었다가 수정 후 1.03이 되었다. 반대로 SDF의 ∇φ/|∇φ|가 NV 인수분해에 해석적 법선을 주는 점은 실제 장점이다.",
+   "quant": [
+    {
+     "label": "0.05 nm 스텝 중 계수 변화 0 비율 (h=1 nm, 문턱)",
+     "claimed": "0.05 nm 미분가능",
+     "ours": "93% (h=1.5 nm: 30%)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "FD 기울기/해석 기울기 (문턱 vs 면적 가중, h=1 nm)",
+     "claimed": "-",
+     "ours": "0–17.8 vs 0.982–0.988",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "voxel 중심-벽 거리 준위 간격 (26.6°, h=1 nm)",
+     "claimed": "-",
+     "ours": "0.447 nm (= h/√5)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_sdf_raster.py"
+    },
+    {
+     "label": "z 방향 슬라이스 내 선형 혼합 오차",
+     "claimed": "언급 없음",
+     "ours": "42σ (하위층 분할 후 DRAM 중앙 0.54σ / 최악 1.40σ)",
+     "source": "computed",
+     "ref": "SPEC v1.3 F2, SPEC D3"
+    },
+    {
+     "label": "NV 법선장 연속성 1차차분 max/median",
+     "claimed": "-",
+     "ours": "5.8 → 1.03 (임계 분기 제거)",
+     "source": "computed",
+     "ref": "reports/optics_expert.md R9"
+    }
+   ],
+   "fix": "Step 3 사양에 래스터화기를 명시한다. 정확 면적 피복(닫힌식 또는 해석적 다각형 FT), φ=0 높이에서의 z 하위층 분할, ∇φ 기반 NV 법선장. 수용 시험은 0.02 nm 스텝 1차차분 max/median ≤ 1.5, FD h 대 h/2 차이 ≤ 0.5%, 정확 분할 대비 최악 ≤ 1σ (우리 SPEC v1.3 F1·G4 기준)로 둔다. '0.05 nm 미분가능성'은 이 시험을 통과한 뒤에만 주장한다.",
+   "better": "C2의 계단 비판도 voxel 자체가 아니라 문턱 래스터화에 대한 비판으로 고친다. 면적 가중 voxel도 같은 연속성을 준다(우리 경로: 안티에일리어싱 분율 + 정확 계단 Fourier 계수).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "OPT-10",
+   "dim": 2,
+   "target": "dossier §0 dim 2 ('Li's NV factorization at 26.6° triple junctions'), §3 Step 4 (DUV Re(ε)<0 benchmark)",
+   "claim": "주된 수렴 병리는 Gibbs 현상과 26.6° 삼중점에서의 Li/NV 인수분해이며, FEM/DGTD 벤치마크로 잡을 수 있다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "더 근본적인 병리가 따로 있다. 개구각 α인 2D 쐐기에서 음의 유전율 물질(ε−)과 유전체(ε+)가 만나면, 무손실 극한에서 κ=ε−/ε+가 [−b, −1/b](b=(2π−α)/α) 안에 들 때 문제가 잘 정의되지 않는다(H1 해 없음, '블랙홀' 코너파; Bonnet-Ben Dhia·Chesnel·Claeys). 26.6° 쐐기의 구간은 [−12.5, −0.08]이다. Si의 Re ε는 150–292 nm 표본 75개 중 58개가 이 구간에 든다. 손실(Im ε 2–45)이 문제를 정칙화하지만 코너 근처 장은 강하게 특이해진다. 그러면 RCWA, FEM, DGTD 모두 메쉬·차수에 따라 수렴이 느리고 들쭉날쭉해진다. 90° 코너([−3,−1/3])는 150 nm의 −3.03이 경계 바로 밖에 있다. 이 문제는 RCWA만의 것이 아니므로 FEM 결과를 '참값'으로 둘 수 없다. 실제 핀은 둥근 코너(R_top 3.7–4.8 nm)라 특이성이 완화되므로, 모델에도 날카로운 26.6° 코너 대신 물리적 곡률을 넣어야 한다.",
+   "quant": [
+    {
+     "label": "26.6° 쐐기 임계 구간",
+     "claimed": "언급 없음",
+     "ours": "Re κ ∈ [−12.53, −0.08]",
+     "source": "literature",
+     "ref": "Bonnet-Ben Dhia, Chesnel, Claeys, M3AS 2012–13; Dauge & Texier 1997"
+    },
+    {
+     "label": "Si Re ε 구간 포함 (150–292 nm)",
+     "claimed": "—",
+     "ours": "표본 58/75 (−12.5 아래인 ~265–288 nm 제외)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_numerics.py"
+    },
+    {
+     "label": "Im ε_Si (150–294 nm)",
+     "claimed": "—",
+     "ours": "2.1–45 (정칙화 정도)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.json"
+    }
+   ],
+   "fix": "벤치마크 형상에 날카로운 26.6°·153.4° 코너를 넣지 않는다(R_top 등 곡률 필수). 150–294 nm는 코너 반경에 대한 민감도 검사(반경 0.5–2 nm)를 따로 한다.",
+   "better": "FEM 쪽은 코너 그레이디드 메쉬와 hp 적응으로 자기 수렴을 보이고, RCWA는 같은 곡률 형상으로 수렴표를 만든다. 두 방법이 각자 수렴한 다음에만 비교한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-11",
+   "dim": 2,
+   "target": "dossier §3 Step 4 ('26.6° Skewed-Lattice adaptive-slice RCWA' 학습 데이터 + neural surrogate RMSE<2e-4)",
+   "claim": "25–45 슬라이스의 기울어진 격자 RCWA(원뿔 Δθ 적분 포함)로 학습 데이터를 만들고 활성학습으로 surrogate를 훈련한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "28×42 nm 사방 셀은 거울 대칭이 없어 대칭 축소를 쓸 수 없다. 단일 스레드 zgeev를 실측하면 2N=162/338/578/882에서 0.024/0.105/0.50/1.03 s다. 가정은 슬라이스 30개, 파장 200개(150–1700 nm), 입사 구성 9개(4방위×2 AOI+SR)다. 이 경우 (Mx,My)=(6,9)는 1 샘플에 4.8 코어·시간(원뿔 9점이면 43), (8,12)는 24(219) 코어·시간이 든다. 학습 1e4 샘플이면 원뿔 평균 없이도 5.5–28 코어·년이다. 우리 직사각·대칭 DRAM 셀조차 (7,7)에서 수렴하지 않았으므로, 3e-4 수준의 학습 데이터에는 (8,12) 이상이 필요할 가능성이 크다. 제안은 '<1 ms 추론'만 말하고 데이터 생성 예산을 말하지 않는다. 우리 엔진은 고유분해 대신 급수 전개를 써서 같은 행렬 크기에서 5–10배 빠르고 균일층 경로도 있지만, 그래도 자릿수는 바뀌지 않는다.",
+   "quant": [
+    {
+     "label": "zgeev 시간 (단일 스레드)",
+     "claimed": "—",
+     "ours": "2N=338: 0.105 s, 578: 0.50 s, 882: 1.03 s",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_numerics.py"
+    },
+    {
+     "label": "1 샘플 비용 (6,9) / (8,12)",
+     "claimed": "언급 없음",
+     "ours": "4.8 / 24 코어·시간 (원뿔 9점: 43 / 219)",
+     "source": "estimate",
+     "ref": "co-verify/calc/optics_numerics.json cost_model"
+    },
+    {
+     "label": "1e4 샘플 학습 데이터",
+     "claimed": "—",
+     "ours": "5.5–28 코어·년 (원뿔 1점)",
+     "source": "estimate",
+     "ref": "co-verify/calc/optics_numerics.json"
+    }
+   ],
+   "fix": "데이터 생성 예산(코어·시간/샘플, 필요 표본 수, harmonics)을 수렴표와 함께 제시한다. surrogate의 RMSE<2e-4 목표가 RCWA 자체 오차(OPT-09)보다 작으면 의미가 없다는 점을 명시한다.",
+   "better": "고차는 감도 방향 검증에만 쓴다. 학습은 저차 + 저차/고차 차이의 저차원 보정(다중 충실도)으로 한다. 파라미터 수가 8–12개이면 고전 파라메트릭 라이브러리(형상 모델 확장)와 회귀가 더 싸고 검증 가능하다(우리 DRAM/GAA에서도 이득은 형상 모델 확장에서 나왔다).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "MET-01",
+   "dim": 3,
+   "target": "dossier §3 Step 5 ('Reduces |r(H_fin, W_Si)| ~0.94 → ~0.58–0.63 / ~0.52'); review_data.json track_performance_projections.*.corr_r",
+   "claim": "3-Step 결합 MAP + Σ_η + Schur 보수 FIM이 W_Si–H_fin 상관을 0.94에서 0.58(광학) / 0.52(SXR)로 깨고, 그 결과 W_Si 3σ 0.24 nm(1a)를 얻는다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "선형-가우스 2파라미터 모형에서 사후 정밀도는 F(데이터) + P(사전)이다. 대각 사전은 비대각 정보를 더하지 않으므로, 두 상관계수만으로 데이터와 사전의 정밀도 분담이 정해진다. 제안의 사후값(W_Si 0.24, H_fin 0.44–0.46 nm, r 0.58–0.61)을 거꾸로 풀면 사전 분담은 35–62 %이다. 이때 데이터만의 3σ는 W_Si 0.57–0.93 nm, H_fin 1.05–1.70 nm로 주장의 2.3–3.9배이고, 필요한 사전 3σ는 W_Si 0.25–0.32 nm로 1a TMU 사양(0.30 nm)과 같다. 즉 '측정이 상관을 깼다'고 하려면 사양 수준의 사전지식이 이미 있어야 한다. 사전 평균이 1 nm 틀리면(예: DBO TDO 변화) W_Si MAP 편향은 0.58–0.93 nm이다. 제안 자신의 FF 불확도(σ_TDO 1.5, HV-SEM 0.8 nm)를 H_fin 사전으로 넣으면 |r|은 0.92–0.94에 머문다. 우리 DRAM Jacobian에서도 같다. d_si–rnd의 |r| 0.93을 0.56으로 낮추려면 σ_prior(rnd)가 데이터 σ의 0.28배(0.02)여야 하고, 이때 d_si 분산 감소의 80 %가 사전에서 오며, prior 0.1 오류가 d_si에 0.09 nm 편향을 만든다. 이것은 우리 GAA G7(B의 이득은 생성기 분포 사전정보에서 오며, 같은 분포 테스트에서는 낙관적 상한)과 같은 구조다.",
+   "quant": [
+    {
+     "label": "r 0.94→0.58에 필요한 W_Si 사전 3σ",
+     "claimed": "(명시 없음; Σ_η는 FF σ 0.8–2.5 nm)",
+     "ours": "0.25–0.32 nm (= 1a 사양 0.30)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    },
+    {
+     "label": "데이터만의 W_Si 3σ (1a)",
+     "claimed": "0.24 nm",
+     "ours": "0.57–0.93 nm (2.4–3.9×)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    },
+    {
+     "label": "사전 평균 1 nm 오류 → W_Si MAP 편향",
+     "claimed": "언급 없음",
+     "ours": "0.58–0.93 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    },
+    {
+     "label": "제안 FF σ(0.8/1.5/2.5 nm)를 H_fin 사전으로 넣은 |r|",
+     "claimed": "0.58",
+     "ours": "0.923 / 0.935 / 0.938",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    },
+    {
+     "label": "1c SXR 0.52의 데이터만 3σ W_Si",
+     "claimed": "0.12 nm",
+     "ours": "0.30–0.54 nm; 필요 사전 3σ 0.12–0.15 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    },
+    {
+     "label": "우리 DRAM d_si–rnd: r 0.93→0.56일 때 사전 분담 / 0.1 오류 편향",
+     "claimed": "-",
+     "ours": "80 % / 0.09 nm (보고 σ의 0.54배)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (E)"
+    }
+   ],
+   "fix": "(1) 파라미터마다 데이터만의 CRLB(Σ_η⁻¹=0), 사전만의 폭, 사후 CRLB를 나란히 보고하고 '사전 분담률' 1−σ_post²/σ_data²를 함께 쓴다. (2) 상관 감소를 M1/M3 측정에서 왔다고 주장하려면 단계 연결 전이분산(아래 MET-11)을 0으로 두지 않은 ablation을 낸다. (3) Σ_η 평균을 ±1σ 옮겼을 때 MAP 편향(사전 편향 전달 계수 (F+P)⁻¹P)을 사양 표에 넣는다.",
+   "better": "사전은 공정 실측(분할 lot·STEM)으로 추정한 계층 모형(웨이퍼·챔버 랜덤효과)으로 두고, 분포 이동 테스트(생성 범위 밖 ±10 %, 다른 챔버 데이터)에서 사전 있음/없음 정확도를 짝 bootstrap으로 비교한다. 우리 GAA·DRAM의 A(사전 약함) vs B(생성기 사전) 비교와 같은 방식이다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-02",
+   "dim": 3,
+   "target": "review_data.json architecture_7_steps_exit_gates step 5 ('Marginalized 3σ_CRLB ≤ 0.7×TMU_spec'); track_A 1a 'PASS absolute TMU'; worked_example demo crlb_3sigma",
+   "claim": "Schur 보수 CRLB 3σ가 사양의 0.7배 이하이면 단계 통과이고, Track A 1a는 W_Si TMU 0.24 nm로 절대 TMU를 통과한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "CRLB는 모형이 정확하고 노이즈가 명시된 대로이며 편향이 없을 때의 정밀도 하한일 뿐이다. TMU(Banke–Archie/Mandel: TMU = √(D_M² − U_RMS²))에는 정밀도·TTTM·모형 편향·기준 계측 차감 잔차가 모두 들어간다. 3σ_CRLB = 0.7×사양이면 나머지 항 전부가 사양의 √(1−0.49) = 0.71배 안(제곱합)에 들어가야 한다. 그런데 제안 자신의 1a 데모 CRLB는 W_Si 0.24 > 0.21 nm, H_fin 0.44 > 0.42 nm, R_top 0.36 > 0.35 nm로 이 게이트를 통과하지 못한다(비 1.14 / 1.05 / 1.03). 그럼에도 Track A 1a W_Si 'TMU' 0.24 nm는 데모 CRLB 0.24와 정확히 같다. 즉 TMU를 CRLB로 바꿔 쓴 것이고, TTTM·모형 오차·기준 계측 항이 빠져 있다. 우리 GAA 경험에서도 실제 추정기 오차는 CRB의 2–3배였다(reports/dram_metrology_expert.md 6절).",
+   "quant": [
+    {
+     "label": "데모 W_Si CRLB 3σ / (0.7×사양)",
+     "claimed": "통과 함의",
+     "ours": "0.24/0.21 = 1.14 (실패)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "데모 H_fin CRLB 3σ / (0.7×사양)",
+     "claimed": "통과 함의",
+     "ours": "0.44/0.42 = 1.05 (실패)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "CRLB = 0.7 사양일 때 비-CRLB 항 허용 폭",
+     "claimed": "-",
+     "ours": "0.71×사양 (제곱합)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (PROJ)"
+    },
+    {
+     "label": "Track A 1a W_Si TMU vs 데모 CRLB",
+     "claimed": "TMU 0.24 'PASS'",
+     "ours": "CRLB 0.24와 동일 → TMU=CRLB",
+     "source": "computed",
+     "ref": "review_data.json 직접 비교"
+    },
+    {
+     "label": "TMU 정의",
+     "claimed": "-",
+     "ours": "TMU = √(D_M² − U_RMS²) (Mandel 순잔차 − 기준 계측 불확도)",
+     "source": "literature",
+     "ref": "Banke & Archie, SPIE 3677 (1999); US7286247B2"
+    }
+   ],
+   "fix": "exit 기준을 '3σ_CRLB ≤ 0.7×사양'에서 '정밀도(정적+동적) + TTTM + 모형 편향(MET-04) + 기준 계측 차감 TMU ≤ 사양'으로 바꾸고, 각 항의 할당표를 노드별로 낸다. 트랙 표의 'TMU'를 'CRLB 3σ'로 고쳐 쓴다.",
+   "better": "TMU 예산은 시뮬레이션 CRLB 대신 실측 반복성(30회 정적, 10일 동적)과 장비 2대 이상의 TTTM에서 시작한다. CRLB는 측정 구성 선택(φ=90°·위상 등)에만 쓴다. 우리 DRAM에서 φ=90° 추가로 CRB가 30–55 % 줄었다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-04",
+   "dim": 3,
+   "target": "review_data.json step 4 exit 'Forward surrogate RMSE < 2e-4 (99%tile < 5e-4)', 'RCWA vs FEM max|ΔM_ij| < 3e-4'; step 2 'MMSE repeatability floor ≤ 5e-4'",
+   "claim": "대리모델 RMSE 2e-4, RCWA–FEM 3e-4이면 측정 노이즈 바닥 5e-4보다 작아서 충분하다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "모형 오차는 평균이 0인 노이즈가 아니라 고정된 편향을 만든다: bias = (JᵀΣ⁻¹J)⁻¹JᵀΣ⁻¹δM. 우리 DRAM Jacobian에 노이즈의 0.4배(=2e-4/5e-4) RMS인 δM을 넣었다. 백색이면 RMS 편향은 0.42σ_CRB, 파장 방향으로 매끈하면(상관길이 25–100 nm, 실제 모형 오차의 전형) 0.55–0.93σ이다. Jacobian 방향에 맞춰진 최악의 경우는 0.4√N = 6.3σ(N=245점)이고, MMSE 24 000점이면 √N에 비례해 더 커진다. 이 δM이 더하는 χ²_red는 0.10–0.19로 99 % χ² 게이트(1.23) 아래라 검출되지 않는다. RCWA–FEM 3e-4(노이즈의 0.6배)를 같이 두면 합성 비는 ~0.72로 매끈한 경우 편향은 ~1σ 이상이다. 우리 DRAM 폐루프에서도 같은 일이 생긴다. 정답 구조의 χ²는 0.97인데 ML·고전 출력은 χ² 20–39였다.",
+   "quant": [
+    {
+     "label": "δM RMS = 0.4σ일 때 RMS 편향/σ_CRB (백색 / 매끈 25–100 nm)",
+     "claimed": "무시 가능 함의",
+     "ours": "0.42 / 0.55–0.93",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (B)"
+    },
+    {
+     "label": "Jacobian 방향 최악 편향",
+     "claimed": "-",
+     "ours": "6.3σ_CRB (N=245), √N에 비례",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (B)"
+    },
+    {
+     "label": "모형 오차가 더하는 χ²_red",
+     "claimed": "-",
+     "ours": "0.10–0.19 (게이트 1.23 미만)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (B)"
+    },
+    {
+     "label": "우리 DRAM 폐루프 χ² 중앙값 (정답 / ML / 고전)",
+     "claimed": "-",
+     "ours": "0.97 / 39.1 / 19.7",
+     "source": "computed",
+     "ref": "results/dram/closure.json"
+    }
+   ],
+   "fix": "대리모델·솔버 오차를 모형 오차 공분산 Σ_model(파장 상관 포함)로 추정해 Σ_ε에 더하고, 사양은 'δM 노이즈비 ≤ 0.1–0.2 및 Jacobian 방향 투영 편향 ≤ 0.3σ'처럼 편향 기준으로 둔다. 대리모델로 푼 최종 해는 RCWA로 다시 계산해 χ²로 확인한다(폐루프).",
+   "better": "대리모델은 출발점·사전으로만 쓰고 최종 회귀는 RCWA-in-the-loop LM(우리 A/B 알고리즘)으로 한다. 우리 GAA에서 B(ML→RCWA LM)는 χ² 0.97, RCWA 해 64회였다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-06",
+   "dim": 3,
+   "target": "dossier §1 'W_Si (final crystalline Si Saddle-Fin width)'; generation_scaling fin_top_radius_rTop_nm 3.7 (1c)",
+   "claim": "W_Si는 0.15 nm TMU로 관리할 단일 스칼라다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "W_Si를 어느 높이에서, 어느 방향으로 재는지 정의가 없다. 측벽각 87–88°이면 정의 높이가 ±2 nm 바뀔 때 폭이 0.14–0.21 nm 바뀌어 1c 사양 전체를 소모한다. 1c에서는 R_top 3.7 nm가 반폭 3.75 nm와 같아 꼭대기 전체가 반원이다. 꼭대기에서 1/2/3 nm 아래의 폭은 5.1/6.6/7.3 nm로, '상부 폭'은 정의할 수 없다. 방향도 문제다. 액티브 축에 수직인 폭 7.5 nm와 WL 방향 폭 8.39 nm(63.4°)는 0.89 nm 차이가 나는데, 순전히 정의 차이다. OCD(스폿 평균·모형 정의)와 STEM(단면 정의)이 같은 정의를 쓰지 않으면 이 차이가 그대로 편향이 된다.",
+   "quant": [
+    {
+     "label": "정의 높이 ±2 nm → ΔW (SWA 87/88°)",
+     "claimed": "-",
+     "ours": "0.21 / 0.14 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "1c 꼭대기 아래 1/2/3 nm 폭 (R_top 3.7)",
+     "claimed": "W_Si 7.5",
+     "ours": "5.06 / 6.57 / 7.27 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    },
+    {
+     "label": "수직 폭 vs WL 방향 폭 (1c)",
+     "claimed": "-",
+     "ours": "7.50 vs 8.39 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (REF)"
+    }
+   ],
+   "fix": "W_Si를 '액티브 축 수직, 꼭대기에서 H_fin/2 아래(또는 고정 z) 폭'처럼 정의하거나, 소자에 맞춘 유효폭(단면적/높이, TCAD로 V_th와 대응)으로 정의한다. OCD 형상 모형, STEM 추출, TCAD에 같은 정의 함수를 쓴다.",
+   "better": "우리 DRAM 레서피처럼 지표를 voxel → extract_profile → metrics 한 경로로만 계산해 정의를 코드로 고정한다(SPEC D1).",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-09",
+   "dim": 3,
+   "target": "review_data.json track_performance_projections (track_A, track_B_with_resonant_sxr_12p4nm)",
+   "claim": "Track B는 1a→1b→1c에서 W_Si TMU 0.18→0.15→0.12 nm로 좋아지고 corr_r은 0.52로 일정하다. Track A는 1c에서 EMT 벽으로 실패한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "Track B의 W_Si TMU/사양은 0.60/0.75/0.80, H_fin은 0.60/0.69/0.74다. TMU/W_Si는 1.67/1.67/1.60 %로 거의 일정하다. 노드별 물리 계산이 아니라 사양에서 거꾸로 만든 값의 흔적이다. 피치가 줄면(28→22 nm) 12.4 nm에서 pitch/λ는 2.26→1.77이 되고, 수직입사 전파 차수는 5→3으로 준다. 시료 부피와 산란 단면도 준다. 정보량이 같거나 줄어드는데 절대 TMU가 33 % 좋아지려면 근거(광자 수, 차수별 Jacobian)가 있어야 한다. corr_r이 세 노드에서 0.52로 같은 것도 형상(AR 2.5→2.8)이 바뀌는 상황에서는 비물리적이다. Track A의 H/W 비 1.92–2.0도 사양 비 2.0–2.33을 따른다. dossier는 1c에서 m=±2가 전파한다고 쓰지만, 수직입사에서는 pitch/λ < 2라 소멸한다. 사입사에서만 한쪽 차수가 산다(광학 담당 확인 필요).",
+   "quant": [
+    {
+     "label": "Track B W_Si TMU/사양 (1a/1b/1c)",
+     "claimed": "독립 투영",
+     "ours": "0.60 / 0.75 / 0.80 (사양 추종)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (PROJ)"
+    },
+    {
+     "label": "Track B TMU/W_Si",
+     "claimed": "-",
+     "ours": "1.67 / 1.67 / 1.60 %",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (PROJ)"
+    },
+    {
+     "label": "12.4 nm 수직입사 전파 차수 (1a → 1c)",
+     "claimed": "1c에서 m=±1, ±2",
+     "ours": "5 → 3 (m=±2 소멸)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (PROJ)"
+    },
+    {
+     "label": "Track B corr_r",
+     "claimed": "0.52 ×3 노드",
+     "ours": "근거 없는 상수; 데이터만 3σ는 0.30–0.54 nm (MET-01)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_prior_toy.py"
+    }
+   ],
+   "fix": "노드마다 실제 형상으로 RCWA(광학)·SXR 산란 Jacobian과 광자 예산 노이즈로 CRB를 계산하고, 데이터만/사전 포함/모형 오차 포함 세 열로 표를 다시 만든다. 'TMU'를 'CRLB 3σ'로 고쳐 부른다.",
+   "better": "투영표의 근거 계산(스크립트·입력)을 함께 공개하고, 우리 crb_configs처럼 무작위 구조 3개 이상에서 CRB 분포(중앙·최대)를 보고한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-11",
+   "dim": 3,
+   "target": "dossier §3 Step 5 'linked voxel evolution V1→V2→V3 over site-matched spectra (<5 µm registration)'",
+   "claim": "V1→V2→V3를 공유 z로 묶고 <5 µm 사이트 정합으로 3단계 스펙트럼을 결합한다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "WL 식각·핀 라운딩은 앞 단계 형상(액티브 폭, 패드 SiN)을 바꾼다. 따라서 단계 간 연결에는 전이분산 σ_L이 있다. 공유 z는 σ_L = 0을 가정한다. 장난감 계산에서 W_Si의 M2 데이터만 σ가 0.24 nm, 상류 측정 σ가 0.10 nm이면 결합 추정치의 86 %가 상류에서 온다. 실제 σ_L이 0.2/0.3/0.5 nm이면, 공유 z로 보고한 3σ(0.28 nm)는 실제의 1/2.1, 1/2.9, 1/4.7이다. 연결 평균이 0.3 nm 틀리면 0.26 nm 편향이 생긴다. 즉 M2의 W_Si는 '측정'이 아니라 '상류값 + 공정 모형'이 된다. 사이트 정합 5 µm 자체는 매트 중앙(기울기 ~0.001 nm/µm)에서 0.005 nm로 무시할 만하다. 매트 가장자리·로딩 구간(~0.05 nm/µm, 추정)에서는 0.25 nm다. 스폿 크기가 다른 장비(SXR 사입사 발자국 ≫ 30 µm)를 결합하면 표본 영역 자체가 다르다.",
+   "quant": [
+    {
+     "label": "공유 z의 불확도 과소보고 (σ_L 0.2/0.3/0.5 nm)",
+     "claimed": "공유 z",
+     "ours": "2.1× / 2.9× / 4.7×",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (LINK)"
+    },
+    {
+     "label": "연결 평균 0.3 nm 오류 → W_Si 편향",
+     "claimed": "-",
+     "ours": "0.26 nm (상류 가중 86 %)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (LINK)"
+    },
+    {
+     "label": "5 µm 정합 오차 편향 (매트 중앙 / 가장자리)",
+     "claimed": "<5 µm면 충분",
+     "ours": "0.005 / 0.25 nm",
+     "source": "estimate",
+     "ref": "기울기 0.001–0.05 nm/µm 가정, co-verify/calc/metrology_stats_ood.py (LINK)"
+    }
+   ],
+   "fix": "공유 z 대신 단계별 상태 z_k = A z_{k−1} + w_k, w_k ~ N(0, Q_k)의 상태공간(칼만/평활) 모형을 쓰고, Q_k를 분할 lot·STEM으로 추정해 공개한다. 사이트는 매트 가장자리 금지 구역(로딩 거리) 안쪽으로 제한한다.",
+   "better": "단계 결합은 웨이퍼·로트 평균 수준의 FF(공정 모형 보정)로 하고, 사이트 수준 결합은 Q_k가 실측된 파라미터에 한정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "ML-04",
+   "dim": 3,
+   "target": "dossier §3 Step 3 (z_res 2–4D PCA from ≥20-cell 3D STEM), review_data.json Step 3 exit 'reconstruction RMS < 0.15 nm'",
+   "claim": "STEM 20셀 이상으로 2–4개 PCA 잔차 모드를 학습해 잠재 z_res로 쓴다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "윤곽 120점, STEM 경계 추출 노이즈 0.3 nm, 체계 모드 std [1.0, 0.6, 0.35, 0.2] nm로 시뮬레이션했다(1000회). 노이즈만 있고 셀 20개(20 사이트)일 때 모드 각도 오차 중앙값은 41°/65°/83°/85°였고, 표본 고유값은 참값의 1.7/3.1/7.9/22배로 부풀었다. 체계 분산 포착률은 48%였다. 해석해(BBP)도 같다. 이 조건에서 std < 0.48 nm인 모드는 원리적으로 복원되지 않으므로 '2–4개 모드' 중 3·4번은 노이즈 방향이다. 셀 국소 LER(σ 0.5 nm, 상관 8 nm)을 넣으면 LER 저주파 모드 분산(4.9 nm²)이 체계 모드(≤1 nm²)를 덮는다. 그러면 각도 62–75°, 고유값 10–100배가 되고, 셀 200개로 늘려도 모드 2–4는 65°를 넘는다. 셀 20개를 한 사이트에서 뜨면 PCA는 LER과 노이즈만 학습한다. 그런데 30 µm 스폿에는 1a 6F² 셀이 6.0×10^5개 들어 있어, OCD 신호에서 LER은 6×10^-4 nm로 평균되어 사라진다. 즉 z_res가 묘사하는 변동은 OCD 신호에 없다. 또 라멜라 한 장은 3D가 아니라 투영이다. 26.6° 벽은 두께 t인 라멜라에서 t·tan26.6° = 0.5t(15 nm면 7.5 nm)만큼, 직교 방향 벽은 2t(30 nm)만큼 번진다. 이는 0.15 nm RMS 목표의 50–200배다.",
+   "quant": [
+    {
+     "label": "n=20 모드 각도 오차 중앙값 (노이즈만)",
+     "claimed": "2–4 모드 학습",
+     "ours": "41° / 65° / 83° / 85°",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "BBP 복원 문턱 std (D=120, n=20, σ=0.3 nm)",
+     "claimed": "-",
+     "ours": "0.48 nm (모드 3·4는 0.35/0.2 nm → 복원 불가)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "표본 고유값 / 참 분산 (n=20, 노이즈만 / +LER)",
+     "claimed": "-",
+     "ours": "1.7–22배 / 10–100배",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "30 µm 스폿 안 셀 수, LER 평균 후 σ",
+     "claimed": "-",
+     "ours": "6.0×10^5개, 6×10^-4 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    },
+    {
+     "label": "라멜라 투영 번짐 (t=15 nm, 벽 26.6° / 63.4°)",
+     "claimed": "STEM 재구성 RMS < 0.15 nm",
+     "ours": "7.5 nm / 30 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py (기하 t·tanθ)"
+    },
+    {
+     "label": "고친 경우: 매끈한 기저 D_eff=12, LER 평균 제거, n=20",
+     "claimed": "-",
+     "ours": "모드 각도 20°/35°/59°/75° (모드 1–2만 쓸 만함)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_pca20.py"
+    }
+   ],
+   "fix": "(1) 표본 단위를 '셀'이 아니라 '사이트 평균 형상'으로 바꾼다. 사이트마다 여러 셀을 평균하고, 사이트 수 ≥50–200으로 모드 1–2만 쓴다. (2) PCA 전에 매끈한 기저(D_eff≈10–12)로 투영한다. (3) 라멜라 방향은 측정 대상 벽과 평행하게 자르거나 tilt-series 토모그래피를 쓰고, 투영 모델(두께 방향 적분)로 비교한다. (4) 모드 안정성을 bootstrap 각도로 보고하고, 각도가 30°를 넘는 모드는 버린다.",
+   "better": "z_res를 학습하지 않는다. 대신 이름 있는 물리 파라미터(t_dmg, R_top, 바닥 notch, Δn 경사)를 prior와 함께 η로 넣는다. STEM은 이 파라미터의 prior 평균·분산과 편향 앵커로만 쓴다. 잔차 모드는 RCWA 회귀 잔차의 구조(투영 잔차)를 모델 선택 진단으로 볼 때만 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "ML-06",
+   "dim": 3,
+   "target": "dossier §3 Step 4; review_data.json Step 4 exit 'Forward surrogate RMSE < 2e-4 (99%tile < 5e-4)'",
+   "claim": "신경 정방향 대리모델 RMSE < 2e-4(노이즈 바닥 5e-4의 0.4배), 99%ile < 5e-4면 MAP에 충분하다",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "점별 RMSE는 편향을 통제하지 못한다. 대리모델 오차는 파장에 대해 매끈하고 체계적이며, 열공간에 투영된 성분이 그대로 파라미터 편향이 된다. 우리 DRAM RCWA Jacobian(245점, 전체 노이즈 공분산 백색화)에서 오차를 노이즈 σ의 0.4배 RMS로 두었다. 백색 오차일 때 h_fin 편향은 중앙 0.27, p95 0.82 σ_CRB였다. 상관길이 30/100 nm의 매끈한 오차일 때는 중앙 0.41/0.48, p95 1.16/1.35 σ_CRB(≈0.17–0.19 nm)였고, 파라미터 최대 편향 중앙값은 ~1.1–1.2σ였다. 이때 χ²_red 증가는 0.09–0.15에 불과해 적합도로는 보이지 않는다. p95 1.35σ는 3σ_CRLB ≤ 0.7·TMU 예산의 여유(0.3·TMU)를 거의 다 쓴다. 우리 실제 대리모델은 σ_F/σ_noise = 2.4(GAA)–3.55(DRAM)였다. 같은 계산이면 h_fin 편향 p95가 7–12σ가 되는데, 이는 실제 ML 단독 h_fin 3σ/CRB = 9.0, 폐루프 χ² 33–39와 같은 크기다. 그래서 대리모델 MAP만으로는 노이즈 바닥에 닿지 못한다. RCWA 회귀를 추가하면 GAA에서 출발 χ² 11.6이 LM 4회 만에 0.97이 되었다.",
+   "quant": [
+    {
+     "label": "대리모델 오차 0.4σ → h_fin 편향 p95 (백색 / 매끈 30 / 100 nm)",
+     "claimed": "RMSE 2e-4면 충분",
+     "ours": "0.82 / 1.16 / 1.35 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "같은 조건 χ²_red 증가",
+     "claimed": "-",
+     "ours": "0.19 / 0.15 / 0.09 (검출 불가)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "매끈한 오차의 열공간 에너지 비",
+     "claimed": "-",
+     "ours": "17–26% (백색 4.8% ≈ p/N)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "우리 대리모델 σ_F/σ_noise, ML 단독 폐루프 χ²",
+     "claimed": "0.4",
+     "ours": "2.41 (GAA), 3.55 (DRAM); χ² 34.9 / 39.1, R² 0.9991–0.9996",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "대리모델 출발 → RCWA LM (GAA)",
+     "claimed": "-",
+     "ours": "χ² 11.6 → 0.97 (4 nfev), 정답 1.01",
+     "source": "computed",
+     "ref": "results/gaa/refine.json"
+    }
+   ],
+   "fix": "대리모델 사양을 Jacobian 투영 단위로 다시 쓴다. 학습 영역 99%에서 ‖(JᵀΣ⁻¹J)⁻¹JᵀΣ⁻¹e‖/σ_CRB ≤ 0.3을 요구한다. 대리모델 MAP 뒤에는 RCWA Gauss-Newton/LM 1–4회를 의무화하고, χ²와 UQ는 RCWA 기준으로만 보고한다. 대리모델 대 RCWA 차이는 사이트마다 기록해 대리모델 유효성 게이트로 쓴다.",
+   "better": "2단계: 대리모델(또는 voxel-ML) MAP를 출발점으로 쓰고, 최종값은 RCWA 회귀로 낸다(사이트당 (p+1)×반복 RCWA, GPU에서 수 초 수준, 추정).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "VER-01",
+   "dim": 3,
+   "target": "review_data.json track_performance_projections (A 1a, B 1b/1c) + worked_example demo_6d crlb_3sigma vs architecture step 5 exit_criteria",
+   "claim": "Track A 1a 'PASS absolute TMU + R2R APC', Track B 1b/1c 'PASS absolute TMU'; Step 5 exit: 'Marginalized 3σ_CRLB ≤ 0.7 × TMU_spec'",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "제안 자신의 Step 5 통과 기준(3σ_CRLB/TMU ≤ 0.7)을 PASS 판정 항목에 그대로 적용하면 5개가 탈락한다. Track A 1a: W_Si 0.24/0.30 = 0.80, H_fin 0.46/0.60 = 0.767. Track B 1b W_Si 0.15/0.20 = 0.75, 1c W_Si 0.12/0.15 = 0.80, 1c H_fin 0.26/0.35 = 0.743. 데모의 1a 역산(seed 42)도 6개 중 3개가 기준을 넘는다: W_Si 0.24 > 0.21, H_fin 0.44 > 0.42, R_top 0.36 > 0.35. 같은 데모의 χ²_red가 1.62이므로, CRLB를 √1.62 = 1.273배로 늘리면 W_Si 3σ는 0.305 nm가 되어 0.7×TMU 기준은 물론 사양 0.30 nm 자체도 넘는다. 따라서 '1a 순수 광학 GO' 판정은 제안의 기준으로도 근거가 없다.",
+   "quant": [
+    {
+     "label": "Track A 1a W_Si TMU/spec",
+     "claimed": "PASS",
+     "ours": "0.800 > 0.7",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "Track A 1a H_fin TMU/spec",
+     "claimed": "PASS",
+     "ours": "0.767 > 0.7",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "Track B 1b W_Si TMU/spec",
+     "claimed": "PASS",
+     "ours": "0.750 > 0.7",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "Track B 1c W_Si / H_fin TMU/spec",
+     "claimed": "PASS",
+     "ours": "0.800 / 0.743 > 0.7",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "demo 3σ_CRLB vs 0.7·spec (W_Si, H_fin, R_top)",
+     "claimed": "(implied pass)",
+     "ours": "0.24>0.21, 0.44>0.42, 0.36>0.35",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "demo W_Si 3σ with sqrt(chi2_red) inflation",
+     "claimed": "0.24",
+     "ours": "0.305 (spec 0.30)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "Track A 1a는 CONDITIONAL, Track B 1b/1c는 MARGINAL로 판정을 바꾸거나, 0.7 계수의 근거와 TMU의 σ 수준을 명시하고 기준을 다시 정한다. 판정에 쓰는 CRLB에는 χ²_red 보정(√χ²_red)을 적용한다.",
+   "better": "CRLB(정밀도)를 TMU로 쓰지 말고, 노드별 TMU 예산(정밀도 ⊕ TTTM ⊕ 기준 대비 정확도 ⊕ 모델 편향)을 제곱합으로 산정한다. ≥200개 노이즈 seed와 형상 섭동에 대한 Monte-Carlo로 신뢰구간의 실제 포함률(coverage)을 확인한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "DRAM-01",
+   "dim": 4,
+   "target": "review_data.json generation_scaling_6f2_bcat.nodes[*].{active_arch_width_nm, si_saddle_fin_width_wSi_nm, gate_ox_physical_nm} + process_variation_and_hidden_layers.issg_oxidation_si_consumption_delta_wSi_nm",
+   "claim": "ISSG Si 소모 ΔW_Si ≈ −3.8 nm(범위 −5.2~−3.6, 3σ 0.2). 표의 active_arch_width 13.0 → W_Si 10.8 nm(1a), t_ox 5.8 nm.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "열산화의 Si 소모비는 몰부피비로 0.44–0.46이다(계산). 측면당 0.44·t_ox, 양측 합 2·0.44·t_ox로 1a에서는 5.1 nm가 소모된다. 표의 차이(arch − W_Si)는 전 노드에서 2.0–2.5 nm이라 물리값과 1.7–4.1 nm 어긋난다. 주장한 −3.8 nm는 t_ox 4.3 nm에 해당해 표의 5.8 nm와도 맞지 않는다. 즉 같은 문서 안의 세 값(5.1 / 2.2 / 3.8)이 서로 모순된다. 1a에서 arch 13.0을 산화 전 폭으로 보면 산화 후 W_Si는 7.9 nm이다. W_Si 10.8을 맞추려면 산화 전 폭이 15.9 nm여야 한다. 게이트 산화막 일부가 증착막(ALD SiO2)이라면 일관될 수 있으나 문서에 그런 언급은 없다.",
+   "quant": [
+    {
+     "label": "1a 양측 Si 소모",
+     "claimed": "3.8 nm(표 차이 2.2 nm)",
+     "ours": "5.10 nm (2·0.44·5.8)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (a)"
+    },
+    {
+     "label": "1c 양측 Si 소모",
+     "claimed": "표 차이 2.0 nm",
+     "ours": "3.70 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (a)"
+    },
+    {
+     "label": "Si 소모비",
+     "claimed": "0.44(관례)",
+     "ours": "0.442–0.456 (ρ_ox 2.20–2.27)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py"
+    },
+    {
+     "label": "1a 표 차이 2.2 nm가 의미하는 ISSG 두께",
+     "claimed": "5.8 nm",
+     "ours": "2.5 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (a)"
+    }
+   ],
+   "fix": "표의 각 열에 공정 단계(식각 직후 / pre-GOX 세정 후 / ISSG 후)를 표시하고, 산화막의 ISSG 성장분과 증착분을 나눠 적는다. 그다음 W_Si(post) = W_pre − 2·0.44·t_ISSG − ΔW_clean − ΔW_native로 다시 계산한다. ΔW_Si의 평균·범위·3σ도 이 식에서 유도한다.",
+   "better": "ΔW_Si는 측정하지 않고 계산한다. 평면 모니터/스크라이브 패드의 GOX 두께(SE, 정밀도 ~0.01 nm)에 3D 산화 인자 k(면방위·컨포멀리티, TEM으로 챔버별·PM 후 보정)를 곱해 피드포워드한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-02",
+   "dim": 4,
+   "target": "review_data.json generation_scaling_6f2_bcat.nodes[*].wl_pitch_nm / bl_pitch_nm (2F×3F 가정)",
+   "claim": "WL 피치 = 2·D/R, BL 피치 = 3·D/R(1a 28/42, 1b 25/37.5, 1c 22/33 nm).",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "공개 teardown에서 BL/WL 피치 비는 1.12–1.15이고 1.5가 아니다(SK hynix 21nm 55/63, Samsung 18nm 48/54, CXMT D1z 41.7/47.9 nm). Micron D1α 셀은 1672 nm²이다(TechInsights). 표의 1a 셀은 1176 nm²로 실제보다 30 % 작다. BL/WL 1.15를 가정하면 1a WL 피치는 ≈38 nm로, 표의 28 nm는 27 % 작다. 1b/1c를 D/R 축소율 0.90–0.92로 외삽하면 WL 피치는 34–35 / 31–32 nm이다(추정). 표대로라면 산화 후 WL 사이 S/D Si가 1a 6.4 nm, 1c 5.3 nm만 남아 BL/SN 컨택이 착지할 수 없다. 표가 비물리적이라는 직접 증거다. 피치에 묶인 모든 결론(EMT 경계 P/λ, 트렌치 CD, 매트 크기, 1b/1c 'EMT 물리 벽')을 다시 계산해야 한다.",
+   "quant": [
+    {
+     "label": "1a 셀 면적",
+     "claimed": "1176 nm² (28×42)",
+     "ours": "1672 nm² (Micron D1α)",
+     "source": "literature",
+     "ref": "TechInsights, https://www.techinsights.com/blog/memory/micron-1a-dram-technology"
+    },
+    {
+     "label": "1a WL 피치",
+     "claimed": "28 nm",
+     "ours": "≈38 nm (BL/WL 1.15 가정)",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (f)"
+    },
+    {
+     "label": "1x WL/BL 피치",
+     "claimed": "36/54 nm",
+     "ours": "48/54 nm (Samsung 18nm)",
+     "source": "literature",
+     "ref": "TechInsights 2017, https://www.techinsights.com/ko/node/16542"
+    },
+    {
+     "label": "1a 산화 후 WL 사이 S/D Si",
+     "claimed": "(언급 없음)",
+     "ours": "6.4 nm (28−16.5−5.1)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (d)"
+    }
+   ],
+   "fix": "노드 표를 공개 셀 면적과 BL/WL 비(1.12–1.15)로 다시 만들고, CD·W_Si·D_act를 그 피치에 맞춘다. 1b/1c는 '추정'으로 표기한다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-03",
+   "dim": 4,
+   "target": "review_data.json nodes[*].wl_cd_bot_nm, gate_ox_physical_nm, gate_stack",
+   "claim": "1a: 트렌치 바닥 CD 12.2, t_ox 5.8, 'DWF + High-k'. 1c: 9.5, 4.2, 'High-k + Mo/ultra-thin TiN + DWF'.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "산화막은 원래 Si 면 바깥으로 0.56·t_ox만큼 자란다. 그래서 산화 후 바닥 공간은 CD_bot − 1.12·t_ox = 5.7 / 5.2 / 4.8 nm(1a/1b/1c)이다. 연속막 최소 두께로 TiN 1.5 nm/측면을 빼면 2.7 / 2.2 / 1.8 nm만 남아 W(또는 Mo) 코어가 들어갈 자리가 없다. 표가 적은 대로 셀 게이트에 high-k(1.5 nm/측면, 추정)까지 넣으면 −0.3 / −0.8 / −1.2 nm로 기하적으로 불가능하다. 'High-k'는 주변회로 HKMG를 셀 스택으로 섞어 적은 것으로 보인다(확인 필요). t_ox 5.8 nm 자체는 BCAT TCAD 문헌의 5 nm[Sun 2022]과 같은 등급이라 개별로는 그럴듯하다. 문제는 CD와 동시에 성립하지 않는다는 점이다.",
+   "quant": [
+    {
+     "label": "산화 후 바닥 공간 1a/1b/1c",
+     "claimed": "(암묵적으로 매립 가능)",
+     "ours": "5.7 / 5.2 / 4.8 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (b)"
+    },
+    {
+     "label": "TiN 2×1.5 + high-k 2×1.5 후",
+     "claimed": "-",
+     "ours": "−0.3 / −0.8 / −1.2 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (b); 막 두께는 estimate"
+    },
+    {
+     "label": "BCAT t_ox",
+     "claimed": "5.8 nm (1a)",
+     "ours": "5 nm (TCAD 기준 소자)",
+     "source": "literature",
+     "ref": "Sun et al., Micromachines 13, 1476 (2022), https://pmc.ncbi.nlm.nih.gov/articles/PMC9505224"
+    }
+   ],
+   "fix": "셀 게이트 스택(산화막 / high-k 유무 / TiN / 코어 금속)의 두께 예산을 트렌치 바닥 CD와 함께 닫힌 식으로 표에 넣는다. 주변회로 HKMG는 셀 열에서 뺀다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-05",
+   "dim": 4,
+   "target": "dossier §3 Step 1 Window B, §5 Q1; review_data.json architecture step 1 exit criteria, optical_and_xray_physics.window_b_*",
+   "claim": "ISSG→TiN 진공 클러스터에 λ>320 nm in-vacuo 광학 포트(4방위×2AOI MMSE+SR)를 붙여 Q-time/AMC 0으로 ΔH_fin(+2.5±0.4–0.8)과 ΔW_Si(−3.8±0.2)를 측정한다. λ<292 nm는 IPE 때문에 금지한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "(1) 공개 자료에는 진공 안 게이트 산화 IMS(ALD+열+플라스마+계측)가 GAA 로직용으로만 나온다. DRAM의 ISSG(단일 웨이퍼 RTP)→셀 WL TiN이 진공 클러스터로 묶인다는 근거는 찾지 못했다(TiN이 배치 ALD라면 Window B는 성립하지 않는다, 확인 필요). (2) 4방위×2AOI×9점 MMSE의 계측 시간은 10.8–42.3 WPH(전형 19.6)로 RTP 챔버(30–60 WPH, 추정)를 막는다. 진공창 복굴절과 냉각 중 웨이퍼 온도(ΔT 10–50 K → Δn_Si 0.002–0.018)는 모델이 풀려는 SOD Δn 0.010–0.020과 같은 크기의 교란이다. (3) 정보 이득이 작다. ISSG 두께 산포 3σ 1.5–4.5 %에서 ΔW_Si의 실제 산포는 3σ 0.08–0.23 nm다. 같은 크기의 TMU 0.2 nm로 측정하면 분산 감소는 29 %에 그친다. 평면 모니터 FF는 k가 1σ 0.5–1 % 안에서 안정하면 0.08–0.15 nm를 낸다. (4) IPE 전제는 과장이다. 155–800 nm 확장 UV SE로 SiON/HfSiON 게이트 유전막을 HVM에서 인라인 감시한 보고가 있다(IBM 2010). 램프 선량 추정 주입전하 1e−5–4e−3 C/cm²는 Q_bd(1–100 C/cm²)보다 수 자릿수 작고 9개 스폿에만 해당한다. (5) Q-time은 물리 제약이 아니라 로트 배차 문제다. 가장 민감한 구간은 HF-last 세정→산화이고 ISSG→TiN이 아니다.",
+   "quant": [
+    {
+     "label": "in-vacuo MMSE 처리량",
+     "claimed": "WPH 영향 없음",
+     "ours": "10.8 / 19.6 / 42.3 WPH (보수/전형/낙관)",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py A1"
+    },
+    {
+     "label": "온도 Δn_Si (ΔT 25 K)",
+     "claimed": "고려 없음",
+     "ours": "0.0045–0.0087",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py A2 (dn/dT 1.8e-4@1550 nm 문헌, 3.5e-4 가시광 추정)"
+    },
+    {
+     "label": "Window B 분산 감소",
+     "claimed": "ΔW_Si 직접 측정",
+     "ours": "29 % (prior 3σ 0.2, meas 3σ 0.2)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (h)"
+    },
+    {
+     "label": "모니터 FF ΔW_Si 3σ",
+     "claimed": "-",
+     "ours": "0.08 / 0.155 / 0.31 nm (σ_k 0.5/1/2 %)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (h)"
+    },
+    {
+     "label": "IPE 주입전하",
+     "claimed": "TDDB 열화(금지)",
+     "ours": "1e−5–4e−3 C/cm² (Q_bd 1–100)",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py A3"
+    },
+    {
+     "label": "인라인 UV SE on gate dielectric",
+     "claimed": "λ<292 nm 금지",
+     "ours": "155–800 nm SE HVM 인라인(SiON/HfSiON)",
+     "source": "literature",
+     "ref": "IBM 2010 extended-UV SE 인라인 감시(검색 요약, 원문 미확인)"
+    },
+    {
+     "label": "진공 게이트 산화 IMS",
+     "claimed": "ISSG→TiN in-vacuo 포트",
+     "ours": "ALD+열+플라스마+계측 단일 진공 시스템, GAA 로직용",
+     "source": "literature",
+     "ref": "https://investor.appliedmaterials.com/news-releases/news-release-details/applied-materials-technologies-enable-2d-scaling-euv-and-3d-gate"
+    }
+   ],
+   "fix": "Window B를 기준선에서 뺀다. 유지하려면 (a) DRAM 셀 TiN 공정이 단일 웨이퍼 진공 클러스터라는 근거, (b) 창 복굴절·온도 드리프트 보정 후 ΔM 반복도 ≤5e−4, (c) 모니터 FF 대비 ΔW_Si·ΔH_fin 분산 감소 ≥50 %를 split-lot으로 먼저 입증해야 한다.",
+   "better": "Window B 없이 간다. (1) 스크라이브 평면 패드/모니터의 GOX 두께를 표준 SE(DUV 포함)로 재고 3D 산화 인자 k를 곱해 ΔW_Si를 FF한다. k는 챔버별 TEM으로 PM 후 재보정한다. (2) 세정 리세스 ΔH_fin은 SOD 습식 식각률 모니터(셀 모사 타깃)로 FF한다. 필요하면 로트당 1장을 대기 중 post-ISSG OCD로 Q-time 안에 측정한다(UV 필터 선택). (3) 단일 웨이퍼 세정 + 세정량 APC를 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-06",
+   "dim": 4,
+   "target": "dossier §3 Step 1·3 (Window B가 ΔH_fin=세정만, ΔW_Si=ISSG만 추출), §5 Q5 (26.6° 결정면 의존 산화)",
+   "claim": "Window B 차분이 세정 추가 리세스 ΔH_fin ≈ +2.5 nm와 ISSG 소모 ΔW_Si를 분리해 준다. 3D 산화 효과는 언급하지 않는다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "ISSG는 3면 핀의 정상부도 0.44·t_ox(1a 2.55, 1c 1.85 nm) 소모한다. 그래서 D_act가 깊어지고 Si 기준 H_fin은 줄어든다. 1a에서는 세정 +2.5 nm와 거의 상쇄된다(순 −0.05 nm). 이 항이 없는 차분 모델은 H_fin을 2–2.5 nm 잘못 귀속한다. 면방위도 섞여 있다. 핀 정상부 (100), WL 트렌치 벽 {110}, AA 측벽은 기울기 26.6°에서 ≈(310), 21°에서 (210) 근처다. ISSG가 방위 의존성을 크게 줄이지만 0은 아니다(특허·Applied 자료: 상/하부 모서리 215/210 Å vs 퍼니스 250/200 Å). 평면 (100) 모니터와 2–10 % 차이가 나면 ΔW_Si 오차는 0.07–0.51 nm로 1b/1c TMU(0.20/0.15)를 넘는다. 평행사변형 단면의 63.4° 예각 모서리에서는 산화가 지연되고, AR≈12 포켓 바닥에서는 라디칼이 고갈돼 깊이 의존 두께가 생긴다(특허에서 일반적 문제로 언급).",
+   "quant": [
+    {
+     "label": "ISSG 정상부 하강 1a/1b/1c",
+     "claimed": "0 (미모델)",
+     "ours": "2.55 / 2.20 / 1.85 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (e)"
+    },
+    {
+     "label": "1a 순 ΔH_fin(Si)",
+     "claimed": "+2.5 nm",
+     "ours": "−0.05 nm (+2.5 − 2.55)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (e)"
+    },
+    {
+     "label": "방위 의존 ΔW_Si 오차(2–10 %)",
+     "claimed": "-",
+     "ours": "1a 0.10–0.51, 1c 0.07–0.37 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (g)"
+    },
+    {
+     "label": "ISSG 모서리 균일성",
+     "claimed": "-",
+     "ours": "ISSG 215/210 Å vs 퍼니스 250/200 Å (STI 모서리)",
+     "source": "literature",
+     "ref": "Applied ISSG 기사 https://sst.semiconductor-digest.com/issue/?id=17576 ; US 6,358,867"
+    }
+   ],
+   "fix": "ISSG를 면별 인자 k_face(100/110/AA측벽)와 깊이 의존 k(z)를 가진 등각 셸로 모델링한다. Window A→최종 W_Si 전달식에 정상부 소모를 넣는다. 핀 단면은 평행사변형(63.4/116.6°)으로 둔다.",
+   "better": "k_face·k(z)는 느리게 변하는 챔버 특성이다. 웨이퍼마다 광학으로 재지 말고, 신규 챔버·PM 후 TEM(≥20셀) 또는 CD-SAXS로 보정하고 GOX 모니터 FF에 넣는다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-08",
+   "dim": 4,
+   "target": "dossier §3 Step 2 'Mat center ±15 µm step-scan ΔM < 5e-4 (0 % SWD/SA spill)', Step 7 '30 µm spot', review_data.json step 2 exit criteria",
+   "claim": "30 µm 스폿을 매트 중앙에서 ±15 µm step-scan해 ΔM < 5e−4이면 SWD/SA 경계 유출 0 %로 본다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "매트의 BL 방향 길이는 행 수 × WL 피치다. 공개 측정의 서브어레이 높이는 576–832행(DDR4, 스케일링에 따라 증가)이고 매트 폭은 512/1024 BL이다(DRAMScope). 표 피치 기준 1a 매트는 17.9–28.7 × 21.5–43 µm, 1c는 14.1–22.5 × 16.9–33.8 µm이다. teardown 피치로 키워도 짧은 변은 22–39 µm다. 30 µm 스폿을 ±15 µm 움직이려면 짧은 변이 ≥60 µm여야 하는데, 모든 조합이 미달한다. 균일 원형 스폿을 가정해도 +15 µm 위치에서 매트 밖 비율은 31–85 %이고, 매트 중앙에서도 0–67 %다. AOI 72°에서는 footprint가 97 µm(55°에서 52 µm)로 늘어나 유출이 43–90 %다. 스폿 꼬리까지 넣으면 더 나쁘다. 따라서 ΔM < 5e−4는 유출 0 %가 아니라 '모든 위치가 비슷하게 오염됨'을 뜻할 수 있다. 판정 기준 자체가 잘못 세워졌다.",
+   "quant": [
+    {
+     "label": "매트 짧은 변(1a/1c, 표 피치)",
+     "claimed": "≥60 µm 암묵",
+     "ours": "1a 17.9–28.7 µm, 1c 14.1–22.5 µm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_mat_spot.py"
+    },
+    {
+     "label": "+15 µm 위치 유출",
+     "claimed": "0 %",
+     "ours": "31–85 %",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_mat_spot.py"
+    },
+    {
+     "label": "AOI 72° footprint",
+     "claimed": "30 µm",
+     "ours": "97 µm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_mat_spot.py"
+    },
+    {
+     "label": "서브어레이 높이",
+     "claimed": "-",
+     "ours": "576–832행(DDR4), 매트 폭 512/1024 BL",
+     "source": "literature",
+     "ref": "DRAMScope, ISCA 2024, https://arxiv.org/abs/2405.02499"
+    }
+   ],
+   "fix": "in-die 매트 측정을 유지하려면 스폿 안 매트/SWD/SA 면적비를 혼합(비간섭 합) 모델로 명시해 맞춘다. SWD/SA 영역 스펙트럼은 별도 측정으로 보정한다. 판정 기준은 ΔM이 아니라 '혼합 모델 잔차와 면적비 추정치의 안정성'으로 바꾼다.",
+   "better": "기준 측정은 2D 셀 모사 더미 타깃(DRAM-07)에서 한다. in-die 측정은 소형 스폿(≤10–15 µm, 수직 SR 위주)으로 매트 중앙의 상대 드리프트 감시에만 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-10",
+   "dim": 4,
+   "target": "dossier §2 #5, §3 Step 2 '1b/1c Extension: Resonant SXR-OCD', §5 Q3; review_data.json track_B_with_resonant_sxr_12p4nm",
+   "claim": "1b/1c에서 공진 SXR-OCD(Si L 12.4 nm / O K 2.3 nm)로 절대 TMU W_Si ≤0.15, H_fin ≤0.35 nm를 ≥30 WPH로 달성한다. 경질 X선 CD-SAXS는 Si/SiO2 대비 1/200이라 기각한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "공개 자료에서 SXR/EUV 산란계측은 싱크로트론(PTB/BESSY II)과 테이블탑 HHG 연구(콜로라도 EUV diffractometry, EU EUVISION 과제) 단계다. HHG는 고출력 구동 레이저·진공 전달이 난제라고 장비사 특허도 적고 있어(ASML) HVM 장비는 확인되지 않는다. 광자 예산을 추정하면, 차수당 1e6 카운트·20 조건·9점 기준으로 Si L-edge는 시료 도달 1e9–1e10 ph/s, 회절효율 1e−3–1e−2에서 2–75 WPH라 광자 예산만으로는 배제되지 않는다. O K-edge(1e6–1e7 ph/s 도달)는 0.02–2 WPH다. 결정적 제약은 HVM 광원 부재와 footprint다. 사입사 5–10°에서 10–30 µm 빔의 footprint는 58–344 µm라 매트(14–39 µm)는 불가능하고 대형 더미 타깃이 필요하다. 그러면 DRAM-07의 TDO 문제가 다시 생긴다. 반대로 경질 X선 CD-SAXS 기각은 과잉 일반화다. Window A(열린 트렌치)에서 D_act·D_sti·핀 노출부는 Si/air·SiO2/air 계면이고 대비는 Si/air의 0.90–0.95배다. 1/200(계산상 1/345–1/1777)은 매립 Si/SiO2 계면에만 해당한다. 메모리용 상용 CD-SAXS(KLA Axion T2000, 장비사 주장)도 있다.",
+   "quant": [
+    {
+     "label": "SXR 처리량",
+     "claimed": "≥30 WPH",
+     "ours": "Si-L 2–75 WPH(도달 1e9–1e10 ph/s, 회절효율 1e−3–1e−2), O-K 0.02–2 WPH",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py D1"
+    },
+    {
+     "label": "사입사 footprint",
+     "claimed": "매트 내",
+     "ours": "10 µm 빔 5°/10°: 115/58 µm, 30 µm 빔: 344/173 µm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_mat_spot.py"
+    },
+    {
+     "label": "SiO2/air vs Si/air 대비(CD-SAXS)",
+     "claimed": "CD-SAXS 부적합",
+     "ours": "0.90–0.95",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (j)"
+    },
+    {
+     "label": "HVM CD-SAXS",
+     "claimed": "-",
+     "ours": "KLA Axion T2000 메모리 팹 가동(장비사 발표)",
+     "source": "literature",
+     "ref": "https://ir.kla.com/news-events/press-releases/detail/447/kla-launches-revolutionary-x-ray-metrology-system"
+    },
+    {
+     "label": "SXR 성숙도",
+     "claimed": "1b/1c 기준선",
+     "ours": "HHG·싱크로트론 연구 단계",
+     "source": "literature",
+     "ref": "https://strobe.colorado.edu/wp-content/uploads/Lab-based-multi-wavelength-EUV-diffractometry-for-critical-dimensions.pdf ; https://cordis.europa.eu/project/id/101335278"
+    }
+   ],
+   "fix": "Track B(SXR)를 1b/1c 기준선에서 'R&D 기준 계측(오프라인, 대형 더미 타깃)'으로 낮추고, track_B의 PASS 판정을 제거한다.",
+   "better": "1b/1c의 오프라인 기준은 Window A에서 경질 X선 CD-SAXS(D_act, D_sti, 노출 핀 폭)와 TEM 토모그래피(≥20셀)로 한다. SXR은 공동 연구(싱크로트론)로 모델 오차 검증에만 쓴다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-11",
+   "dim": 4,
+   "target": "dossier §1 파라미터 목록, §3 Step 3 z_proc, §3 Step 7 FF, §5 Q5",
+   "claim": "W_Si, H_fin, D_act, R_top, t_dmg, Δn(z)가 소자를 결정하는 계측 대상이다. 26.6° 배치를 전제한다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "빠진 1차 변수가 있다. (1) WL 리세스 깊이(금속 상면 ↔ SN 접합)는 GIDL·리텐션의 1차 레버다[US 8,309,448; US 10,790,287]. 리세스 후 상부 공동은 열려 있어 OCD로 잴 수 있는데(DRAM recess-gate 산란계측은 일반적, Rexchip) 계측 계획에 없다. (2) WL–AA 오버레이는 두 트랜지스터의 BL측/SN측 S/D 길이와 패싱 WL–AA 끝 거리를 반대 방향으로 바꾼다. 1a급 OPO 2–3 nm(추정)는 W_Si TMU의 7–10배이고, 26.6° 비대칭 MM 비대각 성분으로 들어가 '26.6° 직교성' 채널에 섞인다. (3) STI 포켓 바닥의 마이크로트렌칭과 핀 측면 산화막 펜스(선택비 부족 시)는 국소 H_fin과 감싸는 높이를 평균 H_fin과 다르게 만든다. (4) pad SiN 후퇴와 AA LWR(국소 W_Si 산포 → Vth 산포)은 평균 OCD로 볼 수 없다. (5) 26.6°는 이상화 값이다. 공개 특허는 20–30°('약 27°' 예시)이고, CXMT D1z 피치에서 유도하면 ≈21°다(추정 등급). 확인이 필요하다.",
+   "quant": [
+    {
+     "label": "AA 기울기",
+     "claimed": "26.6°",
+     "ours": "20–30°(특허), ≈21°(CXMT D1z 유도)",
+     "source": "literature",
+     "ref": "US 10,361,358 (20–30°); reports/dram_expert.md [S4]"
+    },
+    {
+     "label": "오버레이 vs W_Si TMU",
+     "claimed": "미포함",
+     "ours": "OPO 2–3 nm ≈ 7–10× TMU 0.3 nm",
+     "source": "estimate",
+     "ref": "1a급 OPO 추정"
+    },
+    {
+     "label": "W_Si 정의 차(21° vs 26.6°)",
+     "claimed": "-",
+     "ours": "0.77 vs 1.28 nm (1a)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (i)"
+    }
+   ],
+   "fix": "z_proc에 WL–AA 오버레이(x, y)와 포켓 바닥 마이크로트렌치 깊이를 넣는다. 계측 계획에 post-WL-recess OCD(리세스 깊이, 금속 상면 형상)를 추가한다. AA 기울기는 설계값으로 고정하고 26.6°를 일반값으로 쓰지 않는다.",
+   "better": "오버레이는 in-cell(HV-SEM 또는 MM 비대칭 기반)으로 측정해 별도 FF한다. 리세스 깊이는 금속 상면이 거울 역할을 하는 열린 공동이라 고전 OCD로도 감도가 높다(금속 RCWA 수렴은 확인 필요).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "MET-12",
+   "dim": 5,
+   "target": "dossier §2 #7 / §3 Step 6 gate ① 'Weighted spectral & off-diagonal χ² residual'",
+   "claim": "χ² 단독 게이트는 range aliasing에 실패하므로 4중 게이트로 보강한다(C7 자인).",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "range aliasing은 우리 데이터로 크기까지 계산된다. 우리 DRAM 고전 9파라미터 모형(bow·rnd·dcd_sti 고정)에서 미모형 rnd 변화의 스펙트럼 서명은 98 %가 열공간에 흡수된다. 99 % χ² 게이트(χ²_red 1.227, 236자유도) 바로 아래인 rnd 0.32(생성 범위의 27 %)에서 h_fin 무음 편향은 0.53 nm(CRB 3σ의 1.7배), d_si는 0.36 nm(5.1배)다. bow_pos는 85 %가 흡수되며 h_fin 0.45 nm, dcd_sti는 97 %가 흡수되며 h_fin 0.22 nm다. 제안의 t_dmg·SOD Δn(z)·바닥 notching은 같은 기제의 후보다. 게이트 ①은 서브 nm 이탈을 원리적으로 못 잡는다. 장비 계통 오차와 모형 오차도 χ²_red를 0.01–0.19밖에 올리지 않는다(MET-03/04).",
+   "quant": [
+    {
+     "label": "미모형 rnd의 열공간 흡수율 / 게이트 아래 h_fin 편향",
+     "claimed": "χ² 정상 유지 가능(정성)",
+     "ours": "98 % / 0.53 nm (d_si 0.36 nm = 5.1×CRB3)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (C)"
+    },
+    {
+     "label": "bow_pos / dcd_sti 흡수율, h_fin 무음 편향",
+     "claimed": "-",
+     "ours": "85 %, 0.45 nm / 97 %, 0.22 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (C)"
+    },
+    {
+     "label": "99 % χ²_red 게이트 (245점, 9 파라미터)",
+     "claimed": "-",
+     "ours": "1.227",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (C)"
+    }
+   ],
+   "fix": "χ² 게이트와 함께 '알려진 미모형 모드' 라이브러리(t_dmg, Δn(z), notching, rnd)의 투영 편향표를 레서피에 두고, 각 모드의 χ² 미검출 상한 편향을 사양과 비교해 형상 모형에 넣을지 결정한다(우리 DRAM에서 형상 모형 확장이 이득의 대부분이었다).",
+   "better": "잔차 서명 분류기(미모형 모드별 잔차 템플릿에 대한 정합 필터)와 lot 단위 잔차 CUSUM을 쓴다. 단일 사이트 χ²보다 검출력이 √n배 높다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-13",
+   "dim": 5,
+   "target": "review_data.json step 6 exit 'OOD detection ≥ 95 %, false alarm < 1 %', 'Silent APC poisoning = 0 events'",
+   "claim": "4개 게이트 중 하나라도 걸리면 APC hold, 오경보 < 1 %, 검출 ≥ 95 %, 무음 오염 0건.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "게이트마다 1 %면 합집합 FAR은 독립일 때 3.9 %, 완전 상관일 때 1 %로 목표를 넘거나 겨우 맞춘다. 판정 단위가 정의되지 않았다. lot당 9/27/45 사이트를 각각 판정하면 4게이트 hold 확률은 30/66/84 %다. 이 정도면 경보 피로가 생기고 임계값 완화로 이어진다(가장 흔한 우회 경로). Bonferroni(게이트당 0.25 %)로 1 %를 맞추면 3σ 이탈 검출력이 0.66에서 0.49로 떨어진다. '≥95 % 검출'은 이탈 크기를 정의하지 않으면 의미가 없다. 무누락으로 95 %를 95 % 신뢰로 보이려면 주입 이탈 59건(1건 누락이면 93건)이 필요하다. '무음 오염 0건'은 50 lot 섀도런에서 관찰해도 95 % 상한이 5.8 %/lot(200 lot이면 1.5 %)라 검증되지 않는다.",
+   "quant": [
+    {
+     "label": "결합 FAR (독립 / 완전상관)",
+     "claimed": "< 1 %",
+     "ours": "3.94 % / 1 %",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "lot hold 확률 (9/27/45 사이트, 4게이트)",
+     "claimed": "-",
+     "ours": "30 / 66 / 84 %",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "3σ 이탈 검출력 (α 1 % vs 0.25 %)",
+     "claimed": "≥ 95 %",
+     "ours": "0.66 vs 0.49",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "검출 ≥95 % 입증에 필요한 주입 이탈 수",
+     "claimed": "-",
+     "ours": "59 (무누락) / 93 (1건 누락)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "'0건' 관찰의 95 % 상한 (50 / 200 lot)",
+     "claimed": "0 events",
+     "ours": "5.8 % / 1.5 % per lot",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    }
+   ],
+   "fix": "판정 단위(사이트→웨이퍼→lot 집계)와 FWER/FDR 제어 방식을 명시하고, 이탈 크기(예: W_Si 0.3 nm, H_fin 0.6 nm)별 검출력 곡선을 사양으로 둔다. exit 기준은 주입 시험 건수(≥59)와 섀도런 lot 수(≥200)로 검증 가능하게 바꾼다.",
+   "better": "사이트별 이진 게이트 대신 lot 단위 결합 통계(가중 χ² 합, Mahalanobis, FDC 점수의 Fisher 결합)와 CUSUM/EWMA 관리도를 쓰면 같은 FAR에서 작은 지속 편향 검출력이 높다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-14",
+   "dim": 5,
+   "target": "§3 Step 6 gate ② 'MAP-vs-FF discrepancy > 3σ', gate ④ 'Weekly/post-PM blind ≥20-cell 3D STEM audit (bias < 0.15 nm)'; Step 7 Tier-1 R2R APC",
+   "claim": "FF 불일치 게이트와 주간 STEM 감사가 계측 편향이 APC를 오염시키는 것을 막는다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "게이트 ②의 3σ 임계는 √(σ_FF² + σ_MAP²)×3 = 2.4–4.5 nm(σ_FF 0.8–1.5 nm)이다. 서브 nm 계측 편향은 원리적으로 통과한다. 게이트 ③(식각기 FDC)은 장비 쪽 이상만 보므로, 계측 쪽 편향(모형·기준·TDO)은 못 본다. 남는 것은 게이트 ④다. 주간 20셀 감사가 0.15 nm 편향을 잡을 확률은 셀 측정 σ 0.2–0.4 nm, 셀 간 σ 0–1 nm에서 0.09–0.61이고, 80 % 검출 최소 편향은 0.19–0.74 nm다. 기준 계통 0.1 nm가 있으면 셀을 늘려도 80 %에 닿지 못한다. 평균 검출까지 1.7–10.8주가 걸리고 lot 노출은 70–860 lot(주당 40–80 lot 가정)이다. 그동안 EWMA APC(λ 0.2–0.5)는 4–11 lot 안에 측정 편향의 90 %를 실제 공정 이동으로 바꾼다. 계측은 '목표 위'로 보이고 실제 W_Si는 편향만큼 옮겨진다. 0.5 nm 무음 편향은 ΔV_th 7.5–17.5 mV에 해당한다(제안 감도 −15~−35 mV/nm).",
+   "quant": [
+    {
+     "label": "게이트② 3σ 임계 (σ_FF 0.8/1.5/2.5)",
+     "claimed": "> 3σ에서 hold",
+     "ours": "2.44 / 4.52 / 7.51 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "20셀 감사의 0.15 nm 편향 검출력",
+     "claimed": "bias < 0.15 nm 보장",
+     "ours": "0.09–0.61",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "80 % 검출 최소 편향",
+     "claimed": "0.15 nm",
+     "ours": "0.19–0.74 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "평균 검출 지연 / 노출 lot",
+     "claimed": "주간",
+     "ours": "1.7–10.8주 / 70–860 lot",
+     "source": "estimate",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD; 40–80 lot/주, STEM 회송 0.6주 가정)"
+    },
+    {
+     "label": "EWMA 90 % 전달 lot 수 (λ 0.2/0.3/0.5)",
+     "claimed": "-",
+     "ours": "11 / 7 / 4",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "0.5 nm 무음 W_Si 편향 → ΔV_th",
+     "claimed": "-",
+     "ours": "7.5–17.5 mV",
+     "source": "computed",
+     "ref": "dossier 감도 × 편향"
+    }
+   ],
+   "fix": "감사는 셀 수를 늘리고(≥300–1000셀/분기 또는 PM 후), 감사 결과를 CUSUM으로 누적한다. APC에는 조치량 감시(누적 보정량이 FDC·챔버 이력으로 설명되지 않으면 hold)와 조치량 상한(lot당·주당 ±Δ)을 둔다. 게이트 ②는 서브 nm에서 보도록 FF 대신 같은 사이트 반복 기준(골든 웨이퍼)과의 차이로 바꾼다.",
+   "better": "직교 기준을 하나 더 둔다. WAT V_th/I_on의 lot 중앙값을 OCD 예측(TCAD VM)과 비교하는 지연 전기 게이트다. lot당 수백 다이 평균이면 수 mV 분해가 가능해 0.3–0.5 nm W_Si 편향을 1–2주 지연으로 잡는다(추정). 골든 웨이퍼(고정 기준 웨이퍼) 일일 측정으로 계측 자체 드리프트를 분리한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-15",
+   "dim": 5,
+   "target": "dossier §0 차원 5 질문 'Can any realistic Fab excursion bypass all 4 layers?'",
+   "claim": "χ² + Mahalanobis/FF + 식각기 FDC + 블라인드 STEM 4중 인터록을 모두 우회하는 현실적 이탈은 없다.",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "네 게이트를 모두 우회하는 시나리오가 최소 5개 있다. (1) 타깃–소자 오프셋(TDO) 변화: 제품 믹스·로딩이 바뀌어 split target/더미 매트만 정상으로 남는다. 측정 스펙트럼은 정상(①②), 식각기도 정상(③), STEM은 보통 같은 타깃 영역에서 떠서 놓친다(④). (2) 열공간 안의 느린 상관 드리프트: 챔버 시즈닝이 t_dmg와 W_Si를 같이 옮긴다. 열공간 투영이라 ①이 통과하고(MET-12: 흡수 98 %), 학습 분포 안이라 Mahalanobis가 통과하며, FDC 한계 안이고, 주당 0.05 nm 드리프트는 감사 MDB(0.19–0.74 nm) 아래다. (3) FF 공통모드 드리프트: HV-SEM·DBO 보정이 함께 움직이면 MAP와 FF가 함께 옮겨져 ②가 오히려 편향을 승인한다. (4) 기준(STEM) 자체 드리프트: 라멜라 두께·계면 정의·작업자 변경(MET-05의 0.27 nm 정의 차이)이 생기면 감사가 '정상'으로 재보정한다. (5) 경보 피로: lot hold 30–84 %(MET-13)가 임계 완화로 이어져 모든 게이트가 넓어진다.",
+   "quant": [
+    {
+     "label": "상관 드리프트 χ² 흡수율",
+     "claimed": "4중 게이트로 차단",
+     "ours": "85–98 % (미모형 모드)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (C)"
+    },
+    {
+     "label": "감사 MDB 대비 주간 드리프트 0.05 nm 누적 검출 시점",
+     "claimed": "-",
+     "ours": "4–15주 (MDB 0.19–0.74 nm)",
+     "source": "estimate",
+     "ref": "MDB/드리프트율, co-verify/calc/metrology_stats_ood.py"
+    },
+    {
+     "label": "DBO TDO 범위",
+     "claimed": "1.0–2.5 nm",
+     "ours": "게이트② 임계(2.4–4.5 nm)와 같은 크기 → TDO 변화는 통과",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (OOD)"
+    },
+    {
+     "label": "STEM 계면 정의 차이",
+     "claimed": "-",
+     "ours": "0.27 nm (원자면 1개/가장자리)",
+     "source": "literature",
+     "ref": "a_Si/4"
+    }
+   ],
+   "fix": "시나리오별 탐지 대책: (1) 타깃–소자 상관 감시(인-다이 실셀 OCD 사이트와 split target 차이의 lot 추세, 제품 믹스 변경 시 재검증 트리거). (2) 잔차·추정치의 CUSUM/EWMA 추세와 APC 누적 조치량 감시. (3) FF 소스별 골든 웨이퍼 일일 측정으로 공통모드 분리. (4) 오프라인 다중 기준 교차(STEM + AFM/CD-SAXS 블랭킷 + 전기 V_th), 기준 계측의 자체 관리도. (5) 임계 변경을 변경관리(MOC) 대상으로 두고, FAR을 lot 단위로 설계해 경보 피로를 원천 차단.",
+   "better": "게이트를 '병렬 OR'로 두지 말고, lot 단위 결합 통계 + 느린 추세(CUSUM) + 조치량 감시 + 지연 전기 기준(WAT)의 시간 척도별 3단 구조로 설계한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "ML-08",
+   "dim": 5,
+   "target": "dossier §3 Step 6 gate ② (Latent Mahalanobis & MAP-vs-FF), §2 #7 (range aliasing)",
+   "claim": "잠재 Mahalanobis 거리 > 3σ 게이트가 range-aliasing 이상을 잡는다",
+   "verdict": "FLAWED",
+   "severity": "high",
+   "argument": "이상 신호가 모델 열공간으로 투영되면 추정 잠재는 정상적인 다른 형상으로 옮겨진다. Mahalanobis는 그 이동이 정상 분포의 꼬리에 닿을 때만 반응한다. 게다가 실제 H_fin 드리프트(APC가 고쳐야 할 것)와 별칭(aliasing)을 원리적으로 구별하지 못한다. 우리 DRAM RCWA로 SiO2 굴절률 +0.015(SOD Δn 대용)를 계산했더니 신호 에너지의 98.1%가 13-파라미터 열공간 안에 있었고, h_fin 편향은 Δn 0.01당 −0.92 nm였다. 이상을 50% 검출하는 시점(오경보 1%)의 h_fin 편향은 투영 잔차 matched filter 0.16 nm, χ² 0.44 nm(모델 오차 바닥을 χ²_red 1.6으로 가정하면 0.53 nm), 공정 공분산 Mahalanobis 0.94 nm, 학습 분포 공분산 Mahalanobis 2.77 nm(1a TMU 0.6 nm의 4.6배)였다. 9-파라미터 모델에서 rnd가 빠진 경우에는 χ² 검출력 14.5%, Mahalanobis 1%에 그쳤는데 d_si 편향은 11.4σ_CRB였다. 반면 matched filter는 99.6%로 잡았다. 앙상블 불일치도 열공간 안 이상에서는 입력이 정상 스펙트럼과 같아 반응하지 않는다. conformal 예측은 교환가능성이 깨지는 상황에서 검출기가 아니다. 공정하게 말하면, 완전 모델 가정에서는 χ²가 제안이 말하는 것보다 유효하다. 다만 실측 모델 오차(우리 DRAM 절대 수렴 편향 94–125σ)가 문턱을 키우면 χ²의 이점은 크게 줄어든다.",
+   "quant": [
+    {
+     "label": "SiO2 Δn 이상의 열공간 에너지 비 (13p / 9p)",
+     "claimed": "Mahalanobis로 검출",
+     "ours": "98.1% / 96.3%",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "50% 검출 시 h_fin 편향: matched filter / χ² / Mahal(공정) / Mahal(학습)",
+     "claimed": "≥95% 검출, 오경보 <1%",
+     "ours": "0.16 / 0.44 / 0.94 / 2.77 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "rnd 미모델(9p): 검출력 χ² / Mahal / matched filter, d_si 편향",
+     "claimed": "-",
+     "ours": "14.5% / 1% / 99.6%, 11.4 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "공정 공분산 가정",
+     "claimed": "-",
+     "ours": "σ_proc = 범위/12",
+     "source": "estimate",
+     "ref": "±범위/2 = 6σ 가정"
+    }
+   ],
+   "fix": "게이트 ②를 다음으로 바꾼다. (a) 이름 있는 이상 신호(Δn, t_dmg, notch, pad-SiN pullback)마다 투영 잔차 (I−P_J)r에 대한 matched filter 뱅크를 둔다. (b) 그 이상들을 η 방해모수로 넣고 posterior 이동을 감시한다. (c) 대리모델 대 RCWA 불일치(대리모델 유효성)를 둔다. (d) 사이트 간 χ² 기준선을 학습해 문턱을 정한다. 잠재 Mahalanobis는 '학습 분포 밖 형상' 경고(낮은 우선순위)로만 남긴다.",
+   "better": "matched filter + η 감시 + FDC 교차 + 주기 STEM 앵커. 검출 지표는 '50% 검출 시점의 h_fin 편향 ≤ TMU/3'처럼 편향 단위로 정의한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "DRAM-14",
+   "dim": 6,
+   "target": "review_data.json track_performance_projections.track_A (1a PASS, 1b MARGINAL) + architecture step 7 exit '≥30 WPH (9-pt in-die)'",
+   "claim": "순수 광학 MMSE+SR로 1a 절대 TMU W_Si 0.24 / H_fin 0.46 nm PASS, 1b R2R 사용 가능. 9점 in-die ≥30 WPH.",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "제시된 TMU는 CRLB 수준의 값인데 모델 오차 예산이 없다. 우리 DRAM BCAT 합성 연구에서 같은 성격의 지표를 비교하면 차이가 크다. 대칭 근사 셀, 숨은 층 없음, 물질 모델 완전 일치 조건에서 h_fin CRB 3σ는 0.33 nm였지만 실제 ML 추정은 3.88 nm(11.8×)였다. 고전 9-파라미터 모델은 형상 모델 오차만으로 총 3σ 4.3 nm였다. RCWA 절대 수렴 편향도 94–125σ였다(SPEC D3). 실측에서는 형상 모델 밖 요소(DRAM-06·09·11)가 더해지므로 '1a 절대 TMU PASS'는 입증되지 않았다. 처리량도 자기 구성(4방위×2AOI+SR, 9점)으로는 전형 19.6 WPH(추정)라 '≥30 WPH' 출구 기준과 맞지 않는다.",
+   "quant": [
+    {
+     "label": "h_fin CRB vs 실제(우리 연구)",
+     "claimed": "TMU 0.46 nm (CRLB 기반)",
+     "ours": "CRB 0.33 → ML 3.88 nm (11.8×), 고전 총 4.3 nm",
+     "source": "computed",
+     "ref": "results/dram/summary.json; reports/dram_metrology_expert.md §6.2"
+    },
+    {
+     "label": "RCWA 절대 편향(우리 연구)",
+     "claimed": "max|ΔM| < 3e−4 벤치마크",
+     "ours": "94–125σ (λ≥400, nv2 (2,2))",
+     "source": "computed",
+     "ref": "SPEC.md D3; reports/verification_dram_round0.md R0-5c"
+    },
+    {
+     "label": "처리량",
+     "claimed": "≥30 WPH",
+     "ours": "10.8–42.3 WPH (전형 19.6)",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py A1"
+    }
+   ],
+   "fix": "TMU 표를 '정밀도(CRLB/반복도) + 모델 오차(TEM ≥20셀 대비 편향·기울기) + TTTM'로 나눠 보고한다. 1a PASS는 블라인드 TEM 검증 후로 미룬다. 측정 구성은 처리량 예산 안에서 고른다(예: 2방위×1AOI + SR).",
+   "better": "고전 파라미터 모델(둥근 핀 + STI 포켓 + 유효 셸)부터 시작하고, ablation으로 SDF-voxel이 TEM 대비 편향을 실제로 줄이는지 입증한 뒤 도입한다. 우리 프로젝트에서도 이득은 형상 모델 확장에서 나왔다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "ML-01",
+   "dim": 6,
+   "target": "dossier §5 Q4, §3 Step 3; review_data.json red_team_audit_matrix C3",
+   "claim": "8–12D 신경 SDF-Voxel(z_proc+z_res)이 고전 파라메트릭 OCD 라이브러리보다 정확하거나 강건하다는 전제",
+   "verdict": "QUESTIONABLE",
+   "severity": "high",
+   "argument": "제안에는 SDF-Voxel과 같은 자유도의 파라메트릭 모델을 같은 데이터·같은 회귀로 비교한 ablation이 없다. 우리 프로젝트 세 구조에서 하나씩만 바꿔 본 결과, 정확도 향상은 표현(voxel/SDF)이 아니라 파라미터 집합 확장과 RCWA 회귀에서 나왔다. 컨택 홀 D_eq: 고전 7-파라미터 2.04 nm → ML 없이 13-파라미터 LM 0.93 nm(총 이득의 86%) → ML 출발 0.75 nm(A→B −0.17 nm, CI [−0.49, +0.17], n=24, 유의하지 않음). ML prior를 넣으면 0.83 nm로 오히려 나빠졌다(+0.09, CI [+0.03, +0.15]). GAA L0 통과 수(31개 중)는 고전 11-파라미터 6 → A(15-파라미터 회귀) 11 → B(ML 출발) 16이었다. 다만 B의 추가분은 학습(생성기) 분포에서 온 사전정보라 낙관적 상한이다(Lg_gap_mean B−A −0.60, CI [−1.37, +0.07]). DRAM에서는 ML 단독 h_fin 3σ가 3.88 nm로 L0 한계 1.5 nm와 CRB 0.43 nm의 9.0배였고, 폐루프 χ²는 39(정답 0.97)였다. 고전 9-파라미터 모델이 bow·rnd·dcd_sti를 0으로 고정하면 h_fin 편향 RMS가 1.84 nm로, 문제는 자유도 선택이다. 결국 '8–12D SDF-Voxel'은 8–12개 파라미터를 가진 형상 모델이다. 이득이 있다면 그 8–12개를 어떻게 골랐는지와 RCWA 회귀에서 나오며, 신경 SDF 디코더 자체에서 나온다는 증거는 없다.",
+   "quant": [
+    {
+     "label": "컨택 홀 D_eq RMSE: 고전 → A(13p, ML 없음) → B(ML 출발) → ML prior",
+     "claimed": "SDF-Voxel 우월(정량 없음)",
+     "ours": "2.04 → 0.93 → 0.75 (n.s.) → 0.83 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/ablation_*.json, README)"
+    },
+    {
+     "label": "GAA L0 통과 수 / 31",
+     "claimed": "-",
+     "ours": "고전 6 → A 11 → B 16 (B 추가분 = 생성기 사전, 상한)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/algorithm_selection.json, SPEC G7)"
+    },
+    {
+     "label": "DRAM h_fin 3σ (ML 단독, test 400)",
+     "claimed": "TMU 0.6 nm(1a)",
+     "ours": "3.88 nm (L0 1.5, CRB 0.43, 비 9.0)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py (results/dram/summary.json, sensitivity.json)"
+    },
+    {
+     "label": "DRAM 고전 9p 모델 오차(3 파라미터 고정) h_fin 편향 RMS",
+     "claimed": "-",
+     "ours": "1.84 nm",
+     "source": "computed",
+     "ref": "results/dram/sensitivity.json classic9.model_error"
+    }
+   ],
+   "fix": "Q4에 답하려면 같은 RCWA·같은 노이즈·같은 행(≥24, 짝 bootstrap)으로 세 가지를 비교해야 한다. (i) 공정 지식으로 만든 ~10-파라미터 모델(둥근 사다리꼴 핀, R_top, t_dmg 껍질, SOD Δn 선형 경사) + RCWA 회귀, (ii) 같은 차원의 신경 SDF + RCWA 회귀, (iii) (ii)의 대리모델 MAP만. 같은 분포 테스트와 분포 밖(범위 가장자리, 다른 생성기) 테스트를 모두 보고한다.",
+   "better": "파라메트릭 + RCWA 회귀를 기준선(정답 판정 경로)으로 둔다. SDF/voxel은 렌더링·RCWA 입력·TEM 비교용 표현으로만 쓰고, ML은 라이브러리 없는 출발점·형상 모델 선택 진단·OOD 감지에 쓴다. 우리 결과(컨택 홀·GAA·DRAM)가 이 역할 분리를 지지한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "OPT-01",
+   "dim": 1,
+   "target": "review_data.json optical_and_xray_physics.bands[DUV].cSi_permittivity_note; dossier §3 Step 4 'DUV Re(ε_Si)<0'",
+   "claim": "Re(ε_cSi)<0인 구간은 ~200–290 nm이고 260 nm 부근에서 ε≈−20+24i이다. 이 구간을 DUV 수렴 위험 구간으로 본다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "Franta 2017 c-Si 표로 계산하면 Re ε<0은 76–294 nm에서 끊김 없이 이어진다. 장비 대역에서는 VUV 150–190 nm(ε=−3.0+2.1i ~ −5.9+4.5i)와 DUV 190–294 nm 전체에 해당한다. 상한은 Aspnes 표 294.0 nm, materials.py(Green/Aspnes PCHIP) 295.5 nm로 서로 일치한다. 260 nm의 ε는 −13.0+14.0i(Green −13.6+14.4i)이고, 가장 음수인 값은 276 nm의 −18.8+26.0i다. 제안의 −20+24i는 크기가 맞는 위치를 16 nm 잘못 짚었다. 실무상 더 중요한 문제가 있다. 제안은 VUV를 '안전한 Window A 전용 상부 핀 채널'로 다루지만 VUV 역시 음의 유전율 영역이므로, 벤치마크와 수렴 검증에 VUV를 반드시 포함해야 한다.",
+   "quant": [
+    {
+     "label": "Re ε_Si<0 구간",
+     "claimed": "~200–290 nm",
+     "ours": "76–294 nm (장비 대역 150–294 nm)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.py (Franta 2017; Aspnes 1983; ocdvox.materials)"
+    },
+    {
+     "label": "ε_Si @260 nm",
+     "claimed": "−20+24i",
+     "ours": "−13.0+14.0i (Green −13.6+14.4i)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.json"
+    },
+    {
+     "label": "ε_Si 최솟값",
+     "claimed": "—",
+     "ours": "−18.8+26.0i @276 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.json"
+    },
+    {
+     "label": "ε_Si @150 / 190 nm",
+     "claimed": "(양수 영역으로 암시)",
+     "ours": "−3.03+2.11i / −5.88+4.49i",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_eps_skin.json"
+    }
+   ],
+   "fix": "음의 유전율 영역을 '150–294 nm'(VUV 포함)으로 고치고, Step 4 벤치마크·수렴표에 150–190 nm를 넣는다.",
+   "better": "대역별(VUV/DUV<294/DUV>294/VIS/NIR) 수렴·감도 방향표를 따로 만든다. 음의 유전율 대역은 같은 harmonics에서도 수렴이 다르므로 대역마다 허용 오차를 둔다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-07",
+   "dim": 1,
+   "target": "dossier §2 #4 ('quasi-static EMT P/λ<0.07'), review_data.json track_A 1c 'FAIL absolute TMU (EMT physical wall)'",
+   "claim": "1b/1c에서 P/λ<0.07의 준정적 EMT 벽 때문에 순수 광학으로는 절대 TMU를 달성할 수 없다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "P=25 nm에서 P/λ<0.07은 λ>357 nm에서만 성립한다. 150 nm에서 P/λ=0.167이고, Si 안의 nP/λ는 400 nm에서 0.35다. 서브파장이어도 형상 정보는 남는다. 1b 셀(25×25 nm)의 30 nm Si 기둥 네 가지를 같은 면적(144 nm²)으로 RCWA 계산했다. 사각형 대비 둥근 사각형·원의 스펙트럼 차는 최대 49–112σ, rms 9–20σ로 '감도 0'이 아니다. 문제는 식별성이다. 사각형 모델(변, 높이)로 다시 맞추면 형상 차이의 큰 부분이 변 −0.30~−0.66 nm, 높이 +0.7~+1.8 nm 편향으로 흡수되고, 잔차는 rms 3.7–13σ만 남는다. 이 형상 차이 자체가 harmonics (5,5)→(7,7)에서 40% 바뀐다. 즉 진짜 한계는 EMT가 아니다. '같은 깊이 안의 형상 세부가 채움률·이방성 모멘트로 뭉쳐 상관이 커지는 것'과 '그 잔차를 구분할 만큼 모델이 수렴하지 못하는 것'이다. 로직 핀/GAA(24–28 nm 피치) OCD가 양산에서 쓰이는 것과도 맞는 결론이다.",
+   "quant": [
+    {
+     "label": "P/λ (P=25) 150 / 357 / 1700 nm",
+     "claimed": "<0.07",
+     "ours": "0.167 / 0.070 / 0.015; n_Si·P/λ @400 nm 0.35",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.py Part A"
+    },
+    {
+     "label": "같은 면적 형상 차이 (둥근 사각/원 vs 사각)",
+     "claimed": "EMT로 구분 불가",
+     "ours": "최대 49–84σ, rms 9–13σ ((5,5)); (7,7): 69–112σ, rms 13–20σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.py Part B"
+    },
+    {
+     "label": "사각 모델 재적합 편향 (변/높이)",
+     "claimed": "—",
+     "ours": "−0.30~−0.66 nm / +0.70~+1.81 nm, 잔차 rms 3.7–13σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.json"
+    },
+    {
+     "label": "이방성 형상 (9×16 vs 12×12)",
+     "claimed": "—",
+     "ours": "최대 341–352σ (EMT 이방성으로 쉽게 구분)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.json"
+    }
+   ],
+   "fix": "'EMT 물리 벽'을 '형상 세부의 모멘트 축퇴 + 모델 수렴 한계'로 바꿔 쓴다. 1c FAIL의 원인을 정량 CRB(모델 오차 포함)로 다시 계산한다.",
+   "better": "형상 모델의 자유도를 EMT 모멘트(채움률·이방성)에 맞춰 줄이고(과적합 방지), 모멘트 밖 세부(R_top, 코너)는 사전분포·기준 계측으로 고정한다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "OPT-15",
+   "dim": 1,
+   "target": "dossier §5 Q5 (stress-induced Si piezo-optical Δn)",
+   "claim": "(제안에는 없음) 응력에 의한 Si 광학상수 변화를 모델링하지 않는다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "STI와 매립 게이트의 응력은 핀 Si의 E1/E2 임계점을 옮긴다(압광학; Etchegoin, Kircher, Cardona, PRB 47, 10292 (1993); 정수압 변형 퍼텐셜 ~−10 eV). 변형률 0.1–0.3%이면 10–30 meV 이동이 추정된다(추정). 핀 Si의 ε를 E 이동으로 바꿔 1D 핀에 넣었다. 10 meV는 W_Si 편향 +0.035 nm(잔차 rms 1.0σ), 30 meV는 +0.105–0.115 nm(잔차 rms 2.9σ)다. 30 meV 효과는 1c TMU의 70–77%다. 응력은 깊이와 H_fin·D_sti·SOD 어닐에 따라 달라지므로 측정하려는 파라미터와 상관이 생긴다(SOD 어닐 생략 같은 이상이 Δn과 응력을 동시에 바꾼다).",
+   "quant": [
+    {
+     "label": "E1/E2 이동 10 / 30 meV → W_Si 편향",
+     "claimed": "미고려",
+     "ours": "+0.035 / +0.105–0.115 nm (잔차 rms 1.0 / 2.9σ)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.py Part C"
+    },
+    {
+     "label": "응력 → E 이동 크기",
+     "claimed": "—",
+     "ours": "10–30 meV (변형률 0.1–0.3%)",
+     "source": "estimate",
+     "ref": "Etchegoin et al., PRB 47, 10292 (1993) 압광학 상수; 변형 퍼텐셜 ~−10 eV"
+    }
+   ],
+   "fix": "핀 Si에 '임계점 이동' 파라미터 1개(사전분포 ±30 meV)를 두고 W_Si와의 상관을 CRB에 넣는다.",
+   "better": "라만(응력)이나 TEM-NBED로 응력 범위를 한 번 보정해 사전분포 폭을 정한다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "low",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "VER-03",
+   "dim": 1,
+   "target": "dossier §2 #1, review_data.json red_team_audit C1, bands[VUV] skin depths",
+   "claim": "δ_p(W) ≈ 6–12 nm, δ_p(TiN) ≈ 12–20 nm (150–1000 nm); 40–80 nm 금속을 지나는 왕복 투과 < 0.01%",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "문서 자신의 δ 범위로도 '<0.01%'는 최악 조건에서 성립하지 않는다. δ를 세기 깊이로 보면 T = exp(−2d/δ)이고 W(d=40, δ=12)는 0.127%, TiN(d=40, δ=20)은 1.83%다. δ를 진폭 깊이로 봐도 TiN(d=40, δ=20)은 0.034%다. 문헌 n,k로 계산한 세기 침투깊이 λ/4πk는 W(Weaver 1975)가 150–1000 nm에서 4.7–23.4 nm, TiN(Pflüger)이 7.9–30.5 nm로 문서 범위보다 넓다. 그 결과 d=40 nm 최대 왕복 투과는 W 3.28%(~900–1000 nm), TiN 7.24%(400 nm)다. 공기/금속 계면 (1−R)²를 곱해도 W 0.62%, TiN 4.69%로 0.01%보다 수십~수백 배 크다. 'post-metal OCD로 매립 핀을 볼 수 없다'는 결론 자체는 다른 이유(금속 상면 반사 지배, 실제 스택 기하)로 맞을 수 있다. 다만 제시된 정량 근거는 1–3 자릿수 틀렸다. 실제 감도 ∂M/∂H_fin은 RCWA로 확인해야 한다.",
+   "quant": [
+    {
+     "label": "W δ_I 150–1000 nm",
+     "claimed": "6–12 nm",
+     "ours": "4.7–23.4 nm",
+     "source": "literature",
+     "ref": "Weaver, Olson, Lynch PRB 12, 1293 (1975)"
+    },
+    {
+     "label": "TiN δ_I 150–1000 nm",
+     "claimed": "12–20 nm",
+     "ours": "7.9–30.5 nm",
+     "source": "literature",
+     "ref": "Pflüger & Fink, Palik HOC II (1991)"
+    },
+    {
+     "label": "round-trip T, doc worst case W 40 nm δ=12 (intensity)",
+     "claimed": "<0.01%",
+     "ours": "0.127%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "round-trip T, doc worst case TiN 40 nm δ=20 (intensity / amplitude)",
+     "claimed": "<0.01%",
+     "ours": "1.83% / 0.034%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "max T with literature n,k, d=40 nm, ×(1−R)² (W / TiN)",
+     "claimed": "<0.01%",
+     "ours": "0.62% / 4.69%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "δ_p가 진폭 깊이(λ/2πk)인지 세기 깊이(λ/4πk)인지 정의한다. 파장별 투과와 Jacobian을 실제 스택(TiN 라이너 수 nm + W 충전, 리세스 높이)으로 계산해 '노이즈 이하 감도'를 숫자로 보인다.",
+   "better": "이 저장소의 W(Rakic)·TiN(ALD) 모델과 RCWA로 금속 충전 후 |∂M/∂H_fin|/σ_noise를 직접 계산한다(수 분). 결론이 같더라도 정확한 근거로 기각한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-08",
+   "dim": 1,
+   "target": "dossier §2 #5; review_data.json bands[Hard X-ray].si_vs_sio2_contrast_note, red_team C6",
+   "claim": "Si(0.70 e/Å³) vs SiO2(0.66) → Si/air 대비 ~1/200 대비 → CD-SAXS는 W_Si에 부적합",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "전자밀도 자체는 맞다(Si 2.33 g/cm³ → 0.6994, SiO2 2.20 → 0.6615 e/Å³). 그러나 (Δρ)² 비는 1/340이고, 문서의 반올림 값 0.70/0.66으로 계산해도 1/306이어서 '~1/200'과 다르다. 이 비율은 산화막 밀도에 매우 민감하다. STI SOD가 2.0/2.1 g/cm³이면 1/51, 1/106이고, 2.27 g/cm³(열산화막)이면 1/1715로 30배 넘게 흔들린다. 제안 스스로 SOD Δn(z)를 숨은 층으로 넣었으므로 밀도 구배는 오히려 X선 신호원이다. 더 근본적으로, Window A는 문서 스스로 'Pre-GOX bare open trench, n = 1'이라고 정의했다. 이 단계에서 D_act~D_sti 구간(1a 기준 27 nm)의 saddle-fin 측벽은 SiO2가 아니라 공기와 맞닿아 있어 Si/air 대비를 가지며, 이는 Si/SiO2보다 340배 크다. 따라서 'W_Si 대 STI SiO2'라는 기각 전제는 핀 구간에 적용되지 않는다. 다만 처리량, 신호 부피, 26.6° 격자 같은 다른 이유로 CD-SAXS가 여전히 부적합할 수 있다. 이는 확인이 필요하다.",
+   "quant": [
+    {
+     "label": "ρ_e Si / SiO2 [e/Å³]",
+     "claimed": "0.70 / 0.66",
+     "ours": "0.6994 / 0.6615",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "(Δρ)² Si/SiO2 ÷ Si/air",
+     "claimed": "~1/200",
+     "ours": "1/340 (rounded inputs 1/306)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "same, SOD 2.0 / 2.1 / thermal 2.27 g/cm³",
+     "claimed": "~1/200",
+     "ours": "1/51 / 1/106 / 1/1715",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "fin sidewall medium at Window A",
+     "claimed": "SiO2 (implied)",
+     "ours": "air (n=1 open trench), 27 nm tall at 1a",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "대비 비율을 정확한 값과 산화막 밀도 범위로 다시 적고, 측정 시점(Window A, open trench)의 실제 매질로 CD-SAXS의 W_Si 감도(∂I_q/∂W_Si)를 계산한 뒤 기각 여부를 판단한다.",
+   "better": "1b/1c에서 W_Si·H_fin 기준(reference) 계측으로 Window A 시점 CD-SAXS(오프라인, 샘플링)를 검토한다. 공진 SXR의 HVM 성숙도 위험을 피할 수 있다.",
+   "nodes": [
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-09",
+   "dim": 1,
+   "target": "dossier §2 #4 'quasi-static EMT (P/λ < 0.07) ... at 1b/1c'; track A 1c verdict 'FAIL absolute TMU (EMT physical wall)'",
+   "claim": "1b/1c에서 준정적 EMT(P/λ<0.07)에 걸려 순수 광학 절대 TMU가 물리적 벽에 부딪힌다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "P/λ<0.07이 되는 파장은 1a(P=28) 400 nm, 1b(P=25) 357 nm, 1c(P=22) 314 nm 이상이다. 150–1700 nm 대역 중 이 영역의 비율은 83.9/86.6/89.4%로 노드 간 차이가 작다. 150 nm에서 P/λ는 0.187/0.167/0.147로 세 노드 모두 0차만 전파한다. 1a→1c의 P/λ 변화는 1.27배뿐이므로 EMT 영역 진입이 1a PASS와 1c FAIL을 가르는 질적 경계일 수 없다. 성능 저하는 신호 부피 감소로 설명하는 편이 정량적으로 맞다. 핀 단면 W×H는 291.6 → 216.0 → 157.5 nm²로 1c에서 1a의 54%가 된다.",
+   "quant": [
+    {
+     "label": "λ threshold for P/λ<0.07 (1a/1b/1c)",
+     "claimed": "EMT wall at 1b/1c",
+     "ours": "400/357/314 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "P/λ at 150 nm",
+     "claimed": "-",
+     "ours": "0.187/0.167/0.147 (zero-order only)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "fin cross-section ratio to 1a",
+     "claimed": "-",
+     "ours": "1/0.741/0.540",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "'EMT 벽' 표현을 노드별 Jacobian·CRLB 계산 결과로 바꾼다(어떤 파장대의 감도가 몇 % 떨어지는지).",
+   "better": "노드별 |∂M/∂W_Si|/σ를 RCWA로 계산해 그림 하나로 제시한다. 이 저장소의 sensitivity.json 생성 경로를 쓸 수 있다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "OPT-13",
+   "dim": 2,
+   "target": "dossier §3 Step 4 ('3D FEM or DGTD', 'high-NA conical Δθ integration'), architecture step 2 exit 'High-NA conical angle dispersion calibrated'",
+   "claim": "FEM(사면체 주파수 영역) 또는 DGTD(광대역 펄스 + FFT)가 기준값 역할을 하고, 고NA 원뿔 평균은 보정으로 처리된다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "FEM에도 이산화 오차가 있고, 음의 유전율 코너(OPT-10)에서는 3e-4가 FEM의 현실적 정확도와 같은 크기다. 따라서 FEM의 h/p 자기 수렴표 없이는 기준값이 될 수 없다. DGTD는 Si 분산을 시간 영역 극점 모델(critical-point/Lorentz 다극)로 맞춰야 한다. 150–1700 nm에서 E1·E2 특이점(ε2 최대 45, Re ε 부호 반전)을 맞추는 다극 근사 잔차가 ε의 몇 %만 되어도 M 오차는 3e-4를 넘는다(예: 우리 계산에서 E 임계점 10 meV 이동만으로 7σ ≈ 1e-2 차이). 이 부분은 추정이다. 원뿔 평균은 대칭 입사면 구조에서는 비대각을 상쇄하고 탈편광만 만든다. 그러나 동공 비대칭이나 입사면 어긋남이 있으면 OPT-08의 비대각 채널에 기기 비대칭이 섞인다.",
+   "quant": [
+    {
+     "label": "Si E 임계점 10 meV 이동의 스펙트럼 차",
+     "claimed": "—",
+     "ours": "최대 7σ (1D 핀, 220–850 nm)",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_emt_identifiability.py Part C"
+    },
+    {
+     "label": "FEM 자체 오차 vs 3e-4",
+     "claimed": "FEM = 기준",
+     "ours": "같은 크기일 수 있음 (음의 유전율 코너, hp 수렴 필요)",
+     "source": "estimate",
+     "ref": "OPT-10 근거"
+    }
+   ],
+   "fix": "FEM/DGTD 결과에 메쉬·차수 수렴표와 분산 모델 적합 잔차(Δε/ε)를 첨부한다. DGTD는 E1/E2에서 Δε/ε<0.1%를 입증한다.",
+   "better": "주파수 영역 FEM(측정된 ε 표를 그대로 사용)을 파장 몇 개에서만 기준으로 쓰고, 넓은 대역은 RCWA 자기 수렴으로 덮는다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "MET-03",
+   "dim": 3,
+   "target": "dossier §3 Step 5 'Schur-Complement FIM' (Σ_ε 백색 가정), Step 2 'High-NA conical angle dispersion calibrated'",
+   "claim": "Σ_ε(측정 노이즈) 기반 Schur FIM이 사이트별 불확도를 실시간으로 준다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "우리 DRAM Jacobian(5채널×49파장, RCWA nv2)에 AOI 오프셋·파장 보정·원뿔(NA) 계통 오차의 스펙트럼 서명을 RCWA로 계산해 넣었다. 이 오차를 측정마다 바뀌는 랜덤 공분산으로 넣거나 부동 nuisance로 두면 CRB는 1.02–1.15배밖에 늘지 않는다. 그래서 'CRLB에 넣었다'는 것만으로는 안심할 수 없다. 문제는 장비마다 고정된 오차다. 중간 수준(AOI 0.02°, λ 0.05 nm, Δσ_θ² 0.4 deg²)에서 편향 RSS는 CRB σ의 0.38–0.87배이고, 높은 수준에서는 0.78–2.0배다. 보정이 독립인 장비 2대의 TTTM은 CRB σ의 0.5–1.2배(중간)에서 1.1–2.9배(높음)이다. 이 오차들이 피팅 뒤 χ²_red에 더하는 값은 0.008–0.18로 χ² 게이트에서 보이지 않는다. 편향(nm)은 노이즈 크기와 무관하므로, 제안의 MMSE 노이즈 바닥(5e-4)이 우리 NCS(1.5e-3)보다 3배 낮으면 편향/σ는 약 3배 커진다. 노이즈가 낮을수록 계통 오차가 TMU를 지배한다.",
+   "quant": [
+    {
+     "label": "계통 오차를 랜덤 공분산/부동 nuisance로 둘 때 CRB 증가",
+     "claimed": "언급 없음",
+     "ours": "1.02–1.14× / 1.03–1.15× (h_fin·d_si·w_aa)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (A)"
+    },
+    {
+     "label": "장비 고정 계통 편향 RSS/σ_CRB (중간·높음)",
+     "claimed": "-",
+     "ours": "0.38–0.87 / 0.78–2.02",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (A)"
+    },
+    {
+     "label": "장비 2대 TTTM σ / σ_CRB (중간·높음)",
+     "claimed": "-",
+     "ours": "0.54–1.23 / 1.11–2.85",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (A)"
+    },
+    {
+     "label": "h_fin 편향 (λ 보정 0.05 / 0.1 nm)",
+     "claimed": "-",
+     "ours": "−0.053 / −0.106 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (A)"
+    },
+    {
+     "label": "계통 오차가 더하는 χ²_red",
+     "claimed": "-",
+     "ours": "0.008–0.18 (99 % 게이트 1.23 미만)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (A)"
+    },
+    {
+     "label": "계통 오차 크기 가정 (AOI, λ, 원뿔)",
+     "claimed": "-",
+     "ours": "0.01–0.05°, 0.02–0.1 nm, Δσ_θ² 0.1–1 deg²",
+     "source": "estimate",
+     "ref": "상용 SE/MMSE 보정 수준 추정(반각 ~4°, 10–25 % 불확도)"
+    }
+   ],
+   "fix": "UQ에 장비 nuisance(AOI, λ 보정, NA, 편광자 방위각)를 부동 파라미터로 넣고, 그 값을 장비별 보정 웨이퍼로 추정해 TTTM 항으로 따로 보고한다. 장비 2대 이상의 같은 사이트 측정으로 TTTM을 실측해 예산에 넣는다.",
+   "better": "보정 웨이퍼 세트(산화막 두께 표준 + 1D 격자)로 장비마다 nuisance를 추정하고, 레서피에서 그 값을 고정 대신 좁은 사전으로 둔다(장비 정합 계층 모형).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-07",
+   "dim": 3,
+   "target": "worked_example_cases_1a.demo_6d_map_inversion_sample_seed42 (spectrum_R2 0.9987, chi2_red 1.62)",
+   "claim": "R² 0.9987, χ²_red 1.62는 좋은 적합을 보여 준다.",
+   "verdict": "FLAWED",
+   "severity": "medium",
+   "argument": "가중 R²는 1−R² = χ²_red/D²이고, D는 스펙트럼 동적범위/노이즈다. 그래서 R²는 적합 품질보다 D를 더 많이 반영한다. 데모 값은 D ≈ 35를 뜻하며, D=100이면 같은 R²에서 χ²_red가 13이다. 우리 DRAM 폐루프가 실증한다. ML 출력은 R² 중앙 0.9991인데 χ² 중앙 39, RCWA 보정 후에도 R² 0.9995에 χ² 21.5였다(정답 구조 χ² 0.97). χ²_red 1.62는 작지 않다. 자유도 100이면 p = 1e-4이고, 우리 245점에서 5.8σ, MMSE 4방위×2AOI×15요소×200파장(24 000점)이면 37σ의 유의한 모형 불일치다. 설명되지 않는 잔차는 점당 0.79σ이고, MET-04에 따르면 매끈한 잔차가 이 정도면 ~1σ 이상의 파라미터 편향을 만들 수 있다.",
+   "quant": [
+    {
+     "label": "우리 DRAM ML 폐루프 R² / χ² (중앙)",
+     "claimed": "R² 0.9987 → 양호",
+     "ours": "0.9991 / 39.1",
+     "source": "computed",
+     "ref": "results/dram/closure.json"
+    },
+    {
+     "label": "ML+RCWA 보정 R² / χ²",
+     "claimed": "-",
+     "ours": "0.9995 / 21.5",
+     "source": "computed",
+     "ref": "results/dram/closure.json"
+    },
+    {
+     "label": "χ²_red 1.62의 p (100점 / 245점 / 24 000점)",
+     "claimed": "양호",
+     "ours": "1e-4 / 5.8σ / 37σ",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (CHI)"
+    },
+    {
+     "label": "R² 0.9987에서 D=100일 때 χ²_red",
+     "claimed": "-",
+     "ours": "13",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (R2)"
+    }
+   ],
+   "fix": "R²를 GOF 지표에서 빼고, 전체 노이즈 공분산으로 백색화한 χ²(자유도·점 수 명시), 테스트셋 χ² 분포(중앙·p90), 잔차의 파장 자기상관(Durbin–Watson 등)을 보고한다.",
+   "better": "우리 레서피의 GOF 게이트(χ² 중앙값 ≤ 2인 알고리즘만 후보)를 쓴다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-08",
+   "dim": 3,
+   "target": "worked_example_cases_1a.cases (±9 nm 반대칭, CRLB 0.44/0.44/0.47), demo seed42 n=1",
+   "claim": "데모가 H_fin 18/27/36 nm 전파와 '참값 대비 추정 오차 0.06 nm'를 보여 준다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "6개 출력(ΔM13 ±0.0468, ΔV_th ∓94.5 mV, ΔI_on ±30.6 %, PGE ±43.2 mV, 프린지 ±13 nm, R2R ±2 s)의 합이 정확히 0이고, GIDL 배수 0.26/3.8은 로그로 대칭(−1.35/+1.34)이다. ±9 nm(H_fin의 33 %)에서 이런 결과는 선형(로그선형) 대리모델에서만 나온다. I_on 대칭만은 W_eff = 2H+W가 선형이라 물리적으로도 가능하다(±27.8 %). 선형 대리모델의 CRLB는 구조에 무관하게 일정하다. 반면 우리 DRAM에서 h_fin CRB 3σ는 h_fin 16–41 nm 사이에서 0.32–0.78 nm(2.45배)로 변했다. n=1 오차는 정보가 없다. 6개 파라미터의 오차/σ는 0.33–1.25이고 χ²₅ = 3.34(p = 0.65)라 CRLB와 맞지만 어떤 성능도 증명하지 않는다. D_sti는 D_act + H_fin에서 유도된 값이어서(−0.13+0.06 ≈ −0.06) 독립 파라미터가 아니다. CRLB에서 유도한 상관은 r(H_fin, D_act) = −0.29다.",
+   "quant": [
+    {
+     "label": "±9 nm 출력의 합",
+     "claimed": "TCAD/광학 전파",
+     "ours": "6개 모두 정확히 0 (선형)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "h_fin CRB 3σ의 구조 의존",
+     "claimed": "0.44/0.44/0.47 (18/27/36 nm)",
+     "ours": "0.32–0.78 nm (16.4–40.9 nm), 2.45×",
+     "source": "computed",
+     "ref": "results/dram/crb_configs.json"
+    },
+    {
+     "label": "n=1 오차의 χ²₅",
+     "claimed": "성능 근거",
+     "ours": "3.34, p = 0.65 (정보 없음)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "σ를 ±20 % / ±10 %로 추정할 n",
+     "claimed": "1",
+     "ours": "49 / 193",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "RMSE 20 % 차이를 짝 비교로 검출할 n (오차 상관 0–0.9)",
+     "claimed": "-",
+     "ours": "249 – 60",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    },
+    {
+     "label": "D_act 3σ ≤ 0.7사양을 95 % 상한으로 보일 n",
+     "claimed": "-",
+     "ours": "69 (W_Si·H_fin은 CRLB가 이미 초과해 불가)",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_stats_ood.py (DEMO)"
+    }
+   ],
+   "fix": "데모를 성능 근거에서 빼거나, 테스트 구조 ≥50–200개(시드 고정), 같은 측정·같은 노이즈에서 파라미터별 RMSE/편향/3σ와 짝 bootstrap 95 % CI로 바꾼다. D_sti는 유도량으로 표시한다.",
+   "better": "우리 scripts/dram_05_compare_ab.py 방식(같은 부분집합, 짝 bootstrap, 정규화 3σ 중앙값)을 쓴다.",
+   "nodes": [
+    "1a"
+   ],
+   "confidence": "high",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "MET-10",
+   "dim": 3,
+   "target": "dossier §3 Step 1 Window B (λ > 320 nm) → 'ΔW_Si ≈ −3.8 ± 0.2 nm', 'ΔH_fin ≈ +2.5 ± 0.4–0.8 nm'",
+   "claim": "λ > 320 nm만 쓰는 in-vacuo 포트로 ISSG Si 소모 ΔW_Si를 ±0.2 nm로 잰다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "우리 DRAM Jacobian에서 λ ≥ 320 nm만 남기면(250–312 nm를 뺌) CRB 3σ가 w_aa 2.66배, cd_top 4.16배, swa 3.75배, h_fin 1.44배, d_si 1.33배로 커진다. 폭 계열의 정보는 단파장에 몰려 있다. Window B에서는 GateOx 4–5 nm가 새로 생겨 산화막 두께와 Si 소모가 강하게 상관하는데(같은 계면 이동), 그 상관이 더해진다. ±0.2 nm(3σ)는 근거 계산 없이 받아들일 수 없다. 또 M2–M3 차분은 두 장비의 TTTM(MET-03)을 그대로 더한다.",
+   "quant": [
+    {
+     "label": "λ ≥ 320 nm에서 CRB 증가 (w_aa / cd_top / h_fin / d_si)",
+     "claimed": "ΔW_Si ±0.2 nm 측정 가능",
+     "ours": "2.66× / 4.16× / 1.44× / 1.33×",
+     "source": "computed",
+     "ref": "co-verify/calc/metrology_crb_systematics.py (D)"
+    }
+   ],
+   "fix": "Window B에서 (ΔW_Si, t_ox, ΔH_fin)을 함께 부동으로 둔 CRB를 λ>320 nm 대역으로 계산하고, M2–M3 차분의 장비 간 TTTM을 예산에 넣는다.",
+   "better": "ISSG 소모는 블랭킷 모니터 웨이퍼 산화막 두께(박막 엘립소, 0.02–0.05 nm 정밀도)와 산화 속도 모형으로 FF하는 쪽이 싸고 강건하다. Window B는 생략을 검토한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "id": "ML-02",
+   "dim": 3,
+   "target": "dossier §2 #2, review_data.json red_team_audit_matrix C2 (10^5 vs 10–25 DOF, ~6,600×)",
+   "claim": "직접 역문제 voxel DL은 10^5 voxel 자유도 대 10–25 광학 자유도라 ~6,600배 과소결정이고, 1–1.5 nm voxel은 ∂M/∂W=0이라 실패한다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "결론('물리 검증 없는 직접 역문제 DL은 위험하다')은 대체로 맞지만 논리가 틀렸다. 10^5 voxel은 출력 차원일 뿐 자유도가 아니다. 디코더나 생성기 제약이 있으면 유효 자유도는 잠재 차원이다. 우리 voxel-ML은 50×32×32×4 = 204,800개 분율을 출력하지만 24-D 잠재 + 생성기 투영으로 IoU 0.97–0.98을 정상적으로 낸다. ∂M/∂W=0 비판은 회귀가 래스터화를 미분할 때의 문제이며, 피드포워드 역문제 망과는 무관하다(ML-03). 직접 역문제 DL이 실제로 실패하는 방식은 두 가지다. 첫째, 약관측 방향을 학습 분포로 채운다. GAA G7에서 두 출발점 모두 χ²≈1인데 지표가 출발점에 남았고, B군 약관측 지표는 모든 방법이 0/10이었다. DRAM ML 오차도 범위 가장자리가 중심보다 1.15–1.26배 컸다. 둘째, 물리 폐루프가 없다(χ² 33–39, R² 0.999). 이 메커니즘은 제안 자신의 MAP + R(z) prior + z_res PCA prior에도 똑같이 적용된다. 약관측 방향에서 MAP는 prior 평균을 내보낸다. 이것이 제안이 C2에서 비판한 'training-mean geometry'와 같은 현상이다.",
+   "quant": [
+    {
+     "label": "출력 차원 vs 유효 자유도",
+     "claimed": "10^5 DOF, 6,600× 과소결정",
+     "ours": "출력 204,800, 잠재 24 → 정상 동작(IoU 0.969–0.977)",
+     "source": "computed",
+     "ref": "results/dram/train_log.json, README"
+    },
+    {
+     "label": "약관측 방향 지표(GAA B군) 통과",
+     "claimed": "-",
+     "ours": "모든 방법 0/10 — 표현과 무관한 정보 한계",
+     "source": "computed",
+     "ref": "SPEC G7, results/gaa/refine.json"
+    },
+    {
+     "label": "DRAM ML 오차 가장자리/중심 비 (h_fin, d_sti, d_si, w_fin)",
+     "claimed": "-",
+     "ours": "1.18, 1.21, 1.23, 1.26",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "DRAM Fisher 고유값(범위 정규화) / 비관측 방향 수",
+     "claimed": "유효 광학 DOF 10–25",
+     "ours": "267–3.7e7, 비관측 0/13 (컨택 홀은 3/13) — 유효 DOF는 구성·요구 정밀도에 따라 달라짐",
+     "source": "computed",
+     "ref": "results/dram/sensitivity.json"
+    }
+   ],
+   "fix": "C2 근거를 다시 쓴다. '출력 차원 대 자유도'를 빼고 (a) prior가 약관측 방향을 채우는 문제(제안의 MAP에도 해당), (b) 물리 폐루프 χ² 부재, (c) 분포 밖에서 오차가 커지는 문제를 넣는다. 그리고 Schur-FIM에 prior가 기여한 정보 비율(prior-dominated 방향)을 같이 보고한다.",
+   "better": "직접 역문제 DL은 금지할 대상이 아니라 쓸 자리를 정할 대상이다. 출발점과 진단에 쓰고, 최종 판정은 RCWA 회귀로 한다. 각 파라미터마다 posterior/prior 분산비를 보고해 prior가 정한 결과를 표시한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "ML-05",
+   "dim": 3,
+   "target": "dossier §3 Step 3 (z_proc 6–8D SEMulator3D)",
+   "claim": "공정 에뮬레이터의 6–8개 공정 노브를 잠재 좌표로 쓰면 공정과 일관된 형상만 표현된다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "공정 노브에서 형상으로 가는 사상은 다대일이다. 예를 들어 식각 시간×식각률이나 선택비×오버에치 조합이 같은 h_fin을 만든다. 그래서 광학으로 식별되는 것은 형상이고, 노브 좌표는 그 위에 비식별 방향을 하나 더 얹는다. 에뮬레이터 보정 오차(실제 형상 − 에뮬레이터 형상)는 잠재 공간 안으로 흡수되어 편향이 된다. 이는 ML-08의 range-aliasing과 같은 메커니즘이다. 우리 DRAM 9-파라미터 모델이 bow·rnd·dcd_sti를 고정했을 때 그 신호의 95–99%가 나머지 파라미터의 열공간에 들어갔다. 그 결과 h_fin 편향 0.23–0.93 nm, d_si 편향 7–13 σ_CRB가 생겼다. 생성기 제약이 틀리면 자유도를 줄인 만큼 편향으로 돌아온다. 정량 근거는 우리 모델에서 나온 것이고 SEMulator3D 자체를 평가한 것은 아니다(확인 필요).",
+   "quant": [
+    {
+     "label": "고정 파라미터 신호의 열공간 내 에너지 비 (DRAM 9p)",
+     "claimed": "공정 제약 = 안전",
+     "ours": "bow 95.0%, rnd 98.9%, dcd_sti 96.9%",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    },
+    {
+     "label": "유발 편향 (범위 1/4 이탈)",
+     "claimed": "-",
+     "ours": "h_fin +0.85 / −0.23 / +0.93 nm; d_si 12.6 / 11.4 / 7.2 σ_CRB",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_surrogate_ood.py"
+    }
+   ],
+   "fix": "회귀 좌표는 기하 파라미터로 두고, 공정 노브는 APC 모델(형상→노브)에서 따로 추정한다. 에뮬레이터는 prior 생성기로만 쓰고, 에뮬레이터 대 STEM 잔차를 사이트 평균 기준으로 정량화해 η 공분산에 넣는다.",
+   "better": "기하 ~10 파라미터 + 공정 상관을 prior 공분산으로 넣는 쪽이 같은 제약 효과를 내면서 에뮬레이터 오차를 편향이 아니라 불확도로 드러낸다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "VER-06",
+   "dim": 3,
+   "target": "review_data.json worked_example_cases_1a.demo_6d_map_inversion_sample_seed42 (spectrum_R2, chi2_red, rms_3d_geom_error_nm)",
+   "claim": "R² 0.9987, χ²_red 1.62, rms_3d_geom_error 0.10 nm — 6D MAP 역산 성공 예시",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "χ²_red = 1.62는 모델과 노이즈 모델이 맞다는 가정 아래에서 일어나기 어렵다. 자유도 50에서 p = 3.6e-03, 200에서 6.6e-08, 1000에서 3.8e-32다. R²는 이를 가리지 못한다. χ²_red/(1−R²) = 1246, 즉 신호 표준편차가 노이즈의 35배라서 R²가 0.999에 가까운 것은 당연하다. 우리 컨택홀 폐루프에서도 ml_refined는 R² 중앙값 0.9996인데 χ² 중앙값은 34.85였다(results/closure.json). rms 0.10은 6개 오차의 RMS(0.0941)로는 재현되지 않고, t_dmg를 뺀 5개 RMS(0.1015)로만 재현된다. 정규화 오차 Σz² = 3.45(자유도 6, p≈0.75)는 CRLB와 맞아 보이지만 seed 하나(42)의 표본이라 보정(calibration)의 증거가 되지 못한다.",
+   "quant": [
+    {
+     "label": "chi2_red p-value (N_dof 50/200/1000)",
+     "claimed": "1.62 (accepted)",
+     "ours": "3.6e-03 / 6.6e-08 / 3.8e-32",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "implied Var(M)/σ²",
+     "claimed": "R² 0.9987",
+     "ours": "1246",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "RMS of 6 / 5 parameter errors",
+     "claimed": "0.10",
+     "ours": "0.0941 / 0.1015",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "project precedent R² vs χ²",
+     "claimed": "-",
+     "ours": "R² 0.9996 with χ² 34.85",
+     "source": "computed",
+     "ref": "results/closure.json methods.ml_refined"
+    },
+    {
+     "label": "noise realisations",
+     "claimed": "1 (seed 42)",
+     "ours": "≥200 needed for coverage",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "R² 대신 χ²_red와 자유도, p-value를 보고한다. χ²_red > 1이면 CRLB를 √χ²_red만큼 늘린다. rms_3d_geom_error의 정의(파라미터 RMS인지 복셀/SDF 거리 RMS인지)를 명시한다.",
+   "better": "≥200 seed와 ±1σ 형상 섭동을 몇 개 주고 오차/σ의 분포(평균 편향, 68/95% 포함률)를 보고한다. 데모 대리모델이 아니라 RCWA로 생성한 스펙트럼으로 폐루프를 닫는다.",
+   "nodes": [
+    "1a"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-07",
+   "dim": 3,
+   "target": "review_data.json track_performance_projections; dossier Step 5 '|r| ~0.58–0.63 / ~0.52'; step 5 exit '|r_marg(H_fin, D_act)| < 0.75'",
+   "claim": "Track B TMU 1a→1c 감소, corr_r 0.52 고정; |r(H_fin,W_Si)| 0.94 → 0.58–0.63(광학)",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "Track B의 W_Si TMU는 0.18 → 0.15 → 0.12로 33% 좋아진다. 같은 기간에 W_Si는 10.8 → 7.5 nm로 31% 줄고, 12.4 nm에서 P/λ는 2.26 → 1.77로 떨어져 수직입사 전파 차수가 |m|≤2에서 |m|≤1로 줄어든다. 개선 근거가 제시되지 않았다. corr_r은 세 노드 모두 0.52로, CRLB에서 나온 상관이라면 형상이 바뀔 때 함께 바뀌어야 한다. 두 트랙 모두 노드마다 H_fin TMU ≈ 2×W_Si TMU(1.92–2.17)여서 계산값이 아니라 비례 규칙으로 보인다. dossier의 '0.58–0.63'은 1a(0.61)만 포함하고 JSON의 1b 0.69, 1c 0.76은 범위 밖이다. 통과 기준은 r(H_fin, D_act)에 걸려 있는데 보고된 값은 r(H_fin, W_Si)이라 기준 판정에 쓸 수 없다. 데모 CRLB가 Track A 1a(0.24/0.46 vs 0.24/0.44)와 사실상 같다는 점에서 '투영 TMU'는 CRLB(정밀도)로 보인다.",
+   "quant": [
+    {
+     "label": "Track B W_Si TMU 1a/1b/1c",
+     "claimed": "0.18/0.15/0.12",
+     "ours": "P/λ 2.26/2.02/1.77, max|m| 2/2/1",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "Track B corr_r",
+     "claimed": "0.52/0.52/0.52",
+     "ours": "constant (1 distinct value)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "H/W TMU ratio (track A)",
+     "claimed": "-",
+     "ours": "1.92/2.00/2.00",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "dossier |r| optical vs JSON A",
+     "claimed": "0.58–0.63",
+     "ours": "0.61/0.69/0.76",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "fin cross-section W×H 1a/1b/1c [nm²]",
+     "claimed": "-",
+     "ours": "291.6/216.0/157.5 = 1/0.741/0.540",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "투영값을 FIM/Schur 계산으로 다시 만들고, 사용한 노이즈 모델·파장·차수·Σ_η를 표로 공개한다. 기준과 같은 파라미터 쌍의 상관을 보고한다.",
+   "better": "노드마다 같은 계산기(이 저장소의 crb_configs처럼 구성별 CRB 표)로 Track A/B를 산출하면 추세가 계산값인지 바로 확인된다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "DRAM-04",
+   "dim": 4,
+   "target": "dossier §1 (AR_trench 6.5→9.7, R_top 4.8→3.7), review_data.json trench_aspect_ratio_dSti_over_wBot, worked_example R_top 4.20",
+   "claim": "AR_trench = D_sti/W_WL ≈ 6.5→9.7. R_top 4.8(1a), 4.5(1b), 3.7(1c) nm. 1 nm 날카로워지면 전계 +15–30 %.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "dossier는 D_sti/CD_top(2x 6.84, 1c 9.69. 6.5는 어느 노드와도 맞지 않음)을 쓰고, JSON은 D_sti/CD_bot(9.0→13.3)을 써서 정의가 다르다. ARDE·매립에 실제로 관계하는 것은 2D로 갇힌 STI 포켓(CD × STI 간격)의 종횡비라 두 정의 모두 대표성이 없다. R_top은 표 4.8과 데모 4.2가 다르다. R_top/(W_Si/2)는 1a 0.89, 1b 1.00, 1c 0.99라 1b/1c 핀 상부는 이미 반원이다. 따라서 R_top은 W_Si와 독립인 자유도가 아니고(R_top ≤ W_Si/2), '모서리 1 nm 첨예화'는 반원 핀에서 정의가 모호하다. W_Si도 WL 방향 폭인지 AA에 수직인 폭인지 정의가 없다. 26.6°에서 두 값은 1/cos 차이로 0.89–1.28 nm 다르다(1a TMU 0.3 nm의 4.3배).",
+   "quant": [
+    {
+     "label": "AR(D_sti/CD_top) 2x→1c",
+     "claimed": "6.5→9.7",
+     "ours": "6.84→9.69",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (c)"
+    },
+    {
+     "label": "R_top/(W_Si/2) 1a/1b/1c",
+     "claimed": "독립 파라미터",
+     "ours": "0.89 / 1.00 / 0.99",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (c)"
+    },
+    {
+     "label": "W_Si 정의 차이(26.6°)",
+     "claimed": "정의 없음",
+     "ours": "+1.28 / +1.07 / +0.89 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (i)"
+    }
+   ],
+   "fix": "AR·W_Si·R_top의 정의(단면 위치, 방향, 단계)를 고정한다. R_top은 ρ = R_top/(W_Si/2) ∈ [0,1]로 재매개화해 W_Si와의 구조적 상관을 없앤다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-09",
+   "dim": 4,
+   "target": "dossier §3 Step 3 (t_dmg 1–3 nm 셸, SOD Δn(z)), review_data.json step 1 exit 'Pre-GOX N2 VUV native oxide/carbon growth < 0.1 nm', 가정 C",
+   "claim": "RIE 손상 a-Si 셸 t_dmg(1–3 nm)와 셀 SOD Δn(z) 0.010–0.020을 숨은 층으로 넣어 식각기 PM 주기에 걸쳐 안정적으로 추정한다. 데모 t_dmg 사양 0.45 nm.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "t_dmg는 핀 라운딩(등방 Si 식각/희생 산화), pre-GOX 세정, ISSG 소모(측면당 1a 2.55, 1c 1.85 nm)에서 대부분 제거되거나 산화된다. 최종 소자에 남는 것은 계면 결함이지 기하가 아니라서, 출력 사양(0.45 nm)으로 관리할 가치가 낮고 nuisance로만 다뤄야 한다. 식각 후 측정까지 FOUP 대기 동안 자연산화막이 0.3–1 nm 자란다(O2+H2O 필요[Morita 1990], 수치는 추정). 이는 실제 Si 소모로 W_Si를 0.26–0.88 nm 줄이고, CFx 잔류 폴리머와 함께 t_dmg와 구분되지 않는 1–3 nm 저굴절/혼합 셸을 만든다. 'N2 퍼지 중 <0.1 nm' 기준은 장비 안 성장만 다루고 대기 시간 산포(로트 간 0.2–0.4 nm → W_Si 0.18–0.35 nm)는 다루지 않는다. SOD Δn은 식각기 PM이 아니라 STI 모듈(도포·경화·어닐)에서 정해진다. 덜 치밀화된 좁은 STI는 HF 식각률이 높아 Δn과 세정 리세스 ΔH_fin이 서로 상관된다(추정). 두 nuisance를 독립 prior로 두면 공분산이 잘못 지정된다.",
+   "quant": [
+    {
+     "label": "ISSG 측면당 소모(1a/1c)",
+     "claimed": "t_dmg 1–3 nm 유지",
+     "ours": "2.55 / 1.85 nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_geometry_consistency.py (e)"
+    },
+    {
+     "label": "자연산화막 0.3–1 nm → W_Si",
+     "claimed": "<0.1 nm (N2 퍼지)",
+     "ours": "−0.26 ~ −0.88 nm",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py C1; Morita et al., JAP 68, 1272 (1990) (성장 조건)"
+    },
+    {
+     "label": "대기 시간 산포 → W_Si",
+     "claimed": "-",
+     "ours": "0.18–0.35 nm (TMU 0.30/0.20/0.15)",
+     "source": "estimate",
+     "ref": "co-verify/calc/dram_fab_budget.py C1"
+    }
+   ],
+   "fix": "t_dmg·자연산화막·CFx를 하나의 유효 셸(두께 1개, 유효 굴절률은 prior)로 합치고 출력 사양에서 뺀다. 식각→측정 Q-time을 관리 변수로 기록해 FF한다. SOD Δn은 post-STI-CMP 셀 모사 타깃에서 상류 측정하고, ΔH_fin(clean)과의 상관을 Σ_η에 넣는다.",
+   "better": "식각 후 측정은 웨이퍼 반출 직후(통합 계측, 대기 측 EFEM)로 대기 시간을 고정한다. Δn 대신 셀 모사 STI의 습식 식각률을 직접 모니터해 ΔH_fin(clean)을 FF한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-12",
+   "dim": 4,
+   "target": "dossier §1 (ΔVth/ΔW_Si −15~−35 mV/nm, GIDL +10–25 %/nm (H_fin), R_top 1 nm → 전계 +15–30 %·GIDL +30–80 %/nm); review_data.json worked_example tcad_*",
+   "claim": "양자 구속 때문에 ΔVth/ΔW_Si는 −15~−35 mV/nm다. H_fin 1 nm당 GIDL +10–25 %. R_top 1 nm 감소 시 피크 전계 +15–30 %, GIDL +30–80 %/nm. 데모 TCAD는 ±94.5 mV, GIDL ×0.26/×3.8.",
+   "verdict": "FLAWED",
+   "severity": "medium",
+   "argument": "무한 우물 근사로 양자 구속 기여를 계산하면 W 10.8→7.5 nm에서 −0.6~−9.4 mV/nm다. 주장한 크기의 1/2–1/50이다. 완전 공핍 이중 게이트에서는 공핍 전하 항이 +qN_A/(2C_ox) = +1~+40 mV/nm(N_A 1e17–3e18)로 부호가 반대다. BCAT TCAD 문헌도 '핀이 좁을수록 Vth 낮음'이라 부호가 맞지 않는다[Sun 2022]. R_top의 전계 증가는 2D 원통 모서리 모델로 +8–11 %, 3D 구면 모서리로 +14–20 %라 주장값은 상한 쪽이다. 또 BCAT GIDL은 WL 상부의 게이트–SN 접합 겹침에서 생기며 핀 정상부보다 ~115 nm 위다. 따라서 R_top과 H_fin을 GIDL에 직접 연결하는 것은 위치가 틀렸다. R_top은 산화막 신뢰성과 모서리 Vth에, H_fin은 Ion·패싱 게이트·행 해머에 연결된다[Electronics 2025]. 만약 정상부가 GIDL 위치라면 Kane BTBT는 전계 +8–20 %에 ×2–×50이 되므로 '+30–80 %'와도 맞지 않는다. 데모 TCAD는 ΔVth가 정확히 반대칭(−10.50 mV/nm, 선형), GIDL 0.26×3.8 = 0.988(순수 지수, +16 %/nm), PGE ±4.8 mV/nm 선형이다. 즉 선형/지수 대리모델의 산물이고 소자 근거가 아니다.",
+   "quant": [
+    {
+     "label": "QC dVth/dW (1a→1c)",
+     "claimed": "−15~−35 mV/nm",
+     "ours": "−0.65~−3.1 (1a), −2.0~−9.4 (1c) mV/nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_device_sensitivity.py 1(a)"
+    },
+    {
+     "label": "FD 공핍 항",
+     "claimed": "-",
+     "ours": "+1.0 ~ +40.4 mV/nm (N_A 1e17–3e18)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_device_sensitivity.py 1(b)"
+    },
+    {
+     "label": "W_fin 감소 시 Vth",
+     "claimed": "증가",
+     "ours": "감소(BCAT TCAD)",
+     "source": "literature",
+     "ref": "Sun et al., Micromachines 13, 1476 (2022)"
+    },
+    {
+     "label": "R_top 1 nm → 전계",
+     "claimed": "+15–30 %",
+     "ours": "+8–11 % (2D), +14–20 % (3D)",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_device_sensitivity.py 2"
+    },
+    {
+     "label": "데모 GIDL 대칭",
+     "claimed": "TCAD 결과",
+     "ours": "0.26×3.8 = 0.988 → 순수 지수 +16.0 %/nm",
+     "source": "computed",
+     "ref": "co-verify/calc/dram_device_sensitivity.py 4"
+    }
+   ],
+   "fix": "감도 표를 실제 TCAD(같은 노드 도핑·일함수·접합 깊이)로 다시 만들고 부호를 확인한다. GIDL 감도는 WL 리세스 깊이·DWF 경계 높이에 대해 정의하고, R_top은 산화막 전계·TDDB 지표로 옮긴다. TMU 사양은 이 감도로 다시 유도한다.",
+   "better": "셀 어레이 테스트 키(WAT: 어레이 트랜지스터 Vth/Ion/GIDL, 패싱 게이트 누설)로 기하→전기 전달계수를 실측해 VM을 보정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "DRAM-13",
+   "dim": 4,
+   "target": "dossier §3 Step 7 'FF effective trench volume / D_act to downstream W/TiN Etch-Back (L_ov & GIDL stabilization)'",
+   "claim": "D_act를 W/TiN 에치백으로 피드포워드해 L_ov와 GIDL을 안정화한다.",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "L_ov(게이트–SN 겹침)는 금속 상면 깊이와 접합 깊이의 차로 정해지고, D_act(트렌치 바닥)로 정해지지 않는다. D_act는 주로 채널 길이(U자 둘레)를 정한다. 에치백 손잡이 하나로 D_act 변동을 보상하면 금속 높이(=게이트 길이)는 맞출 수 있지만 리세스 깊이가 같이 움직여 L_ov·GIDL이 오히려 흔들린다. 반대로 해도 마찬가지다. 손잡이 하나로 L_eff와 L_ov를 동시에 안정화할 수는 없다. 특허도 리세스 깊이를 리프레시(GIDL)와 WL 저항 사이의 절충으로 다룬다[US 8,309,448].",
+   "quant": [
+    {
+     "label": "WL 리세스 예시",
+     "claimed": "-",
+     "ours": "60 nm급에서 50/65 nm 비교(리프레시 vs WL 저항)",
+     "source": "literature",
+     "ref": "US 8,309,448"
+    }
+   ],
+   "fix": "FF 목표를 '리세스 깊이(금속 상면) 고정'으로 두고, D_act 변동은 식각기 FB(식각 시간)로만 보정한다. 리세스 깊이는 post-recess OCD로 직접 측정해 FB한다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "id": "VER-02",
+   "dim": 4,
+   "target": "review_data.json process_variation.issg_oxidation_si_consumption_delta_wSi_nm vs generation_scaling nodes (active_arch_width, W_Si, gate_ox_physical); dossier Step 1 Window B",
+   "claim": "ISSG Si consumption ΔW_Si ≈ −3.8 ± 0.2 nm (3σ), range [−5.2, −3.6]",
+   "verdict": "FLAWED",
+   "severity": "medium",
+   "argument": "Window B 차분의 핵심 사전정보인 ΔW_Si 값이 문서 내부의 세 출처와 서로 맞지 않는다. ① 노드 표 active_arch_width − W_Si = 2.2/2.0/2.0 nm(1a/1b/1c). ② 산화 소모 2×0.44×t_ox(gate_ox_physical 기준) = 5.10/4.40/3.70 nm로, 1c에서만 3.8과 맞는다. ③ JSON 범위 [−5.2, −3.6]의 폭은 σ = 0.2/3 nm의 24배이고, 평균 −3.8은 범위의 한쪽 끝에서 0.2 nm 떨어져 있다. 이 범위는 노드 간 차이로 보인다(2×0.44×[5.9, 4.1]). 1a에서 ①과 ②의 차이는 2.9 nm로 W_Si TMU 0.30의 9.7배다. 게다가 W_Si + 3.8 = 14.6/12.8/11.3 nm로, 산화 전 핀 폭이 active arch 폭(13.0/11.0/9.5)과 DR보다 넓다는 기하학적 모순이 생긴다. §2 #3의 'bare 4–5 nm ISSG'도 1a의 gate_ox 5.8 nm와 맞지 않는다.",
+   "quant": [
+    {
+     "label": "ΔW_Si (node table arch−W_Si) 1a/1b/1c",
+     "claimed": "-3.8",
+     "ours": "2.2/2.0/2.0",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "ΔW_Si (2×0.44×t_ox) 1a/1b/1c",
+     "claimed": "-3.8",
+     "ours": "5.10/4.40/3.70",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "range width / σ",
+     "claimed": "[-5.2,-3.6], 3σ 0.2",
+     "ours": "24σ",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "implied pre-GOX width vs active arch 1a/1b/1c",
+     "claimed": "-",
+     "ours": "14.6>13.0, 12.8>11.0, 11.3>9.5",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "Si consumed per unit oxide",
+     "claimed": "-",
+     "ours": "0.44–0.46",
+     "source": "literature",
+     "ref": "Deal & Grove, J. Appl. Phys. 36, 3770 (1965) (molar volume ratio)"
+    }
+   ],
+   "fix": "노드별 ΔW_Si를 t_ox(ISSG 단독 두께)와 소모비 0.44–0.46으로 다시 계산한다. active_arch_width가 산화 전 폭인지 후 폭인지, W_Si와 R_top이 어느 단계의 값인지 정의한다. 사전분포 σ는 출처 간 불일치(최대 2.9 nm)를 덮을 만큼 넓히거나 측정으로 고정한다.",
+   "better": "블랭킷 ISSG 모니터 웨이퍼의 SE 두께(정밀도 ~0.02 nm)에 2×0.45를 곱해 ΔW_Si를 웨이퍼마다 feed-forward하면 Window B 없이도 ΔW_Si 불확도를 ~0.02–0.05 nm로 줄일 수 있다(추정). TEM 몇 장으로 소모비만 노드별로 보정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-10",
+   "dim": 4,
+   "target": "architecture step 3/6/7 exit criteria (STEM RMS < 0.15, bias < 0.15, TTTM 3σ < 0.25) vs tmu_target_nm; dossier §5 Q2 'R2R 3σ < 0.25'",
+   "claim": "TTTM 3σ<0.25 nm, model-to-reference bias <0.15 nm, ≥20-cell STEM RMS <0.15 nm로 1a–1c TMU 달성",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "TMU 예산이 노드 사양과 맞지 않는다. TTTM 3σ 0.25 nm만으로 1b W_Si TMU 0.20의 1.25배, 1c 0.15의 1.67배다. 1a에서도 0.83배를 차지해 나머지 몫은 √(0.30²−0.25²) = 0.166 nm뿐이다. 허용 편향 0.15 nm는 1c W_Si TMU의 100%, 1b의 75%다. 기준 계측(3D STEM)의 RMS 0.15 nm는 1c TMU와 같아서 TUR 1:1이 되며, 보통 쓰는 3–4:1과 거리가 멀다. §5 Q2의 1b R2R 정밀도 목표 3σ<0.25 nm는 1b 사양 0.20보다 느슨하고, Track A 1b 투영 0.28은 그 목표마저 넘는다. TMU의 σ 수준(1σ/3σ)이 어디에도 명시되어 있지 않다.",
+   "quant": [
+    {
+     "label": "TTTM / W_Si TMU (1a/1b/1c)",
+     "claimed": "TTTM 3σ<0.25",
+     "ours": "0.83/1.25/1.67",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "bias limit / W_Si TMU 1c",
+     "claimed": "<0.15",
+     "ours": "1.00",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "reference RMS / TMU 1c (TUR)",
+     "claimed": "<0.15",
+     "ours": "1.00 (1:1)",
+     "source": "estimate",
+     "ref": "common practice TUR ≥ 3–4:1"
+    },
+    {
+     "label": "1b R2R target vs projection",
+     "claimed": "3σ<0.25",
+     "ours": "track A 0.28, spec 0.20",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "노드별 TMU 예산표(정밀도, TTTM, 편향, 기준 불확도의 제곱합)를 만들고 각 항목 한계를 사양에서 거꾸로 배분한다. TMU의 σ 정의를 명시한다.",
+   "better": "1c에서 W_Si 절대 TMU 0.15 nm를 인증할 기준 계측이 없다면, 절대값 대신 R2R 상대 변화(드리프트)와 전기적 지표(WAT V_th 상관)로 관리 목표를 바꾸는 편이 현실적이다(추정).",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "ML-07",
+   "dim": 5,
+   "target": "dossier §3 Step 4 (Active Learning)",
+   "claim": "Active Learning으로 학습한 대리모델이 운영 영역을 충분히 덮는다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "AL은 획득함수가 보는 영역, 곧 학습 prior의 지지집합 안에서만 표본을 늘린다. 모델에 없는 물리(Δn 점프, t_dmg 드리프트, notch)는 정의상 덮지 못한다. 필요한 데이터 양도 크다. 우리 DRAM 대리모델은 3,200개 13-D에서 σ_F/σ_noise 3.55였으므로 0.4까지 8.9배 줄여야 한다. 학습 곡선 지수 α=0.3–0.5를 가정하면 표본이 79–1,450배, 곧 2.5×10^5–4.6×10^6번의 RCWA가 필요하다. 제안의 4방위×2 AOI Mueller + 원뿔각 적분은 1회 비용이 우리(1.5 s)보다 훨씬 크다. α는 측정하지 않았다(확인 필요).",
+   "quant": [
+    {
+     "label": "필요 오차 감소 배수",
+     "claimed": "RMSE<2e-4",
+     "ours": "8.9× (σ_F/σ_noise 3.55 → 0.4)",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "필요 RCWA 표본 수",
+     "claimed": "AL로 해결",
+     "ours": "2.5e5–4.6e6 (α=0.5–0.3 가정)",
+     "source": "estimate",
+     "ref": "N ∝ err^(−1/α), 기준 N=3,200"
+    }
+   ],
+   "fix": "AL 획득 영역 밖을 명시하는 OOD 게이트(대리모델 대 RCWA 차이, ML-08 matched filter)를 붙인다. 학습 곡선을 실측해 α를 보고한다.",
+   "better": "대리모델은 출발점 용도로만 쓰면 정확도 요구가 σ_F/σ_noise ~3 수준으로 낮아진다(우리 경험). 이때 정확도 부담은 RCWA 최종 회귀가 진다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "low",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "VER-04",
+   "dim": 5,
+   "target": "review_data.json architecture step 6 exit_criteria; dossier Step 6",
+   "claim": "4-gate composite OOD interlock: 'any 1 of 4 gates' triggers; false alarm < 1%",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "게이트 4개가 각자 1% 오경보로 OR 결합되면 합집합 오경보는 1−0.99⁴ = 3.94%로 기준 1%의 약 4배다(독립 가정, 상관이 있으면 이보다 작고 상한은 4%). 합집합을 1% 이하로 맞추려면 게이트마다 0.251% 이하여야 하고(Šidák), 그만큼 검출력(≥95% 요구)이 떨어진다. 게이트 ②를 4개 파라미터에 대해 각각 '>3σ' 양측 검정으로 적용하면 그 게이트 하나만으로 1.08%가 된다. 판정 단위(사이트/웨이퍼/로트)도 정의되어 있지 않다. 사이트 단위 3.94%를 9개 in-die 사이트에 OR로 적용하면 웨이퍼 단위 오경보는 30.4%가 되어 APC가 사실상 상시 hold된다.",
+   "quant": [
+    {
+     "label": "union false alarm, 4×1%",
+     "claimed": "<1%",
+     "ours": "3.94%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "per-gate rate needed for 1% union",
+     "claimed": "1%",
+     "ours": "0.251%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "gate ② 4 params × two-sided 3σ",
+     "claimed": "-",
+     "ours": "1.08%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "per-wafer false hold, 9 sites",
+     "claimed": "-",
+     "ours": "30.4%",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "오경보 예산을 게이트별로 배분(Šidák/Bonferroni)하고 판정 단위를 명시한다. 그 운용점에서 검출률 ≥95%를 shadow-run 데이터로 다시 확인한다.",
+   "better": "네 게이트 점수를 하나의 결합 통계량으로 만들고(예: 보정된 p-value의 Fisher 결합, 또는 학습된 결합 점수), 그 null 분포를 정상 로트에서 경험적으로 보정한 뒤 ROC로 운용점을 정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "ML-10",
+   "dim": 6,
+   "target": "dossier §3 Steps 3–6 전체 (검증 오버헤드), §5 Q4",
+   "claim": "신경 SDF-Voxel + 대리모델 + AL + PCA 잔차 + 잠재 OOD 스택이 HVM에 정당화된다",
+   "verdict": "QUESTIONABLE",
+   "severity": "medium",
+   "argument": "각 학습 요소는 별도로 검증해야 할 대상을 만든다. 디코더 충실도(잠재 전 영역), 래스터화 연속성, 대리모델 편향(투영 단위), AL 커버리지, PCA 모드 안정성, OOD 게이트 검출력이다. 공정 변경 때마다 DB 재생성과 재학습도 필요하다. 우리 기준으로 DB 4,000개 생성 25–45분×8코어, 학습 12–24분이 들었다. 파라메트릭 + RCWA 경로는 형상 모델 하나와 래스터화 하나만 검증하면 되고, 우리 세 구조에서 정확도의 대부분을 이 경로가 냈다. RCWA 회귀는 CPU에서 사이트당 533 s(GAA) 또는 85회 시뮬 6,239 s(DRAM 1행)로 느리다. 하지만 이는 GPU RCWA와 대리모델 출발점으로 줄일 수 있는 비용이며, 정확도 문제가 아니다.",
+   "quant": [
+    {
+     "label": "RCWA 회귀 비용 (CPU)",
+     "claimed": "<1 ms/site (대리모델)",
+     "ours": "533 s/사이트 (GAA, 4 nfev), 6,239 s (DRAM 1행, 85 sims)",
+     "source": "computed",
+     "ref": "results/gaa/refine.json, results/dram/refine_stdout.log"
+    },
+    {
+     "label": "검증 항목 수 (파라메트릭+RCWA vs 제안 스택)",
+     "claimed": "-",
+     "ours": "3 vs 8 (findings/ml.md 표)",
+     "source": "estimate",
+     "ref": "co-verify/findings/ml.md"
+    }
+   ],
+   "fix": "제안 스택을 쓰려면 각 학습 요소마다 수용 시험을 Step exit 기준에 넣고, 파라메트릭 + RCWA 기준선 대비 이득을 짝 bootstrap으로 보여야 한다.",
+   "better": "기준선: 공정 지식으로 만든 ~10 파라미터 + RCWA 회귀 + 범위 prior. ML: voxel/SDF 예측을 출발점·모델 선택 진단(잔차 구조, 보잉 같은 형상 신호)·OOD 감지에 쓴다. SDF/voxel: 렌더링, RCWA 입력(면적 가중), TEM 비교용 표현.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "VER-12",
+   "dim": 1,
+   "target": "review_data.json bands[Resonant SXR].diffraction_regime vs dossier §2 #5",
+   "claim": "JSON: 'Propagating m = ±1, ±2' (1c, 12.4 nm); dossier: 'propagating m = ±1'",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "1c(P=22 nm, λ=12.4 nm)에서 P/λ = 1.774이므로 수직입사로는 |m|=1까지만 전파한다. 면내 경사 입사에서 m=+2와 m=−2가 동시에 전파하려면 P/λ≥2가 필요하다. 따라서 1c에서 '±2'는 한쪽 부호만 가능하다. 1a(2.26)와 1b(2.02, sin θ_2 = 0.992로 경계)에서는 ±2가 가능하다. JSON과 dossier가 서로 다르고, JSON 쪽은 1c에서 틀렸다.",
+   "quant": [
+    {
+     "label": "P/λ 1a/1b/1c @12.4 nm",
+     "claimed": "-",
+     "ours": "2.258/2.016/1.774",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "max |m| at normal incidence",
+     "claimed": "±1, ±2 (1c)",
+     "ours": "2/2/1",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "노드와 입사각별로 전파 차수를 표로 정리한다.",
+   "better": "",
+   "nodes": [
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-13",
+   "dim": 1,
+   "target": "dossier §2 #3 & Step 1 Window B; review_data.json si_sio2_ipe_barrier_eV",
+   "claim": "λ > 320 nm (E < 3.87 eV < 4.25 eV)이면 IPE 안전",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "환산 자체는 맞다. 4.25 eV ↔ 291.7 nm, 320 nm ↔ 3.875 eV이고 여유는 0.375 eV다. 그러나 4.25 eV는 Si 가전자대 전자의 SiO2 전도대 장벽이다. Si 전도대 전자가 보는 장벽은 ~3.1–3.2 eV(388–400 nm)로, Window B의 상한 3.875 eV와 'safe'로 표시된 VIS 하단 380 nm(3.26 eV)가 이 장벽보다 높다. 전도대 전자 밀도(n+ 영역, 측정광이 만든 광캐리어)와 광량이 작으면 실제 위험은 작을 수 있다. 수치 근거로서 '안전'은 과장이며 확인이 필요하다.",
+   "quant": [
+    {
+     "label": "Si CB → SiO2 CB barrier",
+     "claimed": "4.25 eV (VB) used",
+     "ours": "~3.15 eV ↔ 393.6 nm",
+     "source": "literature",
+     "ref": "R. Williams, Phys. Rev. 140, A569 (1965)"
+    },
+    {
+     "label": "Window B max photon energy",
+     "claimed": "3.87 eV",
+     "ours": "3.8745 eV (exceeds CB barrier by 0.72 eV)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "IPE 안전 논증에 전도대 장벽(3.1–3.2 eV)과 광량(광자 플럭스 × 노출시간)을 함께 넣는다. 정말 안전 마진이 필요하면 λ ≥ 400 nm로 제한한다.",
+   "better": "Window B split-lot의 TDDB/Q_ox 비교 계획(제안의 exit criterion)에 λ 차단 400 nm 조건을 추가해 한 번에 판정한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-17",
+   "dim": 1,
+   "target": "dossier §0/§2 #4 'M13–M24', 'skin depth δ_p'; review_data.json 2x node, SXR wavelength_nm_range, demo spec_1a",
+   "claim": "표기·정의",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "'M13–M24'를 행 우선 범위로 읽으면 M13, M14, M21, M22, M23, M24가 되어 대각 블록 원소 M21·M22가 들어간다. 비대각 블록은 {M13, M14, M23, M24}와 {M31, M32, M41, M42}로 적어야 한다. 'δ_p'가 진폭(λ/2πk)인지 세기(λ/4πk) 깊이인지 정의가 없고, 2배 차이가 투과 한계에 그대로 들어간다(VER-03). dossier는 'full 2x→1c table'이 JSON에 있다고 했으나 2x 노드에는 tmu_target_nm이 없다. TMU의 σ 수준도 명시되지 않았다. SXR wavelength_nm_range [2.3, 12.4]는 연속 대역이 아니라 두 흡수단(O K ~539–543 eV, Si L 99–106 eV)이다. 데모의 D_sti/R_top/t_dmg 사양(0.90/0.50/0.45)은 다른 곳에 출처가 없다.",
+   "quant": [
+    {
+     "label": "M13..M24 row-major",
+     "claimed": "off-diagonal",
+     "ours": "includes M21, M22",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "2x tmu_target",
+     "claimed": "full 2x→1c",
+     "ours": "missing",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "δ convention factor",
+     "claimed": "unstated",
+     "ours": "2×",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "표기를 바로잡고 정의를 추가한다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "OPT-12",
+   "dim": 2,
+   "target": "dossier §2 #2 (voxel staircasing 비판) vs §3 Step 4 ('5–10 nm on straight walls')",
+   "claim": "곧은 벽에는 5–10 nm 슬라이스, 핀 상부와 바닥에는 0.5–1 nm 슬라이스면 충분하다(voxel 계단화는 비판하면서).",
+   "verdict": "SOUND",
+   "severity": "low",
+   "argument": "양방향 과장을 피하려고 직접 계산했다. 1a WL 트렌치(air/Si, 피치 28, CD 16.5→12.2, 깊이 115 nm, SWA 88.9°)를 의사 1D, nv2(Li 규칙), Mx 12, 1 nm 슬라이스 기준으로 비교했다. 5 nm 슬라이스는 최대 1.3σ, CD_bot 등가 편향 0.014 nm, 감도 방향 cos 0.99999, |J| 오차 0.65%다. 10 nm 슬라이스는 3.1σ, 0.037 nm, 1.4%다. 곧은 경사 벽의 z 계단 근사는 O(h²)로 수렴하고 편향도 TMU보다 한 자릿수 작다. 따라서 제안의 '모순'은 수치적으로는 작다. 부분 분율 voxel도 연속적이므로 '0.1–0.4 nm 이동에 기울기 0'은 이진 voxel에만 해당한다. 다만 10 nm는 여전히 3σ이고, 26.6° 평면 내 벽은 직교 FFT 격자에서 옆 방향 계단이 생긴다(z 슬라이스와 별개의 문제). 이 두 가지는 따로 검증해야 한다.",
+   "quant": [
+    {
+     "label": "5 nm 슬라이스 오차 / 편향",
+     "claimed": "충분",
+     "ours": "1.29σ / 0.014 nm, cos 0.99999",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_slicing.py"
+    },
+    {
+     "label": "10 nm 슬라이스 오차 / 편향",
+     "claimed": "충분",
+     "ours": "3.1σ / 0.037 nm, |J| 오차 1.4%",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_slicing.py"
+    },
+    {
+     "label": "1 / 2 / 4 슬라이스",
+     "claimed": "—",
+     "ours": "113σ / 68σ / 16σ",
+     "source": "computed",
+     "ref": "co-verify/calc/optics_slicing.json"
+    }
+   ],
+   "fix": "곧은 벽 슬라이스 상한을 5 nm로 둔다. 26.6° 평면 내 벽의 옆 방향 계단(직교 격자)은 사방 격자 정렬 또는 부분 분율·NV로 따로 수렴을 보인다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "id": "VER-11",
+   "dim": 2,
+   "target": "review_data.json bands[VUV].cSi/tin_skin_depth, bands[DUV].cSi_skin_depth & cSi_permittivity_note",
+   "claim": "c-Si δ VUV 4.0–5.5, DUV 4.7–15 nm; TiN VUV 12–14 nm; Re(ε_Si)<0 in ~200–290 nm, ε≈−20+24i near 260 nm",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "c-Si(Franta 2017) 세기 침투깊이 λ/4πk는 VUV 150–190 nm에서 5.87–6.51 nm로 문서의 4.0–5.5보다 크다. DUV에서는 4.3–32.4 nm이고, 380 nm에서 E1 흡수가 끝나 15 nm의 두 배가 넘는다. TiN(Pflüger) VUV는 7.9–9.1 nm로 12–14와 맞지 않는다. 진폭 깊이로 보면 15.8–18.2여서 문서 값은 두 정의 사이에 있다. Re(ε_Si)<0은 200–290 nm만이 아니라 VUV 150 nm부터 ~295 nm까지 이어지므로, 금속성 수렴 위험 구간에 VUV 전체가 들어간다. 260 nm의 ε는 -13.0+14.0i(Green 2008: −13.6+14.4i)이고, −20+24i는 ~275 nm 값(−19.7+24.7i)이다. W VUV 5.5–6.5는 문헌(5.15-6.50)과 맞는다.",
+   "quant": [
+    {
+     "label": "c-Si δ_I VUV",
+     "claimed": "4.0–5.5",
+     "ours": "5.87–6.51",
+     "source": "literature",
+     "ref": "Franta et al., Appl. Surf. Sci. 421, 405 (2017)"
+    },
+    {
+     "label": "c-Si δ_I DUV",
+     "claimed": "4.7–15",
+     "ours": "4.3–32.4",
+     "source": "literature",
+     "ref": "Franta 2017 / Green 2008"
+    },
+    {
+     "label": "TiN δ_I VUV",
+     "claimed": "12–14",
+     "ours": "7.9–9.1",
+     "source": "literature",
+     "ref": "Pflüger & Fink 1991"
+    },
+    {
+     "label": "Re(ε_Si)<0 region",
+     "claimed": "~200–290 nm",
+     "ours": "≤150 to ~295 nm",
+     "source": "literature",
+     "ref": "Franta 2017"
+    },
+    {
+     "label": "ε_Si(260 nm)",
+     "claimed": "−20+24i",
+     "ours": "-13.0+14.0i",
+     "source": "literature",
+     "ref": "Franta 2017; repo ocdvox.materials (Green 2008)"
+    }
+   ],
+   "fix": "침투깊이 정의와 데이터 출처를 명시하고 값을 고친다. FEM/DGTD 골든 벤치마크의 'Re(ε)<0' 파장 범위를 150–295 nm로 넓힌다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "ML-09",
+   "dim": 3,
+   "target": "review_data.json worked_example_cases_1a.demo_6d_map_inversion_sample_seed42",
+   "claim": "MAP 데모: spectrum R² 0.9987, χ²_red 1.62, 6 파라미터 오차 0.04–0.15 nm",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "R²는 OCD 적합도 지표가 아니다. 우리 DRAM ML 단독은 R² 0.9991인데 χ²가 39였고, 컨택 홀 ML은 R² 0.9996에 χ² 34.9였다. χ²_red 1.62도 자유도에 따라 의미가 다르다. N=245점이면 기대값에서 6.9σ 벗어난 값이고, Mueller 4방위×2 AOI×~300 파장처럼 N이 크면 훨씬 더 유의한 모델 결함이다. 시드 하나의 오차로는 정확도를 판정할 수 없다. 데모는 JS 해석 대리모델이라고 명시되어 있으므로 이 항목의 심각도는 낮다.",
+   "quant": [
+    {
+     "label": "R² 대 χ² (우리 DRAM / 컨택 홀 ML 단독)",
+     "claimed": "R² 0.9987 = 양호",
+     "ours": "R² 0.9991 / χ² 39.1; R² 0.9996 / χ² 34.9",
+     "source": "computed",
+     "ref": "co-verify/calc/ml_evidence.py"
+    },
+    {
+     "label": "χ²_red 1.62의 유의성 (N=245)",
+     "claimed": "양호",
+     "ours": "(0.62·N)/√(2N) = 6.9σ",
+     "source": "computed",
+     "ref": "해석식"
+    }
+   ],
+   "fix": "데모와 이후 검증에서는 R² 대신 χ²(전체 노이즈 공분산)와 그 기대분포를 보고한다. 정확도는 ≥24행(가능하면 400행) 테스트의 3σ(편향 포함)와 L0 한계 통과 수로 보고한다.",
+   "better": "",
+   "nodes": [
+    "1a"
+   ],
+   "confidence": "medium",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "id": "VER-14",
+   "dim": 3,
+   "target": "dossier §1 R_top table vs review_data.json demo R_top true; node table R_top vs W_Si",
+   "claim": "R_top 4.8 → 4.5 → 3.7 nm (1a/1b/1c); demo nominal 1a R_top 4.20",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "데모가 '1a 공칭'이라고 쓴 R_top 참값 4.20 nm는 노드 표·dossier의 4.8 nm보다 12.5% 작다. R_top/(W_Si/2)는 1b 1.0, 1c 0.987로 반원 꼭대기 한계(1.0)에 닿는다. 이 경우 R_top과 W_Si는 거의 같은 자유도가 되어 분리할 수 없다. R_top이 산화 전 폭(W_Si+3.8) 기준이라면 비율은 0.70/0.65지만, 문서에 정의가 없다. 노드 간 R_top은 3.0→3.8→4.5→4.8→4.5→3.7로 단조 추세도 없다.",
+   "quant": [
+    {
+     "label": "demo R_top vs node 1a",
+     "claimed": "4.20",
+     "ours": "4.8 (−12.5 %)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "R_top/(W_Si/2) 1a/1b/1c",
+     "claimed": "-",
+     "ours": "0.889/1.0/0.987",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "R_top이 어느 공정 단계의 값인지 정의하고 데모 참값을 노드 표와 맞춘다. 파라미터화에 R_top ≤ W/2 제약을 넣거나 R_top/(W/2) 비율로 재파라미터화한다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-15",
+   "dim": 3,
+   "target": "review_data.json worked_example_cases_1a.cases (A_shallow/B/C_deep)",
+   "claim": "H_fin 18/27/36 nm 전파 예시 (ΔM13, fringe, ΔV_th, ΔI_on, PGE, CRLB)",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "ΔM13, fringe shift, ΔV_th, ΔI_on, PGE, etcher 보정 6개 출력이 18/27/36 nm에서 정확히 반대칭이다(2차 차분 0). GIDL 배수도 로그 대칭이다(ln 0.26 + ln 3.8 = −0.012). 즉 데모는 ±9 nm 범위에서 선형(또는 지수선형) 대리모델이다. 그런데 3σ CRLB는 0.44/0.44/0.47로, Jacobian이 일정한 선형 모델이라면 세 값이 같아야 하고 비선형이라면 18 nm에서도 달라야 한다. D_sti는 D_act + H_fin과 0.01 nm 이내로 같아('6D'의 독립 자유도는 5개), CRLB에서 r(H_fin, D_act) = -0.29가 유도된다. 이 값은 기준 0.75 이내라 문제가 없다. GIDL +16%/nm와 PGE 4.8 mV/nm는 dossier 범위(+10–25%/nm, 3–8 mV/nm)와 맞는다.",
+   "quant": [
+    {
+     "label": "max second difference of 6 outputs",
+     "claimed": "-",
+     "ours": "0.0",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "CRLB 18/27/36",
+     "claimed": "0.44/0.44/0.47",
+     "ours": "should be equal (linear) or all differ",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "implied r(H_fin,D_act)",
+     "claimed": "-",
+     "ours": "-0.288",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "데모가 선형 대리모델임을 명시하거나, ±9 nm 범위의 비선형 응답을 RCWA로 보인다.",
+   "better": "",
+   "nodes": [
+    "1a"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-16",
+   "dim": 3,
+   "target": "dossier §2 #2; red_team C2 key_metric",
+   "claim": "10⁵ voxel DOF vs 10–25 optical DOF → ~6,600× underdetermined; 1–1.5 nm voxel에서 0.1–0.4 nm 이동은 ∂M/∂W = 0",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "6,600은 분모를 15로 둔 값이다(1e5/15 = 6,667). 문서에 적힌 10–25로는 4,000–10,000배이고, 이 분모는 명시되지 않았다. 10⁵ 복셀 수는 1a 셀(1176 nm² × D_sti 142 nm)을 1.0/1.5 nm로 나눈 1.7e5/4.9e4 사이라 타당하다. '∂M/∂W = 0'은 이진(0/1) 점유 복셀에서만 성립한다. 부분 점유(분율) 복셀은 0.07–0.40 복셀 이동에도 기울기가 0이 아니다(이 저장소 voxel.py도 분율 복셀을 쓴다). 직접 역산 DL을 기각하는 결론은 맞을 수 있지만, 근거로는 DOF 비율보다 Jacobian의 특이값 스펙트럼(유효 랭크)이 적절하다.",
+   "quant": [
+    {
+     "label": "1e5 / DOF",
+     "claimed": "~6,600×",
+     "ours": "4,000–10,000× (denominator 15 → 6,667)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "1a voxel count per cell (1.0/1.5 nm)",
+     "claimed": "1e5",
+     "ours": "1.67e5 / 4.95e4",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "분모와 '유효 광학 DOF'의 정의(어느 특이값 임계)를 명시한다. 기울기 0 주장은 이진 복셀로 범위를 한정한다.",
+   "better": "Jacobian SVD에서 σ_i/σ_noise > 1인 특이값 개수로 유효 DOF를 보고한다.",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "id": "VER-05",
+   "dim": 4,
+   "target": "dossier §1 'AR_trench = D_sti / W_WL ≈ 6.5 → 9.7' vs review_data.json trench_aspect_ratio_dSti_over_wBot",
+   "claim": "total trench AR ≈ 6.5 → 9.7",
+   "verdict": "QUESTIONABLE",
+   "severity": "low",
+   "argument": "JSON 노드 표의 D_sti/W_bot은 9.0(2x) → 13.3(1c)이고 자체 재계산(9.00, 13.26)과 일치한다. 그러나 dossier 본문의 6.5 → 9.7은 이 값보다 27–28% 작다. 9.7은 D_sti/W_top(1c) = 9.69과 같다. 6.5는 어떤 정의로도 재현되지 않는다(2x D_sti/W_top = 6.84). ARDE/마이크로로딩 논증(Assumption B)은 종횡비에 비선형으로 의존하므로 두 정의를 섞으면 위험 평가가 달라진다.",
+   "quant": [
+    {
+     "label": "AR_trench 2x",
+     "claimed": "6.5",
+     "ours": "9.00 (D_sti/W_bot), 6.84 (D_sti/W_top)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    },
+    {
+     "label": "AR_trench 1c",
+     "claimed": "9.7",
+     "ours": "13.26 (D_sti/W_bot), 9.69 (D_sti/W_top)",
+     "source": "computed",
+     "ref": "co-verify/calc/verifier_numbers.py"
+    }
+   ],
+   "fix": "AR 정의를 하나로 정하고(W_bot 또는 W_top) 본문과 JSON을 맞춘다.",
+   "better": "",
+   "nodes": [
+    "1a",
+    "1b",
+    "1c"
+   ],
+   "confidence": "high",
+   "agent": "ocd-physics-verifier"
+  }
+ ],
+ "computations": [
+  {
+   "name": "Si ε(λ) 부호·투과 깊이, W/TiN 표피 깊이·왕복 투과",
+   "script": "co-verify/calc/optics_eps_skin.py",
+   "summary": "Franta 2017 c-Si: Re ε<0은 76–294 nm, ε(260)=−13.0+14.0i, 최소 −18.8+26.0i @276. VUV 세기 깊이 5.9–6.5 nm. W 세기 깊이 5.2–23 nm, TiN 7.9–30 nm. 40 nm W 왕복 TMM 1.3%(1000 nm).",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "금속 매립 후 H_fin 감도 (와이어 그리드 RCWA)",
+   "script": "co-verify/calc/optics_postmetal.py",
+   "summary": "|∂S/∂H_fin|: Window A 27.4, W 8.2 (30%), TiN 16.9 σ/nm (62%). (3,3)=(5,5). 2.3분.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "경X선/공진 SXR 대비·감쇠·반사율·footprint·회절 차수",
+   "script": "co-verify/calc/optics_xray.py",
+   "summary": "(Δρe)² 1/340 (열), 1/106, 1/51 (SOD). 상대 대비 상승 O K 117–121×, Si L 566–2134×. 흡수단 위 Si 감쇠 79 nm. 15° footprint 39–77 µm. 2.28 nm 2D 443–713 차수.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "Mueller 비대각 비대칭 혼합 (대칭 끔 RCWA)",
+   "script": "co-verify/calc/optics_mueller_asym.py",
+   "summary": "26.6° 대칭 구조 기저 0.84. 새들 편측 2.3e-4–4.6e-3. SWA·오버레이 cos −0.83. 31 s.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "z 슬라이스 계단 수렴 (1a 경사 트렌치)",
+   "script": "co-verify/calc/optics_slicing.py",
+   "summary": "5 nm 1.3σ / 0.014 nm, 10 nm 3.1σ / 0.037 nm, cos≥0.9999.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "EMT 식별성 + 자연산화막·응력 편향",
+   "script": "co-verify/calc/optics_emt_identifiability.py",
+   "summary": "같은 면적 형상 차이 49–112σ, 재적합 변 편향 −0.3~−0.66 nm. 자연산화막 0.3 nm → W 오차 0.14 nm. 응력 30 meV → +0.11 nm. 3분.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "IPE 선량 추정",
+   "script": "co-verify/calc/optics_ipe_dose.py",
+   "summary": "30 µm/100 µW/5 s: 8.8e19 ph/cm², 주입 5e-6–5e-3 C/cm². 전자 운동에너지 DUV 0.2–1.4 eV, VUV 2.3–4.0 eV.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "수치 전자기 비용·허용오차→편향·음의 유전율 코너",
+   "script": "co-verify/calc/optics_numerics.py",
+   "summary": "zgeev 2N=882 1.03 s. (6,9) 4.8 코어·시간/샘플. 3e-4 → h_fin 0.064–0.19 nm. 우리 DRAM 절단 차이 0.05–0.22 (170–720×). 26.6° 쐐기 임계 구간에 Si 58/75.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "LER 평균장 편향·탈편광 상한",
+   "script": "co-verify/calc/optics_ler.py",
+   "summary": "σ 1 / 1.5 nm → W −0.14 / −0.27, H +0.18 / +0.35 nm. VUV 탈편광 상한 4.5e-4–1.1e-2.",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "Si 슬롯 모드 감쇠 (VUV가 핀 상부에 닿는가)",
+   "script": "co-verify/calc/optics_slot.py",
+   "summary": "TM 갭 모드 115 nm 왕복: 150 nm 2.5e-4–1.8e-3, 190 nm 1.3–3.4%. TE ≤1e-13. (400 nm 행은 Re ε>0이라 해석 제외)",
+   "agent": "ocd-optics-expert"
+  },
+  {
+   "name": "사전정보 역산·전방 스캔 (W_Si–H_fin 2파라미터)",
+   "script": "co-verify/calc/metrology_prior_toy.py",
+   "summary": "r 0.94→0.58/0.52를 대각 사전으로 만들 때 필요한 사전 3σ(=사양 수준), 데이터만 3σ(2.3–4.5배), 사전 평균 1 nm 오류의 MAP 전달(0.58–0.95), 제안 FF σ로는 |r| 0.92–0.94.",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "name": "DRAM Jacobian 기반 CRB 과소평가 경로",
+   "script": "co-verify/calc/metrology_crb_systematics.py",
+   "summary": "results/dram/sensitivity.json에서 Jacobian을 복원하고 CRB를 4자리로 재현. AOI/λ/원뿔 계통(RCWA, metrology_common.py, 캐시 metrology_nuisance_cache.npz): CRB 1.02–1.15×이지만 고정 편향 0.4–2σ. 모형 오차 0.4σ → 편향 0.42–0.93σ(최악 6.3σ). range aliasing: χ² 게이트 아래 h_fin 0.53 nm. λ≥320 nm CRB 1.3–4.2×. d_si–rnd 사전 지배 스캔.",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "name": "통계·기준 계측·OOD·APC",
+   "script": "co-verify/calc/metrology_stats_ood.py",
+   "summary": "R² vs χ²(closure.json), χ²_red 1.62 p값, 데모 n=1·반대칭·CRLB 구조 의존, 투영표 비율, 20셀 STEM 표본·계면·라멜라·정의 높이, TMU 추정 가능성, FAR 합집합·lot hold, 감사 검출력·MDB·지연·EWMA, 공유 z 과소보고.",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "name": "공용 도우미",
+   "script": "co-verify/calc/metrology_common.py",
+   "summary": "Jacobian 복원, 노이즈 공분산, nuisance RCWA 미분(≈11 s, 캐시).",
+   "agent": "ocd-metrology-expert"
+  },
+  {
+   "name": "노드 표 기하·공정 일관성",
+   "script": "co-verify/calc/dram_geometry_consistency.py",
+   "summary": "ISSG 소모 5.1 vs 표 2.2 vs 주장 3.8 nm(1a). 게이트 매립 공간 5.7/5.2/4.8 nm(high-k·TiN 포함 시 음수). AR 정의 불일치(6.84→9.69 vs 9.0→13.3). R_top/(W/2) 0.89/1.00/0.99. 1a 피치 −27 %, S/D Si 6.4 nm. 정상부 소모 2.55 nm가 세정 +2.5와 상쇄. 방위 의존 ΔW_Si 0.07–0.51 nm. Window B 분산 감소 29 %. W_Si 정의 차 0.53–1.28 nm. 전자밀도 대비 1/345–1/1777(매립) vs 0.90–0.95(열린 트렌치).",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "name": "매트 크기 vs 스폿·footprint",
+   "script": "co-verify/calc/dram_mat_spot.py",
+   "summary": "행 640–1024 × 열 512/1024, 표·teardown 피치: 매트 짧은 변 14–39 µm < 60 µm. 유출 중앙 0–67 %, +15 µm 31–85 %, AOI 72° 43–90 %. footprint AOI 72° 97 µm, SXR 5–10°에서 58–344 µm.",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "name": "소자 감도 1차 물리",
+   "script": "co-verify/calc/dram_device_sensitivity.py",
+   "summary": "QC −0.65~−9.4 mV/nm, FD 공핍 +1~+40 mV/nm(부호 반대). R_top 전계 +8–11 %(2D)/+14–20 %(3D). Kane BTBT ×2–×50. 데모 TCAD 정확 반대칭(−10.5 mV/nm, GIDL 순수 지수 +16 %/nm).",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "name": "팹 예산(A–D)",
+   "script": "co-verify/calc/dram_fab_budget.py",
+   "summary": "in-vacuo MMSE 10.8–42.3 WPH. 온도 Δn 0.002–0.018. IPE 주입 1e−5–4e−3 C/cm². 슬롯/포켓 투과비 2.4. TDO prior 편향 전달 50–98 %. 자연산화막 → W_Si 0.26–0.88 nm. SXR Si-L 2–75 WPH(회절효율 의존), O-K 0.02–2 WPH.",
+   "agent": "ocd-dram-expert"
+  },
+  {
+   "name": "프로젝트 ablation 증거 추출",
+   "script": "co-verify/calc/ml_evidence.py",
+   "summary": "컨택 홀 2.04→0.93→0.75(n.s.)→0.83 nm, 형상 모델 확장 몫 86%. GAA L0 6→11→16. DRAM ML h_fin 3σ 3.88 nm(CRB의 9.0배), 폐루프 χ² 39, σ_F/σ_noise 3.55, 가장자리/중심 1.15–1.26 → ml_evidence.out.json",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "name": "SDF 래스터화 연속성 (26.6° 핀 Fourier 계수)",
+   "script": "co-verify/calc/ml_sdf_raster.py",
+   "summary": "문턱 h=1 nm: 0.05 nm 스텝 93% 기울기 0, 거리 준위 0.447 nm. 정확 면적 가중: 0%, 기울기 0.98–0.99배, 등가 폭 ≤0.02 nm. 시그모이드 ε 의존 → ml_sdf_raster.out.json",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "name": "STEM 20셀 PCA 안정성 + 스폿 평균 + 라멜라 투영",
+   "script": "co-verify/calc/ml_pca20.py",
+   "summary": "n=20 모드 각도 41/65/83/85°, BBP 문턱 0.48 nm. LER 포함 62–75°. 스폿 6×10^5 셀. 라멜라 번짐 0.5t / 2t → ml_pca20.out.json",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "name": "대리모델 편향 + range-aliasing OOD 검출력 (DRAM RCWA Jacobian + SiO2 Δn RCWA 2회)",
+   "script": "co-verify/calc/ml_surrogate_ood.py",
+   "summary": "r=0.4: h_fin 편향 p95 0.82–1.35 σ_CRB, χ²_red +0.09–0.19. Δn 이상 98.1% 열공간. 50% 검출 h_fin 편향: MF 0.16 / χ² 0.44 / Mahal 0.94–2.77 nm → ml_surrogate_ood.out.json",
+   "agent": "ocd-ml-expert"
+  },
+  {
+   "name": "numeric audit table",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "233 checks: PASS 150, WARN 38, FAIL 34, N/A 11; full table co-verify/findings/verifier_table.json",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "photon energy / band edges / X-ray edges",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "E-01..E-18: 16 PASS, 1 N/A, 1 WARN (Si CB barrier 3.15 eV)",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "node table identities (pitch, AR, D_sti, 6F² area, R_top/W)",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "48 node-identity checks + 34 geometry/dossier↔JSON checks; FAIL only AR_trench 6.5→9.7",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "ΔW_Si consistency",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "arch−W 2.2/2.0/2.0, 2·0.44·t_ox 5.10/4.40/3.70, W_Si+3.8 > arch width at 1a/1b/1c",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "X-ray electron density contrast",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "ρe 0.6994/0.6615 e/Å³; (Δρ)² ratio 1/340; SOD 2.0/2.1 → 1/51, 1/106; 2.27 → 1/1715",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "metal & Si penetration depths, transmission",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "Weaver W δ_I 4.7–23.4 nm; Pflüger TiN 7.9–30.5 nm; max T(40 nm) 3.3 % / 7.2 %",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "demo inversion statistics & exit gates",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "errors reproduce; RMS6 0.094; χ²_red 1.62 p 6.6e-8 (N=200); 3/6 params fail 0.7·spec",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "track projection vs exit gate",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "5 PASS-verdict entries violate 0.7 gate; B corr_r constant; H≈2W",
+   "agent": "ocd-physics-verifier"
+  },
+  {
+   "name": "OOD union false alarm / throughput / footprint",
+   "script": "co-verify/calc/verifier_numbers.py",
+   "summary": "3.94 %; 0.251 % per gate; 1.48 s/acquisition at 30 WPH; 30 µm beam >100 µm footprint below 17.5°",
+   "agent": "ocd-physics-verifier"
+  }
+ ]
+}

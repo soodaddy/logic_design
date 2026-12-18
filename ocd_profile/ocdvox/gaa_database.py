@@ -26,6 +26,11 @@ Progress display (SPEC v2.0 manager tool scripts/progress.py): every `progress_e
 fail on an exception.  progress_stage=None disables it (tests / smoke runs).
 
 Parallelism: multiprocessing spawn pool, BLAS/OpenMP threads forced to 1 in the workers.
+
+Structure-generic (SPEC v3.0 D2): `geometry` / `spectra` = module names (default the GAA modules).  The spectra
+module must provide voxel_module() (-> voxelize / optical_layers), simulate_layers, HARMONICS, WAVELENGTHS, N_CH,
+CHANNELS, FACTORIZATION, SYMMETRY, layering(); the geometry module sample_params, constraint_ok, PARAM_NAMES,
+MATERIALS, NZ, NY, NX, N_MAT.  ocdvox.dram_database calls generate / benchmark with the DRAM modules.
 """
 from __future__ import annotations
 
@@ -75,9 +80,17 @@ def _fmt_dur(s):
     return f"{s / 3600:.1f}시간"
 
 
-def sample_db_params(n: int, seed: int) -> np.ndarray:
-    """Generator parameters (n, 15) as stored (float32-rounded, all physically valid)."""
-    from ocdvox import gaa_geometry as G
+GAA_GEOMETRY, GAA_SPECTRA = "ocdvox.gaa_geometry", "ocdvox.gaa_spectra"
+
+
+def _mod(name):
+    import importlib
+    return importlib.import_module(name)
+
+
+def sample_db_params(n: int, seed: int, geometry: str = GAA_GEOMETRY) -> np.ndarray:
+    """Generator parameters (n, P) as stored (float32-rounded, all physically valid)."""
+    G = _mod(geometry)
     P = G.sample_params(np.random.default_rng(seed), n).astype(np.float32).astype(np.float64)
     bad = ~G.constraint_ok(P)
     if bad.any():
@@ -92,10 +105,10 @@ def sample_db_params(n: int, seed: int) -> np.ndarray:
 
 
 def _work(args):
-    i, p, harmonics = args
-    from ocdvox import gaa_spectra as gs
+    i, p, harmonics = args[:3]
+    gs = _mod(args[3] if len(args) > 3 else GAA_SPECTRA)
     t0 = time.perf_counter()
-    gv = gs.gaa_voxel()
+    gv = gs.voxel_module()
     f = gv.voxelize(p)
     fl, th = gv.optical_layers(f)
     s = gs.simulate_layers(fl, th, harmonics=harmonics)
@@ -105,10 +118,11 @@ def _work(args):
 
 def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.npz", vox_out: str | None = None,
              harmonics=None, checkpoint_every: int = 200, resume: bool = True, log_every: int = 50,
-             progress_stage: str | None = "db", progress_every: int = 50, verbose: bool = True) -> dict:
+             progress_stage: str | None = "db", progress_every: int = 50, verbose: bool = True,
+             geometry: str = GAA_GEOMETRY, spectra: str = GAA_SPECTRA, tag: str = "gaa-db") -> dict:
     """Generate the GAA DB (see module docstring). Returns an info dict (also `<out>.log.json`)."""
-    from ocdvox import gaa_geometry as G
-    from ocdvox import gaa_spectra as gs
+    G = _mod(geometry)
+    gs = _mod(spectra)
 
     set_single_thread_env()
     n = int(n)
@@ -116,7 +130,7 @@ def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.np
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     harmonics = tuple(int(h) for h in (gs.HARMONICS if harmonics is None else harmonics))
     layering = gs.layering()
-    params = sample_db_params(n, seed)
+    params = sample_db_params(n, seed, geometry)
     split = make_split(n, seed)
     W = gs.WAVELENGTHS.size
     shape_v = (n, G.NZ, G.NY, G.NX, G.N_MAT)
@@ -137,11 +151,11 @@ def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.np
             if V.shape != shape_v:
                 raise ValueError("existing voxel file has a different shape; delete it or use resume=False")
             if verbose:
-                print(f"[gaa-db] resuming: {done.sum()}/{n} done", flush=True)
+                print(f"[{tag}] resuming: {done.sum()}/{n} done", flush=True)
     if V is None:
         V = np.lib.format.open_memmap(vox_out, mode="w+", dtype=np.uint8, shape=shape_v)
 
-    todo = [(int(i), params[i], harmonics) for i in np.flatnonzero(~done)]
+    todo = [(int(i), params[i], harmonics, spectra) for i in np.flatnonzero(~done)]
     t_start = time.time()
     cpu_times = []
 
@@ -175,7 +189,7 @@ def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.np
                 el = time.time() - t_start
                 eta = (len(todo) - n_new) * el / n_new
                 if verbose and (n_new % log_every == 0 or last):
-                    print(f"[gaa-db] {done.sum():6d}/{n}  {el:7.1f}s elapsed  {el / n_new:.3f} s/sample wall  "
+                    print(f"[{tag}] {done.sum():6d}/{n}  {el:7.1f}s elapsed  {el / n_new:.3f} s/sample wall  "
                           f"{np.mean(cpu_times):.2f} s/sample/worker  ETA {eta / 60:.1f} min", flush=True)
                 if progress_stage and (n_new % progress_every == 0) and not last:
                     report_progress(progress_stage, "run", done.mean(),
@@ -207,13 +221,15 @@ def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.np
                 cpu_s_per_sample=round(float(np.mean(cpu_times)), 4) if cpu_times else None,
                 n_layers=dict(min=int(nlay.min()), median=float(np.median(nlay)), max=int(nlay.max())),
                 split_counts=np.bincount(split, minlength=3).tolist(), out=out, vox_out=vox_out,
-                spectra_finite=finite, res_w_zero_frac=float(np.mean(params[:, 14] == 0)),
+                spectra_finite=finite, structure=geometry,
                 python=sys.version.split()[0], finished=time.strftime("%Y-%m-%d %H:%M:%S"))
     np.savez(out, spectra=spec, params=params.astype(np.float32), wavelengths=gs.WAVELENGTHS,
              param_names=np.array(G.PARAM_NAMES), channels=np.array(gs.CHANNELS), materials=np.array(G.MATERIALS),
              split=split, n_layers=nlay, seed=np.int64(seed), harmonics=np.array(harmonics),
              factorization=np.array(gs.FACTORIZATION), symmetry=np.bool_(gs.SYMMETRY), layering=np.array(layering),
              sec_per_sample=np.float64(info["cpu_s_per_sample"] or np.nan))
+    if geometry == GAA_GEOMETRY:
+        info["res_w_zero_frac"] = float(np.mean(params[:, 14] == 0))
     with open(out + ".log.json", "w") as fh:
         json.dump(info, fh, indent=1)
     if os.path.exists(part):
@@ -222,17 +238,18 @@ def generate(n: int, seed: int = 0, workers: int = 8, out: str = "data/gaa/db.np
                     f"{n}개 완료, {_fmt_dur(wall)} ({info['cpu_s_per_sample']} s/샘플/코어, {workers} workers)"
                     + ("" if finite else " — 경고: 비유한 스펙트럼"))
     if verbose:
-        print(f"[gaa-db] done: {n} samples in {wall / 60:.1f} min -> {out}, {vox_out}", flush=True)
+        print(f"[{tag}] done: {n} samples in {wall / 60:.1f} min -> {out}, {vox_out}", flush=True)
     return info
 
 
-def benchmark(n: int = 16, workers: int = 8, seed: int = 123, harmonics=None) -> dict:
+def benchmark(n: int = 16, workers: int = 8, seed: int = 123, harmonics=None, geometry: str = GAA_GEOMETRY,
+              spectra: str = GAA_SPECTRA) -> dict:
     """Time n samples (no files written)."""
-    from ocdvox import gaa_spectra as gs
+    gs = _mod(spectra)
     set_single_thread_env()
     harmonics = tuple(int(h) for h in (gs.HARMONICS if harmonics is None else harmonics))
-    params = sample_db_params(n, seed)
-    todo = [(i, params[i], harmonics) for i in range(n)]
+    params = sample_db_params(n, seed, geometry)
+    todo = [(i, params[i], harmonics, spectra) for i in range(n)]
     t0 = time.time()
     if workers <= 1:
         _worker_init()

@@ -1,0 +1,310 @@
+{
+  "metadata": {
+    "project": "6F2 BCAT DRAM Si Saddle-Fin OCD + 3D SDF-Voxel Metrology Co-Verification Package",
+    "version": "1.0",
+    "generated_at": "2026-12-19",
+    "companion_document": "co-verify/review_dossier.md",
+    "source_html_files": [
+      "bcat_wl_3d.html",
+      "bcat_ocd_voxel_ml_review.html",
+      "saddle_fin_ocd_blueprint.html",
+      "saddle_fin_ocd_example.html"
+    ],
+    "provenance_legend": {
+      "literature_physics": "Established electromagnetic/semiconductor physics or public DRAM scaling literature",
+      "engineering_estimate": "4-agent engineering target/budget estimate requiring independent Fab & physics scrutiny",
+      "browser_demo_surrogate": "Analytical JS surrogate used in saddle_fin_ocd_example.html for interactive pedagogy (NOT full Maxwell RCWA / 3D TCAD)"
+    }
+  },
+  "generation_scaling_6f2_bcat": {
+    "provenance": "literature_physics + engineering_estimate",
+    "active_tilt_deg": 26.6,
+    "nodes": [
+      {
+        "node": "2x-nm",
+        "design_rule_nm": 22.0,
+        "wl_pitch_nm": 44.0,
+        "bl_pitch_nm": 66.0,
+        "wl_cd_top_nm": 25.0,
+        "wl_cd_bot_nm": 19.0,
+        "active_arch_width_nm": 22.0,
+        "si_saddle_fin_width_wSi_nm": 19.5,
+        "fin_height_hFin_nm": 36.0,
+        "active_recess_dAct_nm": 135.0,
+        "sti_recess_dSti_nm": 171.0,
+        "fin_top_radius_rTop_nm": 3.0,
+        "gate_ox_physical_nm": 7.5,
+        "fin_aspect_ratio": 1.85,
+        "trench_aspect_ratio_dSti_over_wBot": 9.0,
+        "gate_stack": "Single Metal TiN/W"
+      },
+      {
+        "node": "1x-nm",
+        "design_rule_nm": 18.0,
+        "wl_pitch_nm": 36.0,
+        "bl_pitch_nm": 54.0,
+        "wl_cd_top_nm": 21.5,
+        "wl_cd_bot_nm": 15.8,
+        "active_arch_width_nm": 17.2,
+        "si_saddle_fin_width_wSi_nm": 15.0,
+        "fin_height_hFin_nm": 32.0,
+        "active_recess_dAct_nm": 125.0,
+        "sti_recess_dSti_nm": 157.0,
+        "fin_top_radius_rTop_nm": 3.8,
+        "gate_ox_physical_nm": 7.0,
+        "fin_aspect_ratio": 2.13,
+        "trench_aspect_ratio_dSti_over_wBot": 9.9,
+        "gate_stack": "TiN/W -> DWF (n+ Poly) introduction",
+        "tmu_target_nm": { "wSi": 0.40, "hFin": 0.80, "dAct": 1.00 }
+      },
+      {
+        "node": "1y/1z-nm",
+        "design_rule_nm": 15.5,
+        "wl_pitch_nm": 31.0,
+        "bl_pitch_nm": 46.5,
+        "wl_cd_top_nm": 18.5,
+        "wl_cd_bot_nm": 13.6,
+        "active_arch_width_nm": 15.0,
+        "si_saddle_fin_width_wSi_nm": 12.8,
+        "fin_height_hFin_nm": 30.0,
+        "active_recess_dAct_nm": 120.0,
+        "sti_recess_dSti_nm": 150.0,
+        "fin_top_radius_rTop_nm": 4.5,
+        "gate_ox_physical_nm": 6.5,
+        "fin_aspect_ratio": 2.34,
+        "trench_aspect_ratio_dSti_over_wBot": 11.0,
+        "gate_stack": "DWF (TiN/W + n+ Poly)",
+        "tmu_target_nm": { "wSi": 0.35, "hFin": 0.70, "dAct": 0.90 }
+      },
+      {
+        "node": "1a (1alpha)",
+        "design_rule_nm": 14.0,
+        "wl_pitch_nm": 28.0,
+        "bl_pitch_nm": 42.0,
+        "wl_cd_top_nm": 16.5,
+        "wl_cd_bot_nm": 12.2,
+        "active_arch_width_nm": 13.0,
+        "si_saddle_fin_width_wSi_nm": 10.8,
+        "fin_height_hFin_nm": 27.0,
+        "active_recess_dAct_nm": 115.0,
+        "sti_recess_dSti_nm": 142.0,
+        "fin_top_radius_rTop_nm": 4.8,
+        "gate_ox_physical_nm": 5.8,
+        "fin_aspect_ratio": 2.50,
+        "trench_aspect_ratio_dSti_over_wBot": 11.6,
+        "gate_stack": "DWF + High-k / EUV",
+        "tmu_target_nm": { "wSi": 0.30, "hFin": 0.60, "dAct": 0.80 }
+      },
+      {
+        "node": "1b (1beta)",
+        "design_rule_nm": 12.5,
+        "wl_pitch_nm": 25.0,
+        "bl_pitch_nm": 37.5,
+        "wl_cd_top_nm": 14.8,
+        "wl_cd_bot_nm": 10.8,
+        "active_arch_width_nm": 11.0,
+        "si_saddle_fin_width_wSi_nm": 9.0,
+        "fin_height_hFin_nm": 24.0,
+        "active_recess_dAct_nm": 110.0,
+        "sti_recess_dSti_nm": 134.0,
+        "fin_top_radius_rTop_nm": 4.5,
+        "gate_ox_physical_nm": 5.0,
+        "fin_aspect_ratio": 2.67,
+        "trench_aspect_ratio_dSti_over_wBot": 12.4,
+        "gate_stack": "High-k + thin TiN/W + DWF",
+        "tmu_target_nm": { "wSi": 0.20, "hFin": 0.45, "dAct": 0.70 }
+      },
+      {
+        "node": "1c (1gamma)",
+        "design_rule_nm": 11.0,
+        "wl_pitch_nm": 22.0,
+        "bl_pitch_nm": 33.0,
+        "wl_cd_top_nm": 13.0,
+        "wl_cd_bot_nm": 9.5,
+        "active_arch_width_nm": 9.5,
+        "si_saddle_fin_width_wSi_nm": 7.5,
+        "fin_height_hFin_nm": 21.0,
+        "active_recess_dAct_nm": 105.0,
+        "sti_recess_dSti_nm": 126.0,
+        "fin_top_radius_rTop_nm": 3.7,
+        "gate_ox_physical_nm": 4.2,
+        "fin_aspect_ratio": 2.80,
+        "trench_aspect_ratio_dSti_over_wBot": 13.3,
+        "gate_stack": "High-k + Mo/ultra-thin TiN + DWF",
+        "tmu_target_nm": { "wSi": 0.15, "hFin": 0.35, "dAct": 0.60 }
+      }
+    ]
+  },
+  "optical_and_xray_physics": {
+    "provenance": "literature_physics",
+    "si_sio2_ipe_barrier_eV": 4.25,
+    "ipe_cutoff_wavelength_nm": 291.7,
+    "window_b_safe_wavelength_min_nm": 320.0,
+    "window_b_max_photon_energy_eV": 3.875,
+    "bands": [
+      {
+        "band": "Hard X-ray CD-SAXS",
+        "wavelength_nm": 0.07,
+        "tool_type": "Separate X-ray tool",
+        "pitch_over_lambda_1c": 314.0,
+        "si_vs_sio2_contrast_note": "Scales as (delta rho_e)^2; Si(0.70 e/A^3) vs SiO2(0.66 e/A^3) gives ~1/200 contrast vs Si/Air -> poor W_Si sensitivity"
+      },
+      {
+        "band": "Resonant SXR (O K-edge / Si L-edge)",
+        "wavelength_nm_range": [2.3, 12.4],
+        "tool_type": "Separate SXR-OCD tool (1b-1c extension)",
+        "pitch_over_lambda_1c_at_12p4nm": 1.77,
+        "diffraction_regime": "Propagating m = +-1, +-2 diffraction orders (breaks EMT)",
+        "si_vs_sio2_contrast_note": "Resonant absorption edge amplifies Si vs SiO2 complex delta/beta contrast by ~100x+ over hard X-ray"
+      },
+      {
+        "band": "VUV",
+        "wavelength_nm_range": [150, 190],
+        "tool_type": "Inside broadband OCD tool (N2 purge option)",
+        "photon_energy_eV_range": [6.53, 8.27],
+        "cSi_skin_depth_nm_approx": [4.0, 5.5],
+        "w_skin_depth_nm_approx": [5.5, 6.5],
+        "tin_skin_depth_nm_approx": [12.0, 14.0],
+        "role": "Top Fin W_Si, R_top, 1-3 nm RIE damaged Si liner (Window A Pre-GOX only; forbidden on bare GateOx)"
+      },
+      {
+        "band": "DUV",
+        "wavelength_nm_range": [190, 380],
+        "tool_type": "Inside broadband OCD tool (standard)",
+        "photon_energy_eV_range": [3.26, 6.53],
+        "cSi_permittivity_note": "Re(eps_cSi) < 0 in ~200-290 nm (metallic-like, eps approx -20 + 24i near 260 nm) -> RCWA convergence hazard at 26.6 deg triple junctions",
+        "cSi_skin_depth_nm_approx": [4.7, 15.0],
+        "role": "Upper/mid trench CD, taper, 26.6 deg MMSE off-diagonal M13-M24 sensitivity"
+      },
+      {
+        "band": "VIS",
+        "wavelength_nm_range": [380, 780],
+        "tool_type": "Inside broadband OCD tool (standard)",
+        "photon_energy_eV_range": [1.59, 3.26],
+        "role": "Low-loss open-trench penetration to STI floor (-D_sti) for Fabry-Perot depth interference; safe for Window B In-Vacuo Post-ISSG"
+      },
+      {
+        "band": "NIR",
+        "wavelength_nm_range": [780, 1700],
+        "tool_type": "Inside broadband OCD tool (InGaAs detector option)",
+        "photon_energy_eV_range": [0.73, 1.59],
+        "role": "c-Si transparent (k approx 0 above 1100 nm) -> deep STI floor & STI SOD depth gradient delta_n(z) decoupling"
+      }
+    ]
+  },
+  "process_variation_and_hidden_layers": {
+    "provenance": "engineering_estimate",
+    "pre_gox_wet_clean_delta_hFin_nm": { "mean": 2.5, "local_variation_3sigma": [0.4, 0.8] },
+    "issg_oxidation_si_consumption_delta_wSi_nm": { "mean": -3.8, "range": [-5.2, -3.6], "variation_3sigma": 0.2 },
+    "rie_damaged_si_sidewall_liner_nm": { "thickness_range": [1.0, 3.0], "nominal_demo": 1.8, "omission_wSi_bias_nm": [0.5, 1.5] },
+    "sti_sod_depth_index_gradient_delta_n": { "range": [0.010, 0.020], "nominal_demo": 0.015, "omission_dSti_bias_nm": [1.0, 2.0] },
+    "upstream_ff_realistic_uncertainties_nm": {
+      "dbo_overlay_tdo_sigma": 1.5,
+      "dbo_overlay_tdo_range": [1.0, 2.5],
+      "hv_sem_wl_top_cd_sigma": 0.8,
+      "site_to_site_registration_max_um": 5.0
+    }
+  },
+  "red_team_audit_matrix": {
+    "provenance": "literature_physics + engineering_estimate",
+    "claims": [
+      { "id": "C1", "claim": "Post-metal (TiN/W) OCD cannot see buried Si Saddle-Fin", "verdict": "PASS", "key_metric": "delta_p(W) ~ 6-12 nm, transmission < 0.01%" },
+      { "id": "C2", "claim": "Direct-inverse unconstrained 3D Voxel DL fails", "verdict": "PASS", "key_metric": "10^5 model DOF vs 10-25 optical DOF (~6600x underdetermined)" },
+      { "id": "C3", "claim": "26.6 deg 4-azimuth MMSE + 8-12D SDF-Voxel works for 1x-1a Pre-GOX", "verdict": "CONDITIONAL_PASS", "key_metric": "Requires 1-3 nm RIE damage liner + STI SOD dn(z) + Mat boundary check" },
+      { "id": "C4", "claim": "External Post-ISSG VUV-DUV OCD closes Wet Clean gap", "verdict": "FAIL", "key_metric": "IPE > 4.25 eV (lambda < 292 nm) + Q-time/AMC -> replaced by In-Vacuo lambda > 320 nm Window B" },
+      { "id": "C5", "claim": "Hard-fixing upstream Active/STI + DBO FF breaks correlation", "verdict": "FAIL", "key_metric": "DBO TDO 1-2.5 nm bias transfer -> replaced by 3-Step Joint Bayesian MAP + Sigma_eta" },
+      { "id": "C6", "claim": "Hard X-ray CD-SAXS anchors 1b/1c W_Si", "verdict": "FAIL", "key_metric": "Si/SiO2 contrast 1/200 of Si/Air -> replaced by Resonant SXR-OCD (12.4 nm / 2.3 nm)" },
+      { "id": "C7", "claim": "Chi-squared residual gate prevents APC poisoning", "verdict": "FAIL", "key_metric": "Range-Aliasing OOD keeps chi2 normal -> upgraded to 4-layer OOD interlock" }
+    ]
+  },
+  "architecture_7_steps_exit_gates": {
+    "provenance": "engineering_estimate",
+    "steps": [
+      { "step": 1, "name": "In-Vacuo 2-Window Differential Timing", "exit_criteria": ["Pre-GOX N2 VUV native oxide/carbon growth < 0.1 nm", "Window B (lambda > 320 nm) split-lot WAT/TDDB p > 0.05 (no degradation)"] },
+      { "step": 2, "name": "4-Azimuth x 2-AOI MMSE + Vertical SR (+ 1b/1c Resonant SXR)", "exit_criteria": ["Mat center +-15 um step-scan delta_M < 5e-4", "MMSE repeatability floor <= 5e-4", "High-NA conical angle dispersion calibrated"] },
+      { "step": 3, "name": "8-12D Process-Constrained Continuous SDF-Voxel + Hidden Layers", "exit_criteria": ["Multi-cell (>=20 cells) 3D STEM reconstruction RMS < 0.15 nm", "26.6 deg discretization shape bias < 0.15 nm"] },
+      { "step": 4, "name": "Skewed-Lattice RCWA (FEM/DGTD Benchmarked) + Neural Forward Surrogate", "exit_criteria": ["RCWA vs 3D FEM or DGTD max|delta_M_ij| < 3e-4 (incl. DUV Re(eps)<0)", "Forward surrogate RMSE < 2e-4 (99%tile < 5e-4), inference < 1 ms/site"] },
+      { "step": 5, "name": "3-Step Joint Bayesian MAP + Schur-Complement UQ", "exit_criteria": ["Marginalized 3*sigma_CRLB <= 0.7 * TMU_spec", "|r_marg(H_fin, D_act)| < 0.75"] },
+      { "step": 6, "name": "4-Layer Composite OOD Interlock & Blind Physical Anchoring", "exit_criteria": ["OOD detection >= 95%, false alarm < 1%", "Silent APC poisoning = 0 events", "Model-to-reference bias < 0.15 nm"] },
+      { "step": 7, "name": "Two-Tier APC (Etcher FB + W-Recess FF) + Multi-Step VM", "exit_criteria": ["4-week >=50-lot >=3-chamber shadow-run", "TTTM 3sigma < 0.25 nm, >= 30 WPH (9-pt in-die)", "Multi-step VM median V_th/I_on R^2 >= 0.70; tail-bits guarded by E-beam + WAT"] }
+    ]
+  },
+  "track_performance_projections": {
+    "provenance": "engineering_estimate",
+    "track_A_pure_optical_mmse_sr": {
+      "1a": { "wSi_tmu_nm": 0.24, "hFin_tmu_nm": 0.46, "corr_r": 0.61, "verdict": "PASS absolute TMU + R2R APC" },
+      "1b": { "wSi_tmu_nm": 0.28, "hFin_tmu_nm": 0.56, "corr_r": 0.69, "verdict": "MARGINAL absolute TMU; usable for R2R drift APC with STEM bias anchor" },
+      "1c": { "wSi_tmu_nm": 0.36, "hFin_tmu_nm": 0.72, "corr_r": 0.76, "verdict": "FAIL absolute TMU (EMT physical wall)" }
+    },
+    "track_B_with_resonant_sxr_12p4nm": {
+      "1a": { "wSi_tmu_nm": 0.18, "hFin_tmu_nm": 0.36, "corr_r": 0.52, "verdict": "PASS absolute TMU with wide margin" },
+      "1b": { "wSi_tmu_nm": 0.15, "hFin_tmu_nm": 0.31, "corr_r": 0.52, "verdict": "PASS absolute TMU" },
+      "1c": { "wSi_tmu_nm": 0.12, "hFin_tmu_nm": 0.26, "corr_r": 0.52, "verdict": "PASS absolute TMU (subject to SXR HVM throughput & spot-size verification)" }
+    }
+  },
+  "worked_example_cases_1a": {
+    "provenance": "browser_demo_surrogate",
+    "note": "Analytical 1a-node surrogate outputs from saddle_fin_ocd_example.html (D_act=115 nm, W_Si=10.8 nm, Track A pure optical MMSE+SR). Intended to illustrate parameter sensitivity propagation across Steps 1-7, NOT commercial RCWA/TCAD ground truth.",
+    "cases": [
+      {
+        "case_id": "A_shallow",
+        "hFin_nm": 18.0,
+        "dAct_nm": 115.0,
+        "dSti_nm": 133.0,
+        "delta_M13_vs_27nm": -0.0468,
+        "fringe_shift_nm": -13,
+        "adaptive_rcwa_slices": { "total": 31, "fin_sidewall": 7 },
+        "est_3sigma_crlb_hFin_nm": 0.44,
+        "etcher_sti_r2r_correction_sec": 2,
+        "tcad_delta_Vth_mV": 94.5,
+        "tcad_delta_Ion_pct": -30.6,
+        "gidl_multiplier": 0.26,
+        "row_hammer_pge_mV": -43.2
+      },
+      {
+        "case_id": "B_nominal_1a",
+        "hFin_nm": 27.0,
+        "dAct_nm": 115.0,
+        "dSti_nm": 142.0,
+        "delta_M13_vs_27nm": 0.0,
+        "fringe_shift_nm": 0,
+        "adaptive_rcwa_slices": { "total": 34, "fin_sidewall": 10 },
+        "est_3sigma_crlb_hFin_nm": 0.44,
+        "etcher_sti_r2r_correction_sec": 0,
+        "tcad_delta_Vth_mV": 0.0,
+        "tcad_delta_Ion_pct": 0.0,
+        "gidl_multiplier": 1.0,
+        "row_hammer_pge_mV": 0.0
+      },
+      {
+        "case_id": "C_deep",
+        "hFin_nm": 36.0,
+        "dAct_nm": 115.0,
+        "dSti_nm": 151.0,
+        "delta_M13_vs_27nm": 0.0468,
+        "fringe_shift_nm": 13,
+        "adaptive_rcwa_slices": { "total": 38, "fin_sidewall": 14 },
+        "est_3sigma_crlb_hFin_nm": 0.47,
+        "etcher_sti_r2r_correction_sec": -2,
+        "tcad_delta_Vth_mV": -94.5,
+        "tcad_delta_Ion_pct": 30.6,
+        "gidl_multiplier": 3.8,
+        "row_hammer_pge_mV": 43.2
+      }
+    ],
+    "demo_6d_map_inversion_sample_seed42": {
+      "solver": "3-Step Joint Bayesian MAP (Pure Optical MMSE+SR)",
+      "spectrum_R2": 0.9987,
+      "chi2_red": 1.62,
+      "rms_3d_geom_error_nm": 0.10,
+      "parameters": [
+        { "param": "H_fin", "true_nm": 27.00, "inferred_nm": 27.06, "error_nm": 0.06, "crlb_3sigma_nm": 0.44, "spec_1a_nm": 0.60 },
+        { "param": "W_Si",  "true_nm": 10.80, "inferred_nm": 10.87, "error_nm": 0.07, "crlb_3sigma_nm": 0.24, "spec_1a_nm": 0.30 },
+        { "param": "D_act", "true_nm": 115.00, "inferred_nm": 114.87, "error_nm": -0.13, "crlb_3sigma_nm": 0.48, "spec_1a_nm": 0.80 },
+        { "param": "D_sti", "true_nm": 142.00, "inferred_nm": 141.94, "error_nm": -0.06, "crlb_3sigma_nm": 0.55, "spec_1a_nm": 0.90 },
+        { "param": "R_top", "true_nm": 4.20,  "inferred_nm": 4.35,  "error_nm": 0.15, "crlb_3sigma_nm": 0.36, "spec_1a_nm": 0.50 },
+        { "param": "t_dmg", "true_nm": 1.80,  "inferred_nm": 1.84,  "error_nm": 0.04, "crlb_3sigma_nm": 0.28, "spec_1a_nm": 0.45 }
+      ]
+    }
+  }
+}

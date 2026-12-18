@@ -1,0 +1,194 @@
+{
+ "contact_hole": {
+  "n_rows": 24,
+  "D_eq_rmse_zpos_nm": {
+   "classic_trapezoid7": 2.04,
+   "A_classic_to_13param_LM_noML": 0.931,
+   "B_ML_start_rangeprior": 0.747,
+   "hybrid_ML_start_ML_prior": 0.831,
+   "voxel_ML_alone_same24": 1.98
+  },
+  "paired_diffs_README": {
+   "classic_to_A": "-1.14 nm, 95% CI [-1.67, -0.63]",
+   "A_to_B_ML_start": "-0.17 nm, 95% CI [-0.49, +0.17] (n.s.)",
+   "B_to_hybrid_ML_prior": "+0.09 nm, 95% CI [+0.03, +0.15] (ML prior hurts)"
+  },
+  "share_of_gain_from_shape_model": 0.858,
+  "closure_chi2_median": {
+   "ml_refined_latent": 34.85,
+   "ml_refined_gof_R2": 0.9996,
+   "after_RCWA_LM": 0.97,
+   "truth": 0.98
+  },
+  "sigma_F_over_sigma_noise_README": 3.0
+ },
+ "gaa": {
+  "L0_pass_of_31": {
+   "classic": 6,
+   "ml": 11,
+   "A": 11,
+   "B": 16
+  },
+  "median_norm_3sigma_L0": {
+   "classic": 2.701,
+   "ml": 1.672,
+   "A": 1.49,
+   "B": 0.991
+  },
+  "chi2_median": {
+   "A_classic_to_15": 1.019,
+   "B_ml_to_15": 0.967,
+   "truth": 1.01,
+   "start_classic": 1.611,
+   "start_ml_projection": 11.59
+  },
+  "ml_alone_gof_gated_out_chi2": {
+   "ml": 12.19
+  },
+  "B_minus_A_top2": {
+   "top1": "B",
+   "top2": "A",
+   "median_norm_3sigma_diff_top2_minus_top1": 0.4985,
+   "ci95": [
+    0.1024,
+    0.9415
+   ],
+   "significant": true,
+   "n_pass": [
+    16,
+    11
+   ]
+  },
+  "Lg_gap_mean_B_minus_A": {
+   "diff": -0.5963,
+   "ci95": [
+    -1.367,
+    0.06748
+   ],
+   "p_better": 0.9495
+  },
+  "interpretation_SPEC_G7": "both A and B reach chi2~1 yet metrics differ -> weakly observed directions keep the start value; B's extra gain = generator-distribution prior (optimistic upper bound)",
+  "rcwa_lm_cpu_s_per_fit_mean": 533.0,
+  "sigma_F_over_sigma_noise": 2.41
+ },
+ "dram": {
+  "ml_alone_test400_3sigma": {
+   "h_fin": 3.879,
+   "d_si": 1.267,
+   "d_sti": 4.027,
+   "w_fin": 0.374,
+   "cd_sad": 1.288,
+   "t_hm": 1.185,
+   "t_pad": 0.947
+  },
+  "L0_limits": {
+   "h_fin": 1.5,
+   "d_si": 2.0,
+   "d_sti": 2.5,
+   "w_fin": 0.8,
+   "cd_sad": 1.2,
+   "t_hm": 1.0,
+   "t_pad": 0.5
+  },
+  "subset24_3sigma": {
+   "classic": {
+    "h_fin": 6.273,
+    "d_si": 2.725,
+    "d_sti": 7.729,
+    "w_fin": 0.397,
+    "cd_sad": 2.455,
+    "t_hm": 4.577,
+    "t_pad": 1.857
+   },
+   "ml": {
+    "h_fin": 6.034,
+    "d_si": 1.359,
+    "d_sti": 5.497,
+    "w_fin": 0.402,
+    "cd_sad": 0.927,
+    "t_hm": 1.196,
+    "t_pad": 0.886
+   },
+   "ml_refined": {
+    "h_fin": 5.783,
+    "d_si": 1.286,
+    "d_sti": 5.571,
+    "w_fin": 0.301,
+    "cd_sad": 0.996,
+    "t_hm": 0.786,
+    "t_pad": 0.761
+   },
+   "ml_params": {
+    "h_fin": 7.116,
+    "d_si": 4.627,
+    "d_sti": 8.899,
+    "w_fin": 1.048,
+    "cd_sad": 2.067,
+    "t_hm": 2.28,
+    "t_pad": 1.16
+   }
+  },
+  "crb_3sigma_13param_nominal": {
+   "t_hm": 0.2351,
+   "t_pad": 0.1997,
+   "hm_dcd": 0.1428,
+   "cd_top": 0.08965,
+   "swa": 0.03532,
+   "bow": 0.07305,
+   "bow_pos": 0.01945,
+   "rnd": 0.2136,
+   "d_si": 0.2258,
+   "h_fin": 0.4331,
+   "dcd_sti": 0.1201,
+   "w_aa": 0.04047,
+   "aa_tap": 0.03323
+  },
+  "closure_chi2_median": {
+   "ml": 39.05,
+   "ml_refined": 21.54,
+   "ml_params": 278.4,
+   "classic": 19.73
+  },
+  "closure_gof_R2_ml": 0.9991,
+  "truth_chi2_median": 0.9705,
+  "sigma_F_over_sigma_noise": 3.55,
+  "ood_edge_vs_core_3sigma": {
+   "h_fin": {
+    "edge": 4.234,
+    "core": 3.598,
+    "ratio": 1.177
+   },
+   "d_sti": {
+    "edge": 4.416,
+    "core": 3.661,
+    "ratio": 1.206
+   },
+   "d_si": {
+    "edge": 1.404,
+    "core": 1.137,
+    "ratio": 1.234
+   },
+   "w_fin": {
+    "edge": 0.406,
+    "core": 0.322,
+    "ratio": 1.261
+   },
+   "t_hm": {
+    "edge": 1.279,
+    "core": 1.108,
+    "ratio": 1.154
+   }
+  },
+  "n_train": 3200,
+  "train_time_s": 1411.0,
+  "classic9_model_error_bias_rms": {
+   "t_hm": 2.496,
+   "d_si": 0.6255,
+   "d_sti": 2.326,
+   "h_fin": 1.844,
+   "cd_sad": 0.8563
+  },
+  "regression_status": "results/dram/refine.json not produced (1/72 fits finished: classic #31 chi2 8.93 -> 1.03, 6239 s)",
+  "h_fin_ml_over_crb": 8.96
+ }
+}

@@ -1,0 +1,230 @@
+[hfin 04:51:27 +  0.4m] linear: 28 Jones solves in 22 s
+[hfin 04:51:28 +  0.4m] linear base: 3sigma_h AOI fixed 0.434 free 0.434 (+0.1 %), sigma_aoi(data) 0.0146 deg, corr -0.05; dh/dAOI fixed +0.496 free +0.0388; lambda/deg2 fixed 4707
+[hfin 04:51:28 +  0.4m]    eps -0.10: P(cert & wrong) fixed 0.0025 (bias -0.050, pass 0.603) | free 0.0026 (bias -0.0039, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps -0.05: P(cert & wrong) fixed 0.0029 (bias -0.025, pass 0.961) | free 0.0025 (bias -0.0019, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.00: P(cert & wrong) fixed 0.0026 (bias +0.000, pass 0.990) | free 0.0025 (bias +0.0000, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.03: P(cert & wrong) fixed 0.0027 (bias +0.015, pass 0.983) | free 0.0025 (bias +0.0012, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.04: P(cert & wrong) fixed 0.0028 (bias +0.020, pass 0.975) | free 0.0025 (bias +0.0016, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.05: P(cert & wrong) fixed 0.0029 (bias +0.025, pass 0.961) | free 0.0025 (bias +0.0019, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.07: P(cert & wrong) fixed 0.0030 (bias +0.035, pass 0.895) | free 0.0026 (bias +0.0027, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.10: P(cert & wrong) fixed 0.0025 (bias +0.050, pass 0.603) | free 0.0026 (bias +0.0039, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.20: P(cert & wrong) fixed 0.0000 (bias +0.099, pass 0.000) | free 0.0000 (bias +0.0078, pass 0.988, in spec 0.005)
+[hfin 04:51:28 +  0.4m]    eps +0.30: P(cert & wrong) fixed 0.0000 (bias +0.149, pass 0.000) | free 0.0000 (bias +0.0116, pass 0.986, in spec 0.000)
+[hfin 04:51:28 +  0.4m]    eps +0.50: P(cert & wrong) fixed 0.0000 (bias +0.248, pass 0.000) | free 0.0000 (bias +0.0194, pass 0.976, in spec 0.000)
+[hfin 04:51:28 +  0.4m] linear ext: 3sigma_h AOI fixed 0.159 free 0.168 (+5.4 %), sigma_aoi(data) 0.0061 deg, corr +0.32; dh/dAOI fixed -2.862 free -0.0424; lambda/deg2 fixed 26572
+[hfin 04:51:28 +  0.4m]    eps -0.10: P(cert & wrong) fixed 0.0000 (bias +0.286, pass 0.000) | free 0.0027 (bias +0.0042, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps -0.05: P(cert & wrong) fixed 0.1970 (bias +0.143, pass 0.516) | free 0.0026 (bias +0.0021, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.00: P(cert & wrong) fixed 0.0026 (bias -0.000, pass 0.990) | free 0.0026 (bias -0.0000, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.03: P(cert & wrong) fixed 0.0772 (bias -0.086, pass 0.926) | free 0.0026 (bias -0.0013, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.04: P(cert & wrong) fixed 0.1582 (bias -0.114, pass 0.792) | free 0.0026 (bias -0.0017, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.05: P(cert & wrong) fixed 0.1970 (bias -0.143, pass 0.516) | free 0.0026 (bias -0.0021, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.07: P(cert & wrong) fixed 0.0268 (bias -0.200, pass 0.034) | free 0.0026 (bias -0.0030, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.10: P(cert & wrong) fixed 0.0000 (bias -0.286, pass 0.000) | free 0.0027 (bias -0.0042, pass 0.990, in spec 1.000)
+[hfin 04:51:28 +  0.4m]    eps +0.20: P(cert & wrong) fixed 0.0000 (bias -0.572, pass 0.000) | free 0.0000 (bias -0.0085, pass 0.990, in spec 0.000)
+[hfin 04:51:28 +  0.4m]    eps +0.30: P(cert & wrong) fixed 0.0000 (bias -0.859, pass 0.000) | free 0.0000 (bias -0.0127, pass 0.989, in spec 0.000)
+[hfin 04:51:28 +  0.4m]    eps +0.50: P(cert & wrong) fixed 0.0000 (bias -1.431, pass 0.000) | free 0.0000 (bias -0.0212, pass 0.988, in spec 0.000)
+[hfin 04:51:56 +  0.0m] runs: cases ['A1'] methods ['M2a', 'M3'] workers 6 opts {'max_nfev': 1, 'profile': None, 'profile_nfev': 1, 'wide': None, 'gn_steps': 2, 'harmonics': None, 'min_starts': 1, 'polish': False} AOI prior sigma 0.05 spec 0.15
+[hfin 04:51:58 +  0.0m] measurements 3 s
+[hfin 04:52:41 +  0.8m] A1/M2a fits: ml h 24.001 aoi 65.0000 chi2 1.08->1.076 nsim 15 36s; classic h 23.920 aoi 65.0000 chi2 1.10->1.104 nsim 15 43s
+[hfin 04:52:51 +  0.9m] A1/M3 fits: ml h 23.911 chi2 1.45->1.453 nsim 14 48s; classic h 23.866 chi2 1.46->1.461 nsim 14 52s
+[hfin 04:53:01 +  1.1m] A1/M2a cert True h 24.001 ci997 [23.602, 24.400] crb3 0.402 chi2r 1.141 (63s; profile 0+0 pts)
+[hfin 04:53:23 +  1.5m] A1/M3 cert False h 23.911 ci997 [23.761, 24.061] crb3 0.151 chi2r 1.503 (84s; profile 0+0 pts)
+[hfin 04:53:24 +  1.5m] DONE A1/M2a: truth 24.000 h 24.001 (+0.001) CERT ci997 [23.602, 24.400] cov True chi2r 1.141/1.229 aoi 65.0000 (truth 65.04)
+[hfin 04:53:24 +  1.5m] DONE A1/M3: truth 24.000 h 23.911 (-0.089) no-cert ci997 [23.761, 24.061] cov True chi2r 1.503/1.177; chi2_red 1.503 > gate 1.177 (99 % of chi2/dof, dof 379): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 04:53:24 +  1.5m] progress: A1 done (1.5 min)
+[hfin 04:53:24 +  1.5m] runs done in 1.5 min
+[hfin 04:53:34 +  0.0m] runs: cases ['A1', 'A2', 'A3', 'A4', 'A5', 'E1', 'E2', 'E3', 'E4', 'E5'] methods ['M4', 'M3', 'M2a'] workers 6 opts {'max_nfev': 3, 'profile': 'gn', 'profile_nfev': 1, 'wide': 'gn', 'gn_steps': 2, 'harmonics': None, 'min_starts': 2, 'polish': True} AOI prior sigma 0.05 spec 0.15
+[hfin 04:53:44 +  0.2m] measurements 10 s
+[hfin 04:56:25 +  2.9m] E4/M2a fits: ml h 34.027 aoi 64.9829 chi2 0.90->0.894 nsim 45 162s; classic h 34.001 aoi 64.9830 chi2 0.93->0.895 nsim 45 155s
+[hfin 04:56:34 +  3.0m] E5/M2a fits: ml h 40.050 aoi 65.0152 chi2 0.82->0.816 nsim 45 170s; classic h 40.032 aoi 65.0151 chi2 0.85->0.817 nsim 45 168s
+[hfin 04:57:18 +  0.0m] runs: cases ['A1', 'A2', 'A3', 'A4', 'A5', 'E1', 'E2', 'E3', 'E4', 'E5'] methods ['M4', 'M3'] workers 6 opts {'max_nfev': 3, 'profile': 'gn', 'profile_nfev': 1, 'wide': 'gn', 'gn_steps': 2, 'harmonics': None, 'min_starts': 2, 'polish': True} AOI prior sigma 0.05 spec 0.15
+[hfin 04:57:28 +  0.2m] measurements 11 s
+[hfin 05:02:17 +  5.0m] E4/M4 fits: ml h 33.907 aoi 64.9990 chi2 0.97->0.967 nsim 45 289s; classic h 33.906 aoi 64.9989 chi2 0.98->0.967 nsim 45 284s
+[hfin 05:02:20 +  5.0m] E5/M4 fits: ml h 40.070 aoi 65.0124 chi2 0.98->0.967 nsim 45 292s; classic h 40.068 aoi 65.0123 chi2 0.99->0.967 nsim 45 288s
+[hfin 05:02:23 +  5.1m] E3/M4 fits: ml h 28.090 aoi 64.9971 chi2 1.01->1.009 nsim 45 290s; classic h 28.063 aoi 64.9958 chi2 1.07->1.011 nsim 45 294s
+[hfin 05:07:16 + 10.0m] E2/M4 fits: ml h 23.899 aoi 64.9937 chi2 0.99->0.981 nsim 45 294s; classic h 23.896 aoi 64.9933 chi2 1.01->0.981 nsim 45 300s
+[hfin 05:07:18 + 10.0m] E1/M4 fits: ml h 18.043 aoi 65.0009 chi2 0.96->0.954 nsim 45 298s; classic h 18.032 aoi 65.0005 chi2 0.98->0.955 nsim 45 300s
+[hfin 05:07:28 + 10.2m] A5/M4 fits: ml h 28.087 aoi 65.0460 chi2 1.80->1.009 nsim 45 307s; classic h 28.047 aoi 65.0431 chi2 1.84->1.018 nsim 45 296s
+[hfin 05:10:32 + 13.2m] A3/M2a fits: ml h 28.364 aoi 64.9662 chi2 1.12->0.935 nsim 45 191s; classic h 28.291 aoi 64.9686 chi2 1.20->0.949 nsim 45 194s
+[hfin 05:12:08 + 14.8m] A3/M3 fits: ml h 28.236 chi2 1.82->1.197 nsim 42 276s; classic h 28.172 chi2 1.91->1.222 nsim 42 281s
+[hfin 05:12:12 + 14.9m] A4/M4 fits: ml h 28.114 aoi 64.9036 chi2 4.23->1.012 nsim 45 299s; classic h 28.060 aoi 64.9002 chi2 4.35->1.021 nsim 45 297s
+[hfin 05:15:21 + 18.1m] A2/M2a fits: ml h 28.378 aoi 65.0994 chi2 1.84->0.938 nsim 45 196s; classic h 28.289 aoi 65.1024 chi2 1.93->0.962 nsim 45 196s
+[hfin 05:15:33 + 18.3m] A3/M4 fits: ml h 28.098 aoi 64.9485 chi2 1.82->1.009 nsim 45 306s; classic h 28.052 aoi 64.9455 chi2 1.91->1.017 nsim 45 299s
+[hfin 05:17:15 + 19.9m] A2/M4 fits: ml h 28.075 aoi 65.0914 chi2 4.20->1.012 nsim 45 291s; classic h 28.043 aoi 65.0893 chi2 4.21->1.024 nsim 45 303s
+[hfin 05:18:43 + 21.4m] A1/M2a fits: ml h 24.035 aoi 65.0233 chi2 1.08->0.962 nsim 45 191s; classic h 24.005 aoi 65.0248 chi2 1.10->0.964 nsim 45 202s
+[hfin 05:20:18 + 23.0m] A1/M3 fits: ml h 23.830 chi2 1.45->1.063 nsim 42 281s; classic h 23.838 chi2 1.46->1.063 nsim 42 284s
+[hfin 05:22:19 + 25.0m] A1/M4 fits: ml h 23.897 aoi 65.0331 chi2 1.45->0.981 nsim 45 302s; classic h 23.895 aoi 65.0324 chi2 1.46->0.982 nsim 45 304s
+[hfin 05:27:34 + 30.3m] E4/M4 cert True h 33.907 ci997 [33.727, 34.109] crb3 0.189 chi2r 1.002 (1805s; profile 6+5 pts)
+[hfin 05:27:39 + 30.4m] DONE E4/M4: truth 34.000 h 33.907 (-0.093) CERT ci997 [33.727, 34.109] cov True chi2r 1.002/1.177 aoi 64.9990 (truth 65.00)
+[hfin 05:27:39 + 30.4m] progress: E4 done (30.4 min)
+[hfin 05:28:46 + 31.5m] E5/M4 cert True h 40.070 ci997 [39.866, 40.272] crb3 0.203 chi2r 1.003 (1878s; profile 6+5 pts)
+[hfin 05:28:52 + 31.6m] DONE E5/M4: truth 40.000 h 40.070 (+0.070) CERT ci997 [39.866, 40.272] cov True chi2r 1.003/1.177 aoi 65.0124 (truth 65.00)
+[hfin 05:28:52 + 31.6m] progress: E5 done (31.6 min)
+[hfin 05:29:46 + 32.5m] E3/M4 cert True h 28.090 ci997 [27.923, 28.260] crb3 0.168 chi2r 1.046 (1937s; profile 6+5 pts)
+[hfin 05:29:51 + 32.6m] DONE E3/M4: truth 28.000 h 28.090 (+0.090) CERT ci997 [27.923, 28.260] cov True chi2r 1.046/1.177 aoi 64.9971 (truth 65.00)
+[hfin 05:29:51 + 32.6m] progress: E3 done (32.6 min)
+[hfin 05:31:07 + 33.8m] E2/M4 cert True h 23.899 ci997 [23.747, 24.059] crb3 0.156 chi2r 1.017 (2018s; profile 6+5 pts)
+[hfin 05:31:12 + 33.9m] DONE E2/M4: truth 24.000 h 23.899 (-0.101) CERT ci997 [23.747, 24.059] cov True chi2r 1.017/1.177 aoi 64.9937 (truth 65.00)
+[hfin 05:31:12 + 33.9m] progress: E2 done (33.9 min)
+[hfin 05:31:47 + 34.5m] E1/M4 cert True h 18.043 ci997 [17.896, 18.191] crb3 0.149 chi2r 0.990 (2059s; profile 6+5 pts)
+[hfin 05:31:53 + 34.6m] DONE E1/M4: truth 18.000 h 18.043 (+0.043) CERT ci997 [17.896, 18.191] cov True chi2r 0.990/1.177 aoi 65.0009 (truth 65.00)
+[hfin 05:31:53 + 34.6m] progress: E1 done (34.6 min)
+[hfin 05:32:41 + 35.4m] A5/M4 cert True h 28.087 ci997 [27.920, 28.257] crb3 0.168 chi2r 1.047 (2112s; profile 6+5 pts)
+[hfin 05:32:47 + 35.5m] DONE A5/M4: truth 28.000 h 28.087 (+0.087) CERT ci997 [27.920, 28.257] cov True chi2r 1.047/1.177 aoi 65.0460 (truth 65.05)
+[hfin 05:32:47 + 35.5m] progress: A5 done (35.5 min)
+[hfin 05:33:10 + 35.9m] A3/M2a cert True h 28.364 ci997 [27.938, 28.812] crb3 0.441 chi2r 0.991 (2142s; profile 6+5 pts)
+[hfin 05:34:02 + 36.7m] A3/M3 cert False h 28.236 ci997 [28.081, 28.399] crb3 0.159 chi2r 1.238 (2194s; profile 6+5 pts)
+[hfin 05:34:57 + 37.7m] A4/M4 cert True h 28.058 ci997 [27.924, 28.269] crb3 0.168 chi2r 1.047 (2249s; profile 6+5 pts)
+[hfin 05:35:03 + 37.8m] DONE A4/M4: truth 28.000 h 28.058 (+0.058) CERT ci997 [27.924, 28.269] cov True chi2r 1.047/1.177 aoi 64.8976 (truth 64.90)
+[hfin 05:35:03 + 37.8m] progress: A4 done (37.8 min)
+[hfin 05:35:18 + 38.0m] A2/M2a cert True h 28.378 ci997 [27.940, 28.819] crb3 0.442 chi2r 0.995 (2269s; profile 6+5 pts)
+[hfin 05:36:15 + 39.0m] A3/M4 cert True h 28.098 ci997 [27.925, 28.262] crb3 0.168 chi2r 1.046 (2327s; profile 6+5 pts)
+[hfin 05:37:08 + 39.8m] A2/M4 cert False h 28.131 ci997 [27.912, 28.260] crb3 0.168 chi2r 1.048 (2380s; profile 6+5 pts)
+[hfin 05:37:33 + 40.3m] A1/M2a cert True h 24.035 ci997 [23.636, 24.429] crb3 0.404 chi2r 1.020 (2405s; profile 6+5 pts)
+[hfin 05:38:28 + 41.2m] A1/M3 cert True h 23.830 ci997 [23.681, 23.978] crb3 0.153 chi2r 1.100 (2460s; profile 6+5 pts)
+[hfin 05:39:17 + 42.0m] A1/M4 cert True h 23.897 ci997 [23.746, 24.058] crb3 0.156 chi2r 1.018 (2509s; profile 6+5 pts)
+[hfin 05:39:22 + 42.1m] DONE A1/M4: truth 24.000 h 23.897 (-0.103) CERT ci997 [23.746, 24.058] cov True chi2r 1.018/1.177 aoi 65.0331 (truth 65.04)
+[hfin 05:39:22 + 42.1m] DONE A1/M3: truth 24.000 h 23.830 (-0.170) CERT ci997 [23.681, 23.978] cov False chi2r 1.100/1.177
+[hfin 05:39:22 + 42.1m] DONE A1/M2a: truth 24.000 h 24.035 (+0.035) CERT ci997 [23.636, 24.429] cov True chi2r 1.020/1.229 aoi 65.0233 (truth 65.04)
+[hfin 05:39:22 + 42.1m] progress: A1 done (42.1 min)
+[hfin 05:41:45 + 44.5m] A3/M3 polish fits: ml h 28.236 chi2 1.20->1.197 nsim 15 86s; classic h 28.239 chi2 1.22->1.197 nsim 42 174s
+[hfin 05:42:50 + 45.5m] A2/M4 polish fits: ml h 28.084 aoi 65.0956 chi2 1.01->1.009 nsim 30 135s; classic h 28.083 aoi 65.0956 chi2 1.02->1.009 nsim 45 218s
+[hfin 05:43:27 + 46.2m] A3/M3 polish cert False h 28.236 ci997 [28.081, 28.399] crb3 0.159 chi2r 1.238 (564s; profile 6+5 pts)
+[hfin 05:43:33 + 46.3m] DONE A3/M4: truth 28.000 h 28.098 (+0.098) CERT ci997 [27.925, 28.262] cov True chi2r 1.046/1.177 aoi 64.9485 (truth 64.95)
+[hfin 05:43:33 + 46.3m] DONE A3/M3: truth 28.000 h 28.236 (+0.236) no-cert ci997 [28.081, 28.399] cov False chi2r 1.238/1.177 polished (first pass False); chi2_red 1.238 > gate 1.177 (99 % of chi2/dof, dof 379): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 05:43:33 + 46.3m] DONE A3/M2a: truth 28.000 h 28.364 (+0.364) CERT ci997 [27.938, 28.812] cov True chi2r 0.991/1.229 aoi 64.9662 (truth 64.95)
+[hfin 05:43:33 + 46.3m] progress: A3 done (46.3 min)
+[hfin 05:44:43 + 47.4m] A2/M4 polish cert True h 28.084 ci997 [27.918, 28.255] crb3 0.168 chi2r 1.047 (455s; profile 6+5 pts)
+[hfin 05:44:45 + 47.5m] DONE A2/M4: truth 28.000 h 28.084 (+0.084) CERT ci997 [27.918, 28.255] cov True chi2r 1.047/1.177 aoi 65.0956 (truth 65.10) polished (first pass False)
+[hfin 05:44:45 + 47.5m] DONE A2/M2a: truth 28.000 h 28.378 (+0.378) CERT ci997 [27.940, 28.819] cov True chi2r 0.995/1.229 aoi 65.0994 (truth 65.10)
+[hfin 05:44:45 + 47.5m] progress: A2 done (47.5 min)
+[hfin 05:44:45 + 47.5m] runs done in 47.5 min
+[hfin 05:45:25 +  0.5m] linear: 28 Jones solves in 28 s
+[hfin 05:45:26 +  0.5m] linear base: 3sigma_h AOI fixed 0.434 free 0.434 (+0.1 %), sigma_aoi(data) 0.0146 deg, corr -0.05; dh/dAOI fixed +0.496 free +0.0388; lambda/deg2 fixed 4707
+[hfin 05:45:26 +  0.5m]    eps -0.10: P(cert & wrong) fixed 0.0025 (bias -0.050, pass 0.603) | free 0.0026 (bias -0.0039, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps -0.05: P(cert & wrong) fixed 0.0029 (bias -0.025, pass 0.961) | free 0.0025 (bias -0.0019, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.00: P(cert & wrong) fixed 0.0026 (bias +0.000, pass 0.990) | free 0.0025 (bias +0.0000, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.03: P(cert & wrong) fixed 0.0027 (bias +0.015, pass 0.983) | free 0.0025 (bias +0.0012, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.04: P(cert & wrong) fixed 0.0028 (bias +0.020, pass 0.975) | free 0.0025 (bias +0.0016, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.05: P(cert & wrong) fixed 0.0029 (bias +0.025, pass 0.961) | free 0.0025 (bias +0.0019, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.07: P(cert & wrong) fixed 0.0030 (bias +0.035, pass 0.895) | free 0.0026 (bias +0.0027, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.10: P(cert & wrong) fixed 0.0025 (bias +0.050, pass 0.603) | free 0.0026 (bias +0.0039, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.20: P(cert & wrong) fixed 0.0000 (bias +0.099, pass 0.000) | free 0.0000 (bias +0.0078, pass 0.988, in spec 0.005)
+[hfin 05:45:26 +  0.5m]    eps +0.30: P(cert & wrong) fixed 0.0000 (bias +0.149, pass 0.000) | free 0.0000 (bias +0.0116, pass 0.986, in spec 0.000)
+[hfin 05:45:26 +  0.5m]    eps +0.50: P(cert & wrong) fixed 0.0000 (bias +0.248, pass 0.000) | free 0.0000 (bias +0.0194, pass 0.976, in spec 0.000)
+[hfin 05:45:26 +  0.5m] split-AOI fixed  vs common    : dh/dAOI -2.862 lambda/deg2 26572 3s_h 0.159 max P(cert&wrong) 0.1970
+[hfin 05:45:26 +  0.5m] split-AOI fixed  vs phi0_only : dh/dAOI +0.825 lambda/deg2 13537 3s_h 0.159 max P(cert&wrong) 0.0144
+[hfin 05:45:26 +  0.5m] split-AOI fixed  vs phi90_only: dh/dAOI -3.688 lambda/deg2 26966 3s_h 0.159 max P(cert&wrong) 0.3446
+[hfin 05:45:26 +  0.5m] split-AOI shared vs common    : dh/dAOI -0.042 lambda/deg2 6 3s_h 0.167 max P(cert&wrong) 0.0028
+[hfin 05:45:26 +  0.5m] split-AOI shared vs phi0_only : dh/dAOI +1.522 lambda/deg2 11912 3s_h 0.167 max P(cert&wrong) 0.0842
+[hfin 05:45:26 +  0.5m] split-AOI shared vs phi90_only: dh/dAOI -1.564 lambda/deg2 11915 3s_h 0.167 max P(cert&wrong) 0.0916
+[hfin 05:45:26 +  0.5m] split-AOI split  vs common    : dh/dAOI -0.058 lambda/deg2 26 3s_h 0.173 max P(cert&wrong) 0.0029
+[hfin 05:45:26 +  0.5m] split-AOI split  vs phi0_only : dh/dAOI -0.004 lambda/deg2 13 3s_h 0.173 max P(cert&wrong) 0.0026
+[hfin 05:45:26 +  0.5m] split-AOI split  vs phi90_only: dh/dAOI -0.055 lambda/deg2 7 3s_h 0.173 max P(cert&wrong) 0.0028
+[hfin 05:45:26 +  0.5m] linear ext: 3sigma_h AOI fixed 0.159 free 0.168 (+5.4 %), sigma_aoi(data) 0.0061 deg, corr +0.32; dh/dAOI fixed -2.862 free -0.0424; lambda/deg2 fixed 26572
+[hfin 05:45:26 +  0.5m]    eps -0.10: P(cert & wrong) fixed 0.0000 (bias +0.286, pass 0.000) | free 0.0027 (bias +0.0042, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps -0.05: P(cert & wrong) fixed 0.1970 (bias +0.143, pass 0.516) | free 0.0026 (bias +0.0021, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.00: P(cert & wrong) fixed 0.0026 (bias -0.000, pass 0.990) | free 0.0026 (bias -0.0000, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.03: P(cert & wrong) fixed 0.0772 (bias -0.086, pass 0.926) | free 0.0026 (bias -0.0013, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.04: P(cert & wrong) fixed 0.1582 (bias -0.114, pass 0.792) | free 0.0026 (bias -0.0017, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.05: P(cert & wrong) fixed 0.1970 (bias -0.143, pass 0.516) | free 0.0026 (bias -0.0021, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.07: P(cert & wrong) fixed 0.0268 (bias -0.200, pass 0.034) | free 0.0026 (bias -0.0030, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.10: P(cert & wrong) fixed 0.0000 (bias -0.286, pass 0.000) | free 0.0027 (bias -0.0042, pass 0.990, in spec 1.000)
+[hfin 05:45:26 +  0.5m]    eps +0.20: P(cert & wrong) fixed 0.0000 (bias -0.572, pass 0.000) | free 0.0000 (bias -0.0085, pass 0.990, in spec 0.000)
+[hfin 05:45:26 +  0.5m]    eps +0.30: P(cert & wrong) fixed 0.0000 (bias -0.859, pass 0.000) | free 0.0000 (bias -0.0127, pass 0.989, in spec 0.000)
+[hfin 05:45:26 +  0.5m]    eps +0.50: P(cert & wrong) fixed 0.0000 (bias -1.431, pass 0.000) | free 0.0000 (bias -0.0212, pass 0.988, in spec 0.000)
+[hfin 05:45:26 +  0.0m] A1 aoi 65.04: M4 23.897 (-0.103) C aoi 65.0331 | M2a 24.035 (+0.035) C aoi 65.0233 | M3 23.830 (-0.170) C!WRONG
+[hfin 05:45:26 +  0.0m] A2 aoi 65.10: M4 28.084 (+0.084) C aoi 65.0956 | M2a 28.378 (+0.378) C aoi 65.0994 | M3 27.837 (-0.163) -
+[hfin 05:45:26 +  0.0m] A3 aoi 64.95: M4 28.098 (+0.098) C aoi 64.9485 | M2a 28.364 (+0.364) C aoi 64.9662 | M3 28.236 (+0.236) -
+[hfin 05:45:26 +  0.0m] A4 aoi 64.90: M4 28.058 (+0.058) C aoi 64.8976
+[hfin 05:45:26 +  0.0m] A5 aoi 65.05: M4 28.087 (+0.087) C aoi 65.0460
+[hfin 05:45:26 +  0.0m] E1 aoi 65.00: M4 18.043 (+0.043) C aoi 65.0009 | M3 18.041 (+0.041) C
+[hfin 05:45:26 +  0.0m] E2 aoi 65.00: M4 23.899 (-0.101) C aoi 64.9937 | M3 23.911 (-0.089) C
+[hfin 05:45:26 +  0.0m] E3 aoi 65.00: M4 28.090 (+0.090) C aoi 64.9971 | M3 28.099 (+0.099) C
+[hfin 05:45:26 +  0.0m] E4 aoi 65.00: M4 33.907 (-0.093) C aoi 64.9990 | M3 33.969 (-0.031) C
+[hfin 05:45:26 +  0.0m] E5 aoi 65.00: M4 40.070 (+0.070) C aoi 65.0124 | M3 40.018 (+0.018) C
+[hfin 05:45:26 +  0.0m] M4: n 10 rmse 0.085 max 0.103 cert 10 (first pass 9) cert&wrong 0 cov 10
+[hfin 05:45:26 +  0.0m] M2a: n 3 rmse 0.304 max 0.378 cert 3 (first pass 3) cert&wrong 0 cov 3
+[hfin 05:45:26 +  0.0m] M3: n 8 rmse 0.129 max 0.236 cert 6 (first pass 4) cert&wrong 1 cov 5
+[note] log lines 04:51:56-04:53:24 = smoke test of scripts/hfin_04_aoi.py (--smoke: LM max_nfev 1, no profile, records written to a scratch dir, not results); 04:53:34-04:56:34 = first full run (25 pipelines) aborted for the time budget; the reported run is the one started 04:57:18 (15 pipelines, --plan); linear re-run 05:45 added split_aoi.
+[hfin 05:59:01 +  0.0m] runs: cases ['B1', 'B2', 'B3', 'B4'] methods ['M4', 'M3'] workers 6 opts {'max_nfev': 1, 'profile': None, 'profile_nfev': 1, 'wide': None, 'gn_steps': 2, 'harmonics': None, 'min_starts': 1, 'polish': False} AOI prior sigma 0.05 spec 0.15
+[hfin 05:59:06 +  0.1m] measurements 5 s
+[hfin 06:00:14 +  1.2m] B3/M3 fits: ml h 28.118 chi2 2.34->2.336 nsim 14 68s; classic h 28.003 chi2 2.43->2.434 nsim 14 68s
+[hfin 06:00:14 +  1.2m] B4/M3 fits: ml h 28.118 chi2 1.01->1.011 nsim 14 68s; classic h 28.003 chi2 1.07->1.074 nsim 14 68s
+[hfin 06:00:22 +  1.3m] B4/M4 fits: ml h 28.118 aoi 65.0000 chi2 1.01->1.011 nsim 15 76s; classic h 28.003 aoi 65.0000 chi2 1.07->1.074 nsim 15 75s
+[hfin 06:01:30 +  2.5m] B2/M3 fits: ml h 28.118 chi2 1.27->1.273 nsim 14 74s; classic h 28.003 chi2 1.33->1.331 nsim 14 76s
+[hfin 06:01:35 +  2.6m] B3/M4 fits: ml h 28.118 aoi 65.0000 chi2 2.34->2.336 nsim 15 80s; classic h 28.003 aoi 65.0000 chi2 2.43->2.434 nsim 15 81s
+[hfin 06:01:41 +  2.7m] B2/M4 fits: ml h 28.118 aoi 65.0000 chi2 1.27->1.273 nsim 15 80s; classic h 28.003 aoi 65.0000 chi2 1.33->1.331 nsim 15 79s
+[hfin 06:02:57 +  3.9m] B3/M3 cert False h 28.118 ci997 [27.958, 28.277] crb3 0.160 chi2r 2.416 (231s; profile 0+0 pts)
+[hfin 06:02:59 +  4.0m] B1/M4 fits: ml h 28.118 aoi 65.0000 chi2 2.31->2.308 nsim 15 82s; classic h 28.003 aoi 65.0000 chi2 2.34->2.335 nsim 15 89s
+[hfin 06:03:12 +  4.2m] B1/M5 fits: ml h 28.118 aoi 65.0000 chi2 2.31->2.308 nsim 16 97s; classic h 28.003 aoi 65.0000 chi2 2.34->2.335 nsim 16 97s
+[hfin 06:03:20 +  0.0m] runs: cases ['B1'] methods ['M4', 'M3'] workers 6 opts {'max_nfev': 1, 'profile': None, 'profile_nfev': 1, 'wide': None, 'gn_steps': 2, 'harmonics': None, 'min_starts': 1, 'polish': False} AOI prior sigma 0.05 spec 0.15
+[hfin 06:03:23 +  0.0m] measurements 3 s
+[hfin 06:04:17 +  1.0m] B1/M5 fits: ml h 28.118 aoi 65.0000 chi2 2.31->2.308 nsim 16 53s; classic h 28.003 aoi 65.0000 chi2 2.34->2.335 nsim 16 54s
+[hfin 06:04:49 +  1.5m] B1/M5 cert False h 28.118 ci997 [27.944, 28.291] crb3 0.174 chi2r 2.400 (86s; profile 0+0 pts)
+[hfin 06:04:50 +  1.5m] DONE B1/M5: truth 28.000 h 28.118 (+0.118) no-cert ci997 [27.944, 28.291] cov True chi2r 2.400/1.177 aoi 65.0000/65.0000 (truth [65.   65.07]); chi2_red 2.400 > gate 1.177 (99 % of chi2/dof, dof 377): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 06:04:50 +  1.5m] progress: B1 done (1.5 min)
+[hfin 06:04:50 +  1.5m] runs done in 1.5 min
+[hfin 06:05:56 +  0.0m] runs: cases ['B1', 'B2', 'B3', 'B4'] methods ['M4', 'M3'] workers 6 opts {'max_nfev': 3, 'profile': 'gn', 'profile_nfev': 1, 'wide': 'gn', 'gn_steps': 2, 'harmonics': None, 'min_starts': 2, 'polish': True} AOI prior sigma 0.05 spec 0.15
+[hfin 06:06:00 +  0.1m] measurements 5 s
+[hfin 06:10:17 +  4.4m] B3/M4 fits: ml h 28.207 aoi 64.9466 chi2 2.34->1.164 nsim 45 250s; classic h 28.143 aoi 64.9425 chi2 2.43->1.178 nsim 45 256s
+[hfin 06:10:43 +  4.8m] B4/M5 fits: ml h 28.087 aoi 64.9985 chi2 1.01->1.009 nsim 48 275s; classic h 28.060 aoi 64.9978 chi2 1.07->1.011 nsim 48 282s
+[hfin 06:10:47 +  4.9m] B3/M5 fits: ml h 28.101 aoi 65.0002 chi2 2.34->1.009 nsim 48 284s; classic h 28.049 aoi 64.9988 chi2 2.43->1.017 nsim 48 287s
+[hfin 06:15:37 +  9.7m] B2/M5 fits: ml h 28.088 aoi 65.0659 chi2 1.27->1.009 nsim 48 327s; classic h 28.049 aoi 65.0648 chi2 1.33->1.014 nsim 48 318s
+[hfin 06:15:40 +  9.7m] B2/M4 fits: ml h 28.202 aoi 65.0148 chi2 1.27->1.164 nsim 45 305s; classic h 28.150 aoi 65.0118 chi2 1.33->1.172 nsim 45 294s
+[hfin 06:16:10 + 10.2m] B1/M5 fits: ml h 28.080 aoi 64.9971 chi2 2.31->1.010 nsim 48 322s; classic h 28.040 aoi 64.9959 chi2 2.34->1.019 nsim 48 323s
+[hfin 06:20:39 + 14.7m] B1/M4 fits: ml h 27.979 aoi 65.0482 chi2 2.31->1.154 nsim 45 305s; classic h 27.954 aoi 65.0464 chi2 2.34->1.159 nsim 45 298s
+[hfin 06:21:48 + 15.9m] B3/M4 cert False h 28.207 ci997 [28.032, 28.368] crb3 0.168 chi2r 1.207 (947s; profile 6+5 pts)
+[hfin 06:22:41 + 16.8m] B4/M5 cert True h 28.087 ci997 [27.916, 28.262] crb3 0.174 chi2r 1.049 (1001s; profile 6+5 pts)
+[hfin 06:22:44 + 16.8m] DONE B4/M5: truth 28.000 h 28.087 (+0.087) CERT ci997 [27.916, 28.262] cov True chi2r 1.049/1.177 aoi 64.9985/64.9967 (truth [65. 65.])
+[hfin 06:22:44 + 16.8m] progress: B4 done (16.8 min)
+[hfin 06:23:27 + 17.5m] B3/M5 cert True h 28.101 ci997 [27.919, 28.268] crb3 0.174 chi2r 1.049 (1046s; profile 6+5 pts)
+[hfin 06:24:23 + 18.5m] B2/M5 cert True h 28.088 ci997 [27.915, 28.262] crb3 0.174 chi2r 1.049 (1102s; profile 6+5 pts)
+[hfin 06:25:08 + 19.2m] B2/M4 cert False h 28.202 ci997 [28.029, 28.365] crb3 0.168 chi2r 1.207 (1148s; profile 6+5 pts)
+[hfin 06:26:31 + 20.6m] B1/M5 cert True h 28.080 ci997 [27.911, 28.259] crb3 0.173 chi2r 1.050 (1231s; profile 6+5 pts)
+[hfin 06:28:52 + 22.9m] B1/M4 cert False h 27.979 ci997 [27.814, 28.153] crb3 0.168 chi2r 1.197 (1371s; profile 6+5 pts)
+[hfin 06:30:33 + 24.6m] B3/M4 polish fits: ml h 28.206 aoi 64.9460 chi2 1.16->1.164 nsim 30 188s; classic h 28.203 aoi 64.9460 chi2 1.18->1.164 nsim 45 265s
+[hfin 06:30:37 + 24.7m] B2/M4 polish fits: ml h 28.202 aoi 65.0148 chi2 1.16->1.164 nsim 16 106s; classic h 28.201 aoi 65.0149 chi2 1.17->1.164 nsim 45 254s
+[hfin 06:33:15 + 27.3m] B1/M4 polish fits: ml h 27.974 aoi 65.0485 chi2 1.15->1.154 nsim 30 174s; classic h 27.973 aoi 65.0486 chi2 1.16->1.154 nsim 45 263s
+[hfin 06:33:16 + 27.3m] B3/M4 polish cert False h 28.206 ci997 [28.032, 28.368] crb3 0.168 chi2r 1.207 (688s; profile 6+5 pts)
+[hfin 06:33:22 + 27.4m] DONE B3/M4: truth 28.000 h 28.206 (+0.206) no-cert ci997 [28.032, 28.368] cov False chi2r 1.207/1.177 aoi 64.9460 (truth [65.   64.93]) polished (first pass False); chi2_red 1.207 > gate 1.177 (99 % of chi2/dof, dof 378): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 06:33:22 + 27.4m] DONE B3/M5: truth 28.000 h 28.101 (+0.101) CERT ci997 [27.919, 28.268] cov True chi2r 1.049/1.177 aoi 65.0002/64.9294 (truth [65.   64.93])
+[hfin 06:33:22 + 27.4m] progress: B3 done (27.4 min)
+[hfin 06:34:08 + 28.2m] B2/M4 polish cert False h 28.202 ci997 [28.029, 28.365] crb3 0.168 chi2r 1.207 (540s; profile 6+5 pts)
+[hfin 06:34:14 + 28.3m] DONE B2/M4: truth 28.000 h 28.202 (+0.202) no-cert ci997 [28.029, 28.365] cov False chi2r 1.207/1.177 aoi 65.0148 (truth [65.07 65.  ]) polished (first pass False); chi2_red 1.207 > gate 1.177 (99 % of chi2/dof, dof 378): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 06:34:14 + 28.3m] DONE B2/M5: truth 28.000 h 28.088 (+0.088) CERT ci997 [27.915, 28.262] cov True chi2r 1.049/1.177 aoi 65.0659/64.9960 (truth [65.07 65.  ])
+[hfin 06:34:14 + 28.3m] progress: B2 done (28.3 min)
+[hfin 06:35:23 + 29.5m] B1/M4 polish cert False h 27.974 ci997 [27.815, 28.152] crb3 0.168 chi2r 1.196 (391s; profile 6+5 pts)
+[hfin 06:35:25 + 29.5m] DONE B1/M4: truth 28.000 h 27.974 (-0.026) no-cert ci997 [27.815, 28.152] cov True chi2r 1.196/1.177 aoi 65.0485 (truth [65.   65.07]) polished (first pass False); chi2_red 1.196 > gate 1.177 (99 % of chi2/dof, dof 378): model / measurement inconsistent ; no start reached the chi2 gate
+[hfin 06:35:25 + 29.5m] DONE B1/M5: truth 28.000 h 28.080 (+0.080) CERT ci997 [27.911, 28.259] cov True chi2r 1.050/1.177 aoi 64.9971/65.0643 (truth [65.   65.07])
+[hfin 06:35:25 + 29.5m] progress: B1 done (29.5 min)
+[hfin 06:35:25 + 29.5m] runs done in 29.5 min
+[hfin 06:35:39 +  0.0m] B1 aoi [65.   65.07]: M4 27.974 (-0.026) - chi2r 1.196 aoi 65.0485 | M5 28.080 (+0.080) C chi2r 1.050 aoi 64.9971/65.0643
+[hfin 06:35:39 +  0.0m] B2 aoi [65.07 65.  ]: M4 28.202 (+0.202) - chi2r 1.207 aoi 65.0148 | M5 28.088 (+0.088) C chi2r 1.049 aoi 65.0659/64.9960
+[hfin 06:35:39 +  0.0m] B3 aoi [65.   64.93]: M4 28.206 (+0.206) - chi2r 1.207 aoi 64.9460 | M5 28.101 (+0.101) C chi2r 1.049 aoi 65.0002/64.9294
+[hfin 06:35:39 +  0.0m] B4 aoi [65. 65.]: M5 28.087 (+0.087) C chi2r 1.049 aoi 64.9985/64.9967
+[hfin 06:35:39 +  0.0m] M4: n 3 rmse 0.167 max 0.206 cert 0 (first pass 0) cert&wrong 0 cov 1
+[hfin 06:35:39 +  0.0m] M5: n 4 rmse 0.089 max 0.101 cert 4 (first pass 4) cert&wrong 0 cov 4
+[hfin 06:40:59 +  0.0m] runs: cases ['B5', 'B6', 'E1', 'E2', 'E4', 'E5'] methods ['M4', 'M3'] workers 6 opts {'max_nfev': 3, 'profile': 'gn', 'profile_nfev': 1, 'wide': 'gn', 'gn_steps': 2, 'harmonics': None, 'min_starts': 2, 'polish': True} AOI prior sigma 0.05 spec 0.15
+[hfin 06:41:04 +  0.1m] measurements 5 s
+[hfin 06:45:43 +  4.7m] E4/M5 fits: ml h 33.924 aoi 64.9890 chi2 0.97->0.960 nsim 48 278s; classic h 33.922 aoi 64.9890 chi2 0.98->0.960 nsim 48 276s
+[hfin 06:45:45 +  4.8m] E2/M5 fits: ml h 23.903 aoi 64.9921 chi2 0.99->0.981 nsim 48 279s; classic h 23.899 aoi 64.9919 chi2 1.01->0.981 nsim 48 280s
+[hfin 06:45:53 +  4.9m] E5/M5 fits: ml h 40.068 aoi 65.0130 chi2 0.98->0.967 nsim 48 288s; classic h 40.066 aoi 65.0130 chi2 0.99->0.967 nsim 48 279s
+[hfin 06:51:01 + 10.0m] B6/M4 fits: ml h 40.030 aoi 65.0623 chi2 2.37->1.122 nsim 45 303s; classic h 40.029 aoi 65.0619 chi2 2.39->1.124 nsim 45 308s
+[hfin 06:51:16 + 10.3m] E1/M5 fits: ml h 18.056 aoi 64.9944 chi2 0.96->0.952 nsim 48 329s; classic h 18.044 aoi 64.9940 chi2 0.98->0.953 nsim 48 334s
+[hfin 06:51:21 + 10.4m] B6/M5 fits: ml h 40.051 aoi 65.0102 chi2 2.37->0.968 nsim 48 337s; classic h 40.043 aoi 65.0100 chi2 2.39->0.970 nsim 48 324s
+[hfin 06:56:06 + 15.1m] B5/M4 fits: ml h 17.932 aoi 65.0548 chi2 2.24->1.130 nsim 45 295s; classic h 17.930 aoi 65.0541 chi2 2.26->1.137 nsim 45 296s
+[hfin 06:56:22 + 15.4m] B5/M5 fits: ml h 18.051 aoi 64.9930 chi2 2.24->0.953 nsim 48 313s; classic h 18.035 aoi 64.9921 chi2 2.26->0.963 nsim 48 321s
+[hfin 06:58:53 + 17.9m] E4/M5 cert True h 33.924 ci997 [33.741, 34.127] crb3 0.191 chi2r 0.998 (1068s; profile 6+5 pts)
+[hfin 06:58:53 + 17.9m] DONE E4/M5: truth 34.000 h 33.924 (-0.076) CERT ci997 [33.741, 34.127] cov True chi2r 0.998/1.177 aoi 64.9890/65.0028 (truth 65.0)
+[hfin 06:58:53 + 17.9m] progress: E4 done (17.9 min)
+[hfin 06:59:57 + 19.0m] E2/M5 cert True h 23.903 ci997 [23.745, 24.068] crb3 0.161 chi2r 1.020 (1132s; profile 6+5 pts)
+[hfin 06:59:57 + 19.0m] DONE E2/M5: truth 24.000 h 23.903 (-0.097) CERT ci997 [23.745, 24.068] cov True chi2r 1.020/1.177 aoi 64.9921/64.9943 (truth 65.0)
+[hfin 06:59:57 + 19.0m] progress: E2 done (19.0 min)
+[hfin 07:01:15 + 20.3m] E5/M5 cert True h 40.068 ci997 [39.865, 40.270] crb3 0.203 chi2r 1.005 (1211s; profile 6+5 pts)
+[hfin 07:01:15 + 20.3m] DONE E5/M5: truth 40.000 h 40.068 (+0.068) CERT ci997 [39.865, 40.270] cov True chi2r 1.005/1.177 aoi 65.0130/65.0119 (truth 65.0)
+[hfin 07:01:15 + 20.3m] progress: E5 done (20.3 min)
+[hfin 07:02:35 + 21.6m] B6/M4 cert True h 40.030 ci997 [39.838, 40.248] crb3 0.202 chi2r 1.164 (1290s; profile 6+5 pts)
+[hfin 07:03:16 + 22.3m] E1/M5 cert True h 18.056 ci997 [17.903, 18.211] crb3 0.155 chi2r 0.990 (1332s; profile 6+5 pts)
+[hfin 07:03:17 + 22.3m] DONE E1/M5: truth 18.000 h 18.056 (+0.056) CERT ci997 [17.903, 18.211] cov True chi2r 0.990/1.177 aoi 64.9944/65.0027 (truth 65.0)
+[hfin 07:03:17 + 22.3m] progress: E1 done (22.3 min)

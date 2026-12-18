@@ -1,0 +1,375 @@
+{
+  "agent": "ocd-optics-expert",
+  "dimension_verdicts": [
+    {
+      "dim": 1,
+      "verdict": "FLAWED",
+      "one_line": "IPE 장벽값·흡수단 위치·Si/SiO2 X선 대비 크기는 맞지만, 레드팀 FAIL 판정 3건(금속 후 OCD, CD-SAXS, 외부 post-ISSG VUV–DUV)의 물리 전제가 틀렸다. 근거는 블랭킷 표피 깊이 계산, Window A 새들 측벽을 Si/SiO2로 잘못 본 점, 선량이 아닌 장벽 산수다. 26.6° Mueller 비대각 '배경 없이 분리'는 계산으로 반박된다.",
+      "key_numbers": [
+        "Re(ε_Si)<0: 76–294 nm 연속 (장비 대역 150–294 nm 전부, 제안 '~200–290')",
+        "ε_Si(260 nm) = −13.0+14.0i (제안 −20+24i; 최저 −18.8+26.0i @276 nm)",
+        "금속 매립 후 |∂S/∂H_fin| = Window A의 30% (W) / 62% (TiN), RCWA (3,3)=(5,5)",
+        "Window A 새들 핀 측벽(H_fin 구간)은 Si/air 경계 → X선 대비 1 (제안 전제 1/200)",
+        "(Δρe)² 비: 열산화막 1/340, SOD 2.1 g/cc 1/106, 2.0 g/cc 1/51",
+        "IPE 주입 전하(30 µm, 100 µW, 5 s): 5e-6–5e-3 C/cm²; DUV 전자 운동에너지 0.2–1.4 eV < 트랩 생성 문턱 ~2 eV",
+        "26.6° 방위 대칭 구조의 비대각 기저값 0.84, 새들 편측 +2 nm 신호 2.3e-4–4.6e-3, SWA·오버레이 서명 cos −0.83"
+      ]
+    },
+    {
+      "dim": 2,
+      "verdict": "FLAWED",
+      "one_line": "형상 10–20개를 한 번 비교해 max|ΔM|<3e-4를 통과시키는 것으로는 수렴을 보증할 수 없다. 우리 DRAM 기록의 절단 오차는 이 기준의 170–720배이고, 감도 방향 오차는 절대 비교에 드러나지 않는다. 150–292 nm에서는 26.6° 쐐기가 음의 유전율 임계 구간에 든다. 비대칭 사방 셀의 학습 데이터 비용은 1e4 샘플에 5–28 코어·년이다. z 슬라이스 계단 근사 자체는 문제가 작다(정직하게 인정).",
+      "key_numbers": [
+        "우리 DRAM 절단 차이 (절대 NCS): nv2 (2,2) vs (7,7) 0.16–0.22, nv (6,6) vs (7,7) 0.05–0.11, (7,7)의 nv vs nv2 0.053 → 3e-4의 170–720배",
+        "감도 방향 cos: nv (2,2) 0.84–0.91 / nv2 (2,2) 0.92–0.99 (절대 비교로는 드러나지 않음)",
+        "26.6° 쐐기 임계 구간 Re κ ∈ [−12.5, −0.08]: 150–292 nm 표본 75개 중 58개가 이 구간",
+        "zgeev 단일 스레드 2N=494: 0.32 s → (6,9) 1 샘플 4.8 코어·시간(원뿔 1점), 43 코어·시간(원뿔 9점)",
+        "z 계단 근사(1a 트렌치): 5 nm 슬라이스 1.3σ / CD 편향 0.014 nm, 10 nm 슬라이스 3.1σ / 0.037 nm, cos ≥ 0.9999"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "OPT-01",
+      "dim": 1,
+      "target": "review_data.json optical_and_xray_physics.bands[DUV].cSi_permittivity_note; dossier §3 Step 4 'DUV Re(ε_Si)<0'",
+      "claim": "Re(ε_cSi)<0인 구간은 ~200–290 nm이고 260 nm 부근에서 ε≈−20+24i이다. 이 구간을 DUV 수렴 위험 구간으로 본다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "medium",
+      "argument": "Franta 2017 c-Si 표로 계산하면 Re ε<0은 76–294 nm에서 끊김 없이 이어진다. 장비 대역에서는 VUV 150–190 nm(ε=−3.0+2.1i ~ −5.9+4.5i)와 DUV 190–294 nm 전체에 해당한다. 상한은 Aspnes 표 294.0 nm, materials.py(Green/Aspnes PCHIP) 295.5 nm로 서로 일치한다. 260 nm의 ε는 −13.0+14.0i(Green −13.6+14.4i)이고, 가장 음수인 값은 276 nm의 −18.8+26.0i다. 제안의 −20+24i는 크기가 맞는 위치를 16 nm 잘못 짚었다. 실무상 더 중요한 문제가 있다. 제안은 VUV를 '안전한 Window A 전용 상부 핀 채널'로 다루지만 VUV 역시 음의 유전율 영역이므로, 벤치마크와 수렴 검증에 VUV를 반드시 포함해야 한다.",
+      "quant": [
+        {"label": "Re ε_Si<0 구간", "claimed": "~200–290 nm", "ours": "76–294 nm (장비 대역 150–294 nm)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.py (Franta 2017; Aspnes 1983; ocdvox.materials)"},
+        {"label": "ε_Si @260 nm", "claimed": "−20+24i", "ours": "−13.0+14.0i (Green −13.6+14.4i)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.json"},
+        {"label": "ε_Si 최솟값", "claimed": "—", "ours": "−18.8+26.0i @276 nm", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.json"},
+        {"label": "ε_Si @150 / 190 nm", "claimed": "(양수 영역으로 암시)", "ours": "−3.03+2.11i / −5.88+4.49i", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.json"}
+      ],
+      "fix": "음의 유전율 영역을 '150–294 nm'(VUV 포함)으로 고치고, Step 4 벤치마크·수렴표에 150–190 nm를 넣는다.",
+      "better": "대역별(VUV/DUV<294/DUV>294/VIS/NIR) 수렴·감도 방향표를 따로 만든다. 음의 유전율 대역은 같은 harmonics에서도 수렴이 다르므로 대역마다 허용 오차를 둔다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "high"
+    },
+    {
+      "id": "OPT-02",
+      "dim": 1,
+      "target": "review_data.json bands[VUV].cSi_skin_depth_nm_approx, bands[VUV].role, bands[DUV].cSi_skin_depth_nm_approx; dossier §1 'Bloch-mode slot attenuation'",
+      "claim": "c-Si 표피 깊이는 VUV 4.0–5.5 nm, DUV 4.7–15 nm이다. VUV는 상부 핀의 W_Si, R_top, 1–3 nm 손상층을 본다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "high",
+      "argument": "세기 투과 깊이 λ/(4πk)는 VUV 150–190 nm에서 5.9–6.5 nm, 장 표피 깊이 λ/(2πk)는 11.7–13 nm다. 따라서 제안값은 어느 정의로 보아도 20–60% 작다. DUV 190–380 nm의 세기 깊이는 4.25–32 nm다(380 nm에서 k=0.95). 결정적인 점은 따로 있다. 새들 핀 상부는 웨이퍼 표면에서 D_act=105–115 nm 아래, 폭 12–16 nm 슬롯의 바닥에 있다. Si 벽 슬롯(Re ε<0)의 정확한 모드 해를 구하면 TM(갭 플라스몬형) 세기 감쇠 길이는 150 nm에서 28–36 nm, 190 nm에서 53–68 nm다. 이때 115 nm 왕복 투과는 150 nm에서 2.5e-4–1.8e-3, 190 nm에서 1.3–3.4%다. TE는 차단되어 1e-13 수준이다. 그러므로 'VUV가 핀 상부를 본다'는 주장은 증명되지 않았다. 빛은 주로 STI 산화막 기둥과 TM 슬롯 모드를 통해 핀에 닿는다. VUV 감도의 대부분은 표면과 상부 트렌치(패드·자연산화막·잔류물)에서 나올 가능성이 크다.",
+      "quant": [
+        {"label": "VUV 투과 깊이 (세기/장)", "claimed": "4.0–5.5 nm", "ours": "5.9–6.5 nm / 11.7–13.0 nm", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.py"},
+        {"label": "DUV 190–380 투과 깊이 (세기)", "claimed": "4.7–15 nm", "ours": "4.25–32 nm (190–300 nm: 4.25–5.9)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.py"},
+        {"label": "슬롯 TM 왕복 투과, 115 nm, w=12–16 nm", "claimed": "VUV로 상부 핀 측정 가능", "ours": "150 nm: 2.5e-4–1.8e-3; 190 nm: 1.3–3.4%; 250 nm: 4.7–8.6%", "source": "computed", "ref": "co-verify/calc/optics_slot.py (1D Si/air/Si 모드 해, AA 벽 극한)"},
+        {"label": "슬롯 TE 왕복 투과", "claimed": "—", "ours": "≤1e-13 (차단)", "source": "computed", "ref": "co-verify/calc/optics_slot.py"}
+      ],
+      "fix": "VUV의 역할 주장을 대역별 RCWA Jacobian(∂S/∂W_Si, ∂S/∂R_top, ∂S/∂t_dmg를 VUV만으로 계산)으로 입증하거나 철회한다. '표피 깊이'는 세기 또는 장 정의를 명시한다.",
+      "better": "VUV는 상부 표면 모니터(자연산화막·탄소 오염·패드 잔류)로 쓰는 것이 물리적으로 맞다. 매립 핀에는 DUV>294 nm–NIR와 2D 회절이 실제로 감도를 준다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-03",
+      "dim": 1,
+      "target": "dossier §2 #1 / review_data.json red_team_audit_matrix C1 ('Post-metal OCD impossible')",
+      "claim": "150–1000 nm에서 δ_p(W)≈6–12 nm, δ_p(TiN)≈12–20 nm이다. 40–80 nm 금속을 지나는 왕복 투과는 0.01% 미만이므로 ∂M/∂H_fin→0이다.",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "표피 깊이부터 맞지 않는다. W(Weaver 1975)의 세기 깊이는 150–1000 nm에서 5.2–23 nm, 장 깊이는 10–47 nm다. TiN(Pflüger)은 세기 7.9–30 nm다. 블랭킷 TMM으로 계산해도 40 nm W의 왕복 투과는 1000 nm에서 1.3%, 40 nm TiN은 0.5–6%다. '<0.01%'는 80 nm W의 DUV/VUV에만 맞는다. 더 근본적인 문제는 금속이 블랭킷 막이 아니라는 점이다. BCAT의 WL 금속은 피치 28 nm, 폭 14 nm의 선 격자이고 그 사이를 Si(AA)와 SiO2(STI)가 채운다. 즉 서브파장 와이어 그리드다. 같은 기하의 RCWA에서 W 매립·SiN 캡 후의 노이즈 정규화 |∂S/∂H_fin|는 8.2 σ/nm로, Window A(27.4 σ/nm)의 30%가 남는다. TiN은 62%다. 이 값은 (3,3)과 (5,5) 사이에서 0.1% 이내로 수렴한다. 감도는 주로 장파장(W 830 nm, TiN 610 nm)에서 나온다. 한계도 분명히 적는다. 토이 셀이고 26.6° 기울기와 금속 리세스 깊이 상관은 넣지 않았다. 그래도 '불가능(→0)' 판정은 성립하지 않는다.",
+      "quant": [
+        {"label": "W 투과 깊이 150–1000 nm (세기/장)", "claimed": "6–12 nm", "ours": "5.2–23 nm / 10–47 nm", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.py (Weaver 1975; Rakic LD 일치)"},
+        {"label": "TiN 투과 깊이 (세기)", "claimed": "12–20 nm", "ours": "7.9–30 nm (Pflüger), 12–41 nm (ALD Shkondin)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.py"},
+        {"label": "40 nm W 왕복 T (TMM, 1000 nm)", "claimed": "<1e-4", "ours": "1.3e-2 (80 nm: 5.2e-4)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.json metal_roundtrip"},
+        {"label": "|∂S/∂H_fin| 금속 후 / Window A", "claimed": "→0", "ours": "W 0.30, TiN 0.62 (8.2 / 16.9 / 27.4 σ/nm)", "source": "computed", "ref": "co-verify/calc/optics_postmetal.py"}
+      ],
+      "fix": "C1 판정을 'FAIL(불가능)'에서 '감도 30–60% 잔존, 상관·모델 검증 필요'로 바꾼다. 블랭킷 표피 깊이 논증을 지운다.",
+      "better": "W 리세스 후 OCD를 H_fin/D_act/L_ov의 독립 검증 창(교차 확인)으로 쓴다. 매립 직후 금속 리세스 측정은 이미 양산에서 쓰는 단계이므로 추가 장비 없이 Window A 결과를 검증할 수 있다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-04",
+      "dim": 1,
+      "target": "dossier §2 #3 / review_data.json red_team_audit_matrix C4, optical_and_xray_physics.si_sio2_ipe_barrier_eV, window_b_safe_wavelength_min_nm",
+      "claim": "λ<292 nm(E>4.25 eV) 광자는 Si→SiO2 IPE 장벽을 넘어 4–5 nm ISSG 게이트 산화막에 핫 전자를 주입하고 E' 트랩·Q_ox·TDDB 열화를 일으킨다. 따라서 외부 post-ISSG VUV–DUV OCD를 기각하고 λ>320 nm 인-배큠 Window B로 바꾼다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "high",
+      "argument": "장벽값 4.25 eV는 Si 가전자대→SiO2 전도대 기준으로 맞다(Williams 1965). 3.1–3.25 eV는 Si 전도대 기준이고, 정공 장벽은 4.5–4.7 eV다. 그런데 Window B의 3.875 eV(320 nm)도 전도대 기준 장벽 3.15 eV보다 높다. 그러므로 '장벽 아래라 안전'이라는 논리는 Window B에도 똑같이 성립하지 않는다. 결론은 장벽이 아니라 선량이 정한다. 30 µm 스폿에 100 µW를 5 s 쬐면 광자 플루언스는 8.8e19 /cm²이고, 흡수율 0.35와 IPE 수율 1e-6–1e-3을 곱하면 주입 전하는 5e-6–5e-3 C/cm²다. DUV 광자가 만드는 전자는 산화막 전도대에서 운동에너지가 0.2–1.4 eV(280–220 nm)로, 수소 방출과 트랩 생성 문턱(~2 eV, DiMaria 1989)보다 낮다. 운동에너지가 문턱을 넘는 것은 VUV 150–190 nm(2.3–4.0 eV)이다. 또한 노출되는 곳은 측정 스폿(스크라이브·더미 타깃 또는 측정 셀)뿐이다. 업계는 150 nm급 광대역 SE(예: KLA Aleris 8510, HKMG/DPN 막)로 제품 웨이퍼의 게이트 스택을 일상적으로 잰다.",
+      "quant": [
+        {"label": "Si VB→SiO2 CB 장벽", "claimed": "4.25 eV", "ours": "4.2–4.3 eV (확인); Si CB→SiO2 CB 3.1–3.25 eV; 정공 4.5–4.7 eV", "source": "literature", "ref": "Williams, Phys. Rev. 140, A569 (1965); Afanas'ev, Internal Photoemission Spectroscopy (2008)"},
+        {"label": "Window B 320 nm 광자", "claimed": "IPE-safe (3.875<4.25)", "ours": "3.875 eV > CB 기준 장벽 3.15 eV → 장벽 논리로는 안전하지 않음", "source": "computed", "ref": "co-verify/calc/optics_ipe_dose.py"},
+        {"label": "주입 전하 (30 µm, 100 µW, 5 s)", "claimed": "열화 발생", "ours": "5e-6 (Y=1e-6) – 5e-3 (Y=1e-3) C/cm²", "source": "estimate", "ref": "co-verify/calc/optics_ipe_dose.py (수율 범위: Powell JAP 41, 2424 (1970))"},
+        {"label": "산화막 내 전자 운동에너지", "claimed": "핫 전자", "ours": "280/250/220 nm: 0.18/0.71/1.39 eV; 190/150 nm: 2.28/4.02 eV", "source": "computed", "ref": "co-verify/calc/optics_ipe_dose.py; DiMaria & Stasiak JAP 65, 2342 (1989) 문턱 ~2 eV"},
+        {"label": "양산 VUV/DUV SE 게이트 스택 측정", "claimed": "금지", "ours": "150 nm급 BBSE로 HKMG/DPN 측정 (공개 제품 자료)", "source": "literature", "ref": "KLA Aleris 8510 제품 자료 (directindustry.com KLA film metrology)"}
+      ],
+      "fix": "C4의 FAIL 근거를 '장벽'에서 '선량'으로 바꾼다. 측정한 셀과 측정하지 않은 셀을 비교하는 분할 로트 시험(WAT V_th/D_it·CV·TDDB, FGA 전후)으로 판정한다. Window B에도 같은 시험을 요구한다(제안의 exit 기준을 외부 측정에도 똑같이 적용).",
+      "better": "Window B 인-배큠 포트 대신 외부 post-ISSG DUV–NIR SE(λ≥220 nm, 전자 운동에너지 <1.4 eV)를 스크라이브·더미 타깃에서 쓰고 분할 로트로 자격을 확인한다. VUV(150–190 nm)는 post-ISSG에서 끈다. 이렇게 하면 같은 정보를 얻으면서 진공 클러스터 개조와 Q-time 위험을 없앤다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-05",
+      "dim": 1,
+      "target": "dossier §2 #5 / review_data.json red_team_audit_matrix C6, bands[Hard X-ray CD-SAXS].si_vs_sio2_contrast_note",
+      "claim": "Si(0.70)와 SiO2(0.66 e/Å³)의 대비는 Si/air 대비의 ~1/200이므로 CD-SAXS는 W_Si 측정에 무력하다.",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "대비 크기 자체는 맞다. ρe(Si 2.33)=0.699 e/Å³이고 (Δρe/ρe)²는 열산화막(2.20) 1/340, SOD 2.1 g/cc 1/106, 2.0 g/cc 1/51이다(Henke 17.7 keV 계산 1/314). 하지만 전제가 기하적으로 틀렸다. Window A(게이트 산화 전, 트렌치가 비어 있음)에서 D_act~D_sti 깊이(H_fin 구간)의 WL 트렌치 안은 AA 위치에서 Si 핀, STI 위치에서 비어 있는 포켓이다. 그래서 핀 측벽은 Si/air 경계이고 대비는 1이다. Si/SiO2 경계는 D_sti 아래의 AA–STI 경계와 post-ISSG(Window B) 이후에만 생긴다. 즉 제안이 CD-SAXS를 기각한 바로 그 창(Window A의 W_Si,pre)에서 CD-SAXS의 대비는 충분하다. CD-SAXS의 실제 약점은 다른 데 있다. 첫째, 775 µm 웨이퍼 투과 T≈0.35(17.7 keV)이고 실험실 광원 밝기가 3–4자릿수 모자란다. 둘째, 빔이 50–300 µm로 셀 매트(11–45 µm)보다 크다. 셋째, 20–60개 틸트가 필요해 사이트당 수십 분~수 시간이 걸린다.",
+      "quant": [
+        {"label": "(Δρe/ρe)² 열산화막 2.20", "claimed": "~1/200", "ours": "1/340 (Henke 17.7 keV: 1/314)", "source": "computed", "ref": "co-verify/calc/optics_xray.py"},
+        {"label": "(Δρe/ρe)² SOD 2.1 / 2.0 g/cc", "claimed": "—", "ours": "1/106 / 1/51", "source": "computed", "ref": "co-verify/calc/optics_xray.py"},
+        {"label": "Window A H_fin 구간 핀 측벽 경계", "claimed": "Si/SiO2", "ours": "Si/air (대비 1)", "source": "computed", "ref": "단면 기하: D_act<z<D_sti에서 WL∩STI = 빈 포켓 (co-verify/calc/optics_postmetal.py build()의 air 경우와 같은 기하)"},
+        {"label": "Si 웨이퍼 투과 17.7 keV, 775 µm", "claimed": "—", "ours": "감쇠 길이 0.74 mm → T≈0.35", "source": "computed", "ref": "co-verify/calc/optics_xray.json (Henke)"},
+        {"label": "실험실 CD-SAXS 밝기·빔", "claimed": "—", "ours": "HVM에 3–4자릿수 부족, 빔 ~300 µm (NIST 실험실 장비)", "source": "literature", "ref": "Kline et al., JM3 16(1) 014001 (2017); NIST CD-SAXS 자료"}
+      ],
+      "fix": "C6을 'Window A에서는 W_Si,pre·D_act·H_fin 모두 Si/air 대비로 측정 가능하다. 한계는 처리량·타깃 크기·사이트당 시간이다'로 고친다. post-ISSG의 W_Si(Si/열산화막)만 약한 대비 범주에 둔다.",
+      "better": "Window A에서 ≥50–100 µm 전용 어레이 타깃에 CD-SAXS(또는 싱크로트론)를 오프라인 기준 계측으로 쓰고, OCD 모델 보정과 정기 앵커에 활용한다. 이것이 연X선 OCD보다 훨씬 성숙하고 싸다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "high"
+    },
+    {
+      "id": "OPT-06",
+      "dim": 1,
+      "target": "dossier §2 #5, §3 Step 2 '1b/1c Extension', §5 Q3 / review_data.json bands[Resonant SXR], track_B_with_resonant_sxr_12p4nm",
+      "claim": "Si L 흡수단(12.4 nm, ~100 eV)과 O K 흡수단(2.3 nm)의 공진 SXR은 EMT를 깬다(m=±1,±2 전파). Si/SiO2 대비를 경X선보다 ~100× 이상 키운다. 1b/1c W_Si TMU 0.12–0.15 nm를 달성한다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "high",
+      "argument": "물리 원리는 맞다. Henke 표에서 β는 99→100.5 eV(Si L2,3 99.8 eV)와 540→545 eV(O K 543 eV)에서 뛴다. Si/SiO2 상대 대비(Si/air 대비와의 비)는 경X선 대비 O K에서 117–121배, Si L 부근에서 566–2134배다. Henke는 원자 모델이라 SiO2의 Si-L 화학 이동(+~5 eV)이 빠져 있으므로, 100–106 eV의 실제 대비는 이보다 크다. 하지만 1b/1c PASS를 뒷받침할 광자 예산이 없다. (1) 흡수단 위(100.5–105 eV)에서는 Si와 SiO2의 감쇠 길이가 74–90 nm다. 140 nm 왕복 투과는 수직입사에서 2–4%, 15° 사입사에서 1e-6이다. (2) 반사율은 수직입사 2e-6–1e-4(Si L), 6e-7(O K)이므로 사입사가 필요하다. 15°에서도 4e-3–1.5e-2(L), 1.5e-4(O K)에 그친다. (3) 10 µm 빔의 footprint는 15°에서 39 µm, 5°에서 115 µm이고 20 µm 빔은 15°에서 77 µm다. 1c 매트는 WL 방향 11–23 µm, BL 방향 17–34 µm다. (4) 회절 차수: 'm=±1,±2'는 12.4 nm에서만 맞다(P=22: ±1, P=25–28: ±2). 2.28 nm에서는 1D ±9..±12, 2D 443–713개 차수가 전파한다.",
+      "quant": [
+        {"label": "Si/SiO2 상대 대비 상승 (경X선 대비)", "claimed": "~100×+", "ours": "O K 540–545 eV: 117–121×; Si L 99–105 eV: 566–2134× (Henke 원자, 화학 이동 제외)", "source": "computed", "ref": "co-verify/calc/optics_xray.py (CXRO/Henke si.nff, o.nff)"},
+        {"label": "감쇠 길이 Si/SiO2 @99, 100.5, 545 eV", "claimed": "트렌치 바닥까지 침투", "ours": "551/112, 79/74, 534/302 nm", "source": "computed", "ref": "co-verify/calc/optics_xray.json"},
+        {"label": "140 nm 왕복, 15° 사입사, 100.5 eV (Si)", "claimed": "—", "ours": "1.1e-6", "source": "computed", "ref": "co-verify/calc/optics_xray.json roundtrip_140nm_normal"},
+        {"label": "Si 반사율 수직/45°/15°/5° @100.5 eV", "claimed": "—", "ours": "1.1e-4 / 4.1e-4 / 1.6e-2 / 0.21", "source": "computed", "ref": "co-verify/calc/optics_xray.json"},
+        {"label": "Footprint 10/20 µm 빔 @15°", "claimed": "≤100 µm 기대", "ours": "39 / 77 µm (1c 매트 WL 11–23 µm)", "source": "computed", "ref": "co-verify/calc/optics_xray.json"},
+        {"label": "전파 차수 @2.28 nm", "claimed": "m=±1,±2", "ours": "1D 19–25개, 2D 443–713개", "source": "computed", "ref": "co-verify/calc/optics_xray.json"}
+      ],
+      "fix": "Track B의 TMU 0.12–0.15 nm는 광원 플럭스, 회절 효율(~1e-4–1e-2), footprint, 노출 시간으로 만든 광자 예산과 순방향 모델(DWBA/RCWA)을 제시하기 전까지 '근거 없음'으로 표시한다. O K는 사입사 5° 이하가 필요하므로 매트 내 측정에서 제외한다.",
+      "better": "1b/1c 절대 앵커는 CD-SAXS(Window A, 전용 타깃) + TEM/STEM 샘플링 + 전기 측정(WAT V_th)의 하이브리드로 잡는다. SXR은 R&D 기준 계측으로 둔다.",
+      "nodes": ["1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-07",
+      "dim": 1,
+      "target": "dossier §2 #4 ('quasi-static EMT P/λ<0.07'), review_data.json track_A 1c 'FAIL absolute TMU (EMT physical wall)'",
+      "claim": "1b/1c에서 P/λ<0.07의 준정적 EMT 벽 때문에 순수 광학으로는 절대 TMU를 달성할 수 없다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "medium",
+      "argument": "P=25 nm에서 P/λ<0.07은 λ>357 nm에서만 성립한다. 150 nm에서 P/λ=0.167이고, Si 안의 nP/λ는 400 nm에서 0.35다. 서브파장이어도 형상 정보는 남는다. 1b 셀(25×25 nm)의 30 nm Si 기둥 네 가지를 같은 면적(144 nm²)으로 RCWA 계산했다. 사각형 대비 둥근 사각형·원의 스펙트럼 차는 최대 49–112σ, rms 9–20σ로 '감도 0'이 아니다. 문제는 식별성이다. 사각형 모델(변, 높이)로 다시 맞추면 형상 차이의 큰 부분이 변 −0.30~−0.66 nm, 높이 +0.7~+1.8 nm 편향으로 흡수되고, 잔차는 rms 3.7–13σ만 남는다. 이 형상 차이 자체가 harmonics (5,5)→(7,7)에서 40% 바뀐다. 즉 진짜 한계는 EMT가 아니다. '같은 깊이 안의 형상 세부가 채움률·이방성 모멘트로 뭉쳐 상관이 커지는 것'과 '그 잔차를 구분할 만큼 모델이 수렴하지 못하는 것'이다. 로직 핀/GAA(24–28 nm 피치) OCD가 양산에서 쓰이는 것과도 맞는 결론이다.",
+      "quant": [
+        {"label": "P/λ (P=25) 150 / 357 / 1700 nm", "claimed": "<0.07", "ours": "0.167 / 0.070 / 0.015; n_Si·P/λ @400 nm 0.35", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.py Part A"},
+        {"label": "같은 면적 형상 차이 (둥근 사각/원 vs 사각)", "claimed": "EMT로 구분 불가", "ours": "최대 49–84σ, rms 9–13σ ((5,5)); (7,7): 69–112σ, rms 13–20σ", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.py Part B"},
+        {"label": "사각 모델 재적합 편향 (변/높이)", "claimed": "—", "ours": "−0.30~−0.66 nm / +0.70~+1.81 nm, 잔차 rms 3.7–13σ", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.json"},
+        {"label": "이방성 형상 (9×16 vs 12×12)", "claimed": "—", "ours": "최대 341–352σ (EMT 이방성으로 쉽게 구분)", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.json"}
+      ],
+      "fix": "'EMT 물리 벽'을 '형상 세부의 모멘트 축퇴 + 모델 수렴 한계'로 바꿔 쓴다. 1c FAIL의 원인을 정량 CRB(모델 오차 포함)로 다시 계산한다.",
+      "better": "형상 모델의 자유도를 EMT 모멘트(채움률·이방성)에 맞춰 줄이고(과적합 방지), 모멘트 밖 세부(R_top, 코너)는 사전분포·기준 계측으로 고정한다.",
+      "nodes": ["1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-08",
+      "dim": 1,
+      "target": "dossier §2 #4 ('isolates the 26.6° Saddle intersection background-free'), §3 Step 2 (4-azimuth 0/90/26.6/116.6 × 2 AOI MMSE)",
+      "claim": "26.6° 기울어진 AA가 만드는 p↔s 변환을 비대각 M13–M24로 측정하면 새들 교차부 정보를 배경 없이 분리할 수 있다.",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "비대각 블록이 0이 되는 조건은 r_sp=r_ps=0, 즉 입사면에 대한 거울 대칭뿐이다. 이 블록은 새들 전용 채널이 아니라 모든 비대칭이 합쳐지는 채널이다. 토이 DRAM 셀(RCWA, 대칭 끔, (3,3))로 계산했다. (1) 방위 26.6°에서는 완전 대칭 구조도 비대각 값이 최대 0.84다. 주기 배열 전체의 형상 이방성이 만드는 '배경'이다. (2) 1 nm 측벽 비대칭은 0.044–0.065, 1 nm WL–AA 층간 오버레이는 6e-4–2.7e-3, 2° 회전은 0.05–0.22를 만든다. 반면 새들 포켓 편측 +2 nm는 2.3e-4(φ=0)–4.6e-3(φ=26.6)에 그친다. φ=0 값은 제안의 반복도 하한 5e-4보다도 작다. (3) φ=90°에서 측벽 비대칭과 오버레이의 비대각 서명은 cos −0.83으로 거의 같은 방향이라 이 채널만으로는 분리할 수 없다. 회전형(C2 보존) 섭동은 cos 0.00으로 직교한다. 이는 대칭 비대각(M13+M31)과 반대칭 비대각(M13−M31)이 원인의 종류는 구분해 줘도 같은 종류 안의 원인들은 구분하지 못한다는 뜻이다. 실제 6F²는 기울어진 AA 때문에 어느 방위에도 거울면이 없으므로 네 방위 모두에서 기저값이 0이 아니다.",
+      "quant": [
+        {"label": "대칭 구조 비대각 기저값 @φ=26.6°", "claimed": "배경 없음", "ours": "최대 0.84", "source": "computed", "ref": "co-verify/calc/optics_mueller_asym.py"},
+        {"label": "새들 포켓 편측 +2 nm 비대각 신호", "claimed": "주 신호", "ours": "2.3e-4 (φ=0), 4.6e-3 (φ=26.6)", "source": "computed", "ref": "co-verify/calc/optics_mueller_asym.json"},
+        {"label": "1 nm SWA 비대칭 / 1 nm 오버레이 / 2° 회전", "claimed": "—", "ours": "0.044–0.065 / 6e-4–2.7e-3 / 0.05–0.22", "source": "computed", "ref": "co-verify/calc/optics_mueller_asym.json"},
+        {"label": "SWA 비대칭 vs 오버레이 서명 cos (φ=90)", "claimed": "분리 가능", "ours": "−0.83", "source": "computed", "ref": "co-verify/calc/optics_mueller_asym.json"}
+      ],
+      "fix": "'배경 없이 분리' 문구를 지운다. 비대각 채널을 쓰려면 기저값을 정확히 모델링해야 한다(26.6° 사방 셀, 대칭 없음). WL–AA 오버레이, 측벽 비대칭, 회전 오차, 포켓 비대칭을 모두 파라미터로 넣고 상관을 CRB로 보고한다.",
+      "better": "비대각 블록은 새들 측정보다 비대칭·오버레이 모니터(이상 검출)로 쓰는 것이 강건하다. 대칭/반대칭 조합(M13±M31)으로 원인의 종류를 나누고, 대칭(φ=0/90) 방위에서 측정해 기저값을 없앤다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-09",
+      "dim": 2,
+      "target": "dossier §3 Step 4 'One-time Golden Benchmark (10–20 shapes) max|ΔM_ij|<3e-4' / review_data.json architecture step 4 exit_criteria",
+      "claim": "기울어진 격자 적응 RCWA를 대표 형상 10–20개에서 3D FEM 또는 DGTD와 한 번 비교해 max|ΔM_ij|<3e-4이면 수렴이 보증된다.",
+      "verdict": "FLAWED",
+      "severity": "fatal",
+      "argument": "우리 DRAM BCAT 기록은 대칭 직사각 셀, 금속 없음, 250–850 nm만 다룬 더 쉬운 문제였다. 그런데도 절단 차이가 컸다. nv2 (2,2)와 (7,7)의 차는 94–125σ, 절대 NCS로 0.16–0.22다. nv (6,6)과 (7,7)의 차는 29–66σ(0.05–0.11)이고, (7,7)에서 nv와 nv2가 31σ(0.053) 어긋나 기준 자체도 수렴하지 않았다. 이는 3e-4의 170–720배다. 절대 비교를 통과해도 안전하지 않다. NV 법선장이 거울선 위에서 0이 되는 결함은 감도 방향 cos를 0.84–0.91로 떨어뜨렸는데, 이 결함은 깊은 트렌치에서만 드러났다(1D 깊은 트렌치 Mx 4에서 nv 89σ → nv2 1.7σ). 즉 결함은 형상에 따라 달라지고, 형상 10–20개의 절대 일치 여부로는 파라미터 공간 전체의 Jacobian 방향을 보증하지 못한다. 3e-4를 편향으로 환산하면 우리 DRAM Jacobian 기준 h_fin 0.064 nm(공선형)이고, 상관 r=0.94에서는 0.19 nm로 1c H_fin TMU 0.35 nm의 절반이다. 반대로 실제로 쓸 수 있는 harmonics에서는 3e-4를 아예 통과하지 못할 가능성이 크다.",
+      "quant": [
+        {"label": "우리 DRAM 절단 차이 (절대 NCS)", "claimed": "<3e-4 달성", "ours": "0.05–0.22 (29–125σ); 3e-4의 170–720배", "source": "computed", "ref": "co-verify/calc/optics_numerics.py; SPEC.md D3; reports/dram_optics_expert.md §1.2"},
+        {"label": "감도 방향 cos (6,6) 기준", "claimed": "절대 일치로 충분", "ours": "nv (2,2) 0.84–0.91, nv2 (2,2) 0.92–0.99", "source": "computed", "ref": "SPEC.md D3; reports/dram_optics_expert.md §1.3"},
+        {"label": "3e-4 → h_fin 편향 (공선형 / r=0.94)", "claimed": "—", "ours": "0.064 / 0.188 nm", "source": "computed", "ref": "co-verify/calc/optics_numerics.py (results/dram/sensitivity.json)"}
+      ],
+      "fix": "합격 기준을 '형상 10–20개의 max|ΔM|'에서 다음 세 가지로 바꾼다. (a) 파라미터 공간 전체(활성학습 표본)에서 RCWA 자기 수렴(차수 2단계 상향)으로 잰 Jacobian 방향 cos≥0.99와 |J| 오차≤5%. (b) 절대 편향을 파라미터 공간으로 투영한 값 ≤0.2×TMU. (c) FEM과의 비교는 FEM 자체의 h/p 수렴표와 함께 제시.",
+      "better": "참값 대비 절대 정확도를 요구하는 용도(1c 절대 TMU)와 내부 일관성만 필요한 용도(R2R 드리프트)를 나눈다. 드리프트 제어에는 감도 방향 보존만 보증하면 된다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "high"
+    },
+    {
+      "id": "OPT-10",
+      "dim": 2,
+      "target": "dossier §0 dim 2 ('Li's NV factorization at 26.6° triple junctions'), §3 Step 4 (DUV Re(ε)<0 benchmark)",
+      "claim": "주된 수렴 병리는 Gibbs 현상과 26.6° 삼중점에서의 Li/NV 인수분해이며, FEM/DGTD 벤치마크로 잡을 수 있다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "high",
+      "argument": "더 근본적인 병리가 따로 있다. 개구각 α인 2D 쐐기에서 음의 유전율 물질(ε−)과 유전체(ε+)가 만나면, 무손실 극한에서 κ=ε−/ε+가 [−b, −1/b](b=(2π−α)/α) 안에 들 때 문제가 잘 정의되지 않는다(H1 해 없음, '블랙홀' 코너파; Bonnet-Ben Dhia·Chesnel·Claeys). 26.6° 쐐기의 구간은 [−12.5, −0.08]이다. Si의 Re ε는 150–292 nm 표본 75개 중 58개가 이 구간에 든다. 손실(Im ε 2–45)이 문제를 정칙화하지만 코너 근처 장은 강하게 특이해진다. 그러면 RCWA, FEM, DGTD 모두 메쉬·차수에 따라 수렴이 느리고 들쭉날쭉해진다. 90° 코너([−3,−1/3])는 150 nm의 −3.03이 경계 바로 밖에 있다. 이 문제는 RCWA만의 것이 아니므로 FEM 결과를 '참값'으로 둘 수 없다. 실제 핀은 둥근 코너(R_top 3.7–4.8 nm)라 특이성이 완화되므로, 모델에도 날카로운 26.6° 코너 대신 물리적 곡률을 넣어야 한다.",
+      "quant": [
+        {"label": "26.6° 쐐기 임계 구간", "claimed": "언급 없음", "ours": "Re κ ∈ [−12.53, −0.08]", "source": "literature", "ref": "Bonnet-Ben Dhia, Chesnel, Claeys, M3AS 2012–13; Dauge & Texier 1997"},
+        {"label": "Si Re ε 구간 포함 (150–292 nm)", "claimed": "—", "ours": "표본 58/75 (−12.5 아래인 ~265–288 nm 제외)", "source": "computed", "ref": "co-verify/calc/optics_numerics.py"},
+        {"label": "Im ε_Si (150–294 nm)", "claimed": "—", "ours": "2.1–45 (정칙화 정도)", "source": "computed", "ref": "co-verify/calc/optics_eps_skin.json"}
+      ],
+      "fix": "벤치마크 형상에 날카로운 26.6°·153.4° 코너를 넣지 않는다(R_top 등 곡률 필수). 150–294 nm는 코너 반경에 대한 민감도 검사(반경 0.5–2 nm)를 따로 한다.",
+      "better": "FEM 쪽은 코너 그레이디드 메쉬와 hp 적응으로 자기 수렴을 보이고, RCWA는 같은 곡률 형상으로 수렴표를 만든다. 두 방법이 각자 수렴한 다음에만 비교한다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-11",
+      "dim": 2,
+      "target": "dossier §3 Step 4 ('26.6° Skewed-Lattice adaptive-slice RCWA' 학습 데이터 + neural surrogate RMSE<2e-4)",
+      "claim": "25–45 슬라이스의 기울어진 격자 RCWA(원뿔 Δθ 적분 포함)로 학습 데이터를 만들고 활성학습으로 surrogate를 훈련한다.",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "28×42 nm 사방 셀은 거울 대칭이 없어 대칭 축소를 쓸 수 없다. 단일 스레드 zgeev를 실측하면 2N=162/338/578/882에서 0.024/0.105/0.50/1.03 s다. 가정은 슬라이스 30개, 파장 200개(150–1700 nm), 입사 구성 9개(4방위×2 AOI+SR)다. 이 경우 (Mx,My)=(6,9)는 1 샘플에 4.8 코어·시간(원뿔 9점이면 43), (8,12)는 24(219) 코어·시간이 든다. 학습 1e4 샘플이면 원뿔 평균 없이도 5.5–28 코어·년이다. 우리 직사각·대칭 DRAM 셀조차 (7,7)에서 수렴하지 않았으므로, 3e-4 수준의 학습 데이터에는 (8,12) 이상이 필요할 가능성이 크다. 제안은 '<1 ms 추론'만 말하고 데이터 생성 예산을 말하지 않는다. 우리 엔진은 고유분해 대신 급수 전개를 써서 같은 행렬 크기에서 5–10배 빠르고 균일층 경로도 있지만, 그래도 자릿수는 바뀌지 않는다.",
+      "quant": [
+        {"label": "zgeev 시간 (단일 스레드)", "claimed": "—", "ours": "2N=338: 0.105 s, 578: 0.50 s, 882: 1.03 s", "source": "computed", "ref": "co-verify/calc/optics_numerics.py"},
+        {"label": "1 샘플 비용 (6,9) / (8,12)", "claimed": "언급 없음", "ours": "4.8 / 24 코어·시간 (원뿔 9점: 43 / 219)", "source": "estimate", "ref": "co-verify/calc/optics_numerics.json cost_model"},
+        {"label": "1e4 샘플 학습 데이터", "claimed": "—", "ours": "5.5–28 코어·년 (원뿔 1점)", "source": "estimate", "ref": "co-verify/calc/optics_numerics.json"}
+      ],
+      "fix": "데이터 생성 예산(코어·시간/샘플, 필요 표본 수, harmonics)을 수렴표와 함께 제시한다. surrogate의 RMSE<2e-4 목표가 RCWA 자체 오차(OPT-09)보다 작으면 의미가 없다는 점을 명시한다.",
+      "better": "고차는 감도 방향 검증에만 쓴다. 학습은 저차 + 저차/고차 차이의 저차원 보정(다중 충실도)으로 한다. 파라미터 수가 8–12개이면 고전 파라메트릭 라이브러리(형상 모델 확장)와 회귀가 더 싸고 검증 가능하다(우리 DRAM/GAA에서도 이득은 형상 모델 확장에서 나왔다).",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-12",
+      "dim": 2,
+      "target": "dossier §2 #2 (voxel staircasing 비판) vs §3 Step 4 ('5–10 nm on straight walls')",
+      "claim": "곧은 벽에는 5–10 nm 슬라이스, 핀 상부와 바닥에는 0.5–1 nm 슬라이스면 충분하다(voxel 계단화는 비판하면서).",
+      "verdict": "SOUND",
+      "severity": "low",
+      "argument": "양방향 과장을 피하려고 직접 계산했다. 1a WL 트렌치(air/Si, 피치 28, CD 16.5→12.2, 깊이 115 nm, SWA 88.9°)를 의사 1D, nv2(Li 규칙), Mx 12, 1 nm 슬라이스 기준으로 비교했다. 5 nm 슬라이스는 최대 1.3σ, CD_bot 등가 편향 0.014 nm, 감도 방향 cos 0.99999, |J| 오차 0.65%다. 10 nm 슬라이스는 3.1σ, 0.037 nm, 1.4%다. 곧은 경사 벽의 z 계단 근사는 O(h²)로 수렴하고 편향도 TMU보다 한 자릿수 작다. 따라서 제안의 '모순'은 수치적으로는 작다. 부분 분율 voxel도 연속적이므로 '0.1–0.4 nm 이동에 기울기 0'은 이진 voxel에만 해당한다. 다만 10 nm는 여전히 3σ이고, 26.6° 평면 내 벽은 직교 FFT 격자에서 옆 방향 계단이 생긴다(z 슬라이스와 별개의 문제). 이 두 가지는 따로 검증해야 한다.",
+      "quant": [
+        {"label": "5 nm 슬라이스 오차 / 편향", "claimed": "충분", "ours": "1.29σ / 0.014 nm, cos 0.99999", "source": "computed", "ref": "co-verify/calc/optics_slicing.py"},
+        {"label": "10 nm 슬라이스 오차 / 편향", "claimed": "충분", "ours": "3.1σ / 0.037 nm, |J| 오차 1.4%", "source": "computed", "ref": "co-verify/calc/optics_slicing.py"},
+        {"label": "1 / 2 / 4 슬라이스", "claimed": "—", "ours": "113σ / 68σ / 16σ", "source": "computed", "ref": "co-verify/calc/optics_slicing.json"}
+      ],
+      "fix": "곧은 벽 슬라이스 상한을 5 nm로 둔다. 26.6° 평면 내 벽의 옆 방향 계단(직교 격자)은 사방 격자 정렬 또는 부분 분율·NV로 따로 수렴을 보인다.",
+      "better": "",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "high"
+    },
+    {
+      "id": "OPT-13",
+      "dim": 2,
+      "target": "dossier §3 Step 4 ('3D FEM or DGTD', 'high-NA conical Δθ integration'), architecture step 2 exit 'High-NA conical angle dispersion calibrated'",
+      "claim": "FEM(사면체 주파수 영역) 또는 DGTD(광대역 펄스 + FFT)가 기준값 역할을 하고, 고NA 원뿔 평균은 보정으로 처리된다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "medium",
+      "argument": "FEM에도 이산화 오차가 있고, 음의 유전율 코너(OPT-10)에서는 3e-4가 FEM의 현실적 정확도와 같은 크기다. 따라서 FEM의 h/p 자기 수렴표 없이는 기준값이 될 수 없다. DGTD는 Si 분산을 시간 영역 극점 모델(critical-point/Lorentz 다극)로 맞춰야 한다. 150–1700 nm에서 E1·E2 특이점(ε2 최대 45, Re ε 부호 반전)을 맞추는 다극 근사 잔차가 ε의 몇 %만 되어도 M 오차는 3e-4를 넘는다(예: 우리 계산에서 E 임계점 10 meV 이동만으로 7σ ≈ 1e-2 차이). 이 부분은 추정이다. 원뿔 평균은 대칭 입사면 구조에서는 비대각을 상쇄하고 탈편광만 만든다. 그러나 동공 비대칭이나 입사면 어긋남이 있으면 OPT-08의 비대각 채널에 기기 비대칭이 섞인다.",
+      "quant": [
+        {"label": "Si E 임계점 10 meV 이동의 스펙트럼 차", "claimed": "—", "ours": "최대 7σ (1D 핀, 220–850 nm)", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.py Part C"},
+        {"label": "FEM 자체 오차 vs 3e-4", "claimed": "FEM = 기준", "ours": "같은 크기일 수 있음 (음의 유전율 코너, hp 수렴 필요)", "source": "estimate", "ref": "OPT-10 근거"}
+      ],
+      "fix": "FEM/DGTD 결과에 메쉬·차수 수렴표와 분산 모델 적합 잔차(Δε/ε)를 첨부한다. DGTD는 E1/E2에서 Δε/ε<0.1%를 입증한다.",
+      "better": "주파수 영역 FEM(측정된 ε 표를 그대로 사용)을 파장 몇 개에서만 기준으로 쓰고, 넓은 대역은 RCWA 자기 수렴으로 덮는다.",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-14",
+      "dim": 1,
+      "target": "dossier §5 Q5 (native oxide regrowth), review_data.json architecture step 1 exit 'native oxide/carbon growth <0.1 nm'",
+      "claim": "Window A(HM 제거 후 맨 Si)를 N2 퍼지 VUV로 측정할 때 자연산화막/탄소 성장을 0.1 nm 미만으로 관리한다(모델에는 자연산화막 층 없음).",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "자연산화막을 모델에 넣지 않은 상태로 1D 핀(P 28, W 10.8, H 27, nv2)을 계산했다. 등각 0.3 nm 산화막(Si 소비 0.44t)이 생기면 실제 Si 코어는 0.26 nm 줄어든다. 그런데 (W,H) 재적합 W_Si는 −0.12 nm만 움직여 오차가 0.14 nm다. 잔차는 rms 1.5σ(최대 6σ)라 χ² 게이트에서 잘 드러나지 않는다. 0.6 nm에서는 W 변화 −0.24 nm, 잔차 rms 2.8σ다. 0.14 nm는 1b W_Si TMU 0.20 nm의 70%, 1c 0.15 nm의 93%다. 맨 Si 표면은 클린룸 공기에서 수 분~수 시간 안에 0.2–0.5 nm 자연산화막이 생긴다(Morita et al., JAP 68, 1272 (1990)). VUV는 탄화수소의 광분해·증착도 가속한다. 0.1 nm 관리 목표는 측정으로 검증할 방법(어떤 기준 계측?)이 제시되지 않았다.",
+      "quant": [
+        {"label": "미모델 0.3 nm 자연산화막 → W_Si 오차", "claimed": "<0.1 nm 성장으로 무시", "ours": "적합 −0.12 nm vs 실제 코어 −0.26 nm → 0.14 nm, 잔차 rms 1.5σ", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.py Part C"},
+        {"label": "0.6 nm", "claimed": "—", "ours": "적합 −0.24 nm, 잔차 rms 2.8σ, 최대 11σ", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.json"},
+        {"label": "자연산화막 성장 (공기)", "claimed": "<0.1 nm", "ours": "수 분~수 시간 0.2–0.5 nm", "source": "literature", "ref": "Morita et al., J. Appl. Phys. 68, 1272 (1990)"}
+      ],
+      "fix": "모델에 자연산화막(및 탄소) 층 t_nat를 자유 파라미터 또는 사전분포로 넣는다. Q-time별 동일 사이트 반복 측정으로 dt_nat/dt를 보정한다.",
+      "better": "같은 웨이퍼의 블랭킷 Si 패드에서 t_nat를 SE로 따로 재서 피드포워드한다(VUV는 이 박막 측정에 가장 적합하다).",
+      "nodes": ["1a", "1b", "1c"],
+      "confidence": "medium"
+    },
+    {
+      "id": "OPT-15",
+      "dim": 1,
+      "target": "dossier §5 Q5 (stress-induced Si piezo-optical Δn)",
+      "claim": "(제안에는 없음) 응력에 의한 Si 광학상수 변화를 모델링하지 않는다.",
+      "verdict": "QUESTIONABLE",
+      "severity": "medium",
+      "argument": "STI와 매립 게이트의 응력은 핀 Si의 E1/E2 임계점을 옮긴다(압광학; Etchegoin, Kircher, Cardona, PRB 47, 10292 (1993); 정수압 변형 퍼텐셜 ~−10 eV). 변형률 0.1–0.3%이면 10–30 meV 이동이 추정된다(추정). 핀 Si의 ε를 E 이동으로 바꿔 1D 핀에 넣었다. 10 meV는 W_Si 편향 +0.035 nm(잔차 rms 1.0σ), 30 meV는 +0.105–0.115 nm(잔차 rms 2.9σ)다. 30 meV 효과는 1c TMU의 70–77%다. 응력은 깊이와 H_fin·D_sti·SOD 어닐에 따라 달라지므로 측정하려는 파라미터와 상관이 생긴다(SOD 어닐 생략 같은 이상이 Δn과 응력을 동시에 바꾼다).",
+      "quant": [
+        {"label": "E1/E2 이동 10 / 30 meV → W_Si 편향", "claimed": "미고려", "ours": "+0.035 / +0.105–0.115 nm (잔차 rms 1.0 / 2.9σ)", "source": "computed", "ref": "co-verify/calc/optics_emt_identifiability.py Part C"},
+        {"label": "응력 → E 이동 크기", "claimed": "—", "ours": "10–30 meV (변형률 0.1–0.3%)", "source": "estimate", "ref": "Etchegoin et al., PRB 47, 10292 (1993) 압광학 상수; 변형 퍼텐셜 ~−10 eV"}
+      ],
+      "fix": "핀 Si에 '임계점 이동' 파라미터 1개(사전분포 ±30 meV)를 두고 W_Si와의 상관을 CRB에 넣는다.",
+      "better": "라만(응력)이나 TEM-NBED로 응력 범위를 한 번 보정해 사전분포 폭을 정한다.",
+      "nodes": ["1b", "1c"],
+      "confidence": "low"
+    },
+    {
+      "id": "OPT-16",
+      "dim": 1,
+      "target": "dossier §5 Q5 (26.6° sidewall roughness/LER depolarization), §3 Step 7 (Fourier-averaging boundary)",
+      "claim": "(제안에는 없음) LER은 꼬리 비트 문제로만 다루고, 평균 스펙트럼에 주는 영향은 모델링하지 않는다.",
+      "verdict": "FLAWED",
+      "severity": "high",
+      "argument": "LER은 정반사(0차) 빔에 대해 평균장으로 '경사 경계'처럼 작용한다(Germer, JOSA A 24, 696 (2007)). 1D 핀에서 날카로운 경계 대신 가우스 경사 경계(같은 면적)를 쓰고 날카로운 모델로 다시 맞췄다. σ=1 nm에서 W_Si −0.14 nm, H_fin +0.18 nm, σ=1.5 nm에서 −0.27/+0.35 nm 편향이 나왔다. 잔차는 rms 1.8–3.2σ다. 1b/1c W_Si TMU(0.20/0.15)와 같은 크기다. 비간섭 산란(탈편광)의 상한은 TIS×광원뿔 분율로 추정했다(σ 1–1.5 nm, 상관 길이 20–50 nm). VUV 150–190 nm에서 4.5e-4–1.1e-2, 250 nm에서 1.5e-4–1.9e-3, 400 nm 이상에서 <3.2e-4다. 따라서 VUV–DUV에서는 MMSE 반복도 하한 5e-4와 같거나 크다.",
+      "quant": [
+        {"label": "LER σ=1 / 1.5 nm → (W_Si, H_fin) 편향", "claimed": "미고려", "ours": "(−0.14, +0.18) / (−0.27, +0.35) nm, 잔차 rms 1.8 / 3.2σ", "source": "computed", "ref": "co-verify/calc/optics_ler.py"},
+        {"label": "탈편광 상한 VUV 150–190 nm", "claimed": "—", "ours": "4.5e-4–1.1e-2", "source": "estimate", "ref": "co-verify/calc/optics_ler.json (TIS×광원뿔 분율)"},
+        {"label": "탈편광 상한 ≥400 nm", "claimed": "—", "ours": "<3.2e-4", "source": "estimate", "ref": "co-verify/calc/optics_ler.json"}
+      ],
+      "fix": "측벽에 LER 등가 경사층(폭~2σ_LER)을 모델에 넣고, σ_LER은 e-beam 측정으로 사전분포를 준다. MMSE 탈편광 지수를 모델 출력에 포함한다.",
+      "better": "MMSE 탈편광 지수(VUV–DUV)를 LER/국소 변동 모니터와 OOD 게이트로 쓴다. 이는 OCD로 꼬리 문제를 일부 감지하는 몇 안 되는 경로다.",
+      "nodes": ["1b", "1c"],
+      "confidence": "medium"
+    }
+  ],
+  "top_blind_spots": [
+    {
+      "title": "형상 10–20개를 한 번 비교하는 3e-4 벤치마크로는 절대 정확도도, 감도 방향도 보증하지 못한다 (OPT-09/10/11)",
+      "why_fatal": "더 쉬운 대칭 DRAM 셀에서도 절단 차이가 3e-4의 170–720배(0.05–0.22)였고 기준인 (7,7)도 수렴하지 않았다. 감도 방향 cos 0.84–0.91 결함은 깊은 트렌치에서만 드러났다. 26.6° 쐐기는 150–292 nm 대부분에서 음의 유전율 임계 구간에 들어 FEM도 기준값이 되지 못할 수 있다. 3e-4를 만족하는 차수로 학습 데이터를 만들면 1e4 샘플에 5–28 코어·년이 든다. 모든 Track의 절대 TMU(1b 0.15–0.28, 1c 0.12–0.36 nm)가 이 가정 위에 있다.",
+      "fix": "Jacobian 방향 cos≥0.99 / 투영 편향≤0.2×TMU를 파라미터 공간 전체 표본에서 검증하고, 각 솔버가 자기 수렴한 다음에만 서로 비교한다. 코너는 물리적 곡률로 둔다. 드리프트 제어(내부 일관성)와 절대 TMU 주장을 분리한다."
+    },
+    {
+      "title": "26.6° Mueller 비대각은 '새들 전용·배경 없음' 채널이 아니다 (OPT-08)",
+      "why_fatal": "방위 26.6°에서 대칭 구조의 기저값이 0.84이다. 새들 편측 +2 nm 신호는 2.3e-4–4.6e-3로 1 nm 측벽 비대칭(0.04–0.07)이나 2° 회전(0.05–0.22)보다 한두 자릿수 작다. 측벽 비대칭과 오버레이 서명은 cos −0.83으로 겹친다. 1b/1c의 상관 감소 주장(|r| 0.94→0.58)이 이 채널에 기대고 있다.",
+      "fix": "모든 비대칭 원인을 파라미터로 넣고 CRB를 다시 계산한다. 비대각은 비대칭·오버레이 모니터와 OOD 게이트로 쓴다."
+    },
+    {
+      "title": "레드팀 FAIL 3건이 틀린 물리 전제로 더 싼 대안을 버렸다 (OPT-03/04/05)",
+      "why_fatal": "Window A의 H_fin 구간 핀 측벽은 Si/air이므로 CD-SAXS 대비는 1이다(전제 1/200 오류). 금속 매립 후에도 |∂S/∂H_fin|의 30%(W)–62%(TiN)가 남는다(블랭킷 표피 깊이 오류). IPE는 장벽이 아니라 선량 문제다(5e-6–5e-3 C/cm², DUV 운동에너지 <1.4 eV). 그 결과 아키텍처는 가장 어려운 하드웨어(진공 클러스터 Window B, SXR)를 택하고, 성숙한 선택지(Window A CD-SAXS 기준, 금속 후 검증 OCD, 외부 post-ISSG DUV SE)를 버렸다.",
+      "fix": "C1/C4/C6를 다시 판정한다. Window B를 외부 post-ISSG DUV–NIR SE(λ≥220 nm, 스크라이브 타깃, 분할 로트 자격)로 바꾸고, CD-SAXS를 Window A 기준 계측으로 넣는다."
+    },
+    {
+      "title": "핀 근처에 모델 밖 광학층이 숨어 있어 1b/1c TMU를 다 쓴다 (OPT-14/15/16)",
+      "why_fatal": "자연산화막 0.3 nm는 W_Si 오차 0.14 nm, LER σ=1 nm는 W_Si −0.14 / H_fin +0.18 nm, 응력 30 meV는 W_Si +0.11 nm를 만든다. 각각 1b/1c TMU의 50–100%인데 잔차는 rms 1–3σ뿐이라 χ² 게이트가 잡기 어렵다. 제안의 숨은 층은 손상층과 SOD Δn(z) 두 가지뿐이다.",
+      "fix": "t_nat, LER 경사층, Si 임계점 이동을 사전분포가 있는 방해 파라미터로 넣고 Schur 보정 CRB에 반영한다. 블랭킷 패드 SE, e-beam LER, 라만으로 사전분포를 준다."
+    },
+    {
+      "title": "SXR Track B(1b/1c PASS)에 광자·footprint 예산이 없다 (OPT-06, 관련 OPT-02)",
+      "why_fatal": "흡수단 위에서 140 nm 왕복 투과는 15° 사입사에서 1e-6이다. 반사율은 1e-4(수직)–1.5e-2(15°)다. 10–20 µm 빔의 15° footprint는 39–77 µm로 1c 매트(WL 11–23 µm)보다 크다. O K는 5° 이하가 필요하다(footprint 115 µm 이상). '1c W_Si 0.12 nm PASS'는 근거가 없다. VUV가 115 nm 아래 핀 상부를 본다는 주장도 슬롯 투과 2.5e-4–3.4%(TM), 1e-13(TE)로 증명되지 않았다.",
+      "fix": "광원 플럭스 × 회절 효율 × 시간 × footprint 예산과 순방향 모델을 제시하기 전까지 Track B를 R&D 항목으로 내린다. VUV 역할은 대역별 Jacobian으로 입증한다."
+    }
+  ],
+  "node_recommendations": {
+    "1a": "Window A 광대역 SE/MMSE(DUV 220–NIR, VUV는 표면 모니터)와 파라메트릭 형상 모델(둥근 사다리꼴 핀, 손상층, SOD Δn(z), 자연산화막 t_nat, LER 경사층)을 쓴다. RCWA는 대칭(φ=0/90) 방위에서 계산하고 Jacobian 방향 cos≥0.99로 검증한다. 오프라인 기준은 Window A 전용 타깃의 CD-SAXS와 TEM이다(Si/air 대비). Window B 인-배큠 포트 대신 외부 post-ISSG DUV SE(λ≥220 nm, 스크라이브)를 분할 로트 WAT/TDDB로 자격 확인한다. W 리세스 후 OCD(H_fin 감도 30–60% 잔존)를 교차 검증 창으로 추가한다.",
+    "1b": "1a 구성에 비대각 Mueller를 비대칭·오버레이 모니터로 더하고 모든 비대칭을 모델 파라미터로 넣는다. 절대 TMU(W_Si 0.20 nm)는 모델 오차(절단, 숨은 층 OPT-14–16 합 ~0.2–0.3 nm)가 TMU와 같은 크기이므로, R2R 드리프트 제어(감도 방향만 보증)를 1차 목표로 삼는다. 절대 앵커는 CD-SAXS + STEM 샘플링 + WAT V_th로 잡는다.",
+    "1c": "W_Si 절대 TMU 0.15 nm를 뒷받침하는 광학·X선 경로는 이번 검토에서 확인되지 않았다(EMT가 아니라 모델 수렴과 숨은 층이 원인, SXR은 광자 예산 없음). OCD는 드리프트·이상 검출로 쓰고, 절대값은 하이브리드(CD-SAXS 기준 + TEM/STEM + 전기 측정 피드백)로 정한다. SXR은 매트 footprint(≥45°에서 빔 ≤10 µm)와 광자 예산을 실증할 때까지 R&D로 둔다."
+  },
+  "computations": [
+    {"name": "Si ε(λ) 부호·투과 깊이, W/TiN 표피 깊이·왕복 투과", "script": "co-verify/calc/optics_eps_skin.py", "summary": "Franta 2017 c-Si: Re ε<0은 76–294 nm, ε(260)=−13.0+14.0i, 최소 −18.8+26.0i @276. VUV 세기 깊이 5.9–6.5 nm. W 세기 깊이 5.2–23 nm, TiN 7.9–30 nm. 40 nm W 왕복 TMM 1.3%(1000 nm)."},
+    {"name": "금속 매립 후 H_fin 감도 (와이어 그리드 RCWA)", "script": "co-verify/calc/optics_postmetal.py", "summary": "|∂S/∂H_fin|: Window A 27.4, W 8.2 (30%), TiN 16.9 σ/nm (62%). (3,3)=(5,5). 2.3분."},
+    {"name": "경X선/공진 SXR 대비·감쇠·반사율·footprint·회절 차수", "script": "co-verify/calc/optics_xray.py", "summary": "(Δρe)² 1/340 (열), 1/106, 1/51 (SOD). 상대 대비 상승 O K 117–121×, Si L 566–2134×. 흡수단 위 Si 감쇠 79 nm. 15° footprint 39–77 µm. 2.28 nm 2D 443–713 차수."},
+    {"name": "Mueller 비대각 비대칭 혼합 (대칭 끔 RCWA)", "script": "co-verify/calc/optics_mueller_asym.py", "summary": "26.6° 대칭 구조 기저 0.84. 새들 편측 2.3e-4–4.6e-3. SWA·오버레이 cos −0.83. 31 s."},
+    {"name": "z 슬라이스 계단 수렴 (1a 경사 트렌치)", "script": "co-verify/calc/optics_slicing.py", "summary": "5 nm 1.3σ / 0.014 nm, 10 nm 3.1σ / 0.037 nm, cos≥0.9999."},
+    {"name": "EMT 식별성 + 자연산화막·응력 편향", "script": "co-verify/calc/optics_emt_identifiability.py", "summary": "같은 면적 형상 차이 49–112σ, 재적합 변 편향 −0.3~−0.66 nm. 자연산화막 0.3 nm → W 오차 0.14 nm. 응력 30 meV → +0.11 nm. 3분."},
+    {"name": "IPE 선량 추정", "script": "co-verify/calc/optics_ipe_dose.py", "summary": "30 µm/100 µW/5 s: 8.8e19 ph/cm², 주입 5e-6–5e-3 C/cm². 전자 운동에너지 DUV 0.2–1.4 eV, VUV 2.3–4.0 eV."},
+    {"name": "수치 전자기 비용·허용오차→편향·음의 유전율 코너", "script": "co-verify/calc/optics_numerics.py", "summary": "zgeev 2N=882 1.03 s. (6,9) 4.8 코어·시간/샘플. 3e-4 → h_fin 0.064–0.19 nm. 우리 DRAM 절단 차이 0.05–0.22 (170–720×). 26.6° 쐐기 임계 구간에 Si 58/75."},
+    {"name": "LER 평균장 편향·탈편광 상한", "script": "co-verify/calc/optics_ler.py", "summary": "σ 1 / 1.5 nm → W −0.14 / −0.27, H +0.18 / +0.35 nm. VUV 탈편광 상한 4.5e-4–1.1e-2."},
+    {"name": "Si 슬롯 모드 감쇠 (VUV가 핀 상부에 닿는가)", "script": "co-verify/calc/optics_slot.py", "summary": "TM 갭 모드 115 nm 왕복: 150 nm 2.5e-4–1.8e-3, 190 nm 1.3–3.4%. TE ≤1e-13. (400 nm 행은 Re ε>0이라 해석 제외)"}
+  ]
+}

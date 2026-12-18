@@ -1,0 +1,478 @@
+{
+ "barriers_eV": {
+  "Si_CB_to_SiO2_CB": [
+   3.1,
+   3.25
+  ],
+  "Si_VB_to_SiO2_CB": [
+   4.2,
+   4.3
+  ],
+  "Si_VB_to_SiO2_VB_hole": [
+   4.5,
+   4.7
+  ]
+ },
+ "cutoffs_nm": {
+  "4.25eV": 291.7,
+  "3.15eV": 393.6,
+  "window_B_320nm_eV": 3.875
+ },
+ "electron_kinetic_energy_in_SiO2_eV": {
+  "280nm": 0.18,
+  "250nm": 0.71,
+  "220nm": 1.39,
+  "190nm": 2.28,
+  "170nm": 3.04,
+  "150nm": 4.02
+ },
+ "dose_table": [
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 1.77e+18,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 9.9e-08
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 1.77e+18,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 9.9e-07
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 1.77e+18,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 9.9e-06
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 1.77e+18,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 9.9e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 8.83e+18,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 5e-07
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 8.83e+18,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 5e-06
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 8.83e+18,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 5e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 1.41,
+   "photon_fluence_cm2": 8.83e+18,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.0005
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 1.77e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 9.9e-07
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 1.77e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 9.9e-06
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 1.77e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 9.9e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 1.77e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.00099
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 8.83e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 5e-06
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 8.83e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 5e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 8.83e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.0005
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 14.15,
+   "photon_fluence_cm2": 8.83e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.005
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 5.3e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 3e-06
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 5.3e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 3e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 5.3e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.0003
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 5.3e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.003
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 2.65e+20,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 1.5e-05
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 2.65e+20,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 0.00015
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 2.65e+20,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.0015
+  },
+  {
+   "spot_um": 30.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 42.44,
+   "photon_fluence_cm2": 2.65e+20,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.015
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 6.36e+17,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 3.6e-08
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 6.36e+17,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 3.6e-07
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 6.36e+17,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 3.6e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 6.36e+17,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 3.6e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 3.18e+18,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 1.8e-07
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 3.18e+18,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 1.8e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 3.18e+18,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 1.8e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 10.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 0.51,
+   "photon_fluence_cm2": 3.18e+18,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.00018
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 6.36e+18,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 3.6e-07
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 6.36e+18,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 3.6e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 6.36e+18,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 3.6e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 6.36e+18,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.00036
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 3.18e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 1.8e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 3.18e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 1.8e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 3.18e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.00018
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 100.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 5.09,
+   "photon_fluence_cm2": 3.18e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.0018
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 1.91e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 1.1e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 1.91e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 1.1e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 1.91e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.00011
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 1.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 1.91e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.0011
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 9.54e+19,
+   "yield_per_abs_photon": 1e-06,
+   "injected_C_cm2": 5.3e-06
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 9.54e+19,
+   "yield_per_abs_photon": 1e-05,
+   "injected_C_cm2": 5.3e-05
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 9.54e+19,
+   "yield_per_abs_photon": 0.0001,
+   "injected_C_cm2": 0.00053
+  },
+  {
+   "spot_um": 50.0,
+   "P_uW": 300.0,
+   "t_s": 5.0,
+   "intensity_W_cm2": 15.28,
+   "photon_fluence_cm2": 9.54e+19,
+   "yield_per_abs_photon": 0.001,
+   "injected_C_cm2": 0.0053
+  }
+ ],
+ "injected_C_cm2_range": [
+  3.6e-08,
+  0.015
+ ],
+ "typical_30um_100uW_5s": {
+  "1e-06": 5e-06,
+  "1e-05": 5e-05,
+  "0.0001": 0.0005,
+  "0.001": 0.005
+ },
+ "plasma_VUV_reference_ph_cm2": {
+  "low_1e14x10s": 1000000000000000.0,
+  "high_1e16x100s": 1e+18
+ },
+ "note": "Per unit area the focused OCD spot (~14 W/cm2, ~1e19-1e20 ph/cm2 per measurement) is FAR brighter than plasma VUV, so the dose argument must be made via IPE yield x kinetic energy, not photon fluence.  DUV photons (4.25-5.6 eV) inject electrons with <1.4 eV kinetic energy (below the ~2 eV trap-creation threshold); the 150-190 nm VUV band (3-4 eV) is the real risk.  Conclusion must be fixed by a split-lot WAT/TDDB/CV test on measured vs unmeasured cells, not by barrier arithmetic."
+}

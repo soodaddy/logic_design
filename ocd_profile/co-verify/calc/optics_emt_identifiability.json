@@ -1,0 +1,241 @@
+{
+ "A_P_over_lambda": {
+  "P22": {
+   "150": [
+    0.1467,
+    0.084
+   ],
+   "190": [
+    0.1158,
+    0.101
+   ],
+   "250": [
+    0.088,
+    0.145
+   ],
+   "300": [
+    0.0733,
+    0.367
+   ],
+   "357": [
+    0.0616,
+    0.355
+   ],
+   "400": [
+    0.055,
+    0.308
+   ],
+   "500": [
+    0.044,
+    0.189
+   ],
+   "633": [
+    0.0348,
+    0.135
+   ],
+   "800": [
+    0.0275,
+    0.101
+   ],
+   "1000": [
+    0.022,
+    0.079
+   ],
+   "1700": [
+    0.0129,
+    0.045
+   ]
+  },
+  "P25": {
+   "150": [
+    0.1667,
+    0.096
+   ],
+   "190": [
+    0.1316,
+    0.115
+   ],
+   "250": [
+    0.1,
+    0.164
+   ],
+   "300": [
+    0.0833,
+    0.417
+   ],
+   "357": [
+    0.07,
+    0.404
+   ],
+   "400": [
+    0.0625,
+    0.35
+   ],
+   "500": [
+    0.05,
+    0.215
+   ],
+   "633": [
+    0.0395,
+    0.153
+   ],
+   "800": [
+    0.0312,
+    0.115
+   ],
+   "1000": [
+    0.025,
+    0.089
+   ],
+   "1700": [
+    0.0147,
+    0.051
+   ]
+  },
+  "P28": {
+   "150": [
+    0.1867,
+    0.108
+   ],
+   "190": [
+    0.1474,
+    0.128
+   ],
+   "250": [
+    0.112,
+    0.184
+   ],
+   "300": [
+    0.0933,
+    0.467
+   ],
+   "357": [
+    0.0784,
+    0.452
+   ],
+   "400": [
+    0.07,
+    0.392
+   ],
+   "500": [
+    0.056,
+    0.241
+   ],
+   "633": [
+    0.0442,
+    0.171
+   ],
+   "800": [
+    0.035,
+    0.129
+   ],
+   "1000": [
+    0.028,
+    0.1
+   ],
+   "1700": [
+    0.0165,
+    0.057
+   ]
+  }
+ },
+ "A_note": "[P/lambda, n_Si*P/lambda]; claim 'P/lambda < 0.07' holds only for lambda > P/0.07 = 357 nm (P=25)",
+ "B_same_fill_shapes_1b_P25": {
+  "harm55": {
+   "J_side_norm_sigma_per_nm": 439.4,
+   "rounded": {
+    "max_diff_sigma": 48.85,
+    "rms_diff_sigma": 9.133,
+    "refit_side_bias_nm": -0.305,
+    "refit_height_bias_nm": 0.703,
+    "refit_resid_max_sigma": 22.22,
+    "refit_resid_rms_sigma": 3.748
+   },
+   "circle": {
+    "max_diff_sigma": 83.97,
+    "rms_diff_sigma": 13.431,
+    "refit_side_bias_nm": -0.444,
+    "refit_height_bias_nm": 0.891,
+    "refit_resid_max_sigma": 34.63,
+    "refit_resid_rms_sigma": 5.72
+   },
+   "rect": {
+    "max_diff_sigma": 352.26,
+    "rms_diff_sigma": 81.856,
+    "refit_side_bias_nm": 1.206,
+    "refit_height_bias_nm": -1.504,
+    "refit_resid_max_sigma": 365.69,
+    "refit_resid_rms_sigma": 73.842
+   }
+  },
+  "harm77": {
+   "J_side_norm_sigma_per_nm": 417.7,
+   "rounded": {
+    "max_diff_sigma": 69.3,
+    "rms_diff_sigma": 12.87,
+    "refit_side_bias_nm": -0.424,
+    "refit_height_bias_nm": 1.163,
+    "refit_resid_max_sigma": 33.25,
+    "refit_resid_rms_sigma": 8.55
+   },
+   "circle": {
+    "max_diff_sigma": 112.3,
+    "rms_diff_sigma": 20.003,
+    "refit_side_bias_nm": -0.661,
+    "refit_height_bias_nm": 1.812,
+    "refit_resid_max_sigma": 56.13,
+    "refit_resid_rms_sigma": 13.262
+   },
+   "rect": {
+    "max_diff_sigma": 341.44,
+    "rms_diff_sigma": 78.227,
+    "refit_side_bias_nm": 1.042,
+    "refit_height_bias_nm": -1.095,
+    "refit_resid_max_sigma": 364.4,
+    "refit_resid_rms_sigma": 72.961
+   }
+  }
+ },
+ "C_hidden_effects_1D_fin": {
+  "J_W_norm_sigma_per_nm": 166.3,
+  "J_H_norm_sigma_per_nm": 101.5,
+  "cos_JW_JH": 0.389,
+  "native_ox_0.3nm": {
+   "max_diff_sigma": 8.87,
+   "cos_with_JW": -0.713,
+   "W_bias_1param_nm": -0.121,
+   "W_bias_2param_nm": -0.115,
+   "H_bias_2param_nm": -0.027,
+   "resid_max_sigma": 5.97,
+   "resid_rms_sigma": 1.464
+  },
+  "native_ox_0.6nm": {
+   "max_diff_sigma": 17.6,
+   "cos_with_JW": -0.738,
+   "W_bias_1param_nm": -0.254,
+   "W_bias_2param_nm": -0.24,
+   "H_bias_2param_nm": -0.059,
+   "resid_max_sigma": 11.23,
+   "resid_rms_sigma": 2.848
+  },
+  "stress_dE_10meV": {
+   "max_diff_sigma": 6.99,
+   "cos_with_JW": 0.409,
+   "W_bias_1param_nm": 0.035,
+   "W_bias_2param_nm": 0.038,
+   "H_bias_2param_nm": -0.013,
+   "resid_max_sigma": 6.01,
+   "resid_rms_sigma": 0.962
+  },
+  "stress_dE_30meV": {
+   "max_diff_sigma": 21.66,
+   "cos_with_JW": 0.41,
+   "W_bias_1param_nm": 0.105,
+   "W_bias_2param_nm": 0.115,
+   "H_bias_2param_nm": -0.041,
+   "resid_max_sigma": 17.93,
+   "resid_rms_sigma": 2.892
+  }
+ },
+ "cpu_s": 184.4
+}

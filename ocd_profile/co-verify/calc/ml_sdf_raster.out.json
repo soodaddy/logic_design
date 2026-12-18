@@ -1,0 +1,218 @@
+{
+ "geometry": {
+  "cell_nm": [
+   56.0,
+   28.0
+  ],
+  "tilt_deg": 26.56505117707799,
+  "W_nm": [
+   10.8,
+   12.3
+  ],
+  "perp_period_nm": 25.043961347997644,
+  "orders": "|p|,|q|<=3 incl. DC",
+  "note": "equivalent width = LSQ projection of coefficient error on analytic dc/dW (all orders equally weighted)"
+ },
+ "cases": {
+  "h1.0_hard": {
+   "frac_zero_change_0p05nm_steps": 0.933,
+   "equiv_width_error_nm": {
+    "mean": -0.025,
+    "max_abs": 0.457,
+    "peak_to_peak": 0.8897
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.4469,
+   "order1_rel_error_max": 0.0131,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.0,
+    "max": 17.771,
+    "std": 4.43
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 0.0,
+    "max": 17.889
+   }
+  },
+  "h1.0_sigmoid_eps0.1": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0133,
+    "max_abs": 0.0452,
+    "peak_to_peak": 0.0723
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0304,
+   "order1_rel_error_max": 0.0044,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.783,
+    "max": 1.208,
+    "std": 0.145
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 0.792,
+    "max": 1.218
+   }
+  },
+  "h1.0_sigmoid_eps0.25": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0258,
+    "max_abs": 0.0352,
+    "peak_to_peak": 0.0275
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0001,
+   "order1_rel_error_max": 0.0091,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.968,
+    "max": 0.977,
+    "std": 0.003
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 0.999,
+    "max": 1.001
+   }
+  },
+  "h1.0_sigmoid_eps0.5": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0704,
+    "max_abs": 0.0956,
+    "peak_to_peak": 0.0741
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0282,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.905,
+    "max": 0.929,
+    "std": 0.007
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "h1.0_area": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0154,
+    "max_abs": 0.0208,
+    "peak_to_peak": 0.0159
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0053,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.982,
+    "max": 0.988,
+    "std": 0.002
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "h1.5_hard": {
+   "frac_zero_change_0p05nm_steps": 0.3,
+   "equiv_width_error_nm": {
+    "mean": -0.0169,
+    "max_abs": 0.0569,
+    "peak_to_peak": 0.081
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0354,
+   "order1_rel_error_max": 0.0066,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.0,
+    "max": 1.404,
+    "std": 0.642
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 0.0,
+    "max": 1.425
+   }
+  },
+  "h1.5_sigmoid_eps0.1": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0199,
+    "max_abs": 0.027,
+    "peak_to_peak": 0.021
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0068,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.976,
+    "max": 0.982,
+    "std": 0.002
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "h1.5_sigmoid_eps0.25": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0343,
+    "max_abs": 0.0467,
+    "peak_to_peak": 0.0363
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0123,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.957,
+    "max": 0.968,
+    "std": 0.003
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "h1.5_sigmoid_eps0.5": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0773,
+    "max_abs": 0.1049,
+    "peak_to_peak": 0.0814
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0313,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.895,
+    "max": 0.921,
+    "std": 0.008
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "h1.5_area": {
+   "frac_zero_change_0p05nm_steps": 0.0,
+   "equiv_width_error_nm": {
+    "mean": -0.0328,
+    "max_abs": 0.0447,
+    "peak_to_peak": 0.0347
+   },
+   "dc_area_fraction_error_equiv_nm_max": 0.0,
+   "order1_rel_error_max": 0.0116,
+   "fd_gradient_0p05nm_over_analytic": {
+    "min": 0.959,
+    "max": 0.97,
+    "std": 0.003
+   },
+   "fd_gradient_DC_over_analytic": {
+    "min": 1.0,
+    "max": 1.0
+   }
+  }
+ },
+ "h1.0_centre_distance_levels": {
+  "n_levels_in_period": 28,
+  "median_spacing_nm": 0.4472,
+  "max_spacing_nm": 0.4472
+ },
+ "h1.5_centre_distance_levels": {
+  "n_levels_in_period": 352,
+  "median_spacing_nm": 0.0356,
+  "max_spacing_nm": 0.0356
+ }
+}

@@ -19,7 +19,8 @@ import unicodedata
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "progress", "gaa_progress.json")
+PROJECT = os.environ.get("OCD_PROGRESS", "dram")   # dram (기본, v3) | gaa
+PATH = os.path.join(ROOT, "progress", f"{PROJECT}_progress.json")
 
 # (key, 이름, 가중치)
 STAGES = [
@@ -34,6 +35,22 @@ STAGES = [
     ("fix",    "결함 수정·재검증",                  5),
     ("dash",   "대시보드 업데이트",                  7),
 ]
+DRAM_STAGES = [
+    ("team",   "에이전트 업데이트·DRAM 전문가·사양",  3),
+    ("design", "DRAM BCAT 구조 설계",              6),
+    ("impl",   "구현: voxel·광학·스펙트럼·ML",       16),
+    ("check",  "단위 검증·RCWA 수렴/속도",           6),
+    ("db",     "스펙트럼 DB 생성 (RCWA)",           18),
+    ("train",  "ML 학습",                          9),
+    ("eval",   "평가: 고전·ML·A·B 회귀",            14),
+    ("select", "GAA·DRAM 알고리즘 선별·공통 코드",    8),
+    ("verify", "물리 검증·DRAM 관점 검토",           10),
+    ("fix",    "결함 수정·재검증",                   4),
+    ("dash",   "대시보드",                          6),
+]
+if PROJECT == "dram":
+    STAGES = DRAM_STAGES
+TITLE = {"dram": "DRAM BCAT Voxel-OCD", "gaa": "GAA Gate Voxel-OCD"}.get(PROJECT, PROJECT)
 ICON = {"todo": "·", "run": "▶", "done": "✔", "fail": "✘"}
 W = 30
 
@@ -80,7 +97,7 @@ def stage_frac(s: dict) -> float:
 def render(d: dict) -> str:
     tot = sum(w for _, _, w in STAGES)
     done = sum(w * stage_frac(d[k]) for k, _, w in STAGES)
-    out = [f"GAA Gate Voxel-OCD  전체 [{bar(done / tot, W)}] {100 * done / tot:5.1f}%"]
+    out = [f"{TITLE}  전체 [{bar(done / tot, W)}] {100 * done / tot:5.1f}%"]
     for k, name, _ in STAGES:
         s = d[k]
         f = stage_frac(s)
