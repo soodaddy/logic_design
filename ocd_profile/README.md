@@ -95,6 +95,88 @@ python3 scripts/progress.py                               # 진행 바
 **공유용 대시보드: `dashboard/gaa_dashboard.html`**. 데이터와 d3를 모두 넣은 단일 파일이라 메일·메신저로 보내 브라우저에서 바로 열 수 있다(인터넷 불필요, 약 1 MB).
 claude.ai 버전: https://claude.ai/artifact/GiudTVd1dbMfGQ3rwZiYci (비공개).
 
+## DRAM BCAT 셀 어레이 확장 (2026-12-17)
+
+WL 트렌치 식각 직후의 DRAM BCAT(매립 채널) 6F² 셀 어레이를 다룬다. 단위 셀은 PX 40 × PY 32 nm이고, voxel은 NZ 50 × 32 × 32, 물질은 air/Si/SiO2/Si3N4 네 가지다.
+- 형상 파라미터는 13개이고, 고전 OCD는 그중 9개(사다리꼴)만 쓴다. 지표 18개에 L0 관리 한계를 정했다.
+- 구조·RCWA 설정은 `SPEC.md` D1–D3에 있다. RCWA는 `nv2` 인수분해, (2,2) 고조파, 대칭 사용이다.
+- 결과는 `results/dram/`, 보고서는 `reports/dram_*.md`.
+- ML 단독 결과(테스트 400개): 18개 지표 중 12개가 L0를 통과했다. 핀 높이 H_fin은 3σ 3.88 nm로 L0 한계 1.5 nm를 넘는다. 이 공백을 아래 H_fin 레서피가 다룬다.
+
+```bash
+.venv/bin/python scripts/dram_01_generate_db.py --help    # 이어서 dram_02_train → dram_03_evaluate → dram_04_refine → dram_05_compare_ab
+.venv/bin/python -m pytest tests/test_dram_rcwa.py -q
+```
+
+## Co-Verify 레드팀 리뷰 (2026-12-19)
+
+외부 제안서 `co-verify/review_dossier.md`와 `review_data.json`을 검토했다. 제안은 6F² BCAT Saddle-Fin OCD + SDF-Voxel 아키텍처이고, 제안서 자체 판정은 CONDITIONAL GO다.
+- 방법: 에이전트 5명(광학·계측·DRAM·ML·검증)이 독립 계산 31건으로 비판 검토했다. 수치 233개를 대조해 PASS 150 / WARN 38 / FAIL 34 / N/A 11이 나왔다.
+- 지적 72건: fatal 3, high 35, medium 24, low 10.
+- 우리 판정은 **현 형태로는 NO-GO**다. 1a 노드의 Window A 핵심만 조건부 GO로 본다.
+- 산출물:
+  - `co-verify/claude_review.json`: 통합 판정
+  - `co-verify/findings/`: 에이전트별 지적
+  - `co-verify/calc/`: 계산 스크립트
+- **리뷰 페이지 `co-verify/review_report.html`**: 오프라인 단일 HTML이다. 상단 탭으로 "리뷰"와 "H_fin 해법"을 오간다. 다시 빌드하려면 `python3 co-verify/build_report.py`.
+
+## BCAT 핀 높이 H_fin: 인증형 레서피 (2026-12-19)
+
+목표는 OCD 스펙트럼에서 H_fin(= STI 식각 깊이 − AA 식각 깊이)을 **"반드시"** 얻는 것이다. 여기서 "반드시"는 둘 중 하나를 뜻한다.
+- 인증된 값을 내고, 그 3σ 구간이 정답을 포함한다.
+- 값 대신 "인증 불가"와 그 사유를 낸다. 조용히 틀린 값은 내지 않는다.
+
+결정 기록은 `SPEC.md` D4–D4.3에 있다.
+
+**레서피 (권장: v2.1, M5 = `full13a2`)**
+1. 측정 구성은 ext다. 기존 5채널(Rxx, Ryy, 65° φ=0° N/C/S)에 65° φ=90° N/C/S를 더한다.
+2. 출발점은 두 개다. 하나는 ML voxel을 투영한 값, 다른 하나는 고전 회귀 결과다.
+3. 13개 형상 파라미터에 방위별 AOI 2개를 방해모수로 더해 RCWA Levenberg–Marquardt로 회귀한다. AOI prior는 N(65°, 0.05°)다.
+4. 인증서 5기준을 모두 통과해야 값을 낸다.
+   1. χ²_red가 99% 게이트를 넘지 않는다. 넘으면 구간도 무효로 표시한다.
+   2. profile likelihood 구간이 단봉이다.
+   3. 사후/사전 분산비가 기준 이하다.
+   4. 두 출발점의 해가 일치한다.
+   5. |AOI − 65°| ≤ 0.15°다. 넘으면 재보정을 요청하며 거부한다.
+5. 거부되면 정밀화 재시도를 한 번 하고 다시 인증한다.
+
+**결과** (모델 내 시뮬레이션, 단위 nm)
+
+| 방법 | 사례 | H_fin RMSE | 최대 오차 | 인증 | 비고 |
+|---|---|---|---|---|---|
+| M0 ML 단독 | 10 | 0.83 | 1.38 | — | 인증 불가 |
+| M1 고전 9-파라미터 | 10 | 2.14 | 3.97 | — | 형상 모델 불완전 |
+| M3 ext, AOI 고정 (v1) | 10 | 0.050 | 0.099 | 1차 5 → 재시도 후 10 | AOI가 0.04° 어긋나면 틀린 값을 인증한다(P 0.16) → 보장에서 제외 |
+| M4 ext + AOI 1개 (v2) | 10 (노이즈 5개) | 0.085 | 0.103 | 9 → 10 | 공통 AOI 오차 해결. 방위별 AOI 차이가 0.01° 이하일 때만 사용 |
+| **M5 ext + AOI 2개 (v2.1)** | 4 (노이즈 1개) | 0.089 | — | **4/4** (1차) | 방위별 AOI 오차까지 해결. CRB 3σ 0.173 |
+
+- 형상 모델이 틀린 경우(고전 모델로 풀기)와 AOI가 어긋난 경우는 χ² 게이트가 거부했다. 인증서 없이 보고했다면 정밀하지만 틀린 값이 나갔을 사례다.
+- SDF-Voxel 검토 결론(`reports/dram_sdf_voxel.md`):
+  - 순방향 모델은 기존 voxelize를 유지한다.
+  - SDF의 가치는 레벨셋 H_fin 추출(노이즈에 5–6배 강건), 단면 시각화, 확장 경로에 있다.
+  - H_fin의 병목은 형상 표현이 아니라 역문제 풀이와 인증이다.
+- 보고서:
+  - `reports/hfin_metrology.md`: 방법과 결과
+  - `reports/verification_hfin.md`: 독립 검증. v1/v2/v2.1 판정과 반례 포함
+- **한계**
+  - 측정과 회귀가 같은 RCWA 경로를 쓰는 모델 내 결과다.
+  - 방해모수로 넣지 않은 계통 오차(편광·파장·NA·광학상수), 모델 밖 형상, RCWA 수렴 편향은 보장 밖이다. 이 부분은 STEM 감사와 장비 보정 사양으로 관리해야 한다.
+  - M5의 h 18–40 nm 범위 실증은 진행 중이다.
+
+```bash
+.venv/bin/python scripts/hfin_01_solve.py --help      # E/T/S 사례 풀이 → results/dram/hfin/solve.json, cases/
+.venv/bin/python scripts/hfin_02_polish.py --help     # 정밀화 재시도
+.venv/bin/python scripts/hfin_04_aoi.py --help        # AOI 방해모수 (M4/M5) → aoi.json, aoi2.json, aoi_cases/
+.venv/bin/python -m pytest tests/test_hfin_results.py tests/test_hfin_aoi.py tests/test_hfin_aoi_verify.py -q   # 1초 이내
+```
+
+## 저장소 안내
+
+- 저장소에서 뺀 것(`.gitignore`): `.venv/`, `data/`(시뮬레이션 DB, 약 3 GB), `models/`(학습 가중치).
+- DB와 모델은 `scripts/01_*`·`gaa_01_*`·`dram_01_*`(DB 생성)와 `*_02_train`(학습)으로 다시 만든다.
+- `results/`, `reports/`, 대시보드 HTML은 저장소에 들어 있어서 다시 계산하지 않아도 결과를 볼 수 있다.
+- 환경: Python 3 + numpy/scipy/PyTorch(MPS). RCWA는 자체 구현(`ocdvox/rcwa.py`)이다.
+
 ## 구성
 
 | 경로 | 내용 | 담당 에이전트 |
@@ -107,7 +189,12 @@ claude.ai 버전: https://claude.ai/artifact/GiudTVd1dbMfGQ3rwZiYci (비공개).
 | `dashboard/` | 대시보드 (claude.ai Data artifact) | ocd-dashboard-expert |
 | `ocdvox/gaa_*.py`, `scripts/gaa_*.py` | GAA 형상·voxel·스펙트럼·DB·ML·레서피 | ocd-logic-expert 외 각 담당 |
 | `dashboard/gaa/`, `dashboard/gaa_dashboard.html` | GAA 대시보드 소스, 공유용 단일 HTML | ocd-dashboard-expert |
-| `SPEC.md` | 통합 사양·결정 기록 (v1.0–v2.5, GAA G1–G8) | ocd-manager |
+| `ocdvox/dram_*.py`, `scripts/dram_*.py` | DRAM BCAT 형상·voxel·스펙트럼·DB·ML·레서피 | ocd-dram-expert 외 각 담당 |
+| `ocdvox/dram_sdf.py` | SDF-Voxel (부호 거리장, 레벨셋 H_fin, 단면) | ocd-voxel-expert |
+| `ocdvox/hfin_recipe.py`, `scripts/hfin_*.py`, `results/dram/hfin/` | H_fin 인증형 레서피와 실험 | ocd-metrology-expert |
+| `tests/test_hfin_*.py`, `reports/verification_hfin.md` | H_fin 독립 검증 | ocd-physics-verifier |
+| `co-verify/` | 외부 제안 레드팀 리뷰, 리뷰·H_fin 해법 페이지 | ocd-manager, 각 전문가, ocd-dashboard-expert |
+| `SPEC.md` | 통합 사양·결정 기록 (v1.0–v3.2, GAA G1–G8, DRAM D1–D4.3) | ocd-manager |
 
 에이전트 정의: `.claude/agents/*.md`.
 
