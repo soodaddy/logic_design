@@ -153,3 +153,23 @@ def test_full13a2_direct_runs():
         m4 = rows[cid]["M4"]
         assert abs(m4["hfin"] - pred) < 0.02 and not m4["certified_wrong"], cid
         assert m4["interval_valid"] is (m4["chi2_red"] <= m4["gate"]), cid
+
+
+def test_full13a2_over_hfin_range():
+    """M5 (full13a2) over h 18-40 nm: E1/E2/E4/E5 nominal (own noise) + B5 (h 18) / B6 (h 40) with a phi=90 AOI error:
+    all certified on the first pass, covered, AOIs recovered within 2 sigma_post; E*.json keep their M4 entries."""
+    p = os.path.join(D, "aoi2.json")
+    if not os.path.exists(p):
+        pytest.skip("no aoi2.json")
+    a = json.load(open(p))
+    rows = {r["id"]: r for r in a["runs"]["rows"]}
+    if "B5" not in rows:
+        pytest.skip("h-range M5 runs not present")
+    for cid in ("E1", "E2", "E4", "E5", "B5", "B6"):
+        m5 = rows[cid]["M5"]
+        assert m5["certified"] and m5["first_pass_certified"] and m5["covered997"], cid
+        assert abs(m5["aoi_err"]) < 2 * 0.0095 and abs(m5["aoi_err_phi90"]) < 2 * 0.0068, cid
+        assert "M4" in rows[cid], cid
+    t = a["runs"]["table"]["M5"]
+    assert t["n"] == 10 and t["n_cert_first_pass"] == 10 and t["n_cert_wrong"] == 0
+    assert "saved" in a["linear_prediction_B5B6"]

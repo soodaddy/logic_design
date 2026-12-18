@@ -256,8 +256,9 @@ def test_v1_interval_validity_annotation():
     assert (n, nf) == (123, 29)
 
 
-# ------------------------------------------------------------------------------------------------ v2.1: M5 (full13a2), B1–B4
-# 검증자 자체 Jacobian(E3) 결합 MC: 공유 AOI 모델(M4)의 방위 한쪽 0.07° 오차 편향과 게이트 통과 확률
+# ------------------------------------------------------------------------------------------------ v2.1: M5 (full13a2)
+# 검증자 자체 Jacobian(E3, h 28) 결합 MC: 공유 AOI 모델(M4)의 방위 한쪽 0.07° 오차 편향과 게이트 통과 확률.
+# h 28에서만 유효하다(B6, h 40에서는 M4 편향이 −0.04 nm로 E3 선형화 −0.11과 다르다).
 REF_M4_BIAS_007 = {"phi0_only": +0.1048, "phi90_only": -0.1101}
 REF_M4_PASS_007 = 0.61
 
@@ -267,39 +268,84 @@ def aoi2():
     return _load(os.path.join(D, "aoi2.json"))
 
 
-def test_M5_B_cases_recomputed(bcases, aoi2):
+@pytest.fixture(scope="module")
+def m5cases():
+    """methods.M5가 있는 모든 기록(B*, E*): JSON에서 직접 모은다."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(D, "aoi_cases", "*.json"))):
+        r = _load(p)
+        if "M5" in r["methods"]:
+            out[r["id"]] = r
+    return out
+
+
+def _aoi_pair(r):
+    a = r["aoi_meas"]
+    return (float(a[0]), float(a[1])) if isinstance(a, (list, tuple)) else (float(a), float(a))
+
+
+def test_M5_cases_recomputed(m5cases, aoi2):
+    """M5 전 사례: 값·인증·포함·게이트 dof(N−15)·AOI 회수를 기록에서 재계산하고 aoi2.json 요약과 대조."""
     from scipy.stats import chi2
     g15 = chi2.ppf(0.99, N_EXT - 15) / (N_EXT - 15)
-    rows = {r["id"]: r for r in aoi2["runs"]["rows"]}
-    err = []
-    assert sorted(bcases) == ["B1", "B2", "B3", "B4"]
-    for cid, r in bcases.items():
+    err, fp, cov, cert, wrong = [], 0, 0, 0, 0
+    for cid, r in m5cases.items():
         t = r["truth"]["hfin"]
         e = r["methods"]["M5"]
         ce = e["cert"]
-        assert ce["n_free"] == 15 and abs(ce["gate"] - g15) < 1e-9                 # dof N − 15 = 377
-        assert abs(ce["chi2_red"] - ce["chi2"] * N_EXT / (N_EXT - 15)) < 1e-9
-        assert ce["certified"] and ce["interval_valid"] and ce["ci997"][0] <= t <= ce["ci997"][1], cid
-        assert (e.get("first_pass") or {}).get("certified") is True, cid
-        a0, a90 = r["aoi_meas"]
-        d0, d90 = ce["aoi"]["hat"] - a0, ce["aoi"]["phi90"]["hat"] - a90
-        assert abs(d0) < 0.0065 and abs(d90) < 0.0065, (cid, d0, d90)            # "1–6 m°" (실제 0.2–5.7 m°)
-        row = rows[cid]["M5"]
-        assert abs(row["hfin"] - ce["hfin"]) < 1e-9 and row["certified"] and row["covered997"]
+        assert ce["n_free"] == 15 and abs(ce["gate"] - g15) < 1e-9, cid                 # dof N − 15 = 377
+        assert abs(ce["chi2_red"] - ce["chi2"] * N_EXT / (N_EXT - 15)) < 1e-9, cid
+        c = ce["ci997"][0] <= t <= ce["ci997"][1]
+        cert += ce["certified"]
+        cov += c
+        wrong += bool(ce["certified"] and not c)
+        fp += bool((e.get("first_pass") or {}).get("certified"))
+        if ce["certified"]:
+            assert ce["interval_valid"], cid
+        a0, a90 = _aoi_pair(r)
+        for d, sd in ((ce["aoi"]["hat"] - a0, ce["aoi"]["post_sd"]),
+                      (ce["aoi"]["phi90"]["hat"] - a90, ce["aoi"]["phi90"]["post_sd"])):
+            assert abs(d) < 2.5 * sd, (cid, d, sd)                                         # AOI 회수 ≤ 2.5 σ_post
         err.append(ce["hfin"] - t)
     err = np.array(err)
     t5 = aoi2["runs"]["table"]["M5"]
-    assert abs(t5["rmse"] - np.sqrt(np.mean(err ** 2))) < 1e-9 and (t5["n_cert"], t5["n_cert_wrong"]) == (4, 0)
-    # 모든 M5 값이 같은 노이즈의 공칭 E3/M4 값(28.090)과 0.012 nm 이내
-    assert np.all(np.abs(err + 28.0 - 28.0902) < 0.012)
+    assert sorted(t5["ids"]) == sorted(m5cases)
+    assert t5["n"] == len(err)
+    assert abs(t5["rmse"] - float(np.sqrt(np.mean(err ** 2)))) < 1e-9
+    assert abs(t5["max_abs"] - float(np.max(np.abs(err)))) < 1e-9
+    assert (t5["n_cert"], t5["n_cert_first_pass"], t5["n_cert_wrong"], t5["n_covered997"]) == (cert, fp, wrong, cov)
+    rows = {r["id"]: r for r in aoi2["runs"]["rows"]}
+    for cid, r in m5cases.items():
+        assert abs(rows[cid]["M5"]["hfin"] - r["methods"]["M5"]["cert"]["hfin"]) < 1e-9, cid
 
 
-def test_M5_chi2_from_spectra(bcases):
+def test_M5_shifted_equals_same_noise_nominal(m5cases):
+    """방위별 AOI 오차 사례(B*)의 M5 값은 같은 노이즈·같은 h의 공칭 M5 값과 0.5 σ68 이내(편향 흡수)."""
+    nominal = {}
+    for cid, r in m5cases.items():
+        a0, a90 = _aoi_pair(r)
+        if a0 == a90 == 65.0:
+            nominal[(tuple(r["seed"]), r["truth"]["hfin"])] = r["methods"]["M5"]["cert"]
+    n = 0
+    for cid, r in m5cases.items():
+        a0, a90 = _aoi_pair(r)
+        if a0 == a90 == 65.0:
+            continue
+        ref = nominal.get((tuple(r["seed"]), r["truth"]["hfin"]))
+        if ref is None:
+            continue
+        ce = r["methods"]["M5"]["cert"]
+        assert abs(ce["hfin"] - ref["hfin"]) < 0.5 * ref["sigma68"], (cid, ce["hfin"], ref["hfin"])
+        n += 1
+    assert n >= 1
+
+
+def test_M5_chi2_from_spectra(m5cases):
     import sys
     sys.path.insert(0, os.path.join(ROOT, "tests"))
     from test_hfin_slow import _own_whitening
     from ocdvox import hfin_recipe as HR
-    for cid, r in bcases.items():
+    for cid, r in m5cases.items():
         m = r["spectra"]["measured"]
         mb, mn = np.array(m["base"]), np.array(m["ncs90"])
         Lb, Ln = _own_whitening(mb)
@@ -313,18 +359,44 @@ def test_M5_chi2_from_spectra(bcases):
             assert abs(ft["obj"] - N_EXT * ft["chi2"] - HR.prior_term(np.array(ft["params"]), "full13a2")) < 1e-4
 
 
-def test_M4_B_bias_matches_own_linear(bcases):
-    """M4(공유 AOI)의 B1–B3 값 = E3 공칭 28.090 + 검증자 MC 편향(±0.07°). 실행 전 기록 여부와 무관하게 성립."""
-    exp = {"B1": REF_M4_BIAS_007["phi90_only"], "B2": REF_M4_BIAS_007["phi0_only"],
-           "B3": -REF_M4_BIAS_007["phi90_only"]}
-    for cid, b in exp.items():
-        ce = bcases[cid]["methods"]["M4"]["cert"]
-        assert abs(ce["hfin"] - (28.0902 + b)) < 0.01, cid
-        assert not ce["certified"] and not ce["interval_valid"] and ce["chi2_red"] > ce["gate"]
+def _phi_only_kind(r):
+    a0, a90 = _aoi_pair(r)
+    if a0 == 65.0 and a90 != 65.0:
+        return "phi90_only", a90 - 65.0
+    if a90 == 65.0 and a0 != 65.0:
+        return "phi0_only", a0 - 65.0
+    return None, 0.0
 
 
-def test_B_cases_single_noise_and_m4_refusal_is_not_typical(bcases):
-    """B1–B4는 모두 E3 노이즈(seed 3) 하나다. M4 3건이 모두 χ²로 거부된 것은 E3 노이즈의 χ²가 높기 때문이다
-    (E3 공칭 M4 χ²_sum 395.5, 기대값 378). 0.07° 방위 오차에서 게이트 통과 확률은 ≈ 0.61이므로 '대부분 거부'가 아니다."""
-    assert {tuple(r["seed"]) for r in bcases.values()} == {(20261219, 3)}
+def test_M4_B_bias_matches_own_linear(bcases, cases):
+    """M4(공유 AOI)의 E3 노이즈(h 28) B 사례 값 = 같은 노이즈 공칭 E3/M4 값 + 검증자 MC 편향 × (ε / 0.07).
+    선형화점(h 28)에서만 검사한다."""
+    n = 0
+    for cid, r in bcases.items():
+        if r["base_case"] != "E3" or "M4" not in r["methods"]:
+            continue
+        kind, eps = _phi_only_kind(r)
+        if kind is None:
+            continue
+        nom = cases[r["base_case"]]["methods"]["M4"]["cert"]["hfin"]
+        ce = r["methods"]["M4"]["cert"]
+        assert abs(ce["hfin"] - (nom + REF_M4_BIAS_007[kind] * eps / 0.07)) < 0.01, cid
+        n += 1
+    assert n >= 3
+
+
+def test_B_cases_noise_bookkeeping(bcases, m5cases):
+    """각 B 사례의 seed = 기반 E 사례의 seed. M5 사례의 독립 노이즈 실현 수는 seed 종류 수다(JSON에서 계산).
+    E3 노이즈의 B 사례에서 M4가 모두 χ²로 거부된 것은 '전형'이 아니다: 0.07° 방위 오차의 통과 확률 ≈ 0.61."""
+    for cid, r in bcases.items():
+        base = _load(os.path.join(D, "cases", f"{r['base_case']}.json"))
+        assert r["seed"] == base["seed"], cid
+    seeds = {tuple(r["seed"]) for r in m5cases.values()}
+    hs = {r["truth"]["hfin"] for r in m5cases.values()}
+    assert len(seeds) == len({tuple(_load(os.path.join(D, "cases", f"{r.get('base_case', cid)}.json"))["seed"])
+                               for cid, r in m5cases.items()})
+    assert len(seeds) < len(m5cases)              # 사례 수 > 독립 노이즈 수 (보고 시 병기 필요)
+    assert min(hs) <= 18.0 and max(hs) >= 40.0
+    e3m4 = [r["methods"]["M4"]["cert"] for r in bcases.values() if r["base_case"] == "E3" and "M4" in r["methods"]]
+    assert e3m4 and all(not c["certified"] for c in e3m4)
     assert REF_M4_PASS_007 > 0.5

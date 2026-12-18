@@ -228,3 +228,29 @@
 [hfin 07:03:16 + 22.3m] E1/M5 cert True h 18.056 ci997 [17.903, 18.211] crb3 0.155 chi2r 0.990 (1332s; profile 6+5 pts)
 [hfin 07:03:17 + 22.3m] DONE E1/M5: truth 18.000 h 18.056 (+0.056) CERT ci997 [17.903, 18.211] cov True chi2r 0.990/1.177 aoi 64.9944/65.0027 (truth 65.0)
 [hfin 07:03:17 + 22.3m] progress: E1 done (22.3 min)
+[hfin 07:04:12 + 23.2m] B6/M5 cert True h 40.051 ci997 [39.857, 40.266] crb3 0.202 chi2r 1.007 (1388s; profile 6+5 pts)
+[hfin 07:04:19 + 23.3m] DONE B6/M4: truth 40.000 h 40.030 (+0.030) CERT ci997 [39.838, 40.248] cov True chi2r 1.164/1.177 aoi 65.0623 (truth [65.   65.07])
+[hfin 07:04:19 + 23.3m] DONE B6/M5: truth 40.000 h 40.051 (+0.051) CERT ci997 [39.857, 40.266] cov True chi2r 1.007/1.177 aoi 65.0102/65.0781 (truth [65.   65.07])
+[hfin 07:04:19 + 23.3m] progress: B6 done (23.3 min)
+[hfin 07:05:02 + 24.0m] B5/M4 cert False h 17.932 ci997 [17.789, 18.083] crb3 0.149 chi2r 1.171 (1437s; profile 6+5 pts)
+[hfin 07:05:43 + 24.7m] B5/M5 cert True h 18.051 ci997 [17.900, 18.210] crb3 0.155 chi2r 0.991 (1479s; profile 6+5 pts)
+[hfin 07:07:25 + 26.4m] B5/M4 polish fits: ml h 17.931 aoi 65.0555 chi2 1.13->1.129 nsim 30 118s; classic h 17.936 aoi 65.0557 chi2 1.14->1.129 nsim 31 113s
+[hfin 07:08:49 + 27.8m] B5/M4 polish cert True h 17.936 ci997 [17.790, 18.082] crb3 0.149 chi2r 1.171 (227s; profile 6+5 pts)
+[hfin 07:08:51 + 27.9m] DONE B5/M4: truth 18.000 h 17.936 (-0.064) CERT ci997 [17.790, 18.082] cov True chi2r 1.171/1.177 aoi 65.0557 (truth [65.   65.07]) polished (first pass False)
+[hfin 07:08:51 + 27.9m] DONE B5/M5: truth 18.000 h 18.051 (+0.051) CERT ci997 [17.900, 18.210] cov True chi2r 0.991/1.177 aoi 64.9930/65.0704 (truth [65.   65.07])
+[hfin 07:08:51 + 27.9m] progress: B5 done (27.9 min)
+[hfin 07:08:51 + 27.9m] runs done in 27.9 min
+[hfin 07:09:03 +  0.0m] B1 aoi [65.   65.07]: M4 27.974 (-0.026) - chi2r 1.196 aoi 65.0485 | M5 28.080 (+0.080) C chi2r 1.050 aoi 64.9971/65.0643
+[hfin 07:09:03 +  0.0m] B2 aoi [65.07 65.  ]: M4 28.202 (+0.202) - chi2r 1.207 aoi 65.0148 | M5 28.088 (+0.088) C chi2r 1.049 aoi 65.0659/64.9960
+[hfin 07:09:03 +  0.0m] B3 aoi [65.   64.93]: M4 28.206 (+0.206) - chi2r 1.207 aoi 64.9460 | M5 28.101 (+0.101) C chi2r 1.049 aoi 65.0002/64.9294
+[hfin 07:09:03 +  0.0m] B4 aoi [65. 65.]: M5 28.087 (+0.087) C chi2r 1.049 aoi 64.9985/64.9967
+[hfin 07:09:03 +  0.0m] B5 aoi [65.   65.07]: M4 17.936 (-0.064) C chi2r 1.171 aoi 65.0557 | M5 18.051 (+0.051) C chi2r 0.991 aoi 64.9930/65.0704
+[hfin 07:09:03 +  0.0m] B6 aoi [65.   65.07]: M4 40.030 (+0.030) C chi2r 1.164 aoi 65.0623 | M5 40.051 (+0.051) C chi2r 1.007 aoi 65.0102/65.0781
+[hfin 07:09:03 +  0.0m] E1 aoi 65.0: M4 18.043 (+0.043) C chi2r 0.990 aoi 65.0009 | M3 18.041 (+0.041) C chi2r 0.987 | M5 18.056 (+0.056) C chi2r 0.990 aoi 64.9944/65.0027
+[hfin 07:09:03 +  0.0m] E2 aoi 65.0: M4 23.899 (-0.101) C chi2r 1.017 aoi 64.9937 | M3 23.911 (-0.089) C chi2r 1.019 | M5 23.903 (-0.097) C chi2r 1.020 aoi 64.9921/64.9943
+[hfin 07:09:03 +  0.0m] E3 aoi 65.0: M4 28.090 (+0.090) C chi2r 1.046 aoi 64.9971 | M3 28.099 (+0.099) C chi2r 1.044
+[hfin 07:09:03 +  0.0m] E4 aoi 65.0: M4 33.907 (-0.093) C chi2r 1.002 aoi 64.9990 | M3 33.969 (-0.031) C chi2r 1.001 | M5 33.924 (-0.076) C chi2r 0.998 aoi 64.9890/65.0028
+[hfin 07:09:03 +  0.0m] E5 aoi 65.0: M4 40.070 (+0.070) C chi2r 1.003 aoi 65.0124 | M3 40.018 (+0.018) C chi2r 1.010 | M5 40.068 (+0.068) C chi2r 1.005 aoi 65.0130/65.0119
+[hfin 07:09:03 +  0.0m] M4: n 10 rmse 0.111 max 0.206 cert 7 (first pass 6) cert&wrong 0 cov 8
+[hfin 07:09:03 +  0.0m] M3: n 5 rmse 0.064 max 0.099 cert 5 (first pass 3) cert&wrong 0 cov 5
+[hfin 07:09:03 +  0.0m] M5: n 10 rmse 0.078 max 0.101 cert 10 (first pass 10) cert&wrong 0 cov 10

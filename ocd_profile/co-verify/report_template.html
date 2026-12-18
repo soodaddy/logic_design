@@ -1379,8 +1379,8 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
   var METHS = HAS_AOI ? ["M0", "M1", "M2", "M2a", "M3", "M4"].concat(HAS_M5 ? ["M5"] : []) : ["M0", "M1", "M2", "M3"];
   var MNAME = {M0: "M0 ML 단독 (voxel 레벨셋)", M1: "M1 고전 9-파라미터", M2: "M2 인증형 base", M2a: "M2a base + AOI 방해모수",
     M3: HAS_M5 ? "M3 인증형 ext (v1, AOI 고정 — 보장 범위 제외)" : "M3 인증형 ext (v1, AOI 고정)",
-    M4: HAS_M5 ? "M4 ext + AOI 1개 (방위 차 ≲ 0.01° 보장 시만)" : "M4 ext + AOI 방해모수 (v2 권고)",
-    M5: "M5 ext + AOI 2개 (v2.1 권장, 조건부)"};
+    M4: HAS_M5 ? "M4 ext + AOI 1개 (방위 차 ≲ 0.01° 보장 시만, h 28 nm 선형화 기준)" : "M4 ext + AOI 방해모수 (v2 권고)",
+    M5: m5Validated() ? "M5 ext + AOI 2개 (v2.1 검증된 기본값, 범위 한정)" : "M5 ext + AOI 2개 (v2.1 권장, 조건부)"};
   var MSHORT = {M0: "M0 ML", M1: "M1 고전", M2: "M2 base", M2a: "M2a base+AOI", M3: "M3 ext", M4: "M4 ext+AOI", M5: "M5 ext+AOI×2"};
   var CHN = Object.keys(((HF.sdf.spectra || {}).per_structure || [{}])[0].ch_max_sigma || {});
   if (CHN.length !== 5) CHN = ["채널 1", "채널 2", "채널 3", "채널 4", "채널 5"];
@@ -1682,8 +1682,8 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
     if (d.aoi) h += '<p class="small">' + aoiLines(d) + ' AOI prior N(' + fx(d.aoi.prior_mu, 1) + '°, ' + d.aoi.prior_sd + '°), 기준 ⑤ |AOI − ' + fx(d.aoi.prior_mu, 1) + '°| ≤ ' + d.aoi.spec + '°(거부 경계).</p>';
     if (d.v2polished && d.first_pass) h += '<p class="note">1차 판정: ' + (d.first_pass.certified ? '인증' : '거부') + (d.first_pass.reasons && d.first_pass.reasons.length ? ' — ' + esc(d.first_pass.reasons.join(" / ")) : '') + ' → 정밀화(레서피 5단계) 후 ' + (d.certified ? '인증' : '거부') + '.</p>';
     if (d.alias) h += '<p class="note">이 결과는 같은 측정인 ' + esc(d.alias) + '의 저장된 v1 결과입니다(aoi.json › runs.rows의 source).</p>';
-    if (d.certified === true && !d.classic && d.m === "M5") h += '<p class="xs muted">v2.1 보장은 모델 내(형상 모델·광학 상수·노이즈 모델이 맞고 AOI prior가 실제 보정보다 좁지 않을 때)에 한합니다. 권장 기본값은 ' + esc(HAS_M5 ? m5Status() : "") + '. 방해모수로 두지 않은 다른 계통 오차는 별도입니다.</p>';
-    else if (d.certified === true && !d.classic && d.m === "M4") h += '<p class="xs muted">M4 보장은 모델 내 조건에 더해 φ=0°/90° AOI 차이 ≲ 0.01°가 보장될 때만 성립합니다. 방위별 AOI 오차가 있으면 틀린 값을 인증할 수 있습니다(AOI 섹션 참조).</p>';
+    if (d.certified === true && !d.classic && d.m === "M5") h += '<p class="xs muted">v2.1 보장은 모델 내(형상 모델·광학 상수·노이즈 모델이 맞고 AOI prior가 실제 보정보다 좁지 않을 때)에 한합니다. M5는 ' + esc(HAS_M5 ? m5Status() : "") + '. 방해모수로 두지 않은 다른 계통 오차는 별도입니다.</p>';
+    else if (d.certified === true && !d.classic && d.m === "M4") h += '<p class="xs muted">M4 보장은 모델 내 조건에 더해 φ=0°/90° AOI 차이 ≲ 0.01°(h 28 nm 선형화 기준)가 보장될 때만 성립합니다. 방위별 AOI 오차가 있으면 틀린 값을 인증할 수 있습니다(AOI 섹션 참조).</p>';
     else if (d.certified === true && !d.classic) h += '<p class="xs muted">인증은 모델 내(AOI·광학상수·RCWA 수렴이 정확할 때) 보장입니다. AOI 보정 오차가 있으면 틀린 값이 인증될 수 있습니다(결론의 반례, v2에서 해소).</p>';
     if (d.polished) h += '<p class="note">이 항목은 정밀화 재시도(레서피 5단계)로 다시 풀었습니다. 값·구간·인증서·CD(z)·단면·적합 스펙트럼은 재시도 후(<code>final_cases.json</code>)입니다.</p>';
     h += '<p class="xs muted">CD(z) RMSE: AA 행 ' + fx(d.profile_rmse.cd_aa, 3) + ' nm · STI 행 ' + fx(d.profile_rmse.cd_sti, 3) + ' nm</p>';
@@ -1982,12 +1982,12 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
       function meanCaseIds(ids, m, k){ var v = 0, n = 0; ids.forEach(function(id){ var d = disp(id, m); if (d.avail && d.profile_rmse){ v += d.profile_rmse[k]; n++; } }); return n ? v / n : null; }
       function meanTIds(ids, m){ var v = 0, n = 0; ids.forEach(function(id){ var d = disp(id, m); if (d.avail && d.time_s){ v += d.time_s; n++; } }); return n ? v / n : null; }
       function meanT(m){ var v = 0, n = 0; R[m].ids.forEach(function(id){ var d = disp(id, m); if (d.avail && d.time_s){ v += d.time_s; n++; } }); return n ? v / n : null; }
-      rows += '<tr class="sep"><td colspan="9" class="xs muted" style="padding-top:.6rem">v2·v2.1 직접 실행 — <b>사례 구성이 다릅니다</b>: M4 ' + esc(R.M4.ids.join(", ")) + '(E1–E5 공칭 AOI + A1–A5 AOI 어긋남, ' + esc(NI.txt) + ')' + (HAS_M5 ? ' · M5 ' + esc(BROWS.filter(function(r){ return r.M5; }).map(function(r){ return r.id; }).join(", ")) + '(' + esc(noiseInfoB().txt) + ')' : '') + '. 출처: <code>aoi.json</code> › runs.table' + (HAS_M5 ? ', <code>aoi2.json</code> › runs*.rows(이 페이지에서 집계)' : '') + '</td></tr>';
+      rows += '<tr class="sep"><td colspan="9" class="xs muted" style="padding-top:.6rem">v2·v2.1 직접 실행 — <b>사례 구성이 다릅니다</b>: M4 ' + esc(R.M4.ids.join(", ")) + '(E1–E5 공칭 AOI + A1–A5 AOI 어긋남, ' + esc(NI.txt) + ')' + (HAS_M5 ? ' · M5 ' + esc(m5Rows().map(function(r){ return r.id; }).join(", ")) + '(' + esc(noiseInfoB().txt) + ')' : '') + '. 출처: <code>aoi.json</code> › runs.table' + (HAS_M5 ? ', <code>aoi2.json</code> › runs*.rows(이 페이지에서 집계)' : '') + '</td></tr>';
       rows += tr("best", '<span class="meth mM4"></span>' + MNAME.M4 + ' <span class="xs muted">n=' + R.M4.n + '</span>', {rmse: R.M4.rmse, max_abs: R.M4.max_abs, three_sigma: 3 * R.M4.rmse}, R.M4.n_cert_first_pass + "/" + R.M4.n + " → " + R.M4.n_cert + "/" + R.M4.n, R.M4.n_covered997 + "/" + R.M4.n, fx(meanCase("M4", "cd_aa"), 3) + "†", fx(meanCase("M4", "cd_sti"), 3) + "†", fx(meanT("M4"), 0) + " s‡");
       if (HAS_M5){
         var s5 = rowStats(BROWS.filter(function(r){ return r.M5; }), "M5"), s4 = rowStats(m4Rows(), "M4");
         rows += tr("best", '<span class="meth mM5"></span>' + MNAME.M5 + ' <span class="xs muted">n=' + s5.n + ' · ' + esc(noiseInfoB().txt) + '</span>', {rmse: s5.rmse, max_abs: s5.max_abs, three_sigma: 3 * s5.rmse}, s5.n_cert_first_pass + "/" + s5.n + " → " + s5.n_cert + "/" + s5.n, s5.n_covered997 + "/" + s5.n, fx(meanCaseIds(s5.ids, "M5", "cd_aa"), 3) + "†", fx(meanCaseIds(s5.ids, "M5", "cd_sti"), 3) + "†", fx(meanTIds(s5.ids, "M5"), 0) + " s‡");
-        if (s4.n) rows += tr("pre", '<span style="padding-left:1.2em">└ M4 (AOI 1개), 방위별 AOI 오차 ' + esc(s4.ids.join("·")) + '</span>', {rmse: s4.rmse, max_abs: s4.max_abs, three_sigma: 3 * s4.rmse}, s4.n_cert_first_pass + "/" + s4.n + " → " + s4.n_cert + "/" + s4.n + ' <span class="xs muted">(χ² 거부)</span>', s4.n_covered997 + "/" + s4.n, "—", "—", "");
+        if (s4.n) rows += tr("pre", '<span style="padding-left:1.2em">└ M4 (AOI 1개), 방위별 AOI 오차 ' + esc(s4.ids.join("·")) + '</span>', {rmse: s4.rmse, max_abs: s4.max_abs, three_sigma: 3 * s4.rmse}, s4.n_cert_first_pass + "/" + s4.n + " → " + s4.n_cert + "/" + s4.n + ' <span class="xs muted">(' + esc(noiseInfoB(m4Rows()).txt) + ')</span>', s4.n_covered997 + "/" + s4.n, "—", "—", "");
       }
       rows += tr("pre", '<span style="padding-left:1.2em">└ v1 M3 (AOI 고정), AOI 어긋남 ' + esc(m3a.map(function(r){ return r.id; }).join("·")) + '</span>', {rmse: sh.rmse, max_abs: maxAbs(m3a, "M3", "err"), three_sigma: 3 * sh.rmse}, cntFirst(m3a, "M3") + "/" + sh.n + " → " + sh.n_cert + "/" + sh.n + ' <span class="b st-FAIL">인증 ∧ 오답 ' + sh.n_cert_wrong + '</span>', sh.n_covered997 + "/" + sh.n, "—", "—", "");
     }
@@ -2057,7 +2057,7 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
     if (HAS_AOI){
       var ext = extC(), pk = Object.keys(ext.free_by_prior).sort(function(a, b){ return +a - +b; }), p0 = ext.free_by_prior[pk[0]];
       L.splice(5, 0,
-        HAS_M5 ? "<b>M5 직접 실행은 " + noiseInfoB().txt + " · " + BROWS.filter(function(r){ return r.M5; }).length + "건뿐이라 99.7 % 보정을 확인하지 못했습니다.</b> 권장 기본값은 " + m5Status() + ". M5의 근거는 선형 분석과 이 실행이며, φ=0° AOI가 base 채널만으로 정해지는 식별성(σ_post 약 9 m°)이 다른 h에서 유지되는지는 E 사례 실행으로 확인 중입니다."
+        HAS_M5 ? "<b>M5의 검증 범위는 한정적입니다.</b> " + m5Status() + ". 근거는 직접 실행 " + m5Rows().length + "건(" + noiseInfoB().txt + ")과 선형 분석이며, 99.7 % 보정을 통계적으로 확인하려면 독립 노이즈가 훨씬 더 필요합니다. 방위별 AOI 오차는 ±" + fx(maxOffset(m5Rows()), 2) + "°만 실증했고, 공통 0.1°대 AOI 오차에서의 M5 실행은 없습니다(검증 V21-1 #11)."
                : "<b>방위별 AOI 2개 모델 <code>full13a2</code>는 선형 분석만 있습니다.</b>",
         "<b>AOI prior σ를 실제 보정 정확도보다 좁게 잡으면 맹점이 되살아납니다.</b> σ_a " + pk[0] + "°이면 ext dh/dAOI " + sg(p0.dh_daoi, 2) + " nm/°, 최대 P(인증 ∧ 오답) " + fx(p0.max_p_cert_wrong, 2) + "입니다(채택 " + v2().aoi_prior_sigma + "°에서는 " + fP(ext.free_by_prior[String(v2().aoi_prior_sigma)].max_p_cert_wrong) + "). \"장비 사양이 작으니 prior도 작게\"로 두면 안 됩니다.",
         "<b>방해모수로 두지 않은 다른 계통 오차도 같은 메커니즘으로 문제가 됩니다.</b> 편광 소자 방위, 파장 보정, AOI 분산·NA, 광학 상수 n/k가 χ² 게이트 여유보다 작은 흔적을 남기면서 H_fin을 움직이면 인증서가 잡지 못합니다(보고서 §7.8 (i)).",
@@ -2083,8 +2083,8 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
     return {n: keys.length, total: ids.length, txt: "독립 노이즈 실현 " + keys.length + "개(" + shared.map(function(a){ var as = a.filter(function(x){ return x[0] === "A"; }), es = a.filter(function(x){ return x[0] !== "A"; }); return (as.length > 1 ? as[0] + "–" + as[as.length - 1] : as.join("")) + "는 " + es.join("·") + "와 같은 노이즈"; }).join(", ") + ")"};
   }
   /* full13a2: linear analysis only; the recipe pipeline cannot run it until D-V2-1 is fixed (aoi2.json hook) */
-  function a2tag(){ return HAS_M5 ? '<span class="b wrap st-PASS">선형 분석 + RCWA 직접 실행 ' + BROWS.filter(function(r){ return r.M5; }).length + '건(' + esc(noiseInfoB().txt) + ')</span>' : '<span class="b wrap st-WARN">선형 분석만</span>'; }
-  function azNote(){ var z = VV() && VV().azimuth; return z ? "단, AOI 1개(M4)는 방위별 AOI 오차에 맹점이 남습니다: φ=90°만 " + fx(z.eps, 2) + "° 어긋나면 P " + fx(z.phi90_max, 3) + ", φ=0°만 어긋나면 " + fx(z.phi0_max, 3) + "(검증 V2-1 2c)" + (HAS_M5 ? ". AOI 2개(M5)가 이를 없앱니다" : "") : ""; }
+  function a2tag(){ return HAS_M5 ? '<span class="b wrap st-PASS">선형 분석 + RCWA 직접 실행 ' + m5Rows().length + '건(' + esc(noiseInfoB().txt) + ')</span>' : '<span class="b wrap st-WARN">선형 분석만</span>'; }
+  function azNote(){ var z = VV() && VV().azimuth; return z ? "단, AOI 1개(M4)는 방위별 AOI 오차에 맹점이 남습니다: φ=90°만 " + fx(z.eps, 2) + "° 어긋나면 P " + fx(z.phi90_max, 3) + ", φ=0°만 어긋나면 " + fx(z.phi0_max, 3) + "(검증 V2-1 2c)" + (HAS_M5 ? ". AOI 2개(M5)가 이를 없앱니다. 이 표의 P 값은 E3(h 28 nm) 한 점의 선형화입니다" : "") : ""; }
   function extC(){ return AOI.linear.configs.ext; }
   function baseC(){ return AOI.linear.configs.base; }
   function m4cert(id){ var c = C[id], src = c && (c.kind === "AOI" ? c : c.aoi); return src && src.methods.M4 ? src.methods.M4.cert : null; }
@@ -2107,12 +2107,13 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
       $("#hf-lead").innerHTML = '제안(v2): ext 구성에서 13개 형상·재료 파라미터 + AOI 방해모수 1개를 RCWA로 함께 회귀하고 인증서 5기준을 모두 통과할 때만 H_fin 값을 냅니다.';
     }
     var v21 = HF.verification.v21 || {status: "pending"};
-    var v21txt = v21.status === "ok" ? '판정표 ' + v21.rows.length + '개 항목 · PASS ' + v21.counts.PASS + ' · WARN ' + v21.counts.WARN + ' · FAIL ' + v21.counts.FAIL + ' (아래 AOI 섹션)' : v21.status === "error" ? '절은 있으나 표를 읽지 못함 — 원문 확인 필요' : v21.status === "no_table" ? '절 작성 중(판정표 없음)' : '<b>검증 진행 중</b>';
+    var v21txt = v21.status === "ok" ? '판정표 ' + v21.rows.length + '개 항목 · PASS ' + v21.counts.PASS + ' · WARN ' + v21.counts.WARN + ' · FAIL ' + v21.counts.FAIL + '(항목별 첫 판정 기준, 아래 AOI 섹션)' : v21.status === "error" ? '절은 있으나 표를 읽지 못함 — 원문 확인 필요' : v21.status === "no_table" ? '절 작성 중(판정표 없음)' : '<b>검증 진행 중</b>';
     $("#hf-must").innerHTML = '<b class="t">"반드시"의 방어 가능한 문구 (보고서 §7.8 원문)</b>' + MD.final_wording.map(function(p){ return '<p style="margin:.45rem 0 0">' + mdi(p) + '</p>'; }).join("") +
       '<p class="xs muted" style="margin:.45rem 0 0">출처: <code>reports/hfin_metrology.md</code> §7.8 원문. ' + (HAS_M5 ? 'v2 검증(V2-2)의 지적 4건(방위별 AOI 조건, 13+2의 보장 범위, 0.15°의 성격, 독립 노이즈 수)은 §7.7–7.8 새 문구와 §8.1에 반영되었습니다. ' : '') + 'v2.1 (M5) 물리 검증: ' + v21txt + '.</p>';
     var K = [];
-    if (HAS_M5) K.push({c: "good", lab: MNAME.M5 + " · 인증 (1차 → 최종)", big: T5.M5.n_cert_first_pass + "/" + T5.M5.n + " → " + T5.M5.n_cert + "/" + T5.M5.n, sub: NB5.txt + " · 인증 ∧ 오답 " + T5.M5.n_cert_wrong + " · 99.7 % 구간 포함 " + T5.M5.n_covered997 + "/" + T5.M5.n + " · RMSE " + fx(T5.M5.rmse, 3) + " nm · " + T5.M5.ids.join(", ") + " · 권장 기본값은 " + m5Status()});
-    if (HAS_M5) K.push({c: "poor", lab: "M4 (AOI 1개) · 방위별 AOI 오차 " + T5.M4.ids.join("·"), big: "인증 " + T5.M4.n_cert + "/" + T5.M4.n + " (χ² 거부)", sub: "편향 " + biasRange() + "(같은 노이즈 공칭 M4 대비)은 " + predLabel() + "대로. 이번 노이즈(" + m4Bases() + ")는 χ²가 높아 모두 거부됐지만, 한쪽 0.07° 오차에서 게이트 통과 확률은 " + fx(m4PassAt(0.07), 2) + "이라 통과했다면 오답 인증이 됐을 사례가 있음"});
+    if (HAS_M5) K.push({c: "good", lab: MNAME.M5 + " · 인증 (1차 → 최종)", big: T5.M5.n_cert_first_pass + "/" + T5.M5.n + " → " + T5.M5.n_cert + "/" + T5.M5.n, sub: NB5.txt + " · 인증 ∧ 오답 " + T5.M5.n_cert_wrong + " · 99.7 % 구간 포함 " + T5.M5.n_covered997 + "/" + T5.M5.n + " · RMSE " + fx(T5.M5.rmse, 4) + " nm · 최대 |오차| " + fx(T5.M5.max_abs, 3) + " nm · " + T5.M5.ids.join(", ") + " · " + m5Status()});
+    if (HAS_M5){ var m4r = m4Rows(), m4rej = m4r.filter(function(r){ return !r.M4.certified; }), m4ok = m4r.filter(function(r){ return r.M4.certified; }), m4miss = predMisses();
+      K.push({c: "poor", lab: "M4 (AOI 1개) · 방위별 AOI 오차 " + T5.M4.ids.join("·"), big: "인증 " + T5.M4.n_cert + "/" + T5.M4.n + " · 인증 ∧ 오답 " + T5.M4.n_cert_wrong, sub: "편향(같은 노이즈 공칭 M4 대비) " + biasRange() + ". " + (m4rej.length ? m4rej.map(function(r){ return r.id; }).join("·") + "(" + basesOf(m4rej) + " 노이즈)는 χ² 거부: 이 노이즈의 χ²가 높았기 때문이고, 한쪽 0.07° 오차에서 게이트 통과 확률은 " + fx(m4PassAt(0.07), 2) + "라 통과했다면 오답 인증이 됐을 사례가 있음. " : "") + (m4ok.length ? m4ok.map(function(r){ return r.id; }).join("·") + "는 인증·포함. " : "") + (m4miss.length ? m4miss.map(function(r){ return r.id; }).join("·") + "는 선형 예측과 " + m4miss.map(function(r){ return sg(r.M4.hfin - predOf(r.id), 2); }).join("·") + " nm 어긋나 M4 허용치는 h 28 nm 선형화 기준" : "")}); }
     K.push({c: HAS_M5 ? "mid" : "good", lab: MNAME.M4 + " · 인증 (1차 → 최종)", big: R.M4.n_cert_first_pass + "/" + R.M4.n + " → " + R.M4.n_cert + "/" + R.M4.n, sub: "인증 ∧ 오답 " + R.M4.n_cert_wrong + " · 포함 " + R.M4.n_covered997 + "/" + R.M4.n + " · RMSE " + fx(R.M4.rmse, 3) + " nm · " + NI.txt});
     K.push({c: "good", lab: "선형 P(인증 ∧ 오답), 공통 AOI 오차 " + fx(t04.free.eps, 2) + "°", big: fP(t04.fixed.p_cert_wrong) + " → " + fP(t04.free.p_cert_wrong), sub: "M3(AOI 고정) → M4(AOI 자유). ε = 0의 값 " + fP(t00.free.p_cert_wrong) + "이 모델 내 하한. " + azNote()});
     K.push({c: "mid", lab: "AOI 자유의 비용 (ext 3σ)", big: fx(ext.crb3_h.aoi_fixed, 3) + " → " + fx(ext.crb3_h.aoi_free_data_only, 3) + (HAS_M5 ? " → " + fx(b4.M5.post3, 3) : "") + " nm", sub: "AOI 고정 → AOI 1개(CRB, " + sg(ext.crb3_h.increase_pct, 1) + " %)" + (HAS_M5 ? " → AOI 2개(B4 직접 실행 사후 3σ, prior 포함)" : "") + " · 1a TMU " + fx(ext.crb3_h.tmu_target_1a, 2) + " nm, L0 " + fx(ext.crb3_h.l0_limit, 1) + " nm 안"});
@@ -2139,7 +2140,7 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
       var b2 = brow("B2");
       h += '<p class="small"><b>v2(M4)의 남은 맹점 → v2.1(M5).</b> M4는 두 경사 입사가 같은 AOI라고 가정합니다. ' + esc(b2.id) + '(E3 노이즈, φ=0° ' + fx(b2.aoi_meas[0], 2) + '° / φ=90° ' + fx(b2.aoi_meas[1], 2) + '°)에서 두 방법의 결과입니다.</p>' + TH +
         cxrow('<span class="meth mM4"></span>M4 (AOI 1개)', b2.M4) + cxrow('<span class="meth mM5"></span><b>M5 v2.1 (AOI 2개)</b>', b2.M5) + '</tbody></table></div>' +
-        '<p class="small">M4는 ' + predLabel() + '대로 치우쳤습니다(' + fx(b2.M4.hfin, 3) + ' nm, 예측 ' + fx(predOf("B2"), 2) + '). 이번에는 E3 노이즈의 χ²가 높아 게이트가 거부했지만, 게이트를 통과했다면 인증된 오답이 되었을 사례입니다. M5는 두 AOI를 따로 회수해 인증하고 구간이 정답을 포함합니다. 예제 구조에서 <button class="chip" data-goto-case="A1" data-goto-m="M4">A1</button> <button class="chip" data-goto-case="B2" data-goto-m="M5">B2</button>를 열어 방법을 바꿔 볼 수 있습니다.</p>';
+        '<p class="small">M4는 ' + predLabel("B2") + '대로 치우쳤습니다(' + fx(b2.M4.hfin, 3) + ' nm, 예측 ' + fx(predOf("B2"), 2) + '). 이번에는 E3 노이즈의 χ²가 높아 게이트가 거부했지만, 게이트를 통과했다면 인증된 오답이 되었을 사례입니다. M5는 두 AOI를 따로 회수해 인증하고 구간이 정답을 포함합니다. 예제 구조에서 <button class="chip" data-goto-case="A1" data-goto-m="M4">A1</button> <button class="chip" data-goto-case="B2" data-goto-m="M5">B2</button>를 열어 방법을 바꿔 볼 수 있습니다.</p>';
     }
     h += '<p class="src">출처: v1 반례 <code>reports/verification_hfin.md</code> 결함 H1 · v2 <code>aoi.json</code> › runs.rows[A1], linear.configs.ext' + (HAS_M5 ? ' · v2.1 <code>aoi2.json</code> › runs.rows[B2], linear_prediction' : '') + '</p>';
     $("#hf-cx").innerHTML = h;
@@ -2154,11 +2155,11 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
       "<b>인증서 5기준</b>: ① χ²_red ≤ χ² " + Math.round(st.gate_q * 100) + " % 게이트(ext " + fx(gE, 3) + ") ② H_fin profile likelihood(AOI 포함 나머지 재최적화): Δχ² = 9 구간이 닫히고 단조·단봉 ③ 사후/사전 분산비 < " + st.ratio_max + " ④ 게이트를 통과한 출발점 " + cc.min_starts + "개 이상이 1σ 안에서 일치 <b>⑤ 적합 AOI" + (HAS_M5 ? " 2개 모두" : "") + " |AOI − " + fx(prior.prior_mu, 0) + "°| ≤ " + spec + "°</b>. ⑤는 안전 전제가 아니라 넘으면 \"AOI 재보정 필요\"로 거부하는 경계입니다.",
       "<b>정밀화 1회 (레서피 5단계)</b>: ④ 실패 또는 χ² 경계 실패면 각 출발점 끝점에서 LM을 이어 간 뒤 같은 인증서로 재판정." + (HAS_M5 ? " M5 직접 실행은 1차 " + T5.M5.n_cert_first_pass + "/" + T5.M5.n + " 인증(" + NB5.txt + ")." : ""),
       "<b>출력</b>: 통과 → H_fin + 99.7 % 구간 + 적합 AOI" + (HAS_M5 ? " 2개" : "") + ". 실패 → 보고값 없이 \"인증 불가 + 사유\". χ² 게이트 실패의 구간은 무효(기각된 모델로 계산됨).",
-      HAS_M5 ? "<b>대안과 제외</b>: M4(AOI 1개, 3σ " + fx(e3m4 ? e3m4.crb3 : ext.crb3_h.aoi_free_data_only, 3) + " nm)는 <b>φ=0°/90° AOI 차이 ≲ " + (V ? fx(V.azimuth.phi90_sweep[0].eps, 2) : "0.01") + "°가 보장될 때만</b> 사용합니다. v1 M3(AOI 고정)는 |ΔAOI| ≤ 0.01°가 필요해 <b>보장 범위에서 제외</b>합니다."
+      HAS_M5 ? "<b>대안과 제외</b>: M4(AOI 1개, 3σ " + fx(e3m4 ? e3m4.crb3 : ext.crb3_h.aoi_free_data_only, 3) + " nm)는 <b>φ=0°/90° AOI 차이 ≲ " + (V ? fx(V.azimuth.phi90_sweep[0].eps, 2) : "0.01") + "°(h 28 nm 선형화 기준)가 보장될 때만</b> 사용합니다. v1 M3(AOI 고정)는 |ΔAOI| ≤ 0.01°가 필요해 <b>보장 범위에서 제외</b>합니다."
              : "<b>미해결: 방위별 AOI 오차.</b> 공통 AOI 1개로는 맹점이 남습니다."
     ];
     $("#hf-recipe-h").textContent = HAS_M5 ? "레서피 단계 (v2.1 권장, M5)" : "레서피 단계 (v2 권고)";
-    if (HAS_M5) steps.unshift('<span class="b wrap st-WARN">M5 권장 기본값: ' + esc(m5Status()) + '</span>');
+    if (HAS_M5) steps.unshift('<span class="b wrap ' + (m5Validated() ? 'st-PASS' : 'st-WARN') + '">M5 ' + esc(m5Status()) + '</span>');
     $("#hf-recipe").innerHTML = steps.map(function(t){ return "<li>" + t + "</li>"; }).join("");
     $("#hf-recipe-src").innerHTML = "실행 옵션: <code>" + (HAS_M5 ? "aoi2.json" : "aoi.json") + "</code> › runs_log.opts (max_nfev " + esc(String(opts.max_nfev)) + ", profile " + esc(String(opts.profile)) + ", min_starts " + esc(String(opts.min_starts)) + ", polish " + esc(String(opts.polish)) + ")";
     $("#hf-concl-src2").innerHTML = ', <code>aoi.json</code> › runs.table, linear.configs.ext' + (HAS_M5 ? ', <code>aoi2.json</code> › runs.table (M5·M4 방위별)' : '');
@@ -2166,107 +2167,146 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
   }
 
   /* v2.1: per-azimuth AOI (M5, full13a2) direct runs from aoi2.json */
+  var LINTAG = " (h 28 nm 선형화 기준)";
   function brow(id){ for (var i = 0; i < BROWS.length; i++) if (BROWS[i].id === id) return BROWS[i]; return null; }
   function m5src(id){ var c = C[id]; if (!c) return null; if (c.methods.M5) return c; return (c.aoi && c.aoi.methods.M5) ? c.aoi : null; }
   function m5cert(id){ var s = m5src(id); return s ? s.methods.M5.cert : null; }
-  /* noise realisations behind the M5 runs, named by the E case sharing the seed (verifier rule: "노이즈 실현 1개(E3, h 28 nm)") */
-  function noiseInfoB(){
-    function seedOf(id){ var c = C[id]; if (!c) return undefined; if (c.seed !== undefined && c.seed !== null) return c.seed; return c.aoi ? c.aoi.seed : undefined; }
-    var g = {}; BROWS.forEach(function(r){ if (!r.M5) return; var sd = (m5src(r.id) || {}).seed; if (sd === undefined) sd = seedOf(r.id); if (sd === undefined) sd = seedOf(r.base); var k = JSON.stringify(sd === undefined ? "?" + r.id : sd); (g[k] = g[k] || []).push(r.id); });
-    var keys = Object.keys(g), named = [];
-    keys.forEach(function(k){ var e = null; ["E1", "E2", "E3", "E4", "E5"].forEach(function(id){ var c = C[id]; if (c && !e && JSON.stringify(seedOf(id)) === k) e = id; }); named.push(e ? e + ", h " + fx(C[e].truth.hfin, 0) + " nm" : "seed " + k); });
-    return {n: keys.length, txt: "노이즈 실현 " + keys.length + "개(" + named.join("; ") + ")"};
+  function m5Rows(){ return BROWS.filter(function(r){ return r.M5; }); }
+  function seedOf(id){ var c = C[id]; if (!c) return undefined; if (c.seed !== undefined && c.seed !== null) return c.seed; return c.aoi ? c.aoi.seed : undefined; }
+  /* noise realisations behind a set of runs, from the case seeds; named by the E case that shares the seed */
+  function noiseInfoB(rows){
+    rows = rows || m5Rows();
+    var g = {}; rows.forEach(function(r){ var sd = (m5src(r.id) || {}).seed; if (sd === undefined) sd = seedOf(r.id); if (sd === undefined) sd = seedOf(r.base); var k = JSON.stringify(sd === undefined ? "?" + r.id : sd); (g[k] = g[k] || []).push(r.id); });
+    var keys = Object.keys(g), named = [], hs = [];
+    keys.forEach(function(k){ var e = null; ["E1", "E2", "E3", "E4", "E5"].forEach(function(id){ if (C[id] && !e && JSON.stringify(seedOf(id)) === k) e = id; }); if (e){ named.push(e + ", h " + fx(C[e].truth.hfin, 0) + " nm"); hs.push(C[e].truth.hfin); } else named.push("seed " + k); });
+    var txt = keys.length === 1 ? "노이즈 실현 1개(" + named[0] + ")" : "독립 노이즈 " + keys.length + "개";
+    return {n: keys.length, txt: txt};
   }
-  /* M5 coverage of the generated h range (verifier V21-1 #8: conditional until E1/E2/E4/E5 run) */
-  function m5Coverage(){
-    var es = ["E1", "E2", "E3", "E4", "E5"].filter(function(id){ return C[id]; }), th = es.map(function(id){ return C[id].truth.hfin; });
-    var hs = []; BROWS.forEach(function(r){ if (r.M5) hs.push(r.truth); });
-    var lo = Math.min.apply(null, th), hi = Math.max.apply(null, th), clo = Math.min.apply(null, hs), chi = Math.max.apply(null, hs);
-    var done = es.filter(function(id){ return !!m5src(id) || BROWS.some(function(r){ return r.M5 && Math.abs(r.truth - C[id].truth.hfin) < 1e-6; }); });
-    return {lo: lo, hi: hi, clo: clo, chi: chi, full: done.length === es.length, done: done};
+  function hRange(rows){ var hs = rows.map(function(r){ return r.truth; }); var lo = Math.min.apply(null, hs), hi = Math.max.apply(null, hs); return lo === hi ? fx(lo, 0) : fx(lo, 0) + "–" + fx(hi, 0); }
+  function maxOffset(rows){ var v = 0; rows.forEach(function(r){ var o = r.aoi_offset_phi0_phi90 || r.aoi_offset; (Array.isArray(o) ? o : [o]).forEach(function(x){ if (x != null) v = Math.max(v, Math.abs(x)); }); }); return v; }
+  /* verifier verdict "M5 = 검증된 기본값" (v2.1 table): PASS -> validated (range-limited); otherwise conditional */
+  function m5Validated(){
+    var v = HF.verification.v21; if (!v || v.status !== "ok") return null;
+    var row = null; v.rows.forEach(function(r){ if (!row && r.join(" ").indexOf("검증된 기본값") >= 0 && /\bPASS\b/.test(r[v.verdict_col] || "")) row = r; });
+    return row;
   }
   function m5Status(){
-    var cv = m5Coverage(), v = HF.verification.v21;
-    var base = cv.full ? "M5 직접 실행이 h " + fx(cv.clo, 0) + "–" + fx(cv.chi, 0) + " nm를 덮음 — 검증 갱신 대기" : "h " + fx(cv.lo, 0) + "–" + fx(cv.hi, 0) + " nm 범위의 실증이 진행 중(현재 M5 실행 h " + (cv.clo === cv.chi ? fx(cv.clo, 0) : fx(cv.clo, 0) + "–" + fx(cv.chi, 0)) + " nm)";
-    return "조건부(검증자 " + (v && v.status === "ok" ? "WARN" : "판정 대기") + "): " + base;
+    var rs = m5Rows(), NI = noiseInfoB(rs), v = HF.verification.v21;
+    if (m5Validated()) return "검증된 기본값(범위 한정): 모델 내 · AOI 각도 계통 오차(공통·방위별, 실증 ±" + fx(maxOffset(rs), 2) + "°) · " + NI.txt + " · h " + hRange(rs) + " nm. 99.7 % 보정의 통계적 확인은 범위 밖";
+    var es = ["E1", "E2", "E3", "E4", "E5"].filter(function(id){ return C[id]; }), th = es.map(function(id){ return C[id].truth.hfin; });
+    return "조건부(검증자 " + (v && v.status === "ok" ? "WARN" : "판정 대기") + "): h " + fx(Math.min.apply(null, th), 0) + "–" + fx(Math.max.apply(null, th), 0) + " nm 범위의 실증이 진행 중(현재 M5 실행 h " + hRange(rs) + " nm)";
   }
-  function predOf(id){
-    var s = null; if (A2D) Object.keys(A2D).forEach(function(k){ if (/^linear_prediction/.test(k) && A2D[k] && typeof A2D[k][id] === "string") s = A2D[k][id]; });
-    var m = s ? /M4\s*~[^=;]*=\s*([\d.]+)/.exec(s) : null; return m ? +m[1] : null;
+  /* M4 predictions: every aoi2.json linear_prediction* block. A block with a "saved" stamp was written at run start
+     (not provable from the files, verifier #13); the first block was independently reproduced (verifier #5). */
+  function predBlock(id){ var b = null; if (A2D) Object.keys(A2D).forEach(function(k){ if (/^linear_prediction/.test(k) && A2D[k] && typeof A2D[k][id] === "string") b = {key: k, blk: A2D[k], s: A2D[k][id]}; }); return b; }
+  function predOf(id){ var b = predBlock(id), m = b ? /M4\s*~[^=;]*=\s*([\d.]+)/.exec(b.s) : null; return m ? +m[1] : null; }
+  function predRows(key){ return BROWS.filter(function(r){ var b = predBlock(r.id); return r.M4 && b && b.key === key && predOf(r.id) != null; }); }
+  function predMaxDiff(key){ var v = 0; predRows(key || "linear_prediction").forEach(function(r){ v = Math.max(v, Math.abs(r.M4.hfin - predOf(r.id))); }); return Math.ceil(v * 1000 - 1e-6) / 1000; }
+  function predLabel(id){
+    var b = id ? predBlock(id) : {key: "linear_prediction", blk: (A2D || {}).linear_prediction || {}}, v = HF.verification.v21;
+    if (!b) return "선형 예측";
+    if (b.blk && b.blk.saved) return "선형 예측(실행 시작 시각에 기록, 사전 저장은 파일로 입증 불가)";
+    return "선형 예측(" + (v && v.status === "ok" ? "독립 재현됨, " : "") + "실측과 차이 ≤ " + fx(predMaxDiff(b.key), 3) + " nm)";
   }
-  function predMaxDiff(){ var v = 0; BROWS.forEach(function(r){ var p = predOf(r.id); if (r.M4 && p != null) v = Math.max(v, Math.abs(r.M4.hfin - p)); }); return Math.ceil(v * 1000 - 1e-6) / 1000; }
-  function predLabel(){ var v = HF.verification.v21; return "선형 예측(" + (v && v.status === "ok" ? "독립 재현됨, " : "") + "실측과 차이 ≤ " + fx(predMaxDiff(), 3) + " nm)"; }
+  /* rows whose M4 departs from the h-28 linearisation by much more than the reproduced block (e.g. B6 at h 40) */
+  function predMisses(){ var tol = Math.max(0.02, 3 * predMaxDiff("linear_prediction")); return BROWS.filter(function(r){ var p = predOf(r.id); return r.M4 && p != null && Math.abs(r.M4.hfin - p) > tol; }); }
   function m4Nominal(r){ var b = arow((r || BROWS[0] || {}).base || "E3"); return b && b.M4 ? b.M4 : null; }
-  /* per-case M4 bias vs the same-noise nominal M4 value (signed, 3 decimals) */
-  function biasRange(){ var b = []; BROWS.forEach(function(r){ var n = m4Nominal(r); if (r.M4 && n && r.aoi_offset) b.push(sg(r.M4.hfin - n.hfin, 3)); }); return b.length ? b.join(" / ") + " nm" : "—"; }
-  /* gate pass probability of the shared-AOI model under a one-azimuth AOI error (aoi.json split_aoi, linear) */
+  function biasRange(rows){ var b = []; (rows || m4Rows()).forEach(function(r){ var n = m4Nominal(r); if (n) b.push(r.id + " " + sg(r.M4.hfin - n.hfin, 3)); }); return b.length ? b.join(" / ") + " nm" : "—"; }
   function m4PassAt(eps){ var t = extC().split_aoi["shared/phi90_only"].table, k = (eps >= 0 ? "+" : "") + fx(eps, 2); return t[k] ? t[k].p_pass_gate : null; }
-  function m4Bases(){ var b = []; m4Rows().forEach(function(r){ if (b.indexOf(r.base) < 0) b.push(r.base); }); return esc(b.join("·")); }
   function m4Rows(){ return BROWS.filter(function(r){ return r.M4 && r.aoi_offset; }); }
+  function basesOf(rows){ var b = []; rows.forEach(function(r){ if (b.indexOf(r.base) < 0) b.push(r.base); }); return esc(b.join("·")); }
+  function m4Bases(){ return basesOf(m4Rows()); }
   function rowStats(rs, m){
     var n = rs.length, se = 0, mx = 0, c = 0, c1 = 0, w = 0, cov = 0;
     rs.forEach(function(r){ var x = r[m]; se += x.err * x.err; mx = Math.max(mx, Math.abs(x.err)); if (x.certified) c++; if (x.first_pass_certified) c1++; if (x.certified_wrong) w++; if (x.covered997) cov++; });
     return {n: n, rmse: n ? Math.sqrt(se / n) : null, max_abs: mx, n_cert: c, n_cert_first_pass: c1, n_cert_wrong: w, n_covered997: cov, ids: rs.map(function(r){ return r.id; })};
   }
-  /* E3 nominal noise draw: chi2_sum = chi2_red x dof (gate uses the data chi2 only) */
-  function nomChi2(r){ var n = m4Nominal(r), cert = n ? m4cert((r || BROWS[0]).base) : null; return n && cert ? {sum: n.chi2_red * (extC().N - cert.n_free), dof: extC().N - cert.n_free} : null; }
+  /* nominal-noise draw: chi2_sum = chi2_red x dof (gate uses the data chi2 only) */
+  function nomChi2(r){ var n = m4Nominal(r), cert = n ? m4cert(r.base) : null; return n && cert ? {sum: n.chi2_red * (extC().N - cert.n_free), dof: extC().N - cert.n_free} : null; }
+  /* M5 AOI recovery: phi0 / phi90 errors (m deg) and |err|/sigma_post, per row */
+  function m5Aoi(rows){
+    var o = {p0: [], p90: [], z: []};
+    rows.forEach(function(r){ var x = r.M5, c = m5cert(r.id), s90 = c && c.aoi && c.aoi.phi90 ? c.aoi.phi90.post_sd : null;
+      if (x.aoi_err != null){ o.p0.push(x.aoi_err * 1000); if (x.aoi_post_sd) o.z.push({id: r.id, ax: "φ0", z: Math.abs(x.aoi_err) / x.aoi_post_sd}); }
+      if (x.aoi_err_phi90 != null){ o.p90.push(x.aoi_err_phi90 * 1000); if (s90) o.z.push({id: r.id, ax: "φ90", z: Math.abs(x.aoi_err_phi90) / s90}); } });
+    o.zmax = null; o.z.forEach(function(q){ if (!o.zmax || q.z > o.zmax.z) o.zmax = q; });
+    o.absmax = Math.max.apply(null, o.p0.concat(o.p90).map(Math.abs));
+    return o;
+  }
+  function m4Story(){
+    var rs = m4Rows(), rej = rs.filter(function(r){ return !r.M4.certified; }), ok = rs.filter(function(r){ return r.M4.certified; });
+    var would = rej.filter(function(r){ return !r.M4.covered997; }), nc = rej.length ? nomChi2(rej[0]) : null;
+    var t = "";
+    if (rej.length) t += rej.map(function(r){ return r.id; }).join("·") + "(" + basesOf(rej) + " 노이즈)는 χ² 게이트에서 거부되었습니다. 이는 M4가 이런 오차를 늘 걸러 낸다는 뜻이 아닙니다: 방위 한쪽 0.07° 오차에서 M4의 게이트 통과 확률은 " + fx(m4PassAt(0.07), 2) + "입니다(<code>aoi.json</code> › split_aoi, 선형; 검증 MC 0.61). 거부는 " + basesOf(rej) + " 노이즈 실현의 χ²가 높았기 때문이고" + (nc ? "(공칭 " + esc(rej[0].base) + "/M4 χ²_sum " + fx(nc.sum, 1) + ", 자유도 " + nc.dof + ")" : "") + (would.length ? ", " + would.map(function(r){ return r.id; }).join("·") + "는 게이트를 통과했다면 <b>인증된 오답</b>이 되었을 사례입니다(검증 V21-1 #6)" : "") + ". ";
+    if (ok.length) t += ok.map(function(r){ return r.id; }).join("·") + "(" + basesOf(ok) + " 노이즈)는 M4가 인증했고 구간이 정답을 " + (ok.every(function(r){ return r.M4.covered997; }) ? "포함" : "일부 배제") + "합니다. ";
+    return t;
+  }
+  function b6Note(){
+    var ms = predMisses(); if (!ms.length) return "";
+    return ms.map(function(r){ var p = predOf(r.id), n = m4Nominal(r); return esc(r.id) + "(h " + fx(r.truth, 0) + " nm)는 M4 예측 " + fx(p, 3) + " 대 실측 " + fx(r.M4.hfin, 3) + " nm로 " + sg(r.M4.hfin - p, 2) + " nm 어긋났습니다" + (n ? "(편향 " + sg(r.M4.hfin - n.hfin, 3) + " nm 대 E3 기반 예측 " + sg(p - n.hfin, 3) + " nm)" : ""); }).join("; ") + ". h 28 nm(E3)에서 만든 선형화가 이 h에서는 맞지 않으므로, M4의 φ 허용치 0.01°와 \"선형 P ≤ 0.003\"은 h 28 nm 선형화 기준입니다(검증 V21-1 #12–13).";
+  }
   function renderM5(){
-    var LP = A2D.linear_prediction || {}, b4 = brow("B4"), n4 = m4Nominal(b4), logs = A2D.runs_log || [];
-    $("#hf-m5-meta").innerHTML = '같은 구조·노이즈를 φ=0°와 φ=90°에서 서로 다른 AOI로 측정했습니다(' + esc(noiseInfoB().txt) + '). 모델 기준은 두 방위 모두 65.0°입니다. 실행 계획(<code>runs_log</code>): ' + logs.map(function(log){ return Object.keys(log.plan || {}).map(function(k){ return esc(k) + " " + log.plan[k].join("·"); }).join(", ") + ' · 벽시계 ' + fx(log.wall_s / 60, 1) + ' 분, 워커 ' + log.workers + '개'; }).join(" / ") + '. M4 예측 열은 ' + esc(predLabel()) + '입니다(<code>linear_prediction</code>; 검증 V21-1 #5: 실행 전에 기록되었는지는 산출물로 확인할 수 없고 내용은 독립 재현됨).';
-    function aoiPair(x, r){
+    var b4 = brow("B4"), n4 = m4Nominal(b4), logs = A2D.runs_log || [], rs5 = m5Rows();
+    var first = (logs[0] && logs[0].cases) || [];
+    $("#hf-m5-meta").innerHTML = '같은 구조·노이즈를 φ=0°와 φ=90°에서 서로 다른 AOI로 측정한 B 사례와, 공칭 AOI의 E 사례입니다(M5 전체 ' + esc(noiseInfoB(rs5).txt) + '). 모델 기준은 두 방위 모두 65.0°입니다. 실행(<code>runs_log</code>): ' + logs.map(function(log){ return Object.keys(log.plan || {}).map(function(k){ return esc(k) + " " + log.plan[k].join("·"); }).join(", ") + ' · 벽시계 ' + fx(log.wall_s / 60, 1) + ' 분, 워커 ' + log.workers + '개'; }).join(" / ") + '. M4 예측 열: ' + esc(first.join("·")) + '는 ' + esc(predLabel(first[0] || "B1")) + (predRows("linear_prediction_B5B6").length ? ', ' + predRows("linear_prediction_B5B6").map(function(r){ return r.id; }).join("·") + '는 ' + esc(predLabel(predRows("linear_prediction_B5B6")[0].id)) : '') + '.';
+    function aoiPair(x){
       if (x.aoi_hat == null) return "—";
       if (x.aoi_hat_phi90 != null) return 'φ0 ' + fx(x.aoi_hat, 3) + '° (' + sg(x.aoi_err * 1000, 1) + ' m°)<br>φ90 ' + fx(x.aoi_hat_phi90, 3) + '° (' + sg(x.aoi_err_phi90 * 1000, 1) + ' m°)';
-      return '공통 ' + fx(x.aoi_hat, 3) + '°<div class="xs muted">두 방위 사이로 끌림</div>';
+      return '공통 ' + fx(x.aoi_hat, 3) + '°';
     }
     function cell(x, r, pred){
       if (!x) return '<td class="n muted">—</td><td class="n muted">—</td>';
       var inv = x.interval_valid === false, v = fx(x.hfin, 3) + ' (' + sg(x.err, 3) + ')';
       var h = '<td class="n">' + (x.certified ? v : '<span class="inv">' + v + '</span>') + ' ' + (x.certified_wrong ? '<span class="b st-FAIL">인증 ∧ 오답</span>' : x.certified ? '<span class="ok">인증</span>' : '<span class="no">보고값 아님(거부)</span>') +
         '<div class="xs muted"><span class="' + (inv ? 'inv' : '') + '">[' + fx(x.ci997[0], 2) + ', ' + fx(x.ci997[1], 2) + ']</span>' + (inv ? ' 무효 구간(기각된 모델로 계산됨)' + (x.covered997 ? '' : ', 정답 배제') : (x.covered997 ? '' : ' 정답 배제')) + '</div><div class="xs muted">χ²r ' + fx(x.chi2_red, 3) + (x.chi2_red > x.gate ? ' &gt; ' : ' ≤ ') + fx(x.gate, 3) + '</div>' +
-        (pred != null ? '<div class="xs">선형 예측 ' + fx(pred, 2) + ' · 차 ' + sg(x.hfin - pred, 3) + '</div>' : '') + '</td>';
-      return h + '<td class="n xs">' + aoiPair(x, r) + '</td>';
+        (pred != null ? '<div class="xs">선형 예측 ' + fx(pred, 3) + ' · 차 ' + sg(x.hfin - pred, 3) + (predBlock(r.id).blk.saved ? ' <span class="muted">(실행 시작 시각 기록)</span>' : '') + '</div>' : '') + '</td>';
+      return h + '<td class="n xs">' + aoiPair(x) + '</td>';
     }
     $("#hf-m5").innerHTML = '<thead><tr><th>사례</th><th class="n">측정 AOI φ0 / φ90 (°)</th><th class="n"><span class="meth mM4"></span>M4 AOI 1개: 값 (오차) nm</th><th class="n">M4 적합 AOI</th><th class="n"><span class="meth mM5"></span>M5 AOI 2개: 값 (오차) nm</th><th class="n">M5 적합 AOI (차)</th></tr></thead><tbody>' + BROWS.map(function(r){
       var nr = m4Nominal(r), m4cellHtml = r.M4 ? cell(r.M4, r, predOf(r.id)) : '<td class="n xs muted">(같은 데이터의 ' + esc(r.base) + '/M4 ' + (nr ? fx(nr.hfin, 3) : "—") + ' nm)</td><td class="n muted">—</td>';
       var am = Array.isArray(r.aoi_meas) ? r.aoi_meas : [r.aoi_meas, r.aoi_meas];
-      return '<tr><td class="mono">' + (C[r.id] ? '<button class="chip" data-goto-case="' + esc(r.id) + '" data-goto-m="M5">' + esc(r.id) + '</button>' : esc(r.id)) + '<div class="xs muted">h ' + fx(r.truth, 0) + ' nm</div></td><td class="n">' + fx(am[0], 2) + ' / ' + fx(am[1], 2) + '</td>' + m4cellHtml + cell(r.M5, r, null) + '</tr>';
+      return '<tr><td class="mono">' + (C[r.id] ? '<button class="chip" data-goto-case="' + esc(r.id) + '" data-goto-m="' + (r.M5 ? 'M5' : 'M4') + '">' + esc(r.id) + '</button>' : esc(r.id)) + '<div class="xs muted">h ' + fx(r.truth, 0) + ' nm · ' + esc(r.base) + ' 노이즈</div></td><td class="n">' + fx(am[0], 2) + ' / ' + fx(am[1], 2) + '</td>' + m4cellHtml + cell(r.M5, r, null) + '</tr>';
     }).join("") + '</tbody>';
-    var t4 = rowStats(m4Rows(), "M4"), t5 = rowStats(BROWS.filter(function(r){ return r.M5; }), "M5");
+    var t4 = rowStats(m4Rows(), "M4"), t5 = rowStats(rs5, "M5"), bs = rs5.filter(function(r){ return r.aoi_offset; }), ns = rs5.filter(function(r){ return !r.aoi_offset; });
+    function srow(cls, lab, t, note){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + lab + (note ? '<div class="xs muted">' + note + '</div>' : '') + '</td><td class="n">' + t.n + '</td><td class="n">' + fx(t.rmse, 3) + '</td><td class="n">' + fx(t.max_abs, 3) + '</td><td class="n">' + t.n_cert_first_pass + ' → ' + t.n_cert + '</td><td class="n">' + t.n_cert_wrong + '</td><td class="n">' + t.n_covered997 + '/' + t.n + '</td></tr>'; }
     $("#hf-m5-sum").innerHTML = '<thead><tr><th>방법</th><th class="n">n</th><th class="n">RMSE (nm)</th><th class="n">최대 |오차| (nm)</th><th class="n">인증 1차 → 최종</th><th class="n">인증 ∧ 오답</th><th class="n">99.7 % 구간 포함</th></tr></thead><tbody>' +
-      '<tr class="best"><td><span class="meth mM5"></span><b>M5 ext + AOI 2개</b> (' + esc(t5.ids.join(", ")) + ')<div class="xs muted">' + esc(noiseInfoB().txt) + '</div></td><td class="n">' + t5.n + '</td><td class="n">' + fx(t5.rmse, 3) + '</td><td class="n">' + fx(t5.max_abs, 3) + '</td><td class="n">' + t5.n_cert_first_pass + ' → ' + t5.n_cert + '</td><td class="n">' + t5.n_cert_wrong + '</td><td class="n">' + t5.n_covered997 + '/' + t5.n + '</td></tr>' +
-      '<tr><td><span class="meth mM4"></span>M4 ext + AOI 1개, 방위별 AOI 오차 (' + esc(t4.ids.join(", ")) + ')</td><td class="n">' + t4.n + '</td><td class="n">' + fx(t4.rmse, 3) + '</td><td class="n">' + fx(t4.max_abs, 3) + '</td><td class="n">' + t4.n_cert_first_pass + ' → ' + t4.n_cert + '</td><td class="n">' + t4.n_cert_wrong + '</td><td class="n">' + t4.n_covered997 + '/' + t4.n + '</td></tr></tbody>';
+      srow("best", '<span class="meth mM5"></span><b>M5 ext + AOI 2개</b> (' + esc(t5.ids.join(", ")) + ')', t5, esc(noiseInfoB(rs5).txt)) +
+      (bs.length && ns.length ? srow("", '<span style="padding-left:1.2em">└ 방위별 AOI 오차 (' + esc(bs.map(function(r){ return r.id; }).join(", ")) + ')</span>', rowStats(bs, "M5"), esc(noiseInfoB(bs).txt)) + srow("", '<span style="padding-left:1.2em">└ 공칭 AOI (' + esc(ns.map(function(r){ return r.id; }).join(", ")) + ')</span>', rowStats(ns, "M5"), esc(noiseInfoB(ns).txt)) : '') +
+      srow("", '<span class="meth mM4"></span>M4 ext + AOI 1개, 방위별 AOI 오차 (' + esc(t4.ids.join(", ")) + ')', t4, esc(noiseInfoB(m4Rows()).txt)) + '</tbody>';
     var cost = b4 && b4.M5 && n4 ? '<b>공칭 비용(B4, 같은 데이터):</b> M5 ' + fx(b4.M5.hfin, 3) + ' nm 대 M4 ' + fx(n4.hfin, 3) + ' nm, 사후 3σ ' + fx(b4.M5.post3, 3) + ' 대 ' + fx(n4.post3, 3) + ' nm(' + sg((b4.M5.post3 / n4.post3 - 1) * 100, 0) + ' %), RCWA 호출 ' + b4.M5.nsim + ' 대 ' + n4.nsim + '회. ' : '';
-    var nc = nomChi2(m4Rows()[0]), mx5 = 0;
-    BROWS.forEach(function(r){ if (r.M5){ [r.M5.aoi_err, r.M5.aoi_err_phi90].forEach(function(e){ if (e != null) mx5 = Math.max(mx5, Math.abs(e) * 1000); }); } });
-    $("#hf-m5-note").innerHTML = '<b>M4 맹점은 편향(' + biasRange() + ', 같은 노이즈 공칭 M4 대비; ' + esc(predLabel()) + ')으로 나타났지만, 이번 노이즈 실현에서는 χ² 게이트가 ' + t4.n + '건 모두 거부해 인증 ∧ 오답은 재현되지 않았습니다.</b> ' +
-      'M4가 이런 오차를 늘 걸러 낸다는 뜻은 아닙니다: 방위 한쪽 0.07° 오차에서 M4의 게이트 통과 확률은 ' + fx(m4PassAt(0.07), 2) + '입니다(<code>aoi.json</code> › split_aoi, 선형; 검증 MC 0.61). 이번 ' + t4.n + '건이 거부된 것은 ' + m4Bases() + ' 노이즈 실현의 χ²가 높았기 때문이고' + (nc ? '(공칭 ' + esc(m4Rows()[0].base) + '/M4 χ²_sum ' + fx(nc.sum, 1) + ', 자유도 ' + nc.dof + ')' : '') + ', 구간이 정답을 배제한 ' + m4Rows().filter(function(r){ return !r.M4.covered997; }).map(function(r){ return r.id; }).join("·") + '는 게이트를 통과했다면 <b>인증된 오답</b>이 되었을 사례입니다(검증 V21-1 #6). ' +
-      'M5는 ' + t5.n + '건 모두 1차에 인증되었고 구간이 정답을 포함합니다. AOI 회수 오차는 두 방위 모두 <b>≤ ' + fx(Math.ceil(mx5 - 1e-9), 0) + ' m°</b>입니다. ' + cost +
-      '<b>표본 한계</b>: M5 직접 실행은 ' + esc(noiseInfoB().txt) + ' · ' + t5.n + '건이라 99.7 % 보정을 확인하지 못했습니다. 권장 기본값은 ' + esc(m5Status()) + '. 출처: <code>aoi2.json</code> › runs.rows' + (A2D.runs2 ? ', runs2.rows' : '') + ', linear_prediction* · 공칭 M4: <code>aoi.json</code> › runs.rows · 요약 표는 이 페이지에서 행으로 집계';
+    var fb = rs5.filter(function(r){ return first.indexOf(r.id) >= 0; }), A = m5Aoi(rs5), Af = m5Aoi(fb);
+    var p0 = A.p0, p90 = A.p90;
+    $("#hf-m5-note").innerHTML = '<b>M4 맹점은 편향으로 나타났습니다</b>(같은 노이즈 공칭 M4 대비 ' + biasRange() + '). ' + m4Story() + (b6Note() ? '<b>선형화 단서</b>: ' + b6Note() + ' ' : '') +
+      '<br><b>M5</b>는 ' + t5.n + '건(' + esc(noiseInfoB(rs5).txt) + ') 모두 1차에 인증되었고 구간이 정답을 포함합니다. ' +
+      '<b>AOI 회수</b>: ' + (fb.length ? esc(fb.map(function(r){ return r.id; }).join("·")) + '는 ≤ ' + fx(Math.ceil(Af.absmax - 1e-9), 0) + ' m°. ' : '') + t5.n + '건 전체는 φ0 ' + sg(Math.min.apply(null, p0), 1) + '…' + sg(Math.max.apply(null, p0), 1) + ' m°, φ90 |오차| ≤ ' + fx(Math.max.apply(null, p90.map(Math.abs)), 1) + ' m°이고, 모두 2σ_post 미만입니다(최대 ' + fx(A.zmax.z, 2) + 'σ, ' + esc(A.zmax.id + " " + A.zmax.ax) + '). ' + cost +
+      '<b>범위</b>: ' + esc(m5Status()) + '. 출처: <code>aoi2.json</code> › runs*.rows, linear_prediction* · 공칭 M4: <code>aoi.json</code> › runs.rows · σ_post φ90: <code>aoi_cases/*.json</code> › methods.M5.cert.aoi.phi90 · 요약 표와 범위는 이 페이지에서 행으로 집계';
     renderM5Fig();
   }
+  /* errors (estimate - truth) so that several h fit on one axis */
   function renderM5Fig(){
-    var el = $("#hf-m5-fig"), total = W(el, 280), h = 300, n4 = m4Nominal(BROWS[0]);
-    if (BROWS.some(function(r){ return Math.abs(r.truth - BROWS[0].truth) > 1e-6; })) n4 = null;   /* several h: per-row truth, no single nominal line */
+    var el = $("#hf-m5-fig"), total = W(el, 280), h = 300;
     var pts = []; BROWS.forEach(function(r, i){ [["M4", -1], ["M5", 1]].forEach(function(q){ if (r[q[0]]) pts.push({i: i, k: q[1], m: q[0], x: r[q[0]], r: r}); }); });
-    var lo = 1e9, hi = -1e9; pts.forEach(function(p){ lo = Math.min(lo, p.x.ci997[0], p.r.truth); hi = Math.max(hi, p.x.ci997[1], p.r.truth); });
-    BROWS.forEach(function(r){ var p = predOf(r.id); if (p != null){ lo = Math.min(lo, p); hi = Math.max(hi, p); } });
-    var pad = (hi - lo) * 0.08;
-    var f = frame({W: total, H: h, L: 52, R: 10, T: 14, B: 52, x: [-0.5, BROWS.length - 0.5], y: [lo - pad, hi + pad], xt: {t: [], d: 0}, yl: "H_fin (nm)"});
-    var s = f.head, bw = (f.W - f.L - f.R) / BROWS.length, tr = BROWS[0].truth, oneH = !BROWS.some(function(r){ return Math.abs(r.truth - tr) > 1e-6; });
-    if (oneH) s += '<line class="trl" x1="' + f.L + '" x2="' + (f.W - f.R) + '" y1="' + f.sy(tr).toFixed(1) + '" y2="' + f.sy(tr).toFixed(1) + '"/><text class="lbl sm" x="' + (f.W - f.R - 3) + '" y="' + (f.sy(tr) + 12).toFixed(1) + '" text-anchor="end" style="fill:var(--sound)">정답 ' + fx(tr, 2) + ' nm</text>';
-    else BROWS.forEach(function(r, i){ var y = f.sy(r.truth).toFixed(1); s += '<line class="trl" x1="' + (f.sx(i) - bw * 0.42).toFixed(1) + '" x2="' + (f.sx(i) + bw * 0.42).toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>'; });
-    if (n4) s += '<line x1="' + f.L + '" x2="' + (f.W - f.R) + '" y1="' + f.sy(n4.hfin).toFixed(1) + '" y2="' + f.sy(n4.hfin).toFixed(1) + '" stroke="var(--meth-M4)" stroke-dasharray="3 3" stroke-width="1"/><text class="tl sm" x="' + (f.L + 4) + '" y="' + (f.sy(n4.hfin) - 4).toFixed(1) + '" style="fill:var(--meth-M4)">같은 노이즈 공칭 M4 ' + fx(n4.hfin, 3) + '</text>';
-    BROWS.forEach(function(r, i){ var x = f.sx(i); s += '<text class="tl" x="' + x.toFixed(1) + '" y="' + (h - f.B + 14) + '" text-anchor="middle" style="font-family:var(--mono);fill:var(--quest)">' + esc(r.id) + '</text><text class="tl sm" x="' + x.toFixed(1) + '" y="' + (h - f.B + 27) + '" text-anchor="middle">' + (Array.isArray(r.aoi_meas) ? fx(r.aoi_meas[0], 2) + ' / ' + fx(r.aoi_meas[1], 2) : fx(r.aoi_meas, 2)) + '</text>'; if (i) s += '<line class="gl" x1="' + f.sx(i - 0.5).toFixed(1) + '" x2="' + f.sx(i - 0.5).toFixed(1) + '" y1="' + f.T + '" y2="' + (h - f.B) + '"/>'; });
-    s += '<text class="tl" x="' + ((f.L + f.W - f.R) / 2).toFixed(1) + '" y="' + (h - 4) + '" text-anchor="middle">사례 / 측정 AOI φ=0° / φ=90° (°)</text><g ' + f.clip + '>';
+    var lim = 0; pts.forEach(function(p){ lim = Math.max(lim, Math.abs(p.x.ci997[0] - p.r.truth), Math.abs(p.x.ci997[1] - p.r.truth)); });
+    BROWS.forEach(function(r){ var p = predOf(r.id); if (p != null) lim = Math.max(lim, Math.abs(p - r.truth)); });
+    lim = Math.ceil(lim * 1.08 * 20) / 20;
+    var f = frame({W: total, H: h, L: 52, R: 10, T: 14, B: 52, x: [-0.5, BROWS.length - 0.5], y: [-lim, lim], xt: {t: [], d: 0}, yl: "H_fin − 정답 (nm)"});
+    var s = f.head + '<line class="zero" x1="' + f.L + '" x2="' + (f.W - f.R) + '" y1="' + f.sy(0).toFixed(1) + '" y2="' + f.sy(0).toFixed(1) + '"/>', bw = (f.W - f.L - f.R) / BROWS.length;
+    BROWS.forEach(function(r, i){
+      var x = f.sx(i), n = m4Nominal(r), am = Array.isArray(r.aoi_meas) ? r.aoi_meas : [r.aoi_meas, r.aoi_meas];
+      s += '<text class="tl" x="' + x.toFixed(1) + '" y="' + (h - f.B + 14) + '" text-anchor="middle" style="font-family:var(--mono)' + (r.id[0] === "B" ? ';fill:var(--quest)' : '') + '">' + esc(r.id) + '</text><text class="tl sm" x="' + x.toFixed(1) + '" y="' + (h - f.B + 27) + '" text-anchor="middle">' + (r.aoi_offset ? fx(am[0], 2) + '/' + fx(am[1], 2) : 'h ' + fx(r.truth, 0)) + '</text>';
+      if (i) s += '<line class="gl" x1="' + f.sx(i - 0.5).toFixed(1) + '" x2="' + f.sx(i - 0.5).toFixed(1) + '" y1="' + f.T + '" y2="' + (h - f.B) + '"/>';
+      if (n && r.aoi_offset && r.M4){ var y = f.sy(n.hfin - r.truth).toFixed(1); s += '<line x1="' + (x - bw * 0.42).toFixed(1) + '" x2="' + (x + bw * 0.42).toFixed(1) + '" y1="' + y + '" y2="' + y + '" stroke="var(--meth-M4)" stroke-dasharray="3 3" stroke-width="1"><title>' + esc(r.id + ": 같은 노이즈 공칭 M4 " + fx(n.hfin, 3) + " nm") + '</title></line>'; }
+    });
+    s += '<text class="tl" x="' + ((f.L + f.W - f.R) / 2).toFixed(1) + '" y="' + (h - 4) + '" text-anchor="middle">사례 / 측정 AOI φ=0°/φ=90° (°) 또는 공칭 h (nm)</text><g ' + f.clip + '>';
     pts.forEach(function(p){
-      var x = f.sx(p.i) + p.k * bw * 0.16, inv = p.x.interval_valid === false;
-      s += '<line class="' + (inv ? 'invbar' : 's' + p.m) + '" stroke-width="1.6" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + f.sy(p.x.ci997[0]).toFixed(1) + '" y2="' + f.sy(p.x.ci997[1]).toFixed(1) + '"/>';
-      s += '<circle cx="' + x.toFixed(1) + '" cy="' + f.sy(p.x.hfin).toFixed(1) + '" r="4.2" ' + (p.x.certified ? 'class="f' + p.m + '"' : 'fill="var(--surface)" class="s' + p.m + '" stroke-width="1.8"') + '><title>' + esc(p.r.id + " " + MSHORT[p.m] + ": " + fx(p.x.hfin, 3) + " nm, " + (p.x.certified ? "인증" : "거부(χ²)")) + '</title></circle>';
+      var x = f.sx(p.i) + p.k * bw * 0.16, inv = p.x.interval_valid === false, t = p.r.truth;
+      s += '<line class="' + (inv ? 'invbar' : 's' + p.m) + '" stroke-width="1.6" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + f.sy(p.x.ci997[0] - t).toFixed(1) + '" y2="' + f.sy(p.x.ci997[1] - t).toFixed(1) + '"/>';
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + f.sy(p.x.hfin - t).toFixed(1) + '" r="4.2" ' + (p.x.certified ? 'class="f' + p.m + '"' : 'fill="var(--surface)" class="s' + p.m + '" stroke-width="1.8"') + '><title>' + esc(p.r.id + " " + MSHORT[p.m] + ": " + fx(p.x.hfin, 3) + " nm (" + sg(p.x.hfin - t, 3) + "), " + (p.x.certified ? "인증" : "거부(χ²)")) + '</title></circle>';
       var pr = p.m === "M4" ? predOf(p.r.id) : null;
-      if (pr != null){ var y = f.sy(pr); s += '<path d="M' + P(x - 5, y - 5) + ' l10,10 m0,-10 l-10,10" stroke="var(--text)" stroke-width="1.5" fill="none"><title>' + esc(p.r.id + " M4 선형 예측 " + fx(pr, 2) + " nm") + '</title></path>'; }
+      if (pr != null){ var y = f.sy(pr - t); s += '<path d="M' + P(x - 5, y - 5) + ' l10,10 m0,-10 l-10,10" stroke="var(--text)" stroke-width="1.5" fill="none"><title>' + esc(p.r.id + " M4 " + predLabel(p.r.id) + " " + fx(pr, 3) + " nm") + '</title></path>'; }
     });
     s += '</g>';
-    el.innerHTML = '<div class="chart">' + svg(total, h, s, "방위별 AOI 오차에서 M4와 M5의 H_fin") + '</div><div class="legend"><span><b style="color:var(--meth-M4)">○</b> M4 거부(χ²)</span><span><b style="color:var(--meth-M5)">●</b> M5 인증</span><span>× M4 선형 예측</span><span>세로 막대 = 99.7 % 구간</span><span><span class="ls d" style="border-color:var(--faint)"></span>회색 점선 = 무효 구간(기각된 모델로 계산됨)</span></div>';
+    el.innerHTML = '<div class="chart">' + svg(total, h, s, "방위별 AOI 오차에서 M4와 M5의 H_fin 오차") + '</div><div class="legend"><span><b style="color:var(--meth-M4)">●</b> M4 인증 · <b style="color:var(--meth-M4)">○</b> 거부(χ²)</span><span><b style="color:var(--meth-M5)">●</b> M5 인증</span><span>× M4 선형 예측</span><span><span class="ls d" style="border-color:var(--meth-M4)"></span>같은 노이즈 공칭 M4</span><span>세로 막대 = 99.7 % 구간</span><span><span class="ls d" style="border-color:var(--faint)"></span>회색 점선 = 무효 구간(기각된 모델로 계산됨)</span></div>';
   }
 
   /* section: AOI nuisance */
@@ -2321,8 +2361,8 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
     /* premises (report text verbatim) + execution status (from data) */
     function status(rc){
       var NI = noiseInfo();
-      if (/M5/.test(rc)) return HAS_M5 ? '<span class="b st-PASS">권장</span> <span class="b wrap st-WARN">' + esc(m5Status()) + '</span><div class="xs">RCWA 직접 실행 ' + BROWS.filter(function(r){ return r.M5; }).length + '건 · ' + esc(noiseInfoB().txt) + '</div>' : '<span class="b st-WARN">선형 분석만</span>';
-      if (/M4/.test(rc)) return '<span class="b wrap st-WARN">방위 차 ≲ 0.01° 보장 시만</span><div class="xs">RCWA 직접 실행 ' + R.M4.n + '건 · 인증 ∧ 오답 ' + R.M4.n_cert_wrong + ' · ' + NI.txt + (HAS_M5 ? ' · 방위별 오차 ' + m4Rows().length + '건은 χ² 거부, 편향 ' + biasRange() : '') + '</div>';
+      if (/M5/.test(rc)) return HAS_M5 ? '<span class="b wrap ' + (m5Validated() ? 'st-PASS' : 'st-WARN') + '">' + esc(m5Status()) + '</span><div class="xs">RCWA 직접 실행 ' + m5Rows().length + '건 · ' + esc(noiseInfoB().txt) + '</div>' : '<span class="b st-WARN">선형 분석만</span>';
+      if (/M4/.test(rc)) return '<span class="b wrap st-WARN">방위 차 ≲ 0.01° 보장 시만(h 28 nm 선형화 기준)</span><div class="xs">RCWA 직접 실행 ' + R.M4.n + '건 · 인증 ∧ 오답 ' + R.M4.n_cert_wrong + ' · ' + NI.txt + (HAS_M5 ? ' · 방위별 오차 ' + m4Rows().length + '건: 인증 ' + m4Rows().filter(function(r){ return r.M4.certified; }).length + ' · χ² 거부 ' + m4Rows().filter(function(r){ return !r.M4.certified; }).length + ', 편향 ' + biasRange() : '') + '</div>';
       if (/⑤/.test(rc)) return '<span class="b st-NA">거부 경계</span><div class="xs">안전 전제가 아니라 가용성 조건</div>';
       if (/M3/.test(rc)) return '<span class="b st-FAIL">보장 범위에서 제외</span><div class="xs">AOI 어긋남 실행 ' + R.M3.shifted.n + '건 중 인증 ∧ 오답 ' + R.M3.shifted.n_cert_wrong + '</div>';
       if (/base/.test(rc)) return 'M2 모델 내 ' + FS.in_model.M2.n + '건(v1) · M2a ' + R.M2a.n + '건 실행';
@@ -2457,9 +2497,9 @@ $("#scal-table").innerHTML = head + "<tbody>" + body + "</tbody>";
     var V = HF.verification.v21 || {status: "pending"}, el = $("#hf-v21");
     if (V.status === "pending"){ $("#hf-v21-sum").textContent = "검증 진행 중"; el.innerHTML = '<p class="small muted">검증 보고서에 「v2.1 (M5) 검증」 절이 아직 없습니다. 다시 빌드하면 자동으로 표시됩니다.</p>'; return; }
     if (V.status !== "ok"){ $("#hf-v21-sum").textContent = V.status === "error" ? "절은 있으나 파싱 실패" : "작성 중(판정표 없음)"; el.innerHTML = '<p class="small muted">' + esc(V.title || "") + ' — ' + esc(V.error || "판정표를 찾지 못했습니다") + '. 원문(<code>reports/verification_hfin.md</code>)을 확인하세요.</p>'; return; }
-    $("#hf-v21-sum").textContent = V.rows.length + "개 항목 · PASS " + V.counts.PASS + " · WARN " + V.counts.WARN + " · FAIL " + V.counts.FAIL;
+    $("#hf-v21-sum").textContent = V.rows.length + "개 항목 · PASS " + V.counts.PASS + " · WARN " + V.counts.WARN + " · FAIL " + V.counts.FAIL + " (항목별 첫 판정 기준)";
     el.innerHTML = '<p class="xs muted" style="margin:.4rem 0">' + esc(V.title) + ' — 판정표 원문(build_report.py가 있을 때만 파싱해 인라인).</p><div class="table-wrap"><table class="vt2" style="min-width:720px"><thead><tr>' + V.header.map(function(hh){ return '<th>' + esc(hh) + '</th>'; }).join("") + '</tr></thead><tbody>' +
-      V.rows.map(function(r){ return '<tr>' + r.map(function(c, i){ if (i === V.verdict_col){ var toks = c.match(/\b(PASS|WARN|FAIL)\b/g) || []; return '<td style="white-space:nowrap">' + toks.map(function(x){ return '<span class="b st-' + x + '">' + x + '</span>'; }).join(" ") + '<div class="xs muted">' + mdi(c.replace(/\*\*/g, "").replace(/\b(PASS|WARN|FAIL)\b/g, "")) + '</div></td>'; } return '<td class="' + (i >= 2 ? 'ev' : '') + '">' + mdi(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' +
+      V.rows.map(function(r){ return '<tr>' + r.map(function(c, i){ if (i === V.verdict_col){ var tk = /\b(PASS|WARN|FAIL)\b/.exec(c.replace(/~~.*?~~/g, "")), rest = c.replace(/\*\*/g, "").trim(); return '<td style="white-space:nowrap">' + (tk ? '<span class="b st-' + tk[1] + '">' + tk[1] + '</span>' : '') + (rest !== (tk ? tk[1] : "") ? '<div class="xs muted" style="white-space:normal">' + mdi(rest) + '</div>' : '') + '</td>'; } return '<td class="' + (i >= 2 ? 'ev' : '') + '">' + mdi(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>' +
       (V.summary && V.summary.length ? '<ul class="tight small">' + V.summary.map(function(t){ return '<li>' + mdi(t) + '</li>'; }).join("") + '</ul>' : '') + '<p class="src">출처: <code>reports/verification_hfin.md</code> 「' + esc(V.title) + '」</p>';
   }
 

@@ -314,8 +314,9 @@ def parse_verification_v21(raw):
             counts = {"PASS": 0, "WARN": 0, "FAIL": 0}
             for r in rows:
                 cell = r[vcol] if vcol is not None and vcol < len(r) else ""
-                for tok in re.findall(r"\b(PASS|WARN|FAIL)\b", cell):
-                    counts[tok] += 1
+                tok = re.search(r"\b(PASS|WARN|FAIL)\b", re.sub(r"~~.*?~~", "", cell))   # one verdict per row: the first (primary) token
+                if tok:
+                    counts[tok.group(1)] += 1
             out.update({"header": hdr, "rows": rows, "verdict_col": vcol, "counts": counts})
         summ = re.search(r"^#{3,4}[^\n]*총평[^\n]*\n(.*?)(?=^#{2,4} |\Z)", sec, re.M | re.S)
         if summ:
